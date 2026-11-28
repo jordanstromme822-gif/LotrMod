@@ -67,3 +67,15 @@ extern "C" EMSCRIPTEN_KEEPALIVE int rotk_smooth(int level) {
     if (level >= 0) gbarecomp::g_rotk_smooth_level = level > 2 ? 2 : level;
     return gbarecomp::g_rotk_smooth_level;
 }
+
+// v280 per-region loading: the cartridge bytes the game reads, so the page can put a region's data in before the region
+// is entered (the ROM window past 16 MB holds map data only, never code). Link games share one buffer.
+extern "C" std::uint8_t* rotk_link_rom(unsigned* size);
+static unsigned g_rom_size = 0;
+extern "C" EMSCRIPTEN_KEEPALIVE unsigned char* rotk_rom() {
+    if (g_link_on) return rotk_link_rom(&g_rom_size);
+    auto* b = gbarecomp::active_bus(); if (!b) return nullptr;
+    g_rom_size = static_cast<unsigned>(b->rom_size()); return const_cast<unsigned char*>(b->rom_ptr());
+}
+extern "C" EMSCRIPTEN_KEEPALIVE unsigned rotk_rom_size() { rotk_rom(); return g_rom_size; }
+

@@ -874,6 +874,8 @@ static int run_link(const gbarecomp::RunOptions& opts) {
 extern "C" {
 const std::uint8_t* rotk_link_iwram(int i) { return g_link ? g_link->machine(i & 1).bus.iwram_ptr() : nullptr; }
 const std::uint8_t* rotk_link_ewram(int i) { return g_link ? g_link->machine(i & 1).bus.ewram_ptr() : nullptr; }
+// v280 per-region loading: the cartridge both games read (one shared buffer), so the page can put a region's data in.
+std::uint8_t* rotk_link_rom(unsigned* size) { if (size) *size = static_cast<unsigned>(g_link_rom.size()); return g_link_rom.empty() ? nullptr : g_link_rom.data(); }
 void rotk_link_level(unsigned level) { g_link_level = level & 0xff; }
 // Online: queue one frame's buttons (GBA bits, 1 = pressed) for both games; returns frames waiting.
 int rotk_link_push(unsigned k0, unsigned k1) {
