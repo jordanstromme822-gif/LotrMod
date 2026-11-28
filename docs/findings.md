@@ -431,3 +431,7 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
   blocks of 8 bytes stored reversed: header 0-7, slot 8 + 14 slot or page 2 65 + 14 slot with heads 121 + slot,
   arrows 125 + 4 page + slot, stash 133 + 3 (4 page + slot)); checked byte for byte against the engine's file.
 
+
+## Per-region loading (Play Room v280)
+- The Isengard region's level data (slot 51, ROM 0x1C80000, 1,858,844 bytes) is no longer base64 text inside the page. It is the published file maps/x/R51data.wasm (.wasm only for the media type), fetched as the page opens (recomp/playroom/regions.js) and put into the game before it starts, in 1P, P2 and online (both pages fetch the same file, so the ROMs match). The page shrank to about 1.6 MB.
+- Built with recomp/playroom/regions-v280.py IN OUT OUT_BIN. The engine sources now export rotk_rom()/rotk_rom_size() for a later step that swaps a region's data in while playing (engine not rebuilt yet).
