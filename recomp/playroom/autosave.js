@@ -7,56 +7,60 @@
 //   - after every level change (doors, regions, campfire travel), once the new level is playing,
 //   - every 3 minutes of play,
 //   - when the page is hidden or closed (it then runs a few game ticks itself, since hidden pages get no pictures).
-// 1-player only for now: 2-player and online games save each hero in their own game later.
+// v279: 2-player and online games too (the engine now has the save code compiled in, recomp/link/autosavefuncs.py).
+// Each player saves their own hero in their own game: online, this page drives only its own player's game (the
+// engine sends the page's writes to the other player, so both copies stay in step); with P2 on one page, P2 runs
+// inside P1's game and the page's 2-player save keeping writes P2's record into P2's slot each time P1's game saves.
 (() => {
   if (window.__autosave) return;
   const ASREQ = 0x0203F3E0, ASDONE = 0x0203F3E1, ASRES = 0x0203F3E2, ASSLOT = 0x0203F3E3, ASON = 0x0203F3E5, DUPELOCK = 0x0203FFF0;
   const EVERY = 180000;
-  // 2-player and online games (one engine, link mode) can't run the save code from the state table yet (the link engine
-  // stops on it), so their game keeps the game's own gameplay and Backpack updates.
-  const linkRom = window.__linkRom;
-  if (linkRom) window.__linkRom = (r) => {
-    const o = linkRom(r);
-    const w = (at, v) => { o[at] = v & 255; o[at + 1] = (v >>> 8) & 255; o[at + 2] = (v >>> 16) & 255; o[at + 3] = v >>> 24; };
-    if (o[0x6C838] === 0x01 && o[0x6C839] === 0x30 && o[0x6C83A] === 0x09) { w(0x6C838, 0x08031E45); w(0x6C8A4, 0x0802A799); }
-    return o;
-  };
   const st = { asked: 0, done: 0, last: null, why: "", at: 0 };
   window.__autosave = st;
-  const mem = () => {
-    const mp = window.__mp, M = mp && mp.M; if (!M || !M.HEAPU8 || mp.online) return null;
-    if (M._rotk_link_on && M._rotk_link_on()) return null;
-    let iw = -1, ew = -1;
-    try { iw = mp.iwram(); ew = mp.ewram ? mp.ewram() : M._rotk_ewram ? M._rotk_ewram() : -1; } catch (e) { return null; }
-    if (!(iw > 0) || !(ew > 0)) return null;
-    const H = M.HEAPU8, E = (a) => ew + (a & 0x3ffff);
-    return { M, H, E, iw, st: H[iw + 0x41B0], lv: H[iw + 0x4174] };
+  // the games this page saves: [{ g, M, H, E, iw, st, lv, link }]
+  const games = () => {
+    const mp = window.__mp, M = mp && mp.M; if (!M || !M.HEAPU8) return [];
+    const H = M.HEAPU8, out = [];
+    const add = (g, iw, ew, link) => { if (iw > 0 && ew > 0) out.push({ g, M, H, iw, E: (a) => ew + (a & 0x3ffff), st: H[iw + 0x41B0], lv: H[iw + 0x4174], link }); };
+    try {
+      const on = mp.online || (M._rotk_link_on && M._rotk_link_on());
+      if (!on) { add(0, mp.iwram(), mp.ewram ? mp.ewram() : M._rotk_ewram ? M._rotk_ewram() : -1, false); return out; }
+      if (!M._rotk_link_iwram || !M._rotk_link_ewram) return out;
+      let list = [0, 1];
+      if (mp.online) list = [mp.me & 1];
+      else if (M._rotk_link_is_one && M._rotk_link_is_one()) list = [0];   // one game: P2 runs inside P1's game; the page saves P2's record into P2's slot whenever P1's game saves
+      else { try { const c = JSON.parse(sessionStorage.getItem("rotk-p2") || "null"); if (c && (c.p2pg | 0)) list = [0]; } catch (e) {} }
+      for (const g of list) add(g, M._rotk_link_iwram(g), M._rotk_link_ewram(g), true);
+    } catch (e) {}
+    return out;
   };
+  const mem = () => games()[0] || null;
   // only once the game has the save code in (the Modded game; an older page ROM leaves these bytes alone)
   const ready = () => { try { const g = window.__romFull; return !!(g && g[0x6C838] === 0x01 && g[0x6C839] === 0x30 && g[0x6C83A] === 0x09 && g[0x6C83B] === 0x08); } catch (e) { return false; } };
-  const ask = (why) => {
-    const m = mem(); if (!m || !ready()) return false;
+  const askIn = (m, why) => {
+    if (!m || !ready()) return false;
     if (!m.H[m.E(DUPELOCK)]) return false;     // a new game that was never saved has no slot yet
     m.H[m.E(ASREQ)] = 1; st.asked++; st.why = why; st.at = Date.now();
     return true;
   };
-  let lastAsked = 0, seenDone = -1, lastSt = -1, lastLv = -1, lvWait = 0, playSince = 0;
+  const ask = (why) => { let any = false; for (const m of games()) any = askIn(m, why) || any; return any; };
+  const seen = [{}, {}];
   const watch = () => {
-    const m = mem();
-    if (m) {
-      if (ready()) m.H[m.E(ASON)] = 1;   // the game's own save as the pause menu opens (2-player games never get this)
+    for (const m of games()) {
+      const w = seen[m.g];
+      if (ready() && !m.H[m.E(ASON)]) m.H[m.E(ASON)] = 1;   // the game's own save as the pause menu opens
       const d = m.H[m.E(ASDONE)];
-      if (seenDone >= 0 && d !== seenDone) { st.done++; st.last = { res: m.H[m.E(ASRES)], slot: m.H[m.E(ASSLOT)], why: st.asked !== lastAsked ? st.why : "pause", at: Date.now() }; lastAsked = st.asked; }
-      seenDone = d;
-      if (m.st === 10 && lastSt !== 10) ask("backpack");
+      if (w.done !== undefined && d !== w.done) { st.done++; st.last = { g: m.g, res: m.H[m.E(ASRES)], slot: m.H[m.E(ASSLOT)], why: st.asked !== w.asked ? st.why : "pause", at: Date.now() }; }
+      w.done = d; w.asked = st.asked;
+      if (m.st === 10 && w.st !== 10) askIn(m, "backpack");
       if (m.st === 1) {
-        if (lastLv >= 0 && m.lv !== lastLv) lvWait = performance.now() + 1500;
-        if (lvWait && performance.now() > lvWait) { lvWait = 0; ask("level " + m.lv); }
-        if (!playSince) playSince = performance.now();
-        else if (performance.now() - playSince > EVERY) { playSince = performance.now(); ask("timer"); }
-        lastLv = m.lv;
+        if (w.lv !== undefined && m.lv !== w.lv) w.lvWait = performance.now() + 1500;
+        if (w.lvWait && performance.now() > w.lvWait) { w.lvWait = 0; askIn(m, "level " + m.lv); }
+        if (!w.play) w.play = performance.now();
+        else if (performance.now() - w.play > EVERY) { w.play = performance.now(); askIn(m, "timer"); }
+        w.lv = m.lv;
       }
-      lastSt = m.st;
+      w.st = m.st;
     }
     setTimeout(watch, 250);
   };
@@ -80,9 +84,9 @@
   const b64 = (b) => { let t = ""; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t); };
   // hidden or closing: ask, run the game for a few ticks so the save happens now, and keep the saved file on this device
   const leave = () => {
-    const m = mem(); if (!m) return;
+    const m = mem(); if (!m || m.link) return;   // link games keep their saves through the page's link save keeping
     if (m.st === 1 || m.st === 10) {
-      if (ask("leave")) { const d0 = m.H[m.E(ASDONE)]; for (let i = 0; i < 6 && m.H[m.E(ASDONE)] === d0; i++) { try { m.M._rotk_bg_tick(); } catch (e) { break; } } }
+      if (askIn(m, "leave")) { const d0 = m.H[m.E(ASDONE)]; for (let i = 0; i < 6 && m.H[m.E(ASDONE)] === d0; i++) { try { m.M._rotk_bg_tick(); } catch (e) { break; } } }
     } else if (m.st !== 16) return;   // the pause menu: the game saved as it opened
     if (m.H[m.E(ASRES)] !== 1 || !m.H[m.E(ASDONE)]) return;   // nothing saved this session
     const f = fileNow(m); if (!f || f.length !== 8192) return;
@@ -91,5 +95,5 @@
   };
   window.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); }, true);   // capture: before the page's save keeping
   window.addEventListener("pagehide", leave, true);
-  st.ask = ask; st.mem = mem; st.fileNow = fileNow;
+  st.ask = ask; st.mem = mem; st.games = games; st.fileNow = fileNow;
 })();

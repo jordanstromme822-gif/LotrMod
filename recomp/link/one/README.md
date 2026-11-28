@@ -46,3 +46,11 @@ twice and averaged) ~40% more; the game's own code is a few percent. -O2 instead
 - shim-one.cpp: rotk_ppu_verify(on) -> rows*65536 + bad rows, rotk_smooth(level) (-1 reads). relink.sh exports both.
 - Checked pixel-identical (verify mode, 0 bad rows) in Moria, Fangorn and Helm's Deep. ~15% less engine time per picture.
 - Page: recomp/playroom/engine-v236.py (cache key ?v=236 and the smoothing step-down controller).
+
+## v279 (2026-11-28): save on exit compiled in
+regen.sh also runs ../autosavefuncs.py, which adds the save-on-exit hooks (tools/autosave as_play 0x08093000 and as_bag,
+reached through the state table) as [[extra_func]] entries. The link engine stops ("dispatch miss") when a state
+update points at code it didn't compile, so without these 2-player and online games can't use the hooks. Generation
+ROM: the v278 page ROM (dumped from window.__romFull, plus the page's two PC patches at 0x2F88/0x2F90). regen.sh is now
+the build box's copy (bigmapfuncs + autosavefuncs). Page engine keys ?v=279 (recomp/playroom/engine-v279.py).
+
