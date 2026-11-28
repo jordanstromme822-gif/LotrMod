@@ -421,8 +421,9 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
   exit) through the bx-r0 veneer 0x0804E090. Pointing state 1 (0x6C838) and state 0x0A (0x6C8A4) at interpreted
   hooks works in the 1-player Wide engine with no engine rebuild and no slowdown. State 0x10's update (0x6C8EC) is
   never called through the table in the Wide engine, so the pause save happens in the gameplay update that ends with
-  0x90 pending (pause asked for). The 2-player engine in link mode stops on these hooks ("dispatch miss"), so the page
-  gives link games the original table entries (window.__linkRom).
+  0x90 pending (pause asked for). The 2-player engine in link mode stops on these hooks ("dispatch miss"), so v278 gave link games the original table entries (window.__linkRom); v279 compiles the
+  hooks into the engine (recomp/link/autosavefuncs.py) and link games use them too. With P2 on one page, P2 runs
+  inside P1's game, and the page's 2-player save keeping writes P2's record into P2's slot whenever P1's game saves.
 - Pending state byte 0x030041F0: 0x81 level change, 0x8A Backpack, 0x90 pause menu, then the bare state number once
   it is running.
 - The Wide engine writes the save chip to /data/saves/rotk-modded.sav a few seconds (wall clock) after the game
