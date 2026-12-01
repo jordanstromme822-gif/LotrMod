@@ -19,7 +19,8 @@ from build import pix
 
 rom, out = sys.argv[1:3]
 os.makedirs(out, exist_ok=True)
-R_, lv, rgb, grids, pixels = load(rom, [50, 51, 55])
+LVS = [int(x) for x in os.environ.get('LEVELS', '50,51,55').split(',')]   # LEVELS=52: another level's pieces (one tileset per run)
+R_, lv, rgb, grids, pixels = load(rom, LVS)
 
 def grid8(L):
     g = grids[L]; h, w = len(g), len(g[0])
@@ -28,7 +29,7 @@ def grid8(L):
         for x, c in enumerate(row):
             for k in range(16): A[y * 4 + k // 4][x * 4 + k % 4] = c[0][k]; B[y * 4 + k // 4][x * 4 + k % 4] = c[1][k]; C[y * 4 + k // 4][x * 4 + k % 4] = c[2][k]
     return A, B, C
-G8 = {L: grid8(L) for L in (50, 51, 55)}
+G8 = {L: grid8(L) for L in LVS}
 gc = collections.Counter()
 for L, (a, b, c) in G8.items():
     for y in range(len(a)):

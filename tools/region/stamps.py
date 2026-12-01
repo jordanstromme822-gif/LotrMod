@@ -1,0 +1,210 @@
+"""Stamp pieces of the game's own art from other levels into a region (Isengard's forge yard, 2026-12-01).
+
+python3 tools/region/stamps.py ROM MTN_DIR CONFIG.json OUT_DIR [PROPS_DIR]
+
+Another level's pieces use another tileset and palette, so (like the mountains, tools/region/mountains.py) they are drawn
+by the page over the game's picture: each 8 px spot a piece covers gets the region's 'key' tile and is blocked, and the
+page's layer (recomp/playroom/mountain-layer.js) draws the piece's pixels there (rock atlas, RGBA) over the region's own
+ground tile that was there (ground atlas, drawn with the live palette). Heroes, enemies and effects stay in front; every
+spot a piece covers is blocked, so a hero's feet are never inside a piece and nothing needs to be drawn over them.
+
+A piece is a prop found by tools/region/props_scan.py in its level (LEVELS=n) or a hand cut. Pixels of the source
+level's ground are cut away: for each lower-layer tile, the source ground tile (any flip) that matches most of its pixels
+says which pixels are ground (they show the region's ground instead), so shadows and the piece itself stay. Specks of
+2 pixels or fewer left over from the cut are dropped. Colours come from the page's lore palettes
+(recomp/playroom/lore-colors-v247.json) when the level's palette has one, else from the ROM.
+
+CONFIG: {"sources": {"52": "props52.pkl" (in PROPS_DIR; "" = hand cuts only), ...}, "cuts": {"name": [level, x0, y0, x1, y1] (8 px spots, end excluded)},
+"place": [[level, prop index or cut name, x, y, "note"], ...] (region px of the piece's top-left; the piece moves to the
+nearest spot within "nudge" px (default 64) where it and one spot round it are plain ground, clear of the others),
+"vents": [[x, y] steam or [x, y, 1] smoke, ...] (extra plumes for the layer), "piece_vents": {"level/piece":
+[[dx, dy(, 1)], ...]} (plumes from every placed copy of a piece, px from its top-left), "lore": "path to lore-colors json"}
+
+OUT_DIR gets MTN_DIR's files with the new region.pkl, mountains.bin, mountains-rock.png, mountains-ground.png and
+mountains.json, plus stamps.json (what went where) and pieces.png (every placed piece on a grey backdrop at 2x).
+"""
+import collections, json, os, pickle, shutil, struct, sys, zlib
+import numpy as np
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'join')); sys.path.insert(0, os.path.join(HERE, '..', 'siege'))
+from cells import load
+from build import pix
+from romlib import Rom
+
+rom_path, mdir, cfg_path, out = sys.argv[1:5]
+pdir = sys.argv[5] if len(sys.argv) > 5 else '.'
+C = json.load(open(cfg_path))
+os.makedirs(out, exist_ok=True)
+for f in os.listdir(mdir):
+    if f not in ('region.pkl', 'region.png'): shutil.copy(os.path.join(mdir, f), os.path.join(out, f))
+R = pickle.load(open(os.path.join(mdir, 'region.pkl'), 'rb'))
+GA, GB, GC = R['GA'], R['GB'], R['GC']
+H8, W8 = len(GA), len(GA[0])
+info = json.load(open(os.path.join(mdir, 'mountains.json')))
+raw = zlib.decompress(open(os.path.join(mdir, 'mountains.bin'), 'rb').read())
+assert raw[:4] == b'MTN1'
+mw, mh = struct.unpack('<HH', raw[4:8]); n = mw * mh
+assert (mw, mh) == (W8, H8)
+RK = np.frombuffer(raw[8:8 + 2 * n], '<u2').copy(); GR = np.frombuffer(raw[8 + 2 * n:8 + 4 * n], '<u2').copy()
+SH = np.frombuffer(raw[8 + 4 * n:8 + 5 * n], 'u1').copy()
+rock_img = np.array(Image.open(os.path.join(mdir, 'mountains-rock.png')).convert('RGBA'))
+ground_img = np.array(Image.open(os.path.join(mdir, 'mountains-ground.png')).convert('RGBA'))
+def atlas_tiles(img, cnt):
+    return [img[(i >> 6) * 8:(i >> 6) * 8 + 8, (i & 63) * 8:(i & 63) * 8 + 8].copy() for i in range(cnt)]
+rocks = atlas_tiles(rock_img, info['rock']); grounds = atlas_tiles(ground_img, info['ground'])
+grows = list(info['ground_rows'])
+rock_key = {t.tobytes(): i for i, t in enumerate(rocks)}
+ground_key = {(t[:, :, 0].tobytes(), grows[i]): i for i, t in enumerate(grounds)}
+
+# the region's key tile and the blocked walking value its spots use
+kc = collections.Counter((GA[y][x], GC[y][x]) for y in range(0, H8, 7) for x in range(0, W8, 7) if GR[y * W8 + x] not in (0, 0xFFFE, 0xFFFF))
+(KEY, KBLOCK), _ = kc.most_common(1)[0]
+print('key tile', KEY, 'blocked', KBLOCK)
+
+# the region's own tiles (Isengard: the Flooded Field tileset) for the ground under each piece
+RR = Rom(rom_path)
+FF_TS = RR.entry(51)[14]
+_ff = {}
+def ff_tile(t):
+    if t not in _ff: _ff[t] = pix(RR.tiles(FF_TS, [t])[0])
+    return _ff[t]
+
+lore = {}
+if C.get('lore'):
+    for a, h in json.load(open(C['lore']))['pals']:
+        lore[int(a, 16)] = np.array(struct.unpack('<256H', bytes.fromhex(h)))
+def conv(c):
+    r, g, b = c & 31, (c >> 5) & 31, (c >> 10) & 31
+    return [(r << 3) | (r >> 2), (g << 3) | (g >> 2), (b << 3) | (b >> 2)]
+
+def flip(p, a):
+    if a & 0x400: p = p[:, ::-1]
+    if a & 0x800: p = p[::-1]
+    return p
+
+# ---- sources -----------------------------------------------------------------------------------------------------
+SRC = {}
+for lv_s, props_path in C['sources'].items():
+    L = int(lv_s)
+    _, lv, rgb, grids, pixels = load(rom_path, [L])
+    palad = RR.entry(L)[15]
+    if palad in lore: rgb = np.array([conv(int(c)) for c in lore[palad]])
+    g = grids[L]
+    gc = collections.Counter()
+    for row in g:
+        for c in row:
+            for k in range(16):
+                if c[1][k][0] == 0 and c[2][k] == 0: gc[c[0][k]] += 1
+    ground = {k for k, m in gc.items() if m >= 6}
+    glayer = 0
+    if not ground:   # levels that draw their ground on the upper layer (Mordor's 26-28): its common walkable tiles
+        gc = collections.Counter(c[1][k] for row in g for c in row for k in range(16) if c[1][k][0] != 0 and c[2][k] == 0)
+        ground = {k for k, m in gc.items() if m >= 6}; glayer = 1
+    gv = []
+    for t in ground:
+        p = flip(pix(pixels[t[0]]), t[1])
+        for q in (p, p[:, ::-1], p[::-1], p[::-1, ::-1]): gv.append((t[1] >> 12, q))
+    props = pickle.load(open(os.path.join(pdir, props_path), 'rb')) if props_path else []
+    h8, w8 = len(g) * 4, len(g[0]) * 4
+    def grid8(layer, g=g):
+        return [[g[y // 4][x // 4][layer][(y % 4) * 4 + x % 4] for x in range(w8)] for y in range(h8)]
+    SRC[L] = dict(rgb=rgb, pixels=pixels, gv=gv, glayer=glayer, props=props, A=grid8(0), B=grid8(1), C=grid8(2), palad=palad)
+    print('source', L, 'palette', hex(palad), 'lore' if palad in lore else 'rom', 'ground tiles', len(ground), 'on layer', 'AB'[glayer], 'props', len(props))
+
+def ground_mask(S, a):
+    p = flip(pix(S['pixels'][a[0]]), a[1]); r = a[1] >> 12
+    best, bn = None, 0
+    for row, q in S['gv']:
+        if row != r: continue
+        m = int((q == p).sum())
+        if m > bn: bn, best = m, q
+    if best is None or bn < 16: return np.zeros((8, 8), bool)
+    return best == p
+
+def piece(L, key):
+    """RGBA picture of a piece (8 px spots, None = nothing) and its spot grid."""
+    S = SRC[L]
+    if isinstance(key, int):
+        p = S['props'][key]; A, B = p['A'], p['B']
+    else:
+        L2, x0, y0, x1, y1 = C['cuts'][key][:5]; assert L2 == L
+        A = [[S['A'][y][x] for x in range(x0, x1)] for y in range(y0, y1)]
+        B = [[S['B'][y][x] for x in range(x0, x1)] for y in range(y0, y1)]
+    h, w = len(A), len(A[0])
+    img = np.zeros((h * 8, w * 8, 4), np.uint8)
+    for y in range(h):
+        for x in range(w):
+            s = img[y * 8:y * 8 + 8, x * 8:x * 8 + 8]
+            a = A[y][x]
+            if a is not None and S['glayer'] == 0:   # (a level with its ground on the upper layer: the lower one is backdrop)
+                p = flip(pix(S['pixels'][a[0]]), a[1]); keep = ~ground_mask(S, a)
+                col = S['rgb'][(a[1] >> 12) * 16 + p]
+                s[keep, :3] = col[keep]; s[keep, 3] = 255
+            b = B[y][x]
+            if b and b[0] != 0:
+                p = flip(pix(S['pixels'][b[0]]), b[1]); m = p != 0
+                if S['glayer'] == 1: m &= ~ground_mask(S, b)
+                col = S['rgb'][(b[1] >> 12) * 16 + p]
+                s[m, :3] = col[m]; s[m, 3] = 255
+    # specks: opaque groups of 2 pixels or fewer (8 neighbours) left by the ground cut
+    from scipy import ndimage
+    lab, nl = ndimage.label(img[:, :, 3] > 0, structure=np.ones((3, 3)))
+    if nl:
+        sizes = ndimage.sum(np.ones_like(lab), lab, range(1, nl + 1))
+        for i, sz in enumerate(sizes, 1):
+            if sz <= 2: img[lab == i] = 0
+    return img
+
+placed, pics, taken = [], [], set()
+vents = list(C.get('vents', []))
+for L, key, x, y, *note in C['place']:
+    img = piece(L, key)
+    h, w = img.shape[0] // 8, img.shape[1] // 8
+    spots = [(yy, xx) for yy in range(h) for xx in range(w) if img[yy * 8:yy * 8 + 8, xx * 8:xx * 8 + 8, 3].any()]
+    ring = {(yy + dy, xx + dx) for yy, xx in spots for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
+    def plain(Y, X):
+        return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and GB[Y][X][0] == 0 and not ((GC[Y][X] or 0) & 7) and (Y, X) not in taken
+    # the nearest spot (within NUDGE px) where the piece and one spot round it are plain ground, so paths stay open
+    X1, Y1 = round(x / 8), round(y / 8); R8 = C.get('nudge', 64) // 8
+    for X0, Y0 in sorted(((X1 + dx, Y1 + dy) for dy in range(-R8, R8 + 1) for dx in range(-R8, R8 + 1)), key=lambda q: (q[0] - X1) ** 2 + (q[1] - Y1) ** 2):
+        if all(plain(Y0 + yy, X0 + xx) for yy, xx in ring): break
+    else:
+        raise SystemExit('piece %s/%s near %d,%d: no plain ground within %d px' % (L, key, x, y, R8 * 8))
+    taken.update((Y0 + yy, X0 + xx) for yy, xx in ring)
+    for yy, xx in spots:
+        Y, X = Y0 + yy, X0 + xx; i = Y * W8 + X
+        t = img[yy * 8:yy * 8 + 8, xx * 8:xx * 8 + 8]
+        k = t.tobytes()
+        if k not in rock_key: rock_key[k] = len(rocks); rocks.append(t.copy())
+        a = GA[Y][X]; gp = flip(ff_tile(a[0]), a[1]).astype(np.uint8); row = a[1] >> 12
+        gk = (gp.tobytes(), row)
+        if gk not in ground_key:
+            gt = np.zeros((8, 8, 4), np.uint8); gt[:, :, 0] = gt[:, :, 1] = gt[:, :, 2] = gp; gt[:, :, 3] = 255
+            ground_key[gk] = len(grounds); grounds.append(gt); grows.append(row)
+        RK[i] = rock_key[k]; GR[i] = ground_key[gk]; SH[i] = 0
+        GA[Y][X] = KEY; GB[Y][X] = (0, 0); GC[Y][X] = KBLOCK
+    placed.append([L, key, X0 * 8, Y0 * 8, w * 8, h * 8] + note)
+    for v in C.get('piece_vents', {}).get('%s/%s' % (L, key), []): vents.append([X0 * 8 + v[0], Y0 * 8 + v[1]] + v[2:])
+    pics.append(img)
+assert len(rocks) < 65536 and len(grounds) < 0xFFFE
+print('placed', len(placed), 'rock tiles', info['rock'], '->', len(rocks), 'ground tiles', info['ground'], '->', len(grounds))
+
+def save_atlas(tiles, path):
+    rows = (len(tiles) + 63) // 64
+    a = np.zeros((rows * 8, 64 * 8, 4), np.uint8)
+    for i, t in enumerate(tiles): a[(i >> 6) * 8:(i >> 6) * 8 + 8, (i & 63) * 8:(i & 63) * 8 + 8] = t
+    Image.fromarray(a, 'RGBA').save(path, optimize=True)
+save_atlas(rocks, os.path.join(out, 'mountains-rock.png')); save_atlas(grounds, os.path.join(out, 'mountains-ground.png'))
+info['rock'], info['ground'], info['ground_rows'] = len(rocks), len(grounds), grows
+info['vents'] = info.get('vents', []) + vents
+json.dump(info, open(os.path.join(out, 'mountains.json'), 'w'))
+open(os.path.join(out, 'mountains.bin'), 'wb').write(zlib.compress(b'MTN1' + struct.pack('<HH', W8, H8) + RK.astype('<u2').tobytes() + GR.astype('<u2').tobytes() + SH.tobytes(), 9))
+R['GA'], R['GB'], R['GC'] = GA, GB, GC
+pickle.dump(R, open(os.path.join(out, 'region.pkl'), 'wb'))
+json.dump({'placed': placed, 'vents': vents}, open(os.path.join(out, 'stamps.json'), 'w'))
+if pics:
+    W = sum(p.shape[1] for p in pics) + 8 * len(pics); H = max(p.shape[0] for p in pics)
+    sheet = Image.new('RGBA', (W, H), (90, 84, 80, 255)); x = 0
+    for p in pics: sheet.alpha_composite(Image.fromarray(p, 'RGBA'), (x, 0)); x += p.shape[1] + 8
+    sheet.resize((W * 2, H * 2), Image.NEAREST).save(os.path.join(out, 'pieces.png'))
