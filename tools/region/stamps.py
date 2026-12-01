@@ -18,7 +18,10 @@ CONFIG: {"sources": {"52": "props52.pkl" (in PROPS_DIR; "" = hand cuts only), ..
 "place": [[level, prop index or cut name, x, y, "note"], ...] (region px of the piece's top-left; the piece moves to the
 nearest spot within "nudge" px (default 64) where it and one spot round it are plain ground, clear of the others),
 "vents": [[x, y] steam or [x, y, 1] smoke, ...] (extra plumes for the layer), "piece_vents": {"level/piece":
-[[dx, dy(, 1)], ...]} (plumes from every placed copy of a piece, px from its top-left), "lore": "path to lore-colors json"}
+[[dx, dy(, 1)], ...]} (plumes from every placed copy of a piece, px from its top-left), "lore": "path to lore-colors json",
+"source_opts": {"100": {"drop_rows": [14], "b_empty": 994}} (a level whose ground is painted: A tiles in those palette rows
+are ground and dropped, the rest drawn whole; B tile b_empty is nothing)}. A cut may end with options {"key": 1, "tol": n}
+(also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness).
 
 OUT_DIR gets MTN_DIR's files with the new region.pkl, mountains.bin, mountains-rock.png, mountains-ground.png and
 mountains.json, plus stamps.json (what went where) and pieces.png (every placed piece on a grey backdrop at 2x).
@@ -109,7 +112,8 @@ for lv_s, props_path in C['sources'].items():
     h8, w8 = len(g) * 4, len(g[0]) * 4
     def grid8(layer, g=g):
         return [[g[y // 4][x // 4][layer][(y % 4) * 4 + x % 4] for x in range(w8)] for y in range(h8)]
-    SRC[L] = dict(rgb=rgb, pixels=pixels, gv=gv, glayer=glayer, props=props, A=grid8(0), B=grid8(1), C=grid8(2), palad=palad)
+    so = C.get('source_opts', {}).get(lv_s, {})
+    SRC[L] = dict(drop=so.get('drop_rows'), bempty=so.get('b_empty', -1), rgb=rgb, pixels=pixels, gv=gv, glayer=glayer, props=props, A=grid8(0), B=grid8(1), C=grid8(2), palad=palad)
     print('source', L, 'palette', hex(palad), 'lore' if palad in lore else 'rom', 'ground tiles', len(ground), 'on layer', 'AB'[glayer], 'props', len(props))
 
 def ground_mask(S, a):
@@ -126,9 +130,10 @@ def piece(L, key):
     """RGBA picture of a piece (8 px spots, None = nothing) and its spot grid."""
     S = SRC[L]
     if isinstance(key, int):
-        p = S['props'][key]; A, B = p['A'], p['B']
+        p = S['props'][key]; A, B = p['A'], p['B']; opt = {}
     else:
         L2, x0, y0, x1, y1 = C['cuts'][key][:5]; assert L2 == L
+        opt = C['cuts'][key][5] if len(C['cuts'][key]) > 5 else {}
         A = [[S['A'][y][x] for x in range(x0, x1)] for y in range(y0, y1)]
         B = [[S['B'][y][x] for x in range(x0, x1)] for y in range(y0, y1)]
     h, w = len(A), len(A[0])
@@ -137,16 +142,31 @@ def piece(L, key):
         for x in range(w):
             s = img[y * 8:y * 8 + 8, x * 8:x * 8 + 8]
             a = A[y][x]
-            if a is not None and S['glayer'] == 0:   # (a level with its ground on the upper layer: the lower one is backdrop)
+            if a is not None and S['drop'] is not None:   # a level whose ground is painted art (Rohan's grass): drop its ground rows
+                if (a[1] >> 12) not in S['drop'] and (a[1] >> 12) not in opt.get('drop', []):
+                    p = flip(pix(S['pixels'][a[0]]), a[1]); col = S['rgb'][(a[1] >> 12) * 16 + p]
+                    s[:, :, :3] = col; s[:, :, 3] = 255
+            elif a is not None and S['glayer'] == 0:   # (a level with its ground on the upper layer: the lower one is backdrop)
                 p = flip(pix(S['pixels'][a[0]]), a[1]); keep = ~ground_mask(S, a)
                 col = S['rgb'][(a[1] >> 12) * 16 + p]
                 s[keep, :3] = col[keep]; s[keep, 3] = 255
             b = B[y][x]
-            if b and b[0] != 0:
+            if b and b[0] != 0 and b[0] != S['bempty']:
                 p = flip(pix(S['pixels'][b[0]]), b[1]); m = p != 0
-                if S['glayer'] == 1: m &= ~ground_mask(S, b)
+                if S['glayer'] == 1 and S['drop'] is None: m &= ~ground_mask(S, b)
                 col = S['rgb'][(b[1] >> 12) * 16 + p]
                 s[m, :3] = col[m]; s[m, 3] = 255
+    # opt "key": drop pixels coloured like the source's dropped ground rows (straw caught inside a piece's own tiles)
+    if opt.get('key') and S['drop']:
+        kc = np.array([S['rgb'][r * 16 + i] for r in S['drop'] + opt.get('drop', []) for i in range(1, 16)], np.int32)
+        d = np.abs(img[:, :, None, :3].astype(np.int32) - kc[None, None]).sum(3).min(2)
+        img[(d <= opt.get('tol', 0)) & (img[:, :, 3] > 0)] = 0
+    if 'dim' in opt: img[:, :, :3] = (img[:, :, :3] * opt['dim']).astype(np.uint8)
+    if 'sat' in opt:   # tone a piece toward grey (Rohan's mossy rock in Isengard's bare stone): keep each pixel's brightness
+        c = img[:, :, :3].astype(np.float32); l = c @ np.array([0.3, 0.59, 0.11], np.float32)
+        img[:, :, :3] = np.clip(l[:, :, None] + (c - l[:, :, None]) * opt['sat'], 0, 255).astype(np.uint8)
+    for bx in opt.get('clear', []):   # [x0, y0, x1, y1] px boxes inside the cut to clear (a neighbour's edge)
+        img[bx[1]:bx[3], bx[0]:bx[2]] = 0
     # specks: opaque groups of 2 pixels or fewer (8 neighbours) left by the ground cut
     from scipy import ndimage
     lab, nl = ndimage.label(img[:, :, 3] > 0, structure=np.ones((3, 3)))
