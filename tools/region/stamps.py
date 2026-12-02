@@ -23,7 +23,8 @@ nearest spot within "nudge" px (default 64) where it and one spot round it are p
 are ground and dropped, the rest drawn whole; B tile b_empty is nothing; "soft_green": n keeps the pixels of dropped tiles
 that aren't green (G over R and B by more than n), so a tree's foot painted into the grass stays)}. A cut may end with options {"key": 1, "tol": n}
 (also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness), "tight": 1 (copies may touch other pieces, for a grove),
-"degreen": [[x0, y0, x1, y1] px, ...]. A cut may also be {"compose": [[cut, dx, dy], ...], "tight": 1}: copies of other cuts
+"degreen": [[x0, y0, x1, y1] px, ...], "nodrop": 1 (keep the dropped rows in this cut) with "poly": [[x, y], ...] px (keep only
+inside this hand outline: a tent painted into the straw). A cut may also be {"compose": [[cut, dx, dy], ...], "tight": 1}: copies of other cuts
 drawn back to front (by their foot) into one piece, a grove ("over": 1 lets it cover the plain's scattered debris). "bright": lum (keep only light groups of "min" px or more and their dark outline below "outline").
 
 OUT_DIR gets MTN_DIR's files with the new region.pkl, mountains.bin, mountains-rock.png, mountains-ground.png and
@@ -156,7 +157,7 @@ def piece(L, key):
             a = A[y][x]
             if a is not None and S['drop'] is not None:   # a level whose ground is painted art (Rohan's grass): drop its ground rows
                 r = a[1] >> 12; p = flip(pix(S['pixels'][a[0]]), a[1]); col = S['rgb'][r * 16 + p]
-                if r not in S['drop'] and r not in opt.get('drop', []):
+                if opt.get('nodrop') or (r not in S['drop'] and r not in opt.get('drop', [])):
                     s[:, :, :3] = col; s[:, :, 3] = 255
                 elif S['soft'] is not None and r in S['drop']:   # soft drop: keep the pixels in colours the plain ground never uses (a trunk's foot)
                     c0 = col.astype(int); m = ~((c0[:, :, 1] > c0[:, :, 0] + S['soft']) & (c0[:, :, 1] > c0[:, :, 2] + S['soft']))
@@ -185,6 +186,10 @@ def piece(L, key):
             sz = ndi.sum(np.ones_like(lab), lab, range(1, nl + 1)); keep = np.isin(lab, [i + 1 for i in range(nl) if sz[i] >= opt.get('min', 12)])
         edge = ndi.binary_dilation(keep, structure=np.ones((3, 3))) & ~keep & (lum < opt.get('outline', 70))
         img[~(keep | edge)] = 0
+    if 'poly' in opt:   # [[x, y], ...] px: keep only what's inside this outline (a tent painted into the straw, cut by hand)
+        from PIL import ImageDraw
+        mk = Image.new('L', (img.shape[1], img.shape[0]), 0); ImageDraw.Draw(mk).polygon([tuple(q) for q in opt['poly']], fill=1)
+        img[np.array(mk) == 0] = 0
     for bx in opt.get('degreen', []):   # [x0, y0, x1, y1] px: drop green pixels there (a neighbour's leaves over this one's roots)
         c0 = img[bx[1]:bx[3], bx[0]:bx[2], :3].astype(int)
         img[bx[1]:bx[3], bx[0]:bx[2]][(c0[:, :, 1] > c0[:, :, 0] + 8) & (c0[:, :, 1] > c0[:, :, 2] + 8)] = 0
