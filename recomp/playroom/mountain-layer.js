@@ -79,7 +79,8 @@
       const sx0 = Math.max(0, fx >> 3), sx1 = Math.min(W8 - 1, (fx + w - 1) >> 3), sy0 = Math.max(0, fy >> 3), sy1 = Math.min(H8 - 1, (fy + h - 1) >> 3);
       for (let sy = sy0; sy <= sy1; sy++) for (let sx = sx0; sx <= sx1; sx++) {
         const i = sy * W8 + sx, g = GR[i]; if (!g) continue;
-        if (g === 0xFFFE) {   // the flood
+        if (g === 0xFFFE || g === 0xFFFD) {   // the flood (v292: 0xFFFD is water cut into the open plain, with a dark mud bank: the broken dam's pool)
+          const bk = g === 0xFFFD ? 0.8 : 0.5;
           const px0 = sx * 8 - fx, py0 = sy * 8 - fy;
           // v267 shore: next to the game's own ground the 8 px steps become a wobbly, rounded waterline. A smooth field
           // (spot centres: water or mountain 1, ground 0, bilinear, plus a slow wobble) cuts each pixel; ground-side pixels
@@ -94,8 +95,11 @@
               if (edge) {
                 const u = (X + 0.5) / 8 - 0.5, v = (Y + 0.5) / 8 - 0.5, ix = Math.floor(u), iy = Math.floor(v), tx = u - ix, ty = v - iy;
                 fv = (wv(ix, iy) * (1 - tx) + wv(ix + 1, iy) * tx) * (1 - ty) + (wv(ix, iy + 1) * (1 - tx) + wv(ix + 1, iy + 1) * tx) * ty;
+                if (bk > 0.5) {   // v292 banked water: a wider tent (18 px) over the spots so its 8 px steps round into a curving bank
+                  let sw = 0, sv = 0; for (let j = -2; j <= 2; j++) for (let i2 = -2; i2 <= 2; i2++) { const ax = sx + i2, ay = sy + j, ddx = ax * 8 + 4 - X - 0.5, ddy = ay * 8 + 4 - Y - 0.5, wg = 1 - Math.sqrt(ddx * ddx + ddy * ddy) / 18; if (wg > 0) { sw += wg; sv += wg * wv(ax, ay); } }
+                  fv = sv / sw; }
                 fv += 0.13 * Math.sin(X * 0.41 + Y * 0.17) * Math.sin(Y * 0.33 - X * 0.11) + 0.05 * Math.sin(X * 1.3 + Y * 0.9);
-                if (fv < 0.5) {   // shore: the nearest ground pixel's direction, mirrored a little further out
+                if (fv < bk) {   // shore: the nearest ground pixel's direction, mirrored a little further out
                   let best = 99, bx = 0, by = 0;
                   for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let d = 1; d < Math.min(best, 12); d++) {
                     const qx = px + dx * d, qy = py + dy * d; if (qx < 0 || qy < 0 || qx >= w || qy >= h) break;
@@ -105,16 +109,16 @@
                     let qx = px + bx * (2 * best - 1), qy = py + by * (2 * best - 1);
                     if (qx < 0 || qy < 0 || qx >= w || qy >= h) { qx = px + bx * best; qy = py + by * best; }
                     let qk = off + (qy * w + qx) * 3; if (keyAt(qx, qy)) qk = off + ((py + by * best) * w + px + bx * best) * 3;
-                    const wet = fv > 0.38 ? 0.72 + (0.5 - fv) * 2.3 : 1;
+                    const wet = bk > 0.5 ? (fv > 0.5 ? 0.6 - 0.22 * (fv - 0.5) / 0.3 : fv > 0.3 ? 1 - (fv - 0.3) * 2 : 1) : fv > 0.38 ? 0.72 + (0.5 - fv) * 2.3 : 1;
                     u8[kk] = u8[qk] * wet; u8[kk + 1] = u8[qk + 1] * wet; u8[kk + 2] = u8[qk + 2] * wet;
                     if (tags) tags[py * w + px] = 0; drawn++; continue;
                   }
-                  fv = 0.5;
+                  fv = bk;
                 }
               }
               let R = water[q], G = water[q + 1], B = water[q + 2];
               { const L = 0.3 * R + 0.59 * G + 0.11 * B; R = L * 0.9 + (R - L) * 0.4; G = L * 0.9 + (G - L) * 0.4; B = L * 0.9 + (B - L) * 0.4; }   // v289 step 7: greyer flood water (the bright teal stood out), close to the ruins' own pools
-              if (fv < 0.58) { const a = 0.4 * (0.58 - fv) / 0.08; R += (196 - R) * a; G += (206 - G) * a; B += (200 - B) * a; }   // foam at the waterline
+              if (fv < bk + 0.08) { const a = 0.4 * (bk + 0.08 - fv) / 0.08; R += (196 - R) * a; G += (206 - G) * a; B += (200 - B) * a; }   // foam at the waterline
               const hh = ((X * 73856093) ^ (Y * 19349663) ^ (wt * 83492791)) >>> 0;   // glints: a few bright pixels, new ones every 1/4 s
               if (hh % 997 === 0) { R = R + 90 > 255 ? 255 : R + 90; G = G + 100 > 255 ? 255 : G + 100; B = B + 100 > 255 ? 255 : B + 100; }
               u8[kk] = R; u8[kk + 1] = G; u8[kk + 2] = B;
@@ -268,7 +272,7 @@
         amb.howls++; };
       const near = (x, y) => {   // water and vent amounts round the listener, 0..1, nearer counts more
         let wa = 0, st = 0; if (GR) { for (let dy = -22; dy <= 22; dy += 2) for (let dx = -26; dx <= 26; dx += 2) { const sx = (x >> 3) + dx, sy = (y >> 3) + dy;
-          if (sx < 0 || sy < 0 || sx >= W8 || sy >= H8 || GR[sy * W8 + sx] !== 0xFFFE) continue; wa += 1 / (1 + (dx * dx + dy * dy) / 60); } }
+          if (sx < 0 || sy < 0 || sx >= W8 || sy >= H8 || (GR[sy * W8 + sx] !== 0xFFFE && GR[sy * W8 + sx] !== 0xFFFD)) continue; wa += 1 / (1 + (dx * dx + dy * dy) / 60); } }
         if (O.vents) for (const v of O.vents) { if (v[2] === 1 || v[2] === 2) continue; const d2 = (v[0] - x) ** 2 + (v[1] - y) ** 2; if (d2 < 260 * 260) st += 1 / (1 + d2 / (70 * 70)); }
         return [Math.min(1, wa / 28), Math.min(1, st / 1.6)]; };
       setInterval(() => { try {

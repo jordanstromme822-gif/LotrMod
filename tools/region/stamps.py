@@ -23,7 +23,7 @@ nearest spot within "nudge" px (default 64) where it and one spot round it are p
 are ground and dropped, the rest drawn whole; B tile b_empty is nothing; "soft_green": n keeps the pixels of dropped tiles
 that aren't green (G over R and B by more than n), so a tree's foot painted into the grass stays)}. A cut may end with options {"key": 1, "tol": n}
 (also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness), "tight": 1 (copies may touch other pieces, for a grove),
-"degreen": [[x0, y0, x1, y1] px, ...], "roots": y px (below it keep light groups, their outline and solid shadow only: no thin dark cracks), "nodrop": 1 (keep the dropped rows in this cut) with "poly": [[x, y], ...] px (keep only
+"degreen": [[x0, y0, x1, y1] px, ...], "roots": y px (below it keep light groups, their outline and solid shadow only: no thin dark cracks), "flip": 1 (mirrored), "nodrop": 1 (keep the dropped rows in this cut) with "poly": [[x, y], ...] px (keep only
 inside this hand outline: a tent painted into the straw). A cut may also be {"compose": [[cut, dx, dy], ...], "tight": 1}: copies of other cuts
 drawn back to front (by their foot) into one piece, a grove ("over": 1 lets it cover the plain's scattered debris). "bright": lum (keep only light groups of "min" px or more and their dark outline below "outline").
 
@@ -65,7 +65,7 @@ rock_key = {t.tobytes(): i for i, t in enumerate(rocks)}
 ground_key = {(t[:, :, 0].tobytes(), grows[i]): i for i, t in enumerate(grounds)}
 
 # the region's key tile and the blocked walking value its spots use
-kc = collections.Counter((GA[y][x], GC[y][x]) for y in range(0, H8, 7) for x in range(0, W8, 7) if GR[y * W8 + x] not in (0, 0xFFFE, 0xFFFF))
+kc = collections.Counter((GA[y][x], GC[y][x]) for y in range(0, H8, 7) for x in range(0, W8, 7) if GR[y * W8 + x] not in (0, 0xFFFD, 0xFFFE, 0xFFFF))
 (KEY, KBLOCK), _ = kc.most_common(1)[0]
 print('key tile', KEY, 'blocked', KBLOCK)
 
@@ -210,6 +210,7 @@ def piece(L, key):
         img[:, :, :3] = np.clip(l[:, :, None] + (c - l[:, :, None]) * opt['sat'], 0, 255).astype(np.uint8)
     for bx in opt.get('clear', []):   # [x0, y0, x1, y1] px boxes inside the cut to clear (a neighbour's edge)
         img[bx[1]:bx[3], bx[0]:bx[2]] = 0
+    if opt.get('flip'): img = img[:, ::-1].copy()   # mirrored (a wall's free end for the other side, as tools/region/ring.py does)
     # specks: opaque groups of 2 pixels or fewer (8 neighbours) left by the ground cut
     from scipy import ndimage
     lab, nl = ndimage.label(img[:, :, 3] > 0, structure=np.ones((3, 3)))
@@ -228,7 +229,7 @@ for L, key, x, y, *note in C['place']:
     ck = C['cuts'].get(key) if isinstance(key, str) else None
     tight = ck is not None and (isinstance(ck, dict) and ck.get('tight') or isinstance(ck, list) and len(ck) > 5 and ck[5].get('tight'))   # trees of a grove may touch
     ring = set(spots) if tight else {(yy + dy, xx + dx) for yy, xx in spots for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
-    over = ck is not None and isinstance(ck, dict) and ck.get('over')   # may cover the plain's scattered debris (not mountains)
+    over = ck is not None and (isinstance(ck, dict) and ck.get('over') or isinstance(ck, list) and len(ck) > 5 and ck[5].get('over'))   # may cover the plain's scattered debris (not mountains)
     def plain(Y, X):
         if over: return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and (Y, X) not in taken
         return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and GB[Y][X][0] == 0 and not ((GC[Y][X] or 0) & 7) and (Y, X) not in taken
@@ -254,7 +255,19 @@ for L, key, x, y, *note in C['place']:
     placed.append([L, key, X0 * 8, Y0 * 8, w * 8, h * 8] + note)
     for v in C.get('piece_vents', {}).get('%s/%s' % (L, key), []): vents.append([X0 * 8 + v[0], Y0 * 8 + v[1]] + v[2:])
     pics.append(img)
-assert len(rocks) < 65536 and len(grounds) < 0xFFFE
+# "water": [[[x, y], ...] px outline, ...]: plain spots inside become water with a mud bank (ground 0xFFFD), drawn by the
+# page like the drowned pits (moving water, wobbly shore with foam) plus a dark wet bank, as the plain has none of its own. Pieces are placed first, so water never covers them.
+if C.get('water'):
+    from PIL import ImageDraw
+    mk = Image.new('L', (W8, H8), 0); dr = ImageDraw.Draw(mk)
+    for poly in C['water']: dr.polygon([(q[0] / 8, q[1] / 8) for q in poly], fill=1)
+    nw = 0
+    for Y, X in zip(*np.nonzero(np.array(mk))):
+        i = Y * W8 + X
+        if GR[i] != 0 or (Y, X) in taken: continue
+        RK[i] = 0; GR[i] = 0xFFFD; SH[i] = 0; GA[Y][X] = KEY; GB[Y][X] = (0, 0); GC[Y][X] = KBLOCK; nw += 1
+    info['water'] = info.get('water', 0) + nw; print('water spots', nw)
+assert len(rocks) < 65536 and len(grounds) < 0xFFFD
 print('placed', len(placed), 'rock tiles', info['rock'], '->', len(rocks), 'ground tiles', info['ground'], '->', len(grounds))
 
 def save_atlas(tiles, path):
