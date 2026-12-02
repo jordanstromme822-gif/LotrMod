@@ -20,8 +20,11 @@ nearest spot within "nudge" px (default 64) where it and one spot round it are p
 "vents": [[x, y] steam or [x, y, 1] smoke, ...] (extra plumes for the layer), "piece_vents": {"level/piece":
 [[dx, dy(, 1)], ...]} (plumes from every placed copy of a piece, px from its top-left), "lore": "path to lore-colors json",
 "source_opts": {"100": {"drop_rows": [14], "b_empty": 994}} (a level whose ground is painted: A tiles in those palette rows
-are ground and dropped, the rest drawn whole; B tile b_empty is nothing)}. A cut may end with options {"key": 1, "tol": n}
-(also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness), "bright": lum (keep only light groups of "min" px or more and their dark outline below "outline").
+are ground and dropped, the rest drawn whole; B tile b_empty is nothing; "soft_green": n keeps the pixels of dropped tiles
+that aren't green (G over R and B by more than n), so a tree's foot painted into the grass stays)}. A cut may end with options {"key": 1, "tol": n}
+(also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness), "tight": 1 (copies may touch other pieces, for a grove),
+"degreen": [[x0, y0, x1, y1] px, ...]. A cut may also be {"compose": [[cut, dx, dy], ...], "tight": 1}: copies of other cuts
+drawn back to front (by their foot) into one piece, a grove ("over": 1 lets it cover the plain's scattered debris). "bright": lum (keep only light groups of "min" px or more and their dark outline below "outline").
 
 OUT_DIR gets MTN_DIR's files with the new region.pkl, mountains.bin, mountains-rock.png, mountains-ground.png and
 mountains.json, plus stamps.json (what went where) and pieces.png (every placed piece on a grey backdrop at 2x).
@@ -113,7 +116,8 @@ for lv_s, props_path in C['sources'].items():
     def grid8(layer, g=g):
         return [[g[y // 4][x // 4][layer][(y % 4) * 4 + x % 4] for x in range(w8)] for y in range(h8)]
     so = C.get('source_opts', {}).get(lv_s, {})
-    SRC[L] = dict(drop=so.get('drop_rows'), bempty=so.get('b_empty', -1), rgb=rgb, pixels=pixels, gv=gv, glayer=glayer, props=props, A=grid8(0), B=grid8(1), C=grid8(2), palad=palad)
+    soft = so.get('soft_green')   # keep the pixels of dropped tiles that aren't grass green (by more than this): a tree's foot
+    SRC[L] = dict(soft=soft, drop=so.get('drop_rows'), bempty=so.get('b_empty', -1), rgb=rgb, pixels=pixels, gv=gv, glayer=glayer, props=props, A=grid8(0), B=grid8(1), C=grid8(2), palad=palad)
     print('source', L, 'palette', hex(palad), 'lore' if palad in lore else 'rom', 'ground tiles', len(ground), 'on layer', 'AB'[glayer], 'props', len(props))
 
 def ground_mask(S, a):
@@ -129,6 +133,14 @@ def ground_mask(S, a):
 def piece(L, key):
     """RGBA picture of a piece (8 px spots, None = nothing) and its spot grid."""
     S = SRC[L]
+    if isinstance(key, str) and isinstance(C['cuts'][key], dict):   # {"compose": [[cut, dx, dy], ...]}: copies drawn back to front
+        parts = [(piece(L, k), dx, dy) for k, dx, dy in C['cuts'][key]['compose']]
+        W = max(dx + p.shape[1] for p, dx, dy in parts); H = max(dy + p.shape[0] for p, dx, dy in parts)
+        W, H = -(-W // 8) * 8, -(-H // 8) * 8
+        out = np.zeros((H, W, 4), np.uint8)
+        for p, dx, dy in sorted(parts, key=lambda q: q[2] + q[0].shape[0]):
+            m = p[:, :, 3] > 0; out[dy:dy + p.shape[0], dx:dx + p.shape[1]][m] = p[m]
+        return out
     if isinstance(key, int):
         p = S['props'][key]; A, B = p['A'], p['B']; opt = {}
     else:
@@ -143,9 +155,12 @@ def piece(L, key):
             s = img[y * 8:y * 8 + 8, x * 8:x * 8 + 8]
             a = A[y][x]
             if a is not None and S['drop'] is not None:   # a level whose ground is painted art (Rohan's grass): drop its ground rows
-                if (a[1] >> 12) not in S['drop'] and (a[1] >> 12) not in opt.get('drop', []):
-                    p = flip(pix(S['pixels'][a[0]]), a[1]); col = S['rgb'][(a[1] >> 12) * 16 + p]
+                r = a[1] >> 12; p = flip(pix(S['pixels'][a[0]]), a[1]); col = S['rgb'][r * 16 + p]
+                if r not in S['drop'] and r not in opt.get('drop', []):
                     s[:, :, :3] = col; s[:, :, 3] = 255
+                elif S['soft'] is not None and r in S['drop']:   # soft drop: keep the pixels in colours the plain ground never uses (a trunk's foot)
+                    c0 = col.astype(int); m = ~((c0[:, :, 1] > c0[:, :, 0] + S['soft']) & (c0[:, :, 1] > c0[:, :, 2] + S['soft']))
+                    s[m, :3] = col[m]; s[m, 3] = 255
             elif a is not None and S['glayer'] == 0:   # (a level with its ground on the upper layer: the lower one is backdrop)
                 p = flip(pix(S['pixels'][a[0]]), a[1]); keep = ~ground_mask(S, a)
                 col = S['rgb'][(a[1] >> 12) * 16 + p]
@@ -170,6 +185,9 @@ def piece(L, key):
             sz = ndi.sum(np.ones_like(lab), lab, range(1, nl + 1)); keep = np.isin(lab, [i + 1 for i in range(nl) if sz[i] >= opt.get('min', 12)])
         edge = ndi.binary_dilation(keep, structure=np.ones((3, 3))) & ~keep & (lum < opt.get('outline', 70))
         img[~(keep | edge)] = 0
+    for bx in opt.get('degreen', []):   # [x0, y0, x1, y1] px: drop green pixels there (a neighbour's leaves over this one's roots)
+        c0 = img[bx[1]:bx[3], bx[0]:bx[2], :3].astype(int)
+        img[bx[1]:bx[3], bx[0]:bx[2]][(c0[:, :, 1] > c0[:, :, 0] + 8) & (c0[:, :, 1] > c0[:, :, 2] + 8)] = 0
     if 'dim' in opt: img[:, :, :3] = (img[:, :, :3] * opt['dim']).astype(np.uint8)
     if 'sat' in opt:   # tone a piece toward grey (Rohan's mossy rock in Isengard's bare stone): keep each pixel's brightness
         c = img[:, :, :3].astype(np.float32); l = c @ np.array([0.3, 0.59, 0.11], np.float32)
@@ -191,8 +209,12 @@ for L, key, x, y, *note in C['place']:
     img = piece(L, key)
     h, w = img.shape[0] // 8, img.shape[1] // 8
     spots = [(yy, xx) for yy in range(h) for xx in range(w) if img[yy * 8:yy * 8 + 8, xx * 8:xx * 8 + 8, 3].any()]
-    ring = {(yy + dy, xx + dx) for yy, xx in spots for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
+    ck = C['cuts'].get(key) if isinstance(key, str) else None
+    tight = ck is not None and (isinstance(ck, dict) and ck.get('tight') or isinstance(ck, list) and len(ck) > 5 and ck[5].get('tight'))   # trees of a grove may touch
+    ring = set(spots) if tight else {(yy + dy, xx + dx) for yy, xx in spots for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
+    over = ck is not None and isinstance(ck, dict) and ck.get('over')   # may cover the plain's scattered debris (not mountains)
     def plain(Y, X):
+        if over: return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and (Y, X) not in taken
         return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and GB[Y][X][0] == 0 and not ((GC[Y][X] or 0) & 7) and (Y, X) not in taken
     # the nearest spot (within NUDGE px) where the piece and one spot round it are plain ground, so paths stay open
     X1, Y1 = round(x / 8), round(y / 8); R8 = C.get('nudge', 64) // 8
