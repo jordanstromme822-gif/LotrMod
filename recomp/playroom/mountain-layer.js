@@ -185,6 +185,19 @@
           } }
       }
       dbg.drawn = drawn;
+      // v285: firelight round the forge braziers (smoke vents): a warm pool on the ground that flickers like a fire
+      if (O.vents) for (let v = 0; v < O.vents.length; v++) {
+        if (O.vents[v][2] !== 1) continue;
+        const gx = O.vents[v][0] - fx, gy = O.vents[v][1] - fy + 24, R = 54;
+        if (gx < -R || gx > w + R || gy < -R || gy > h + R) continue;
+        const fl = 0.78 + 0.13 * Math.sin(now * 11.3 + v * 2.1) + 0.09 * Math.sin(now * 23.7 + v) * Math.sin(now * 5.1);
+        const xa = Math.max(0, Math.floor(gx - R)), xb = Math.min(w - 1, Math.ceil(gx + R)), ya = Math.max(0, Math.floor(gy - R * 0.6)), yb = Math.min(h - 1, Math.ceil(gy + R * 0.6));
+        for (let py = ya; py <= yb; py++) for (let px = xa; px <= xb; px++) {
+          const dx = (px - gx) / R, dy = (py - gy) / (R * 0.6), dd = dx * dx + dy * dy; if (dd >= 1) continue;
+          const a = 0.34 * fl * (1 - dd) * (1 - dd), kk = off + (py * w + px) * 3;
+          u8[kk] = Math.min(255, u8[kk] + 150 * a + u8[kk] * a * 0.5); u8[kk + 1] = Math.min(255, u8[kk + 1] + 80 * a + u8[kk + 1] * a * 0.25); u8[kk + 2] = Math.min(255, u8[kk + 2] + 18 * a);
+        }
+      }
       // steam from the drowned pits: soft puffs rise ~80 px, drift with the wind, swell and fade; drawn over everything.
       // v282: a vent [x, y, 1] is smoke (the forge yard's braziers): grey sooty puffs that start thin and rise higher
       if (O.vents) for (let v = 0; v < O.vents.length; v++) {
