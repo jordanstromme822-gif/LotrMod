@@ -1,0 +1,4 @@
+{"lore":"recomp/playroom/lore-colors-v247.json","sources":{"100":"","53":""},"source_opts":{"100":{"drop_rows":[14],"b_empty":994}},
+ "cuts":{"barricade":[100,0,4,16,17,{"key":1,"tol":0,"clear":[[108,0,128,12]],"sat":0.75,"dim":0.82}],"brazier":[53,58,23,64,31]},
+ "piece_vents":{"53/brazier":[[24,10,1]]},
+ "place":[[100,"barricade",4228,15796,"orc barricade across the road to the Fords"],[53,"brazier",4384,15760,"guard fire"]]}
