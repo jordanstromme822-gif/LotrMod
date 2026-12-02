@@ -15,7 +15,9 @@ M51data.wasm). Run from `w3/`:
    nearest solid ground, so no black holes show round the pools.
 5. `python3 grass.py`: the drop's far valley as the plain's own grass with its bushes and stones at random spots. The
    page's plain has terraces that a still picture would show stamped every 680 px.
-6. `node mtn_full.js ../../lotrmod/recomp/playroom/mountain-layer.js`: runs the page's own mountain drawing (copied
+6. Save the page's two configs next to the scripts: the mountain layer's `const O = {...}` (after `// v255 Isengard's
+   mountains`) as `mtn.json`, and Orthanc's (after `// v247 Orthanc's four horns`) as `orthanc.json`.
+   `node mtn_full.js ../../lotrmod/recomp/playroom/mountain-layer.js`: runs the page's own mountain drawing (copied
    out of mountain-layer.js between `let drawn = 0;` and `dbg.drawn = drawn;`) over the whole region as one frame.
 7. `python3 fin.py full2.png`: Orthanc's shadow and horns. Then downscale to 1848x4000 (LANCZOS, WEBP q88) and
    bump the `?v=` of `src: "maps/x/R51.webp"` in the page.
