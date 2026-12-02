@@ -195,6 +195,12 @@ for x, y, n, mode in P.get('wolves', []):
     for k in range(n):
         dx, dy = [(0, 0), (40, 18), (-36, 24), (14, -34), (-20, -30), (44, -12)][k % 6]
         bx, by = open_spot(x + dx, y + dy); wolves.append(struct.pack('<4sHHBBH', b'\x22\0\0\0', bx, by, 1 if k == 0 else 0, mode, 0))
+# lore finds (PACK.json 'finds': [[x, y, kind], ...] region px): the game's own ground item record (type 0x0A, +8 kind:
+# 0-12 the Artifacts, text 568 + kind; 2 = Saruman's Palantir, which the game hides in Orthanc, level 53). The game
+# keeps one bit per Artifact in the save, so a find taken in one place never shows again in the other.
+finds = []
+for x, y, kind in P.get('finds', []):
+    bx, by = open_spot(x, y); finds.append(struct.pack('<4sHHBBBB', b'\x0a\0\0\0', bx, by, kind, 0, 0, 0))
 def merged(part):
     groups, paths, scripts, tail, cnt = split_part(part)
     out = []
@@ -206,7 +212,7 @@ def merged(part):
             items.append(move(it, FFX, FFY))
         out.append(dict(b1=g['b1'], items=items))
     # into the first group (always live; later groups are switched on by the part's scripts)
-    out[0]['items'] += tb_items + [it for g in camp_groups for it in g['items']] + orc_bands + wolves
+    out[0]['items'] += tb_items + [it for g in camp_groups for it in g['items']] + orc_bands + wolves + finds
     p = bytearray(8) + build_groups(out)
     o_paths = len(p); p += paths
     o_scripts = len(p); p += scripts
