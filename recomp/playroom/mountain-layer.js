@@ -188,8 +188,8 @@
       dbg.drawn = drawn;
       // v285: firelight round the forge braziers (smoke vents): a warm pool on the ground that flickers like a fire
       if (O.vents) for (let v = 0; v < O.vents.length; v++) {
-        if (O.vents[v][2] !== 1) continue;
-        const gx = O.vents[v][0] - fx, gy = O.vents[v][1] - fy + 24, R = 54;
+        const vk = O.vents[v][2]; if (vk !== 1 && vk !== 2) continue;   // v290: [x, y, 2] is a camp fire on the ground (the war camp's fire ring): the pool sits on the vent
+        const gx = O.vents[v][0] - fx, gy = O.vents[v][1] - fy + (vk === 2 ? 0 : 24), R = vk === 2 ? 64 : 54;
         if (gx < -R || gx > w + R || gy < -R || gy > h + R) continue;
         const fl = 0.78 + 0.13 * Math.sin(now * 11.3 + v * 2.1) + 0.09 * Math.sin(now * 23.7 + v) * Math.sin(now * 5.1);
         const xa = Math.max(0, Math.floor(gx - R)), xb = Math.min(w - 1, Math.ceil(gx + R)), ya = Math.max(0, Math.floor(gy - R * 0.6)), yb = Math.min(h - 1, Math.ceil(gy + R * 0.6));
@@ -202,12 +202,19 @@
       // steam from the drowned pits: soft puffs rise ~80 px, drift with the wind, swell and fade; drawn over everything.
       // v282: a vent [x, y, 1] is smoke (the forge yard's braziers): grey sooty puffs that start thin and rise higher
       if (O.vents) for (let v = 0; v < O.vents.length; v++) {
-        const vx = O.vents[v][0] - fx, vy = O.vents[v][1] - fy, sm = O.vents[v][2] === 1;
-        if (vx < -60 || vx > w + 60 || vy < -20 || vy > h + 100) continue;
+        const vx = O.vents[v][0] - fx, vy = O.vents[v][1] - fy, cf = O.vents[v][2] === 2, sm = O.vents[v][2] === 1 || cf;
+        if (vx < -60 || vx > w + 60 || vy < -20 || vy > h + 140) continue;
+        if (cf) for (let n = 0; n < 7; n++) {   // v290 camp fire: embers rising from the logs, a thinner smoke above
+          const ph = (now / 1.7 + n / 7 + v * 0.29) % 1, s = Math.sin(v * 3.17 + n * 91.7) * 43758.5453, rj = s - Math.floor(s);
+          const ex = Math.round(vx + (rj - 0.5) * 34 + Math.sin(now * 2.3 + n) * 4 * ph), ey = Math.round(vy - 4 - ph * 46), ea = (1 - ph) * (0.55 + 0.45 * Math.sin(now * 17 + n * 5));
+          if (ex < 0 || ex >= w - 1 || ey < 0 || ey >= h - 1 || ea <= 0) continue;
+          for (const [qx, qy, f] of [[0, 0, 1], [1, 0, 0.5], [0, 1, 0.5]]) { const kk = off + ((ey + qy) * w + ex + qx) * 3, a = ea * f;
+            u8[kk] = Math.min(255, u8[kk] + 230 * a); u8[kk + 1] = Math.min(255, u8[kk + 1] + 120 * a); u8[kk + 2] = Math.min(255, u8[kk + 2] + 20 * a); }
+        }
         for (let n = 0; n < 12; n++) {
           const ph = (now / 6 + n / 12 + v * 0.37) % 1, s = Math.sin(v * 12.9898 + n * 78.233) * 43758.5453, rj = s - Math.floor(s);
-          const cx = vx + (rj - 0.5) * (sm ? 4 : 10) + ph * 16 + Math.sin(now * 0.8 + n + v) * 3 * ph, cy = vy - ph * (sm ? 120 : 90), rad = sm ? 4 + ph * 18 : 6 + ph * 18;
-          const a0 = (sm ? 0.85 : 0.75) * Math.sin(Math.PI * Math.pow(ph, 0.75)) * (1 - ph * 0.5) * (0.7 + 0.3 * rj), cr = sm ? 26 : 222, cg = sm ? 24 : 224, cb = sm ? 24 : 220;
+          const cx = vx + (rj - 0.5) * (sm ? 4 : 10) + ph * 16 + Math.sin(now * 0.8 + n + v) * 3 * ph, cy = vy - ph * (sm ? 120 : 90), rad = cf ? 3 + ph * 13 : sm ? 4 + ph * 18 : 6 + ph * 18;
+          const a0 = (cf ? 0.42 : sm ? 0.85 : 0.75) * Math.sin(Math.PI * Math.pow(ph, 0.75)) * (1 - ph * 0.5) * (0.7 + 0.3 * rj), cr = sm ? 26 : 222, cg = sm ? 24 : 224, cb = sm ? 24 : 220;
           const xa = Math.max(0, Math.floor(cx - rad)), xb = Math.min(w - 1, Math.ceil(cx + rad)), ya = Math.max(0, Math.floor(cy - rad)), yb = Math.min(h - 1, Math.ceil(cy + rad));
           for (let py = ya; py <= yb; py++) for (let px = xa; px <= xb; px++) {
             const dd = ((px - cx) * (px - cx) + (py - cy) * (py - cy)) / (rad * rad); if (dd >= 1) continue;
@@ -262,7 +269,7 @@
       const near = (x, y) => {   // water and vent amounts round the listener, 0..1, nearer counts more
         let wa = 0, st = 0; if (GR) { for (let dy = -22; dy <= 22; dy += 2) for (let dx = -26; dx <= 26; dx += 2) { const sx = (x >> 3) + dx, sy = (y >> 3) + dy;
           if (sx < 0 || sy < 0 || sx >= W8 || sy >= H8 || GR[sy * W8 + sx] !== 0xFFFE) continue; wa += 1 / (1 + (dx * dx + dy * dy) / 60); } }
-        if (O.vents) for (const v of O.vents) { if (v[2] === 1) continue; const d2 = (v[0] - x) ** 2 + (v[1] - y) ** 2; if (d2 < 260 * 260) st += 1 / (1 + d2 / (70 * 70)); }
+        if (O.vents) for (const v of O.vents) { if (v[2] === 1 || v[2] === 2) continue; const d2 = (v[0] - x) ** 2 + (v[1] - y) ** 2; if (d2 < 260 * 260) st += 1 / (1 + d2 / (70 * 70)); }
         return [Math.min(1, wa / 28), Math.min(1, st / 1.6)]; };
       setInterval(() => { try {
         if (!A && !setup()) return;
