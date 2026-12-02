@@ -23,7 +23,7 @@ nearest spot within "nudge" px (default 64) where it and one spot round it are p
 are ground and dropped, the rest drawn whole; B tile b_empty is nothing; "soft_green": n keeps the pixels of dropped tiles
 that aren't green (G over R and B by more than n), so a tree's foot painted into the grass stays)}. A cut may end with options {"key": 1, "tol": n}
 (also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness), "tight": 1 (copies may touch other pieces, for a grove),
-"degreen": [[x0, y0, x1, y1] px, ...], "nodrop": 1 (keep the dropped rows in this cut) with "poly": [[x, y], ...] px (keep only
+"degreen": [[x0, y0, x1, y1] px, ...], "roots": y px (below it keep light groups, their outline and solid shadow only: no thin dark cracks), "nodrop": 1 (keep the dropped rows in this cut) with "poly": [[x, y], ...] px (keep only
 inside this hand outline: a tent painted into the straw). A cut may also be {"compose": [[cut, dx, dy], ...], "tight": 1}: copies of other cuts
 drawn back to front (by their foot) into one piece, a grove ("over": 1 lets it cover the plain's scattered debris). "bright": lum (keep only light groups of "min" px or more and their dark outline below "outline").
 
@@ -190,6 +190,17 @@ def piece(L, key):
         from PIL import ImageDraw
         mk = Image.new('L', (img.shape[1], img.shape[0]), 0); ImageDraw.Draw(mk).polygon([tuple(q) for q in opt['poly']], fill=1)
         img[np.array(mk) == 0] = 0
+    if 'roots' in opt:   # y px: below it keep the roots (light groups and their outline) and solid shadow, not the mound's thin dark cracks
+        from scipy import ndimage as ndi
+        y0 = opt['roots']; sub = img[y0:]; op = sub[:, :, 3] > 0
+        lum = sub[:, :, :3].astype(np.float32) @ np.array([0.3, 0.59, 0.11], np.float32)
+        light = op & (lum >= opt.get('root_lum', 60))
+        lab, nl = ndi.label(light, structure=np.ones((3, 3)))
+        if nl:
+            sz = ndi.sum(np.ones_like(lab), lab, range(1, nl + 1)); light = np.isin(lab, [i + 1 for i in range(nl) if sz[i] >= opt.get('root_min', 6)])
+        dense = ndi.uniform_filter(op.astype(np.float32), 5) >= opt.get('root_dense', 0.7)
+        keep = light | (op & ndi.binary_dilation(light, structure=np.ones((3, 3)))) | (op & dense)
+        sub[~keep] = 0
     for bx in opt.get('degreen', []):   # [x0, y0, x1, y1] px: drop green pixels there (a neighbour's leaves over this one's roots)
         c0 = img[bx[1]:bx[3], bx[0]:bx[2], :3].astype(int)
         img[bx[1]:bx[3], bx[0]:bx[2]][(c0[:, :, 1] > c0[:, :, 0] + 8) & (c0[:, :, 1] > c0[:, :, 2] + 8)] = 0

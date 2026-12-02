@@ -70,7 +70,11 @@
      ]
     ],
     "sat": 0.45,
-    "dim": 0.5
+    "dim": 0.5,
+    "roots": 110,
+    "root_lum": 100,
+    "root_dense": 0.8,
+    "root_min": 40
    }
   ],
   "watch": {
@@ -168,7 +172,11 @@
      ]
     ],
     "sat": 0.4,
-    "dim": 0.44
+    "dim": 0.44,
+    "roots": 110,
+    "root_lum": 100,
+    "root_dense": 0.8,
+    "root_min": 40
    }
   ],
   "huornC": [
@@ -225,7 +233,11 @@
      ]
     ],
     "sat": 0.5,
-    "dim": 0.56
+    "dim": 0.56,
+    "roots": 110,
+    "root_lum": 100,
+    "root_dense": 0.8,
+    "root_min": 40
    }
   ]
  },
