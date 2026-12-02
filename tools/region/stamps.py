@@ -21,7 +21,7 @@ nearest spot within "nudge" px (default 64) where it and one spot round it are p
 [[dx, dy(, 1)], ...]} (plumes from every placed copy of a piece, px from its top-left), "lore": "path to lore-colors json",
 "source_opts": {"100": {"drop_rows": [14], "b_empty": 994}} (a level whose ground is painted: A tiles in those palette rows
 are ground and dropped, the rest drawn whole; B tile b_empty is nothing)}. A cut may end with options {"key": 1, "tol": n}
-(also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness).
+(also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness), "bright": lum (keep only light groups of "min" px or more and their dark outline below "outline").
 
 OUT_DIR gets MTN_DIR's files with the new region.pkl, mountains.bin, mountains-rock.png, mountains-ground.png and
 mountains.json, plus stamps.json (what went where) and pieces.png (every placed piece on a grey backdrop at 2x).
@@ -161,6 +161,15 @@ def piece(L, key):
         kc = np.array([S['rgb'][r * 16 + i] for r in S['drop'] + opt.get('drop', []) for i in range(1, 16)], np.int32)
         d = np.abs(img[:, :, None, :3].astype(np.int32) - kc[None, None]).sum(3).min(2)
         img[(d <= opt.get('tol', 0)) & (img[:, :, 3] > 0)] = 0
+    if 'bright' in opt:   # keep only light things (bleached bones in Mordor's painted pits) and the dark outline round them
+        from scipy import ndimage as ndi
+        lum = img[:, :, :3].astype(np.float32) @ np.array([0.3, 0.59, 0.11], np.float32)
+        keep = (lum >= opt['bright']) & (img[:, :, 3] > 0)
+        lab, nl = ndi.label(keep, structure=np.ones((3, 3)))
+        if nl:   # light groups big enough to be a thing, not cobble glints
+            sz = ndi.sum(np.ones_like(lab), lab, range(1, nl + 1)); keep = np.isin(lab, [i + 1 for i in range(nl) if sz[i] >= opt.get('min', 12)])
+        edge = ndi.binary_dilation(keep, structure=np.ones((3, 3))) & ~keep & (lum < opt.get('outline', 70))
+        img[~(keep | edge)] = 0
     if 'dim' in opt: img[:, :, :3] = (img[:, :, :3] * opt['dim']).astype(np.uint8)
     if 'sat' in opt:   # tone a piece toward grey (Rohan's mossy rock in Isengard's bare stone): keep each pixel's brightness
         c = img[:, :, :3].astype(np.float32); l = c @ np.array([0.3, 0.59, 0.11], np.float32)
