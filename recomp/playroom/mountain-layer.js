@@ -113,6 +113,7 @@
                 }
               }
               let R = water[q], G = water[q + 1], B = water[q + 2];
+              { const L = 0.3 * R + 0.59 * G + 0.11 * B; R = L * 0.9 + (R - L) * 0.4; G = L * 0.9 + (G - L) * 0.4; B = L * 0.9 + (B - L) * 0.4; }   // v289 step 7: greyer flood water (the bright teal stood out), close to the ruins' own pools
               if (fv < 0.58) { const a = 0.4 * (0.58 - fv) / 0.08; R += (196 - R) * a; G += (206 - G) * a; B += (200 - B) * a; }   // foam at the waterline
               const hh = ((X * 73856093) ^ (Y * 19349663) ^ (wt * 83492791)) >>> 0;   // glints: a few bright pixels, new ones every 1/4 s
               if (hh % 997 === 0) { R = R + 90 > 255 ? 255 : R + 90; G = G + 100 > 255 ? 255 : G + 100; B = B + 100 > 255 ? 255 : B + 100; }
