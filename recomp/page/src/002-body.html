@@ -1,0 +1,78 @@
+<!--@ module: 002-body.html -->
+<!--@ feature: page markup: setup screen, stage, menus -->
+<!--@ from: v293 page lines 2200-2274 -->
+
+<main class="card" aria-label="Set up the game">
+  <div class="brand">
+    <span class="tag">GBA &middot; Mod build</span>
+    <h1>Return of the King Play Room</h1>
+    <p>The modded game, wide screen at a smooth 60 fps, on your phone or PC.</p>
+  </div>
+
+  <div class="field">
+    <span class="label" hidden>Game file</span>
+    <div class="rom-row">
+      <div class="drop ready" id="romBuiltIn" style="border-style:solid;display:none" hidden>
+      <span class="cart" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 3v5h8V3M9 14h2m-1-1v2m4 0h.01M16 13h.01"/></svg></span>
+      <span class="drop-text"><strong>Return of the King</strong><span id="romBuiltStatus" class="status ok">Built into your Play Room.</span></span>
+    </div>
+      <label class="drop" id="drop" for="rom" hidden>
+      <span class="cart" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 3v5h8V3M9 14h2m-1-1v2m4 0h.01M16 13h.01"/></svg></span>
+      <span class="drop-text"><strong>Choose your .gba file</strong><span id="romStatus" class="status">Looking for your game&hellip;</span></span>
+      <input id="rom" type="file" accept=".gba,application/octet-stream">
+    </label>
+      <button id="dlGame" class="chip dl" type="button" disabled hidden>Download game</button>
+    </div>
+    <div id="dlStatus" class="status" role="status"></div>
+    <button id="play" class="play" type="button" disabled>Play game</button>
+    <div id="playStatus" class="status" role="status"></div>
+    <button id="mapSetup" class="chip" type="button" style="display:block;margin:10px auto 0" onclick="window.StoryMap&&StoryMap.open()">Story map</button>
+    <!-- 2-player online: shown only after picking it from the game's own Multiplayer menu -->
+    <div id="mpField" hidden>
+      <div class="mp-row"><button id="mpHost" class="chip" type="button" disabled hidden>Host a game</button><button id="mpCancel" class="chip" type="button" hidden>Cancel</button></div>
+      <div id="mpGames" class="mp-row" hidden></div>
+      <div id="mpStatus" class="status" role="status"></div>
+    </div>
+  </div>
+
+  <!-- The game is always the Modded build in the Wide 60 fps picture (Jordan, 2026-11-08); these stay only as values the code reads. -->
+  <div hidden>
+    <input type="radio" name="mod" id="mod-modded" value="modded" checked><input type="radio" name="mod" id="mod-none" value="none">
+    <input type="radio" name="view" id="view-classic" value="classic"><input type="radio" name="view" id="view-wide" value="wide" checked>
+    <input type="radio" name="motion" id="motion-60" value="60" checked><input type="radio" name="motion" id="motion-30" value="30">
+  </div>
+
+</main>
+
+<div id="stage" hidden>
+  <div id="topArt" aria-hidden="true"><svg class="tree" viewBox="0 0 120 130" aria-hidden="true"><g fill="#f4ead2"><path d="M60 4l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L60 13.2l-3.7 2.4 1.1-4.3-3.4-2.8 4.4-.3z"/><circle cx="38" cy="16" r="1.8"/><circle cx="82" cy="16" r="1.8"/><circle cx="24" cy="28" r="1.5"/><circle cx="96" cy="28" r="1.5"/></g><g fill="none" stroke="#f4ead2" stroke-linecap="round"><path stroke-width="5" d="M60 124V52"/><path stroke-width="3" d="M60 84C48 76 40 66 36 52M60 84c12-8 20-18 24-32M60 70C52 62 48 50 48 38M60 70c8-8 12-20 12-32M60 60V30"/><path stroke-width="2" d="M36 52c-8-4-14-10-16-18M36 52c-4-8-4-14-2-20M84 52c8-4 14-10 16-18M84 52c4-8 4-14 2-20M48 38c-6-4-8-10-8-16M48 38c0-8 2-12 6-16M72 38c6-4 8-10 8-16M72 38c0-8-2-12-6-16M60 30c-3-4-4-6-4-10M60 30c3-4 4-6 4-10M60 96c-10 0-22-2-30-8M60 96c10 0 22-2 30-8"/><path stroke-width="2.4" d="M60 120c-6 4-14 6-24 6M60 120c6 4 14 6 24 6M60 116c-2 4-6 8-12 10M60 116c2 4 6 8 12 10"/></g></svg><span class="title">Return of the King</span></div>
+  <div id="game"></div>
+  <div id="deckLine" aria-hidden="true"></div>
+  <div id="bootCover"></div>
+  <div id="pad" aria-hidden="true">
+    <div id="stick"><div class="base"><div class="slice"></div><div class="arrows"></div><div class="knob"></div></div></div>
+    <div class="btn round b-a" data-in="8"><span>A</span><i class="sk" data-slot="0"></i></div>
+    <div class="btn round b-b" data-in="0"><span>B</span></div>
+    <div class="btn shoulder b-l" data-in="10"><span>L</span><i class="sk" data-slot="1"></i><i class="aq"></i></div>
+    <div class="btn shoulder b-r" data-in="11"><span>R</span><i class="sk" data-slot="2"></i></div>
+    <div class="btn pill b-sel" data-in="2">Select</div>
+    <div class="btn pill b-st" data-in="3">Start</div>
+    <div class="btn pill b-qs" id="qsBtn">Undo</div>
+    <div class="btn round xs x-1" data-x="0"><i class="xi"></i></div>
+    <div class="btn round xs x-2" data-x="1"><i class="xi"></i></div>
+    <div class="btn round xs x-3" data-x="2"><i class="xi"></i></div>
+    <div class="btn round xs x-4" data-x="3"><i class="xi"></i></div>
+  </div>
+  <button id="tapStart" type="button" hidden>Tap to start</button>
+  <div id="mpBanner" hidden></div>
+  <div id="saveNote" hidden></div>
+  <button id="autoBtn" type="button" hidden aria-pressed="false">Auto</button>
+  <button id="p2Btn" type="button" hidden aria-pressed="false">P2</button>
+  <button id="lvBtn" type="button" hidden>Levels</button>
+  <button id="pageBtn" type="button" hidden>Page 1 of 2</button>
+  <button id="bpBtn" type="button" hidden>Orc Heads &#9656;</button>
+  <button id="mapBtn" type="button" hidden>Story map</button>
+  <div id="p2Pick" hidden></div>
+</div>
+
+<script>

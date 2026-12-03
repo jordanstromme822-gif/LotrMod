@@ -1,0 +1,72 @@
+<!--@ module: 038-script.html -->
+<!--@ feature: v208 Fire Arrows on Frodo's Bolt Trap (Jordan, 2026-11-20): "fire arrows should make a small explosion on impact and appear -->
+<!--@ from: v293 page lines 9891-9957 -->
+<!--@ sets: __xbBooms -->
+<!--@ reads: __FX __XB_TIP __fxOff __wideM -->
+<script>
+// v208 Fire Arrows on Frodo's Bolt Trap (Jordan, 2026-11-20): "fire arrows should make a small explosion on impact and appear
+// flaming while stationary on the tip". Effects layer only (impact-fx.js particles, game pixel coordinates).
+// Crossbows: list at EWRAM 0x0203F360 (crossbow.c); arrow slot word 0x0203F2A0 + 8p (low nibble 7 = arrow, byte 1 = type,
+// 6 = Fire Arrows, byte 2 = count). Bolts: objects whose touch function (+0x18) is crossbow.c xb_bolt_touch (0x08083061);
+// the touch sets the bolt's state (+0x62) to 4 when it strikes something.
+(() => {
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const bolts = new Map(); let lastT = 0, slotFire = [0, 0];
+  const boom = (FX, x, y) => {
+    FX.flashes.push({ x, y, t: 0, life: 0.2, r: 26, c: [255, 170, 60] }, { x, y, t: 0, life: 0.1, r: 11, c: [255, 250, 220], body: 1 });
+    FX.rings.push({ x, y: y + 3, t: 0, life: 0.34, r0: 3, r1: 24, c: [255, 120, 30], w: 2 });
+    for (let i = 0; i < 16; i++) { const a = rnd(0, 6.283), v = rnd(30, 95);
+      FX.parts.push({ k: 1, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.7 - 25, g: 60, t: 0, life: rnd(0.35, 0.8), c0: [255, 230, 140], c1: [230, 60, 10], w: rnd(0.7, 1.3), ph: rnd(0, 6) }); }
+    for (let i = 0; i < 8; i++) FX.parts.push({ k: 4, x: x + rnd(-5, 5), y: y + rnd(-3, 3), vx: rnd(-10, 10), vy: rnd(-45, -20), g: 0, t: 0, life: rnd(0.25, 0.45), c0: [255, 220, 120], c1: [255, 70, 10], w: rnd(1.0, 1.6), ph: rnd(0, 6) });
+    for (let i = 0; i < 6; i++) FX.parts.push({ k: 2, x: x + rnd(-5, 5), y: y + rnd(-4, 2), vx: rnd(-10, 10), vy: rnd(-20, -6), g: 0, t: 0, life: rnd(0.7, 1.1), r0: rnd(3, 5), r1: rnd(9, 14), a: rnd(0.25, 0.4) });
+    FX.shake = Math.max(FX.shake, 3); window.__xbBooms = (window.__xbBooms || 0) + 1;
+  };
+  setInterval(() => {
+    try {
+      const FX = window.__FX, M = window.__wideM;
+      if (!FX || !FX.live || window.__fxOff || !M || !M._rotk_iwram || !M._rotk_ewram) { bolts.clear(); return; }
+      const H8 = M.HEAPU8, ib = M._rotk_iwram(), eb = M._rotk_ewram(), dv = new DataView(H8.buffer);
+      if (H8[ib + 0x41B0] !== 1) return;
+      const at = (q) => q >= 0x2000000 && q < 0x2040000 ? eb + (q - 0x2000000) : 0;
+      const now = performance.now(), dt = Math.min(0.1, (now - (lastT || now)) / 1000); lastT = now;
+      for (let p = 0; p < 2; p++) {
+        const aw = dv.getUint32(eb + 0x3F2A0 + 8 * p, true);
+        if ((aw & 15) === 7 && ((aw >>> 16) & 255) > 0) slotFire[p] = ((aw >>> 8) & 255) === 6 ? now : 0;
+        else if (now - slotFire[p] > 600) slotFire[p] = 0;   // the last fire arrow was just shot: its bolt still burns
+        const fireNow = (aw & 15) === 7 && ((aw >>> 8) & 255) === 6 && ((aw >>> 16) & 255) > 0;
+        if (!fireNow) continue;
+        // burning bolt on each ballista's tip
+        for (let k = 0; k < Math.min(3, H8[eb + 0x3F390 + p]); k++) {
+          const o = at(dv.getUint32(eb + 0x3F360 + p * 24 + k * 8, true)); if (!o) continue;
+          if (dv.getUint32(o + 0x14, true) !== 0x08083105 || H8[o + 0x62] === 4) continue;
+          const T = (window.__XB_TIP || [])[H8[o + 0x22] & 31]; if (!T) continue;
+          const x = dv.getInt16(o + 0xAE, true) - 16 + T[0], y = dv.getInt16(o + 0xB2, true) - 27 + T[1];
+          const n = Math.max(1, Math.round(dt * 60));
+          for (let i = 0; i < n; i++) FX.parts.push({ k: 4, x: x + rnd(-0.8, 0.8), y: y - 0.5, vx: rnd(-4, 4), vy: rnd(-26, -14), g: -10, t: 0, life: rnd(0.22, 0.38), c0: [255, 235, 160], c1: [255, 70, 10], w: rnd(0.75, 1.05), ph: rnd(0, 6) });
+          if (Math.random() < dt * 5) FX.parts.push({ k: 1, x, y: y - 2, vx: rnd(-8, 8), vy: rnd(-40, -22), g: -6, t: 0, life: rnd(0.5, 0.9), c0: [255, 220, 120], c1: [220, 50, 10], w: rnd(0.4, 0.7), ph: rnd(0, 6) });
+          if (Math.random() < dt * 2) FX.parts.push({ k: 2, x, y: y - 4, vx: rnd(-3, 3), vy: rnd(-14, -8), g: 0, t: 0, life: rnd(0.6, 0.9), r0: 1, r1: rnd(3, 5), a: 0.18 });
+        }
+      }
+      // fire bolts in flight: a short flame trail, and an explosion where one strikes
+      const seen = new Set();
+      let ptr = dv.getUint32(ib + 0x3C00, true), n = 0;
+      while (at(ptr) && n++ < 400) { const nx = dv.getUint32(at(ptr), true); if (!at(nx)) break; ptr = nx; }
+      n = 0;
+      while (at(ptr) && n++ < 400) {
+        const o = at(ptr);
+        if (dv.getUint32(o + 0x18, true) === 0x08083061) {
+          let b = bolts.get(ptr);
+          if (!b) { const h = at(dv.getUint32(o + 0xC, true)), pl = h ? H8[h + 0x96] & 1 : 0; b = { fire: !!slotFire[pl], done: false }; bolts.set(ptr, b); }
+          b.x = dv.getInt16(o + 0xAE, true); b.y = dv.getInt16(o + 0xB2, true) - 4; seen.add(ptr);
+          if (b.fire && !b.done) {
+            if (H8[o + 0x62] === 4) { b.done = true; boom(FX, b.x, b.y); }
+            else if (Math.random() < 0.8) FX.parts.push({ k: 4, x: b.x + rnd(-1, 1), y: b.y, vx: rnd(-6, 6), vy: rnd(-16, -6), g: 0, t: 0, life: rnd(0.12, 0.22), c0: [255, 225, 140], c1: [255, 70, 10], w: rnd(0.6, 0.9), ph: rnd(0, 6) });
+          }
+        }
+        ptr = dv.getUint32(o + 4, true);
+      }
+      for (const [k, b] of bolts) if (!seen.has(k)) bolts.delete(k);
+    } catch (e) {}
+  }, 33);
+})();
+</script>
