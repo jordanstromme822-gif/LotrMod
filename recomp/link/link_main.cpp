@@ -870,6 +870,24 @@ static int run_link(const gbarecomp::RunOptions& opts) {
     return 0;
 }
 
+#ifdef ROTK_CARDS
+// Card checks, engine side (test builds only, Phase 1.5 2026-12-03): who wrote each 64-byte card of each game's memory.
+#include "rotk-cards.h"
+static rotk_cards::Observer g_rotk_cards[2];
+extern "C" {
+int rotk_cards_on(int on) {   // install (1) or remove (0) the observers; returns how many games got one
+    int n = 0;
+    for (int i = 0; i < 2; ++i) {
+        gba::GbaBus* b = g_link ? &g_link->machine(i).bus : (i == 0 ? gbarecomp::active_bus() : nullptr);
+        if (!b) continue; b->set_write_observer(on ? &g_rotk_cards[i] : nullptr); ++n; }
+    return n;
+}
+const void* rotk_cards_table(int i) { return g_rotk_cards[i & 1].table; }
+unsigned rotk_cards_size() { return sizeof(g_rotk_cards[0].table); }
+unsigned rotk_cards_dropped(int i) { return g_rotk_cards[i & 1].dropped; }
+}
+#endif
+
 // Page access (web build): each game's memory and save.
 extern "C" {
 const std::uint8_t* rotk_link_iwram(int i) { return g_link ? g_link->machine(i & 1).bus.iwram_ptr() : nullptr; }

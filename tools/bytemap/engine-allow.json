@@ -1,0 +1,6 @@
+{
+  "about": "Writers that may write the mod's RAM area (EWRAM 0x0203F000-0x0203FFFF), or ranges where any writer may. tools/bytemap/engine_cards.py fails on any other game-code or DMA write there.",
+  "allow": [
+    { "pc": "0x0804DEFE", "why": "the game's EEPROM read routine (0x0804DEE8): the hooks (orcslots page-2 saves, autosave) read save blocks into their own buffers with it" }
+  ]
+}

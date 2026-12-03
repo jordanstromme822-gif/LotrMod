@@ -54,3 +54,16 @@ update points at code it didn't compile, so without these 2-player and online ga
 ROM: the v278 page ROM (dumped from window.__romFull, plus the page's two PC patches at 0x2F88/0x2F90). regen.sh is now
 the build box's copy (bigmapfuncs + autosavefuncs). Page engine keys ?v=279 (recomp/playroom/engine-v279.py).
 
+
+## Card-check test engine (2026-12-03, Phase 1.5)
+Test build only, never published: records which guest code writes each 64-byte card of game memory.
+- gbarecomp: after the patches above, `patch -p1 < ../cards-engine.patch` (recompiler emits ROTK_STORE_PC before each
+  store; g_rotk_store_pc / g_rotk_dma globals; DMA channels marked). The ROTK_STORE_PC macro is in ../../web/compat.h
+  (empty unless -DROTK_CARDS), so emcompat/compat.h built from it has it too.
+- Generate from the page ROM (dump /data/game.gba from the running page), then
+  `EXTRA_FLAGS=-DROTK_CARDS bash build-shards.sh` and
+  `EXTRA_FLAGS=-DROTK_CARDS EXTRA_EXPORTS=_rotk_cards_on,_rotk_cards_table,_rotk_cards_size,_rotk_cards_dropped, NO_COPY=1 bash relink.sh`.
+- link_main.cpp (ROTK_CARDS) installs ../rotk-cards.h observers on both games: writer = guest R15, DMA = 0xD.. channel.
+- Put the three wasm parts + rotk-link.js into a copy of the site's wide/, run region-walk.js with
+  `PASSES=1 INJ=tools/bytemap/engine-on.js PROBE=tools/bytemap/engine-dump.js`, then
+  `python3 tools/bytemap/engine_cards.py BYTEMAP.json dump1.json dump2.json`.

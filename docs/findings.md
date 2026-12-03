@@ -482,3 +482,10 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
 - `tools/test/update-tests.sh SITE OUTDIR` (~12 min, cloud): walk-1p and walk-p2 (5 warps across the Isengard region, the hero must move at each), cards (page writes, page_cards.py), online (online-pair.js: both pages' sync hashes equal, no banner), save-load (region-late.js RELOAD=1: story level -> level change into the region -> auto-save -> leave -> reload lands back in level 51). One PASS/FAIL line each, exit = number of failures.
 - v293: all 5 PASS (online hashes equal at frames 1440/1560; reload back in level 51 in play).
 - Not covered yet: walking through each cave/building door of the region (needs door positions per region) and the engine-side card check.
+
+## Card checks, engine side (2026-12-03, Phase 1.5)
+- Test engine (recomp/link/one/README.md "Card-check test engine"): a bus write observer per game records up to 4 writer PCs per 64-byte card (EWRAM, IWRAM, palette, VRAM, OAM, save). Installing any observer turns gbarecomp's direct RAM fast paths off, so every CPU store and DMA reaches it. Generated code sets g_cpu.R[15] at every instruction, so R15 names the writer exactly.
+- `tools/bytemap/engine_cards.py BYTEMAP.json dumps...`: owner of a writer PC = the byte map's feature for that ROM byte (hook code), else game code; fails when game code or DMA writes the mod RAM area (EWRAM 0x0203F000-0x0203FFFF) unless engine-allow.json names the writer.
+- v293, 1P + 2P walks: 3322 cards written; 24 in the mod area. Only foreign writer there: 0x0804DEFE, the game's EEPROM read routine (0x0804DEE8), which the hooks use to read save blocks into their own buffers (allowed with that reason). 94 game cards are written by hook code (expected: hooks change game state).
+- The game itself uses EWRAM up to at least 0x0203ED80 (save routines at 0x08032EDE..), so mod RAM must stay at 0x0203F000 and above.
+- /tmp/rc persists between sessions here: the build box at /tmp/rc/b2 had a full older setup; gbarecomp/build and weblinkrt there are Makefile builds (use cmake without -G Ninja, or another dir).
