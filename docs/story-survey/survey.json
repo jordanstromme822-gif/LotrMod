@@ -1,0 +1,10430 @@
+{
+ "levels": [
+  {
+   "level": 0,
+   "name": "Anduin Banks",
+   "region": "Anduin River",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ddd8c",
+   "entries": [
+    {
+     "x": 1680,
+     "y": 1707,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 1728,
+     "y": 1708,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 18,
+    "05 ?": 20,
+    "08 ladder/marker": 14,
+    "0a ground item": 1,
+    "0b enemy": 10,
+    "0c ?": 5,
+    "0d ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "15 ?": 13,
+    "16 enemy": 1,
+    "17 ?": 13,
+    "19 enemy": 4,
+    "1d ?": 16,
+    "1e ?": 15,
+    "22 ?": 2
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 207,
+     "y": 20,
+     "to": 1
+    },
+    {
+     "x": 110,
+     "y": 17,
+     "to": 1
+    }
+   ],
+   "items": [
+    {
+     "x": 1150,
+     "y": 1379,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1146,
+     "y": 1265,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    1508,
+    540
+   ]
+  },
+  {
+   "level": 1,
+   "name": "Campsite",
+   "region": "Anduin River",
+   "boss": null,
+   "side": true,
+   "blob": "0x82de850",
+   "entries": [
+    {
+     "x": 464,
+     "y": 404,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 459,
+     "y": 365,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 2,
+    "05 ?": 3,
+    "0d ?": 2,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 1,
+    "15 ?": 10
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 16,
+     "y": 203,
+     "to": 24
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 149,
+     "y": 377,
+     "kind": 1
+    },
+    {
+     "x": 235,
+     "y": 289,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    700
+   ]
+  },
+  {
+   "level": 2,
+   "name": "Corsair Camp",
+   "region": "Anduin River",
+   "boss": null,
+   "side": true,
+   "blob": "0x82deb1c",
+   "entries": [
+    {
+     "x": 26,
+     "y": 693,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 485,
+     "y": 318,
+     "b": [
+      1,
+      1,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 449,
+     "y": 334,
+     "b": [
+      1,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 39,
+     "y": 723,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 64,
+   "records": {
+    "01 ?": 1,
+    "02 ?": 1,
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 9,
+    "06 ?": 3,
+    "08 ladder/marker": 5,
+    "0a ground item": 3,
+    "0b enemy": 14,
+    "0c ?": 6,
+    "11 vendor": 1,
+    "12 marker": 5,
+    "14 ?": 5,
+    "15 ?": 14,
+    "17 ?": 10,
+    "1e ?": 18,
+    "22 ?": 3
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 1486,
+     "y": 29,
+     "to": 3
+    },
+    {
+     "x": 1499,
+     "y": 13,
+     "to": 3
+    }
+   ],
+   "items": [
+    {
+     "x": 672,
+     "y": 44,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 81,
+     "y": 234,
+     "kind": 6,
+     "artifact": true
+    },
+    {
+     "x": 429,
+     "y": 293,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 432,
+     "y": 293,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 163,
+     "y": 466,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    804,
+    252
+   ]
+  },
+  {
+   "level": 3,
+   "name": "Corsair Chase",
+   "region": "Anduin River",
+   "boss": null,
+   "side": false,
+   "blob": "0x82df208",
+   "entries": [
+    {
+     "x": 1743,
+     "y": 670,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 1678,
+     "y": 651,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 292,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 11,
+    "07 ?": 25,
+    "08 ladder/marker": 6,
+    "0b enemy": 16,
+    "0c ?": 6,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "15 ?": 8,
+    "1e ?": 25,
+    "22 ?": 2
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 191,
+     "y": 11,
+     "to": 0
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 658,
+     "y": 65,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    404,
+    48
+   ]
+  },
+  {
+   "level": 4,
+   "name": "Top Room",
+   "region": "Orc Tower",
+   "boss": "Orc Tower",
+   "side": false,
+   "blob": "0x82df730",
+   "entries": [
+    {
+     "x": 317,
+     "y": 223,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 330,
+     "y": 212,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "0a ground item": 7,
+    "0b enemy": 3,
+    "0c ?": 5,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "14 ?": 1,
+    "19 enemy": 3
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 321,
+     "y": 226,
+     "to": 7
+    }
+   ],
+   "items": [
+    {
+     "x": 593,
+     "y": 572,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 186,
+     "y": 578,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 225,
+     "y": 236,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 237,
+     "y": 242,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 301,
+     "y": 556,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 184,
+     "y": 367,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 194,
+     "y": 375,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 699,
+     "y": 333,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    284
+   ]
+  },
+  {
+   "level": 5,
+   "name": "Tower",
+   "region": "Orc Tower",
+   "boss": null,
+   "side": false,
+   "blob": "0x82df900",
+   "entries": [
+    {
+     "x": 158,
+     "y": 952,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 195,
+     "y": 954,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "02 ?": 1,
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 3,
+    "08 ladder/marker": 4,
+    "0b enemy": 14,
+    "0d ?": 1,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "19 enemy": 6,
+    "1a orc spawn": 9
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 828,
+     "y": 63,
+     "to": 4
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 572,
+     "y": 569,
+     "kind": 0
+    },
+    {
+     "x": 945,
+     "y": 901,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    288
+   ]
+  },
+  {
+   "level": 6,
+   "name": "Ambush",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82dfba8",
+   "entries": [
+    {
+     "x": 37,
+     "y": 269,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 27,
+     "y": 333,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 732,
+     "y": 416,
+     "b": [
+      1,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 764,
+     "y": 443,
+     "b": [
+      1,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 56,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 6,
+    "07 ?": 7,
+    "08 ladder/marker": 4,
+    "0a ground item": 4,
+    "0b enemy": 18,
+    "0c ?": 1,
+    "0f ?": 2,
+    "10 ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 1,
+    "19 enemy": 14,
+    "1a orc spawn": 2,
+    "24 ?": 1
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 1010,
+     "y": 313,
+     "to": 6
+    },
+    {
+     "x": 1384,
+     "y": 12,
+     "to": 9
+    },
+    {
+     "x": 1385,
+     "y": 12,
+     "to": 9
+    }
+   ],
+   "items": [
+    {
+     "x": 962,
+     "y": 527,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 854,
+     "y": 560,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 838,
+     "y": 331,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 909,
+     "y": 368,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1089,
+     "y": 491,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 947,
+     "y": 271,
+     "kind": 3,
+     "artifact": true
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1049,
+     "y": 597,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    368,
+    540,
+    324
+   ]
+  },
+  {
+   "level": 7,
+   "name": "Cirith Campsite",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e04b8",
+   "entries": [
+    {
+     "x": 867,
+     "y": 88,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 868,
+     "y": 121,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 1,
+    "0a ground item": 7,
+    "0b enemy": 10,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 1,
+    "1c ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 4,
+     "y": 569,
+     "to": 42
+    }
+   ],
+   "items": [
+    {
+     "x": 618,
+     "y": 432,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 661,
+     "y": 109,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 258,
+     "y": 602,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 306,
+     "y": 551,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 300,
+     "y": 606,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 248,
+     "y": 566,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 889,
+     "y": 239,
+     "kind": 88,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 236,
+     "y": 507,
+     "kind": 1
+    },
+    {
+     "x": 563,
+     "y": 158,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    72
+   ]
+  },
+  {
+   "level": 8,
+   "name": "Ledge",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e0610",
+   "entries": [
+    {
+     "x": 27,
+     "y": 846,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 57,
+     "y": 845,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 304,
+     "y": 713,
+     "b": [
+      1,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 337,
+     "y": 705,
+     "b": [
+      1,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 2,
+    "04 ?": 1,
+    "05 ?": 3,
+    "0b enemy": 5,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "13 torch": 4,
+    "14 ?": 4,
+    "19 enemy": 12
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 319,
+     "y": 659,
+     "to": 13
+    },
+    {
+     "x": 626,
+     "y": 228,
+     "to": 10
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 268,
+     "y": 172,
+     "kind": 1
+    },
+    {
+     "x": 268,
+     "y": 172,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    492,
+    484
+   ]
+  },
+  {
+   "level": 9,
+   "name": "Parapet",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e0c28",
+   "entries": [
+    {
+     "x": 21,
+     "y": 717,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 23,
+     "y": 754,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 6,
+    "0b enemy": 16,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "19 enemy": 14,
+    "1a orc spawn": 7
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 266,
+     "y": 94,
+     "to": 5
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 442,
+     "y": 637,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    328
+   ]
+  },
+  {
+   "level": 10,
+   "name": "Pass",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e0f54",
+   "entries": [
+    {
+     "x": 27,
+     "y": 1169,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 39,
+     "y": 1204,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 1013,
+     "y": 566,
+     "b": [
+      1,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 1063,
+     "y": 559,
+     "b": [
+      1,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 9,
+    "07 ?": 2,
+    "08 ladder/marker": 3,
+    "0b enemy": 4,
+    "0c ?": 1,
+    "0f ?": 3,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "14 ?": 2,
+    "19 enemy": 31
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 1032,
+     "y": 495,
+     "to": 117
+    },
+    {
+     "x": 1338,
+     "y": 56,
+     "to": 13
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 94,
+     "y": 998,
+     "kind": 0
+    },
+    {
+     "x": 96,
+     "y": 1002,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    448,
+    164
+   ]
+  },
+  {
+   "level": 11,
+   "name": "Lair Campsite",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e151c",
+   "entries": [],
+   "part0_bytes": 32,
+   "records": {},
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    8
+   ]
+  },
+  {
+   "level": 12,
+   "name": "Stairs",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e157c",
+   "entries": [
+    {
+     "x": 190,
+     "y": 1422,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 244,
+     "y": 1420,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 4,
+    "08 ladder/marker": 2,
+    "0b enemy": 17,
+    "0c ?": 3,
+    "0f ?": 2,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 2,
+    "19 enemy": 4,
+    "1a orc spawn": 17
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 632,
+     "y": 73,
+     "to": 8
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 242,
+     "y": 540,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    368
+   ]
+  },
+  {
+   "level": 13,
+   "name": "Summit",
+   "region": "Cirith Ungol",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e18e0",
+   "entries": [
+    {
+     "x": 83,
+     "y": 437,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 105,
+     "y": 440,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 1621,
+     "y": 382,
+     "b": [
+      1,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 1650,
+     "y": 397,
+     "b": [
+      1,
+      1,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 570,
+     "y": 328,
+     "b": [
+      2,
+      1,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 604,
+     "y": 342,
+     "b": [
+      2,
+      0,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 3,
+    "05 ?": 11,
+    "08 ladder/marker": 1,
+    "0a ground item": 5,
+    "0b enemy": 8,
+    "0c ?": 4,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "16 enemy": 2,
+    "19 enemy": 39
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 2395,
+     "y": 171,
+     "to": 6
+    },
+    {
+     "x": 1618,
+     "y": 322,
+     "to": 8
+    },
+    {
+     "x": 592,
+     "y": 256,
+     "to": 117
+    }
+   ],
+   "items": [
+    {
+     "x": 1369,
+     "y": 357,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1341,
+     "y": 426,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1397,
+     "y": 445,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1377,
+     "y": 406,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1454,
+     "y": 393,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 888,
+     "y": 143,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    392
+   ]
+  },
+  {
+   "level": 14,
+   "name": "Above",
+   "region": "Corsair Flagship",
+   "boss": "Corsair flagship",
+   "side": false,
+   "blob": "0x82e1d38",
+   "entries": [
+    {
+     "x": 96,
+     "y": 87,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 65,
+     "y": 103,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 228,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 1,
+    "08 ladder/marker": 6,
+    "0c ?": 1,
+    "12 marker": 2,
+    "14 ?": 2,
+    "17 ?": 9,
+    "1e ?": 4,
+    "20 ?": 8
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 559,
+     "y": 565,
+     "to": 25
+    },
+    {
+     "x": 558,
+     "y": 564,
+     "to": 25
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    136,
+    144
+   ]
+  },
+  {
+   "level": 15,
+   "name": "Below",
+   "region": "Corsair Flagship",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e20a4",
+   "entries": [
+    {
+     "x": 168,
+     "y": 451,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 247,
+     "y": 490,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 52,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 5,
+    "0b enemy": 8,
+    "0c ?": 1,
+    "12 marker": 1,
+    "15 ?": 4,
+    "1e ?": 1,
+    "20 ?": 3
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 78,
+     "y": 63,
+     "to": 14
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    28
+   ]
+  },
+  {
+   "level": 16,
+   "name": "Crack of Doom",
+   "region": "Crack of Doom",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e21f8",
+   "entries": [
+    {
+     "x": 644,
+     "y": 1153,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 673,
+     "y": 1153,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 3,
+    "04 ?": 2,
+    "05 ?": 12,
+    "08 ladder/marker": 7,
+    "0b enemy": 10,
+    "0c ?": 1,
+    "0e enemy": 9,
+    "10 ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "13 torch": 14,
+    "14 ?": 2,
+    "17 ?": 26,
+    "19 enemy": 6,
+    "1b breakable": 8
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 396,
+     "y": 41,
+     "to": 17
+    },
+    {
+     "x": 1195,
+     "y": 31,
+     "to": 17
+    },
+    {
+     "x": 866,
+     "y": 13,
+     "to": 17
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1533,
+     "y": 952,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    520
+   ]
+  },
+  {
+   "level": 17,
+   "name": "Edge of Volcano",
+   "region": "Crack of Doom",
+   "boss": "Gollum",
+   "side": false,
+   "blob": "0x82e26c0",
+   "entries": [
+    {
+     "x": 151,
+     "y": 143,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 203,
+     "y": 161,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 883,
+     "y": 619,
+     "b": [
+      1,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 740,
+     "y": 476,
+     "b": [
+      1,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 4,
+    "07 ?": 6,
+    "08 ladder/marker": 2,
+    "0b enemy": 3,
+    "0e enemy": 10,
+    "10 ?": 1,
+    "12 marker": 2,
+    "14 ?": 3,
+    "17 ?": 2,
+    "19 enemy": 2,
+    "29 ?": 1
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 129,
+     "y": 85,
+     "to": 17
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    248,
+    492,
+    444
+   ]
+  },
+  {
+   "level": 18,
+   "name": "Tunnel",
+   "region": "Crack of Doom",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e2d08",
+   "entries": [
+    {
+     "x": 304,
+     "y": 1295,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 342,
+     "y": 1297,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 2,
+    "0a ground item": 3,
+    "0b enemy": 4,
+    "0e enemy": 10,
+    "10 ?": 5,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "13 torch": 10,
+    "14 ?": 1,
+    "17 ?": 8,
+    "1b breakable": 3
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 547,
+     "y": 36,
+     "to": 16
+    }
+   ],
+   "items": [
+    {
+     "x": 262,
+     "y": 1178,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 383,
+     "y": 1134,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 443,
+     "y": 1058,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 86,
+     "y": 438,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    692
+   ]
+  },
+  {
+   "level": 19,
+   "name": "Campsite",
+   "region": "Dimholt",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e3078",
+   "entries": [
+    {
+     "x": 454,
+     "y": 458,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 408,
+     "y": 433,
+     "b": [
+      0,
+      0,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 252,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 2,
+    "15 ?": 17,
+    "17 ?": 5
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 7,
+     "y": 40,
+     "to": 22
+    },
+    {
+     "x": 16,
+     "y": 54,
+     "to": 22
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    68,
+    484
+   ]
+  },
+  {
+   "level": 20,
+   "name": "Dwimerberg Base",
+   "region": "Dimholt",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e3398",
+   "entries": [
+    {
+     "x": 775,
+     "y": 1031,
+     "b": [
+      0,
+      0,
+      6,
+      255
+     ]
+    },
+    {
+     "x": 740,
+     "y": 1056,
+     "b": [
+      0,
+      1,
+      6,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 11,
+    "08 ladder/marker": 8,
+    "0b enemy": 17,
+    "0c ?": 2,
+    "0f ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 2,
+    "15 ?": 13,
+    "16 enemy": 3,
+    "1a orc spawn": 1,
+    "1d ?": 20,
+    "22 ?": 7
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 13,
+     "y": 72,
+     "to": 21
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 649,
+     "y": 168,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    616
+   ]
+  },
+  {
+   "level": 21,
+   "name": "Dwimerberg Mt.",
+   "region": "Dimholt",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e3964",
+   "entries": [
+    {
+     "x": 1192,
+     "y": 1490,
+     "b": [
+      0,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 1194,
+     "y": 1528,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 25,
+    "06 ?": 1,
+    "08 ladder/marker": 26,
+    "0a ground item": 2,
+    "0b enemy": 23,
+    "0c ?": 2,
+    "0d ?": 1,
+    "0f ?": 4,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 2,
+    "15 ?": 14,
+    "17 ?": 16,
+    "1d ?": 47
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 12,
+     "y": 144,
+     "to": 19
+    }
+   ],
+   "items": [
+    {
+     "x": 1100,
+     "y": 214,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1170,
+     "y": 981,
+     "kind": 0
+    },
+    {
+     "x": 72,
+     "y": 866,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    940
+   ]
+  },
+  {
+   "level": 22,
+   "name": "Glen",
+   "region": "Dimholt",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e41cc",
+   "entries": [
+    {
+     "x": 1313,
+     "y": 95,
+     "b": [
+      0,
+      0,
+      6,
+      255
+     ]
+    },
+    {
+     "x": 1307,
+     "y": 126,
+     "b": [
+      0,
+      1,
+      6,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 14,
+    "08 ladder/marker": 10,
+    "0a ground item": 2,
+    "0b enemy": 19,
+    "0c ?": 2,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 4,
+    "15 ?": 5,
+    "17 ?": 22,
+    "1d ?": 29
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 51,
+     "y": 628,
+     "to": 88
+    }
+   ],
+   "items": [
+    {
+     "x": 389,
+     "y": 752,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1177,
+     "y": 752,
+     "kind": 88,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 480,
+     "y": 745,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    600
+   ]
+  },
+  {
+   "level": 23,
+   "name": "Road",
+   "region": "Dimholt",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e4770",
+   "entries": [
+    {
+     "x": 37,
+     "y": 154,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 21,
+     "y": 204,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 44,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 11,
+    "08 ladder/marker": 6,
+    "0b enemy": 22,
+    "0c ?": 1,
+    "11 vendor": 2,
+    "12 marker": 3,
+    "14 ?": 2,
+    "15 ?": 6,
+    "19 enemy": 1,
+    "1d ?": 16,
+    "22 ?": 8
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 13,
+     "y": 1199,
+     "to": 20
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 669,
+     "y": 275,
+     "kind": 0
+    },
+    {
+     "x": 679,
+     "y": 808,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    240
+   ]
+  },
+  {
+   "level": 24,
+   "name": "Anduin Docks",
+   "region": "Docks",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e4b70",
+   "entries": [
+    {
+     "x": 493,
+     "y": 407,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 497,
+     "y": 457,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 1,
+    "0b enemy": 5,
+    "0d ?": 1,
+    "12 marker": 1,
+    "15 ?": 6,
+    "1e ?": 10,
+    "20 ?": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 232,
+     "y": 111,
+     "to": 15
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    72
+   ]
+  },
+  {
+   "level": 25,
+   "name": "Minas Tirith Docks",
+   "region": "Docks",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e4cf4",
+   "entries": [
+    {
+     "x": 129,
+     "y": 168,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 157,
+     "y": 156,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 1,
+    "08 ladder/marker": 5,
+    "0b enemy": 9,
+    "0c ?": 1,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 8,
+    "17 ?": 16,
+    "19 enemy": 15,
+    "2b ?": 1,
+    "2f ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1050,
+     "y": 448,
+     "to": 107
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 551,
+     "y": 563,
+     "kind": 1
+    },
+    {
+     "x": 836,
+     "y": 273,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    592
+   ]
+  },
+  {
+   "level": 26,
+   "name": "Campsite",
+   "region": "Mt Doom",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e5068",
+   "entries": [
+    {
+     "x": 44,
+     "y": 103,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 80,
+     "y": 84,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "0b enemy": 3,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 1,
+    "16 enemy": 1,
+    "1d ?": 2
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 456,
+     "y": 464,
+     "to": 18
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 261,
+     "y": 307,
+     "kind": 3
+    },
+    {
+     "x": 228,
+     "y": 411,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    28
+   ]
+  },
+  {
+   "level": 27,
+   "name": "Foot of Mt Doom",
+   "region": "Mt Doom",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e5150",
+   "entries": [
+    {
+     "x": 39,
+     "y": 1095,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 41,
+     "y": 1144,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 6,
+    "08 ladder/marker": 4,
+    "0b enemy": 13,
+    "0c ?": 3,
+    "0e enemy": 1,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "14 ?": 1,
+    "15 ?": 7,
+    "19 enemy": 8,
+    "1b breakable": 3,
+    "30 ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 239,
+     "y": 21,
+     "to": 29
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 702,
+     "y": 443,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    592
+   ]
+  },
+  {
+   "level": 28,
+   "name": "Sammath Naur",
+   "region": "Mt Doom",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e5584",
+   "entries": [
+    {
+     "x": 49,
+     "y": 1143,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 54,
+     "y": 1190,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 440,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 16,
+    "08 ladder/marker": 3,
+    "0b enemy": 16,
+    "0c ?": 2,
+    "0e enemy": 11,
+    "0f ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "13 torch": 11,
+    "14 ?": 1,
+    "16 enemy": 1,
+    "17 ?": 9,
+    "19 enemy": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 659,
+     "y": 519,
+     "to": 26
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 524,
+     "y": 39,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    720
+   ]
+  },
+  {
+   "level": 29,
+   "name": "Slopes of Mt Doom",
+   "region": "Mt Doom",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e5a3c",
+   "entries": [
+    {
+     "x": 601,
+     "y": 844,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 671,
+     "y": 843,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 6,
+    "08 ladder/marker": 1,
+    "0a ground item": 1,
+    "0b enemy": 16,
+    "0c ?": 2,
+    "0e enemy": 13,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "13 torch": 8,
+    "14 ?": 2,
+    "15 ?": 1,
+    "17 ?": 3,
+    "19 enemy": 10,
+    "1b breakable": 5
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1818,
+     "y": 477,
+     "to": 28
+    },
+    {
+     "x": 1818,
+     "y": 566,
+     "to": 28
+    }
+   ],
+   "items": [
+    {
+     "x": 1768,
+     "y": 742,
+     "kind": 0,
+     "artifact": true
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1646,
+     "y": 344,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    592
+   ]
+  },
+  {
+   "level": 30,
+   "name": "Camps",
+   "region": "Dunharrow",
+   "boss": null,
+   "side": true,
+   "blob": "0x82e5f60",
+   "entries": [
+    {
+     "x": 24,
+     "y": 732,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 30,
+     "y": 772,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 80,
+   "records": {
+    "03 door/exit": 3,
+    "04 ?": 1,
+    "05 ?": 5,
+    "08 ladder/marker": 9,
+    "0a ground item": 4,
+    "0b enemy": 10,
+    "0c ?": 1,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "14 ?": 11,
+    "15 ?": 5,
+    "16 enemy": 4,
+    "1d ?": 24
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 763,
+     "y": 12,
+     "to": 31
+    },
+    {
+     "x": 763,
+     "y": 12,
+     "to": 35
+    },
+    {
+     "x": 764,
+     "y": 11,
+     "to": 35
+    }
+   ],
+   "items": [
+    {
+     "x": 381,
+     "y": 731,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 432,
+     "y": 756,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 431,
+     "y": 729,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 389,
+     "y": 761,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 265,
+     "y": 771,
+     "kind": 0
+    },
+    {
+     "x": 266,
+     "y": 777,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    1092,
+    124,
+    132
+   ]
+  },
+  {
+   "level": 31,
+   "name": "Campsite",
+   "region": "Dunharrow",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e6828",
+   "entries": [
+    {
+     "x": 32,
+     "y": 77,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 73,
+     "y": 63,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 3,
+    "0b enemy": 4,
+    "0c ?": 1,
+    "11 vendor": 2,
+    "12 marker": 2,
+    "14 ?": 1,
+    "15 ?": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 467,
+     "y": 301,
+     "to": 125
+    },
+    {
+     "x": 473,
+     "y": 300,
+     "to": 23
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 370,
+     "y": 429,
+     "kind": 1
+    },
+    {
+     "x": 102,
+     "y": 423,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    220
+   ]
+  },
+  {
+   "level": 32,
+   "name": "Hills",
+   "region": "Dunharrow",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e6a04",
+   "entries": [
+    {
+     "x": 32,
+     "y": 511,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 77,
+     "y": 522,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 18,
+    "08 ladder/marker": 11,
+    "0b enemy": 26,
+    "0c ?": 7,
+    "0d ?": 2,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "14 ?": 2,
+    "15 ?": 12,
+    "17 ?": 8,
+    "1d ?": 42
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 1755,
+     "y": 98,
+     "to": 34
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1164,
+     "y": 510,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    460,
+    8
+   ]
+  },
+  {
+   "level": 33,
+   "name": "Hollow",
+   "region": "Dunharrow",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e70d8",
+   "entries": [
+    {
+     "x": 150,
+     "y": 1114,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 205,
+     "y": 1116,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "01 ?": 2,
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 6,
+    "08 ladder/marker": 22,
+    "0a ground item": 3,
+    "0b enemy": 33,
+    "0c ?": 4,
+    "11 vendor": 2,
+    "12 marker": 4,
+    "15 ?": 4,
+    "17 ?": 25,
+    "19 enemy": 1,
+    "1d ?": 31,
+    "22 ?": 6
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 848,
+     "y": 12,
+     "to": 31
+    },
+    {
+     "x": 715,
+     "y": 14,
+     "to": 31
+    }
+   ],
+   "items": [
+    {
+     "x": 1037,
+     "y": 873,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1024,
+     "y": 882,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1012,
+     "y": 863,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 658,
+     "y": 546,
+     "kind": 1
+    },
+    {
+     "x": 837,
+     "y": 1104,
+     "kind": 0
+    },
+    {
+     "x": 1094,
+     "y": 745,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    124,
+    336
+   ]
+  },
+  {
+   "level": 34,
+   "name": "Plateau",
+   "region": "Dunharrow",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e791c",
+   "entries": [
+    {
+     "x": 55,
+     "y": 220,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 77,
+     "y": 200,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 15,
+    "08 ladder/marker": 10,
+    "0b enemy": 24,
+    "0c ?": 1,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "15 ?": 17,
+    "1d ?": 28
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 795,
+     "y": 1070,
+     "to": 30
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 250,
+     "y": 785,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    432
+   ]
+  },
+  {
+   "level": 35,
+   "name": "River Crossing",
+   "region": "Dunharrow",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e7e24",
+   "entries": [
+    {
+     "x": 30,
+     "y": 49,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 18,
+     "y": 67,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 19,
+    "08 ladder/marker": 11,
+    "0a ground item": 4,
+    "0b enemy": 27,
+    "0c ?": 3,
+    "0f ?": 2,
+    "11 vendor": 1,
+    "12 marker": 4,
+    "14 ?": 2,
+    "15 ?": 19,
+    "16 enemy": 2,
+    "19 enemy": 12,
+    "1d ?": 39,
+    "22 ?": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 789,
+     "y": 1442,
+     "to": 33
+    }
+   ],
+   "items": [
+    {
+     "x": 372,
+     "y": 578,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 418,
+     "y": 590,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 393,
+     "y": 599,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 309,
+     "y": 669,
+     "kind": 7,
+     "artifact": true
+    }
+   ],
+   "vendors": [
+    {
+     "x": 371,
+     "y": 513,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    1284
+   ]
+  },
+  {
+   "level": 36,
+   "name": "Campsite",
+   "region": "Entwood",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e86bc",
+   "entries": [
+    {
+     "x": 25,
+     "y": 25,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 64,
+     "y": 16,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 4,
+    "0b enemy": 7,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 1,
+    "16 enemy": 1,
+    "17 ?": 10,
+    "19 enemy": 5,
+    "21 ?": 9,
+    "22 ?": 2
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 457,
+     "y": 451,
+     "to": 0
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 399,
+     "y": 136,
+     "kind": 3
+    },
+    {
+     "x": 60,
+     "y": 378,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    340
+   ]
+  },
+  {
+   "level": 37,
+   "name": "Clearing",
+   "region": "Entwood",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e8998",
+   "entries": [
+    {
+     "x": 19,
+     "y": 1527,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 45,
+     "y": 1574,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 13,
+    "0b enemy": 35,
+    "0c ?": 3,
+    "0f ?": 5,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "17 ?": 16,
+    "19 enemy": 55,
+    "22 ?": 18
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1829,
+     "y": 56,
+     "to": 38
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1707,
+     "y": 1406,
+     "kind": 0
+    },
+    {
+     "x": 1047,
+     "y": 825,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    592
+   ]
+  },
+  {
+   "level": 38,
+   "name": "Copse",
+   "region": "Entwood",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e90a0",
+   "entries": [
+    {
+     "x": 21,
+     "y": 1475,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 31,
+     "y": 1514,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 13,
+    "08 ladder/marker": 10,
+    "0b enemy": 16,
+    "0c ?": 3,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "16 enemy": 3,
+    "17 ?": 14,
+    "19 enemy": 8,
+    "1d ?": 39
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1594,
+     "y": 282,
+     "to": 39
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 83,
+     "y": 504,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    524
+   ]
+  },
+  {
+   "level": 39,
+   "name": "Entwash",
+   "region": "Entwood",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e9614",
+   "entries": [
+    {
+     "x": 179,
+     "y": 82,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 76,
+     "y": 445,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 7,
+    "08 ladder/marker": 2,
+    "0b enemy": 21,
+    "0f ?": 2,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "17 ?": 6,
+    "19 enemy": 86
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1531,
+     "y": 1207,
+     "to": 36
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1252,
+     "y": 1559,
+     "kind": 3
+    },
+    {
+     "x": 1007,
+     "y": 409,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    512
+   ]
+  },
+  {
+   "level": 40,
+   "name": "Campsite",
+   "region": "Gorgoroth",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e9b5c",
+   "entries": [
+    {
+     "x": 78,
+     "y": 462,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 45,
+     "y": 506,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 2,
+    "0b enemy": 9,
+    "0d ?": 1,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "13 torch": 1,
+    "14 ?": 1,
+    "17 ?": 3,
+    "22 ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 465,
+     "y": 240,
+     "to": 27
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 66,
+     "y": 230,
+     "kind": 1
+    },
+    {
+     "x": 169,
+     "y": 123,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    28
+   ]
+  },
+  {
+   "level": 41,
+   "name": "Hills",
+   "region": "Gorgoroth",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e9c94",
+   "entries": [
+    {
+     "x": 39,
+     "y": 399,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 40,
+     "y": 446,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 3,
+    "08 ladder/marker": 11,
+    "0b enemy": 19,
+    "0c ?": 3,
+    "0d ?": 2,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 1,
+    "17 ?": 27,
+    "19 enemy": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 2031,
+     "y": 320,
+     "to": 40
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1178,
+     "y": 139,
+     "kind": 2
+    },
+    {
+     "x": 1164,
+     "y": 444,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    76
+   ]
+  },
+  {
+   "level": 42,
+   "name": "Orc Road",
+   "region": "Gorgoroth",
+   "boss": null,
+   "side": false,
+   "blob": "0x82e9f74",
+   "entries": [
+    {
+     "x": 81,
+     "y": 629,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 67,
+     "y": 669,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 11,
+    "08 ladder/marker": 10,
+    "0b enemy": 13,
+    "0c ?": 7,
+    "0d ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 1,
+    "17 ?": 1,
+    "19 enemy": 17,
+    "1b breakable": 6
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 1899,
+     "y": 640,
+     "to": 43
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 867,
+     "y": 134,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    768,
+    172,
+    204
+   ]
+  },
+  {
+   "level": 43,
+   "name": "Plains",
+   "region": "Gorgoroth",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ea67c",
+   "entries": [
+    {
+     "x": 63,
+     "y": 30,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 125,
+     "y": 40,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 6,
+    "08 ladder/marker": 2,
+    "0b enemy": 12,
+    "0e enemy": 13,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "13 torch": 13,
+    "14 ?": 1,
+    "17 ?": 25,
+    "19 enemy": 13,
+    "21 ?": 5
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 593,
+     "y": 666,
+     "to": 41
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 410,
+     "y": 105,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    788
+   ]
+  },
+  {
+   "level": 44,
+   "name": "Campsite",
+   "region": "Hornburg",
+   "boss": null,
+   "side": false,
+   "blob": "0x82eab40",
+   "entries": [],
+   "part0_bytes": 32,
+   "records": {},
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    8
+   ]
+  },
+  {
+   "level": 45,
+   "name": "Caverns",
+   "region": "Hornburg",
+   "boss": null,
+   "side": false,
+   "blob": "0x82eaba0",
+   "entries": [],
+   "part0_bytes": 32,
+   "records": {},
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    8
+   ]
+  },
+  {
+   "level": 46,
+   "name": "Fortress",
+   "region": "Hornburg",
+   "boss": null,
+   "side": false,
+   "blob": "0x82eac00",
+   "entries": [
+    {
+     "x": 226,
+     "y": 135,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 317,
+     "y": 357,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 48,
+   "records": {
+    "04 ?": 1,
+    "05 ?": 3,
+    "08 ladder/marker": 7,
+    "0b enemy": 31,
+    "0e enemy": 30,
+    "12 marker": 1,
+    "13 torch": 13,
+    "19 enemy": 5,
+    "1a orc spawn": 9
+   },
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    428
+   ]
+  },
+  {
+   "level": 47,
+   "name": "Valley",
+   "region": "Hornburg",
+   "boss": null,
+   "side": false,
+   "blob": "0x82eb008",
+   "entries": [
+    {
+     "x": 34,
+     "y": 35,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 77,
+     "y": 36,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 3,
+    "05 ?": 1,
+    "08 ladder/marker": 1,
+    "0a ground item": 1,
+    "0b enemy": 11,
+    "0c ?": 1,
+    "0e enemy": 22,
+    "11 vendor": 3,
+    "12 marker": 2,
+    "13 torch": 8,
+    "16 enemy": 3,
+    "19 enemy": 4,
+    "1a orc spawn": 27
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 34,
+     "y": 40,
+     "to": 0
+    }
+   ],
+   "items": [
+    {
+     "x": 122,
+     "y": 55,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 660,
+     "y": 665,
+     "kind": 1
+    },
+    {
+     "x": 77,
+     "y": 355,
+     "kind": 0
+    },
+    {
+     "x": 25,
+     "y": 603,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    1204
+   ]
+  },
+  {
+   "level": 48,
+   "name": "Ice Caves",
+   "region": "Ice Cave",
+   "boss": null,
+   "side": false,
+   "blob": "0x82eb62c",
+   "entries": [
+    {
+     "x": 193,
+     "y": 57,
+     "b": [
+      0,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 229,
+     "y": 57,
+     "b": [
+      0,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 9,
+    "08 ladder/marker": 12,
+    "0b enemy": 19,
+    "0c ?": 4,
+    "0f ?": 6,
+    "11 vendor": 1,
+    "12 marker": 5,
+    "14 ?": 1,
+    "15 ?": 8,
+    "16 enemy": 2,
+    "1d ?": 3,
+    "21 ?": 5,
+    "22 ?": 5
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 233,
+     "y": 2050,
+     "to": 124
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1531,
+     "y": 1075,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    756
+   ]
+  },
+  {
+   "level": 49,
+   "name": "Balin's Tomb",
+   "region": "Ice Cave",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ebc4c",
+   "entries": [
+    {
+     "x": 889,
+     "y": 1130,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 906,
+     "y": 1095,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "same_parts": [
+    3
+   ],
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 2,
+    "07 ?": 5,
+    "08 ladder/marker": 18,
+    "0a ground item": 6,
+    "0b enemy": 10,
+    "0c ?": 6,
+    "0d ?": 1,
+    "12 marker": 2,
+    "15 ?": 11,
+    "16 enemy": 1,
+    "1d ?": 7
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 319,
+     "y": 97,
+     "to": 49
+    }
+   ],
+   "items": [
+    {
+     "x": 269,
+     "y": 722,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 600,
+     "y": 527,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 473,
+     "y": 655,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 218,
+     "y": 558,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 274,
+     "y": 168,
+     "kind": 88,
+     "artifact": false
+    },
+    {
+     "x": 375,
+     "y": 156,
+     "kind": 88,
+     "artifact": false
+    }
+   ],
+   "vendors": [],
+   "script_bytes": [
+    128,
+    8
+   ]
+  },
+  {
+   "level": 50,
+   "name": "Campsite",
+   "region": "Isengard",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ebf7c",
+   "entries": [
+    {
+     "x": 41,
+     "y": 771,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 14,
+     "y": 771,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 4,
+    "05 ?": 3,
+    "0b enemy": 13,
+    "0c ?": 2,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 5,
+    "1a orc spawn": 6
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 786,
+     "y": 52,
+     "to": 0
+    },
+    {
+     "x": 787,
+     "y": 52,
+     "to": 0
+    },
+    {
+     "x": 786,
+     "y": 52,
+     "to": 113
+    },
+    {
+     "x": 788,
+     "y": 52,
+     "to": 113
+    },
+    {
+     "x": 795,
+     "y": 45,
+     "to": 113
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 325,
+     "y": 205,
+     "kind": 1
+    },
+    {
+     "x": 185,
+     "y": 417,
+     "kind": 3
+    },
+    {
+     "x": 277,
+     "y": 233,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    184,
+    92
+   ]
+  },
+  {
+   "level": 51,
+   "name": "Flooded Field",
+   "region": "Isengard",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ec258",
+   "entries": [
+    {
+     "x": 35,
+     "y": 1115,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 32,
+     "y": 1179,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 8,
+    "08 ladder/marker": 10,
+    "0b enemy": 24,
+    "0c ?": 1,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "14 ?": 1,
+    "17 ?": 5,
+    "1a orc spawn": 7
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 568,
+     "y": 5,
+     "to": 55
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 495,
+     "y": 426,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    92,
+    92
+   ]
+  },
+  {
+   "level": 52,
+   "name": "Uruk Hatchery",
+   "region": "Isengard",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ec77c",
+   "entries": [
+    {
+     "x": 864,
+     "y": 1629,
+     "b": [
+      0,
+      0,
+      5,
+      255
+     ]
+    },
+    {
+     "x": 849,
+     "y": 1680,
+     "b": [
+      0,
+      1,
+      6,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 44,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 13,
+    "08 ladder/marker": 16,
+    "0b enemy": 34,
+    "0c ?": 6,
+    "10 ?": 3,
+    "12 marker": 4,
+    "15 ?": 5,
+    "1a orc spawn": 15
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 889,
+     "y": 82,
+     "to": 56
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    680
+   ]
+  },
+  {
+   "level": 53,
+   "name": "Orthanc",
+   "region": "Isengard",
+   "boss": "Saruman",
+   "side": false,
+   "blob": "0x82ecc84",
+   "entries": [
+    {
+     "x": 237,
+     "y": 264,
+     "b": [
+      0,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 212,
+     "y": 264,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 188,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 3,
+    "07 ?": 5,
+    "08 ladder/marker": 1,
+    "0a ground item": 1,
+    "0b enemy": 5,
+    "0c ?": 1,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "1a orc spawn": 3,
+    "26 ?": 1,
+    "2d ?": 14
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 1001,
+     "y": 190,
+     "to": 50
+    }
+   ],
+   "items": [
+    {
+     "x": 493,
+     "y": 169,
+     "kind": 2,
+     "artifact": true
+    }
+   ],
+   "vendors": [
+    {
+     "x": 326,
+     "y": 389,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    372,
+    300
+   ]
+  },
+  {
+   "level": 54,
+   "name": "Orthanc Tunnel",
+   "region": "Isengard",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ed180",
+   "entries": [
+    {
+     "x": 687,
+     "y": 274,
+     "b": [
+      0,
+      0,
+      6,
+      255
+     ]
+    },
+    {
+     "x": 664,
+     "y": 330,
+     "b": [
+      0,
+      1,
+      6,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 124,
+   "records": {
+    "02 ?": 6,
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 10,
+    "0b enemy": 2,
+    "0c ?": 1,
+    "0d ?": 1,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 5,
+    "15 ?": 12,
+    "1a orc spawn": 18
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 54,
+     "y": 28,
+     "to": 52
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 86,
+     "y": 787,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    776
+   ]
+  },
+  {
+   "level": 55,
+   "name": "Tower Base",
+   "region": "Isengard",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ed580",
+   "entries": [
+    {
+     "x": 344,
+     "y": 622,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 385,
+     "y": 607,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 485,
+     "y": 97,
+     "b": [
+      1,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 484,
+     "y": 97,
+     "b": [
+      1,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 52,
+   "records": {
+    "02 ?": 1,
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "08 ladder/marker": 2,
+    "0b enemy": 9,
+    "12 marker": 1,
+    "14 ?": 3,
+    "1a orc spawn": 3,
+    "26 ?": 1
+   },
+   "parts": 5,
+   "doors": [
+    {
+     "x": 369,
+     "y": 195,
+     "to": 57
+    },
+    {
+     "x": 123,
+     "y": 513,
+     "to": 54
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    168,
+    136,
+    144,
+    136
+   ]
+  },
+  {
+   "level": 56,
+   "name": "Tower Door",
+   "region": "Isengard",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ed9a4",
+   "entries": [
+    {
+     "x": 23,
+     "y": 361,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 29,
+     "y": 404,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "08 ladder/marker": 1,
+    "0b enemy": 2,
+    "12 marker": 1,
+    "15 ?": 3,
+    "1a orc spawn": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 293,
+     "y": 57,
+     "to": 57
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    56
+   ]
+  },
+  {
+   "level": 57,
+   "name": "Tower Levels",
+   "region": "Isengard",
+   "boss": null,
+   "side": false,
+   "blob": "0x82edaac",
+   "entries": [
+    {
+     "x": 244,
+     "y": 140,
+     "b": [
+      1,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 217,
+     "y": 146,
+     "b": [
+      1,
+      1,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 401,
+     "y": 306,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 406,
+     "y": 332,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 168,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "08 ladder/marker": 6,
+    "0b enemy": 11,
+    "0d ?": 1,
+    "0f ?": 3,
+    "11 vendor": 1,
+    "12 marker": 4,
+    "14 ?": 1,
+    "1a orc spawn": 12
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 2101,
+     "y": 306,
+     "to": 53
+    },
+    {
+     "x": 232,
+     "y": 99,
+     "to": 50
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1449,
+     "y": 143,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    104,
+    176,
+    52
+   ]
+  },
+  {
+   "level": 58,
+   "name": "Black Gate",
+   "region": "Ithilien",
+   "boss": "Last stand",
+   "side": false,
+   "blob": "0x82ede9c",
+   "entries": [
+    {
+     "x": 45,
+     "y": 1192,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 32,
+     "y": 1146,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 335,
+     "y": 274,
+     "b": [
+      1,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 430,
+     "y": 275,
+     "b": [
+      1,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "02 ?": 6,
+    "03 door/exit": 2,
+    "04 ?": 7,
+    "05 ?": 14,
+    "08 ladder/marker": 14,
+    "0b enemy": 17,
+    "0c ?": 1,
+    "0d ?": 1,
+    "11 vendor": 2,
+    "12 marker": 3,
+    "14 ?": 12,
+    "16 enemy": 2,
+    "17 ?": 26,
+    "18 ?": 8,
+    "19 enemy": 62,
+    "2c ?": 5,
+    "30 ?": 8
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 665,
+     "y": 266,
+     "to": 0
+    },
+    {
+     "x": 720,
+     "y": 453,
+     "to": 0
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 412,
+     "y": 918,
+     "kind": 2
+    },
+    {
+     "x": 716,
+     "y": 851,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    588,
+    2736,
+    544
+   ]
+  },
+  {
+   "level": 59,
+   "name": "Black Road",
+   "region": "Ithilien",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ef0e0",
+   "entries": [
+    {
+     "x": 317,
+     "y": 2061,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 381,
+     "y": 2062,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 8,
+    "08 ladder/marker": 9,
+    "0b enemy": 23,
+    "0c ?": 5,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "17 ?": 10,
+    "19 enemy": 42,
+    "22 ?": 2
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 444,
+     "y": 13,
+     "to": 58
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 113,
+     "y": 1980,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    376
+   ]
+  },
+  {
+   "level": 60,
+   "name": "North",
+   "region": "Ithilien",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ef598",
+   "entries": [
+    {
+     "x": 39,
+     "y": 358,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 36,
+     "y": 388,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 478,
+     "y": 85,
+     "b": [
+      1,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 441,
+     "y": 85,
+     "b": [
+      1,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 9,
+    "08 ladder/marker": 3,
+    "0a ground item": 1,
+    "0b enemy": 10,
+    "0c ?": 3,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 3,
+    "15 ?": 25,
+    "16 enemy": 8,
+    "17 ?": 8,
+    "19 enemy": 45
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1581,
+     "y": 884,
+     "to": 59
+    },
+    {
+     "x": 432,
+     "y": 26,
+     "to": 61
+    }
+   ],
+   "items": [
+    {
+     "x": 1562,
+     "y": 70,
+     "kind": 4,
+     "artifact": true
+    }
+   ],
+   "vendors": [
+    {
+     "x": 505,
+     "y": 453,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    812
+   ]
+  },
+  {
+   "level": 61,
+   "name": "Waterfall",
+   "region": "Ithilien",
+   "boss": null,
+   "side": true,
+   "blob": "0x82efbac",
+   "entries": [
+    {
+     "x": 336,
+     "y": 866,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 361,
+     "y": 861,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "0a ground item": 1,
+    "0b enemy": 10,
+    "11 vendor": 2,
+    "12 marker": 2,
+    "14 ?": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 413,
+     "y": 958,
+     "to": 60
+    }
+   ],
+   "items": [
+    {
+     "x": 279,
+     "y": 257,
+     "kind": 88,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 118,
+     "y": 345,
+     "kind": 1
+    },
+    {
+     "x": 446,
+     "y": 164,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    128
+   ]
+  },
+  {
+   "level": 62,
+   "name": "Battlements",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82efd10",
+   "entries": [
+    {
+     "x": 357,
+     "y": 462,
+     "b": [
+      0,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 383,
+     "y": 444,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 13,
+    "08 ladder/marker": 6,
+    "0b enemy": 23,
+    "0e enemy": 26,
+    "11 vendor": 1,
+    "12 marker": 7,
+    "14 ?": 19,
+    "19 enemy": 17,
+    "27 ?": 1
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 1292,
+     "y": 986,
+     "to": 69
+    },
+    {
+     "x": 282,
+     "y": 439,
+     "to": 92
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1610,
+     "y": 787,
+     "kind": 0
+    },
+    {
+     "x": 520,
+     "y": 307,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    832,
+    172
+   ]
+  },
+  {
+   "level": 63,
+   "name": "Court of Kings",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f0520",
+   "entries": [
+    {
+     "x": 944,
+     "y": 268,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 976,
+     "y": 281,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 24,
+     "y": 271,
+     "b": [
+      1,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 25,
+     "y": 307,
+     "b": [
+      1,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 320,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 1,
+    "0d ?": 2,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 4
+   },
+   "parts": 4,
+   "doors": [
+    {
+     "x": 5,
+     "y": 297,
+     "to": 0
+    },
+    {
+     "x": 5,
+     "y": 295,
+     "to": 60
+    },
+    {
+     "x": 1000,
+     "y": 289,
+     "to": 60
+    },
+    {
+     "x": 975,
+     "y": 245,
+     "to": 67
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 820,
+     "y": 445,
+     "kind": 3
+    },
+    {
+     "x": 279,
+     "y": 150,
+     "kind": 0
+    },
+    {
+     "x": 949,
+     "y": 311,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    276,
+    24,
+    328
+   ]
+  },
+  {
+   "level": 64,
+   "name": "Gates",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f0960",
+   "entries": [
+    {
+     "x": 24,
+     "y": 868,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 30,
+     "y": 935,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 4,
+    "12 marker": 1,
+    "16 enemy": 1,
+    "19 enemy": 16,
+    "25 ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 956,
+     "y": 224,
+     "to": 73
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    204
+   ]
+  },
+  {
+   "level": 65,
+   "name": "City Center",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f0b00",
+   "entries": [
+    {
+     "x": 1929,
+     "y": 792,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 1928,
+     "y": 829,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "06 ?": 1,
+    "12 marker": 1,
+    "14 ?": 1
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 50,
+     "y": 68,
+     "to": 63
+    },
+    {
+     "x": 1811,
+     "y": 774,
+     "to": 63
+    },
+    {
+     "x": 19,
+     "y": 51,
+     "to": 97
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    16,
+    16
+   ]
+  },
+  {
+   "level": 66,
+   "name": "Streets",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f0c14",
+   "entries": [
+    {
+     "x": 183,
+     "y": 1536,
+     "b": [
+      0,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 157,
+     "y": 1492,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "05 ?": 5,
+    "06 ?": 1,
+    "08 ladder/marker": 5,
+    "12 marker": 1,
+    "19 enemy": 14
+   },
+   "parts": 3,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    24,
+    436
+   ]
+  },
+  {
+   "level": 67,
+   "name": "Steward's Tomb",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f0ec8",
+   "entries": [
+    {
+     "x": 209,
+     "y": 292,
+     "b": [
+      0,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 239,
+     "y": 296,
+     "b": [
+      0,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "08 ladder/marker": 4,
+    "0b enemy": 3,
+    "12 marker": 1,
+    "13 torch": 10,
+    "14 ?": 1,
+    "27 ?": 1,
+    "31 ?": 5
+   },
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    304
+   ]
+  },
+  {
+   "level": 68,
+   "name": "Denethor Fall",
+   "region": "Balcony",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f10c0",
+   "entries": [
+    {
+     "x": 121,
+     "y": 127,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 140,
+     "y": 124,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "27 ?": 1
+   },
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    128
+   ]
+  },
+  {
+   "level": 69,
+   "name": "Gates",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f118c",
+   "entries": [
+    {
+     "x": 56,
+     "y": 1516,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 90,
+     "y": 1555,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 7,
+    "07 ?": 1,
+    "08 ladder/marker": 7,
+    "0b enemy": 15,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 5,
+    "14 ?": 5,
+    "16 enemy": 5,
+    "19 enemy": 17,
+    "25 ?": 1
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 786,
+     "y": 622,
+     "to": 73
+    },
+    {
+     "x": 532,
+     "y": 254,
+     "to": 73
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 760,
+     "y": 1192,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    732,
+    524
+   ]
+  },
+  {
+   "level": 70,
+   "name": "Minas City Center",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f193c",
+   "entries": [],
+   "part0_bytes": 32,
+   "records": {},
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    8
+   ]
+  },
+  {
+   "level": 71,
+   "name": "Streets",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f199c",
+   "entries": [
+    {
+     "x": 87,
+     "y": 703,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 79,
+     "y": 746,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 124,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 5,
+    "0c ?": 1,
+    "0e enemy": 15,
+    "12 marker": 1,
+    "14 ?": 10,
+    "15 ?": 1
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 1484,
+     "y": 124,
+     "to": 63
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    668,
+    268
+   ]
+  },
+  {
+   "level": 72,
+   "name": "Tier Four",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f1e9c",
+   "entries": [
+    {
+     "x": 144,
+     "y": 827,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 182,
+     "y": 847,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 44,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 6,
+    "08 ladder/marker": 6,
+    "0b enemy": 12,
+    "0e enemy": 5,
+    "12 marker": 3,
+    "14 ?": 1,
+    "19 enemy": 1,
+    "23 ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 810,
+     "y": 93,
+     "to": 71
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    152
+   ]
+  },
+  {
+   "level": 73,
+   "name": "Tier Three",
+   "region": "Minas Tirith",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f20a4",
+   "entries": [
+    {
+     "x": 46,
+     "y": 993,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 89,
+     "y": 977,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 44,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 6,
+    "08 ladder/marker": 6,
+    "0b enemy": 27,
+    "0c ?": 3,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "14 ?": 9,
+    "19 enemy": 35
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 811,
+     "y": 105,
+     "to": 72
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 901,
+     "y": 265,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    1124
+   ]
+  },
+  {
+   "level": 74,
+   "name": "Bridge",
+   "region": "Morgul",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f261c",
+   "entries": [
+    {
+     "x": 82,
+     "y": 177,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 64,
+     "y": 218,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 547,
+     "y": 285,
+     "b": [
+      1,
+      0,
+      5,
+      255
+     ]
+    },
+    {
+     "x": 584,
+     "y": 305,
+     "b": [
+      1,
+      1,
+      5,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 108,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 3,
+    "08 ladder/marker": 7,
+    "0b enemy": 20,
+    "0c ?": 6,
+    "11 vendor": 2,
+    "14 ?": 1,
+    "15 ?": 10,
+    "1a orc spawn": 11
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1062,
+     "y": 1026,
+     "to": 80
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 144,
+     "y": 302,
+     "kind": 0
+    },
+    {
+     "x": 962,
+     "y": 59,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    224
+   ]
+  },
+  {
+   "level": 75,
+   "name": "Campsite",
+   "region": "Morgul",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f294c",
+   "entries": [
+    {
+     "x": 36,
+     "y": 210,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 38,
+     "y": 257,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 1,
+    "0b enemy": 2,
+    "0c ?": 1,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 2,
+    "15 ?": 1,
+    "1c ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 467,
+     "y": 254,
+     "to": 12
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 47,
+     "y": 298,
+     "kind": 1
+    },
+    {
+     "x": 373,
+     "y": 274,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    140
+   ]
+  },
+  {
+   "level": 76,
+   "name": "Crossroads",
+   "region": "Morgul",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f2aac",
+   "entries": [
+    {
+     "x": 57,
+     "y": 187,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 54,
+     "y": 232,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 64,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 4,
+    "08 ladder/marker": 2,
+    "0b enemy": 10,
+    "0c ?": 3,
+    "11 vendor": 1,
+    "12 marker": 4,
+    "17 ?": 12,
+    "1a orc spawn": 12
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 806,
+     "y": 1044,
+     "to": 78
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 86,
+     "y": 432,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    292
+   ]
+  },
+  {
+   "level": 77,
+   "name": "Gate",
+   "region": "Morgul",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f2d90",
+   "entries": [
+    {
+     "x": 1117,
+     "y": 1532,
+     "b": [
+      0,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 1087,
+     "y": 1549,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 64,
+   "records": {
+    "03 door/exit": 2,
+    "04 ?": 52,
+    "05 ?": 11,
+    "08 ladder/marker": 11,
+    "0b enemy": 12,
+    "0c ?": 5,
+    "0f ?": 2,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "15 ?": 10,
+    "1a orc spawn": 5,
+    "1d ?": 3
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1207,
+     "y": 204,
+     "to": 89
+    },
+    {
+     "x": 1200,
+     "y": 709,
+     "to": 74
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 843,
+     "y": 1214,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    2140
+   ]
+  },
+  {
+   "level": 78,
+   "name": "Minas Morgul",
+   "region": "Morgul",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f35d0",
+   "entries": [
+    {
+     "x": 22,
+     "y": 94,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 27,
+     "y": 138,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 64,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 13,
+    "08 ladder/marker": 5,
+    "0b enemy": 5,
+    "0c ?": 4,
+    "0d ?": 2,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "14 ?": 1,
+    "15 ?": 3,
+    "17 ?": 15,
+    "1a orc spawn": 23
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 861,
+     "y": 15,
+     "to": 77
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 37,
+     "y": 412,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    476
+   ]
+  },
+  {
+   "level": 79,
+   "name": "Vale of Morgul",
+   "region": "Morgul",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f3a48",
+   "entries": [
+    {
+     "x": 30,
+     "y": 564,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 34,
+     "y": 607,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 6,
+    "08 ladder/marker": 2,
+    "0b enemy": 6,
+    "0c ?": 4,
+    "0f ?": 2,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "13 torch": 1,
+    "14 ?": 3,
+    "15 ?": 2,
+    "17 ?": 4,
+    "1a orc spawn": 9
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1011,
+     "y": 512,
+     "to": 76
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 901,
+     "y": 325,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    344
+   ]
+  },
+  {
+   "level": 80,
+   "name": "Valley",
+   "region": "Morgul",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f3d6c",
+   "entries": [
+    {
+     "x": 20,
+     "y": 55,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 19,
+     "y": 95,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 152,
+   "records": {
+    "05 ?": 4,
+    "08 ladder/marker": 1,
+    "0b enemy": 9,
+    "0c ?": 3,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 4,
+    "14 ?": 1,
+    "15 ?": 3,
+    "17 ?": 5,
+    "1a orc spawn": 15
+   },
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [
+    {
+     "x": 894,
+     "y": 986,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    252
+   ]
+  },
+  {
+   "level": 81,
+   "name": "Hall",
+   "region": "Dwarf Halls",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f4074",
+   "entries": [
+    {
+     "x": 243,
+     "y": 114,
+     "b": [
+      0,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 213,
+     "y": 138,
+     "b": [
+      0,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 136,
+   "records": {
+    "02 ?": 2,
+    "03 door/exit": 1,
+    "04 ?": 3,
+    "05 ?": 13,
+    "08 ladder/marker": 11,
+    "0a ground item": 19,
+    "0b enemy": 39,
+    "0c ?": 4,
+    "11 vendor": 3,
+    "12 marker": 5,
+    "13 torch": 1,
+    "16 enemy": 2,
+    "1b breakable": 4,
+    "1d ?": 49,
+    "21 ?": 10
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1113,
+     "y": 1538,
+     "to": 49
+    }
+   ],
+   "items": [
+    {
+     "x": 910,
+     "y": 1606,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 915,
+     "y": 1664,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 401,
+     "y": 1489,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 391,
+     "y": 1521,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 351,
+     "y": 1515,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 343,
+     "y": 1539,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 315,
+     "y": 1546,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 280,
+     "y": 1522,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 238,
+     "y": 1539,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 200,
+     "y": 1532,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 179,
+     "y": 1551,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 134,
+     "y": 1556,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 108,
+     "y": 1547,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 987,
+     "y": 1511,
+     "kind": 88,
+     "artifact": false
+    },
+    {
+     "x": 1037,
+     "y": 1280,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1004,
+     "y": 1217,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 782,
+     "y": 1112,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 786,
+     "y": 929,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1015,
+     "y": 693,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1037,
+     "y": 1412,
+     "kind": 0
+    },
+    {
+     "x": 54,
+     "y": 1386,
+     "kind": 2
+    },
+    {
+     "x": 1009,
+     "y": 589,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    1052
+   ]
+  },
+  {
+   "level": 82,
+   "name": "Hall Top",
+   "region": "Dwarf Halls",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f47e4",
+   "entries": [
+    {
+     "x": 1938,
+     "y": 294,
+     "b": [
+      0,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 1984,
+     "y": 297,
+     "b": [
+      0,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 7,
+    "08 ladder/marker": 10,
+    "0b enemy": 37,
+    "0c ?": 4,
+    "11 vendor": 2,
+    "12 marker": 4,
+    "1d ?": 39
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 89,
+     "y": 231,
+     "to": 83
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1385,
+     "y": 1214,
+     "kind": 2
+    },
+    {
+     "x": 756,
+     "y": 509,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    604
+   ]
+  },
+  {
+   "level": 83,
+   "name": "Long Stairs",
+   "region": "Dwarf Halls",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f4cc4",
+   "entries": [
+    {
+     "x": 75,
+     "y": 63,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 84,
+     "y": 28,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "02 ?": 4,
+    "03 door/exit": 1,
+    "04 ?": 8,
+    "05 ?": 9,
+    "08 ladder/marker": 23,
+    "0b enemy": 10,
+    "0c ?": 4,
+    "0d ?": 1,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "15 ?": 6,
+    "1d ?": 27
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 767,
+     "y": 1557,
+     "to": 84
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 36,
+     "y": 769,
+     "kind": 2
+    },
+    {
+     "x": 727,
+     "y": 1440,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    936
+   ]
+  },
+  {
+   "level": 84,
+   "name": "Treasure Hoards",
+   "region": "Dwarf Halls",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f52c0",
+   "entries": [
+    {
+     "x": 43,
+     "y": 56,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 55,
+     "y": 227,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 192,
+   "records": {
+    "02 ?": 2,
+    "03 door/exit": 1,
+    "04 ?": 5,
+    "05 ?": 34,
+    "08 ladder/marker": 12,
+    "0a ground item": 13,
+    "0b enemy": 27,
+    "0c ?": 10,
+    "11 vendor": 3,
+    "12 marker": 4,
+    "16 enemy": 5,
+    "1b breakable": 8,
+    "1d ?": 35,
+    "21 ?": 14
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 2038,
+     "y": 1195,
+     "to": 81
+    }
+   ],
+   "items": [
+    {
+     "x": 1640,
+     "y": 1062,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1710,
+     "y": 1011,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1762,
+     "y": 1077,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1204,
+     "y": 40,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1396,
+     "y": 47,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 766,
+     "y": 53,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 909,
+     "y": 79,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 110,
+     "y": 454,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 271,
+     "y": 392,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 432,
+     "y": 568,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 792,
+     "y": 274,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 924,
+     "y": 327,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1082,
+     "y": 324,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1983,
+     "y": 49,
+     "kind": 0
+    },
+    {
+     "x": 1635,
+     "y": 849,
+     "kind": 3
+    },
+    {
+     "x": 791,
+     "y": 642,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    1572
+   ]
+  },
+  {
+   "level": 85,
+   "name": "Black Chasm",
+   "region": "Paths of the Dead",
+   "boss": "Army of the Dead",
+   "side": false,
+   "blob": "0x82f5c34",
+   "entries": [
+    {
+     "x": 13,
+     "y": 370,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 11,
+     "y": 400,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "02 ?": 1,
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 6,
+    "07 ?": 5,
+    "0a ground item": 1,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 2,
+    "1b breakable": 3,
+    "1f ?": 12,
+    "2b ?": 1,
+    "2e ?": 24
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 744,
+     "y": 175,
+     "to": 86
+    }
+   ],
+   "items": [
+    {
+     "x": 702,
+     "y": 199,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 209,
+     "y": 54,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    1572
+   ]
+  },
+  {
+   "level": 86,
+   "name": "Campsite",
+   "region": "Paths of the Dead",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f61a8",
+   "entries": [
+    {
+     "x": 39,
+     "y": 59,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 32,
+     "y": 92,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 1,
+    "0b enemy": 7,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 2,
+    "15 ?": 6,
+    "1f ?": 9,
+    "2b ?": 1
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 5,
+     "y": 725,
+     "to": 125
+    },
+    {
+     "x": 6,
+     "y": 724,
+     "to": 125
+    },
+    {
+     "x": 4,
+     "y": 695,
+     "to": 125
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 172,
+     "y": 519,
+     "kind": 1
+    },
+    {
+     "x": 81,
+     "y": 307,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    272,
+    256
+   ]
+  },
+  {
+   "level": 87,
+   "name": "Dark Paths",
+   "region": "Paths of the Dead",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f659c",
+   "entries": [
+    {
+     "x": 98,
+     "y": 850,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 82,
+     "y": 893,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 9,
+    "0b enemy": 10,
+    "0c ?": 3,
+    "12 marker": 1,
+    "14 ?": 2,
+    "15 ?": 9,
+    "1b breakable": 2,
+    "1f ?": 57
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1381,
+     "y": 46,
+     "to": 85
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    232
+   ]
+  },
+  {
+   "level": 88,
+   "name": "Grey Vapors",
+   "region": "Paths of the Dead",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f69c4",
+   "entries": [
+    {
+     "x": 87,
+     "y": 133,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 117,
+     "y": 133,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 4,
+    "05 ?": 14,
+    "0b enemy": 24,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 2,
+    "15 ?": 1,
+    "1b breakable": 24,
+    "1f ?": 46,
+    "2e ?": 26
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 990,
+     "y": 1580,
+     "to": 87
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 706,
+     "y": 338,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    1208
+   ]
+  },
+  {
+   "level": 89,
+   "name": "Secret Cave",
+   "region": "Paths of the Dead",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f7104",
+   "entries": [
+    {
+     "x": 96,
+     "y": 118,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 66,
+     "y": 139,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "0c ?": 2,
+    "12 marker": 1,
+    "15 ?": 35
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 576,
+     "y": 1182,
+     "to": 74
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    1428
+   ]
+  },
+  {
+   "level": 90,
+   "name": "West Beacon",
+   "region": "Pelennor Beacon",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f7528",
+   "entries": [
+    {
+     "x": 406,
+     "y": 934,
+     "b": [
+      0,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 405,
+     "y": 903,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "04 ?": 1,
+    "05 ?": 5,
+    "0b enemy": 6,
+    "0d ?": 2,
+    "0e enemy": 1,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "13 torch": 18,
+    "1c ?": 16,
+    "1d ?": 1,
+    "20 ?": 8
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 361,
+     "y": 920,
+     "to": 103
+    },
+    {
+     "x": 261,
+     "y": 835,
+     "to": 95
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 391,
+     "y": 395,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    708
+   ]
+  },
+  {
+   "level": 91,
+   "name": "East Beacon",
+   "region": "Pelennor Beacon",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f798c",
+   "entries": [
+    {
+     "x": 383,
+     "y": 903,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 402,
+     "y": 936,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 5,
+    "08 ladder/marker": 3,
+    "0b enemy": 14,
+    "0e enemy": 2,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "13 torch": 34,
+    "19 enemy": 15,
+    "1d ?": 2
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 532,
+     "y": 844,
+     "to": 103
+    },
+    {
+     "x": 532,
+     "y": 844,
+     "to": 95
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 364,
+     "y": 748,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    404
+   ]
+  },
+  {
+   "level": 92,
+   "name": "Minas Entrance",
+   "region": "Pelennor Beacon",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f7dc8",
+   "entries": [
+    {
+     "x": 20,
+     "y": 1234,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 57,
+     "y": 1262,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 316,
+     "y": 290,
+     "b": [
+      1,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 383,
+     "y": 323,
+     "b": [
+      1,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 44,
+   "records": {
+    "02 ?": 2,
+    "03 door/exit": 2,
+    "04 ?": 2,
+    "05 ?": 6,
+    "08 ladder/marker": 9,
+    "0b enemy": 11,
+    "11 vendor": 1,
+    "12 marker": 3,
+    "13 torch": 13,
+    "14 ?": 5,
+    "19 enemy": 34,
+    "23 ?": 1,
+    "2f ?": 3
+   },
+   "parts": 5,
+   "doors": [
+    {
+     "x": 393,
+     "y": 250,
+     "to": 62
+    },
+    {
+     "x": 377,
+     "y": 285,
+     "to": 62
+    },
+    {
+     "x": 18,
+     "y": 1217,
+     "to": 97
+    },
+    {
+     "x": 374,
+     "y": 290,
+     "to": 60
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 625,
+     "y": 1040,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    816,
+    260,
+    296,
+    296
+   ]
+  },
+  {
+   "level": 93,
+   "name": "Edge",
+   "region": "Pelennor Battle",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f87f4",
+   "entries": [
+    {
+     "x": 118,
+     "y": 499,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 121,
+     "y": 546,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 116,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 3,
+    "05 ?": 9,
+    "0b enemy": 16,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "19 enemy": 27,
+    "20 ?": 9,
+    "2f ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1142,
+     "y": 383,
+     "to": 104
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 107,
+     "y": 104,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    1184
+   ]
+  },
+  {
+   "level": 94,
+   "name": "Fall of Rohirrim",
+   "region": "Pelennor Battle",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f8d48",
+   "entries": [
+    {
+     "x": 25,
+     "y": 66,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 22,
+     "y": 126,
+     "b": [
+      1,
+      0,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 104,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "08 ladder/marker": 11,
+    "0b enemy": 8,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 8,
+    "16 enemy": 2,
+    "19 enemy": 3
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 904,
+     "y": 674,
+     "to": 98
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 438,
+     "y": 193,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    292
+   ]
+  },
+  {
+   "level": 95,
+   "name": "North Fields",
+   "region": "Pelennor Battle",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f8f84",
+   "entries": [
+    {
+     "x": 47,
+     "y": 73,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 103,
+     "y": 43,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 84,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 2,
+    "05 ?": 12,
+    "06 ?": 1,
+    "08 ladder/marker": 6,
+    "0a ground item": 10,
+    "0b enemy": 12,
+    "0c ?": 1,
+    "0d ?": 1,
+    "11 vendor": 2,
+    "12 marker": 5,
+    "13 torch": 35,
+    "14 ?": 1,
+    "19 enemy": 23,
+    "22 ?": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 356,
+     "y": 9,
+     "to": 100
+    }
+   ],
+   "items": [
+    {
+     "x": 252,
+     "y": 512,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 360,
+     "y": 465,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 923,
+     "y": 59,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1107,
+     "y": 139,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1149,
+     "y": 39,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1258,
+     "y": 196,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1310,
+     "y": 36,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1433,
+     "y": 324,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1314,
+     "y": 34,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1428,
+     "y": 323,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1235,
+     "y": 30,
+     "kind": 3
+    },
+    {
+     "x": 1401,
+     "y": 930,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    1188
+   ]
+  },
+  {
+   "level": 96,
+   "name": "Hidden Plains",
+   "region": "Pelennor Battle",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f95e0",
+   "entries": [
+    {
+     "x": 274,
+     "y": 13,
+     "b": [
+      0,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 300,
+     "y": 13,
+     "b": [
+      0,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 84,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 7,
+    "0b enemy": 7,
+    "0c ?": 1,
+    "12 marker": 1,
+    "16 enemy": 1,
+    "17 ?": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 612,
+     "y": 24,
+     "to": 106
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    16
+   ]
+  },
+  {
+   "level": 97,
+   "name": "West Fields",
+   "region": "Pelennor Battle",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f9724",
+   "entries": [
+    {
+     "x": 43,
+     "y": 834,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 43,
+     "y": 864,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 4,
+    "08 ladder/marker": 3,
+    "0b enemy": 16,
+    "0c ?": 3,
+    "0d ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "13 torch": 9,
+    "14 ?": 9,
+    "15 ?": 3,
+    "19 enemy": 25
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1257,
+     "y": 125,
+     "to": 105
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 954,
+     "y": 63,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    924
+   ]
+  },
+  {
+   "level": 98,
+   "name": "Witch King",
+   "region": "Pelennor Battle",
+   "boss": "Witch-king",
+   "side": false,
+   "blob": "0x82f9c84",
+   "entries": [
+    {
+     "x": 30,
+     "y": 269,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 85,
+     "y": 452,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 200,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 3,
+    "08 ladder/marker": 5,
+    "0a ground item": 1,
+    "0b enemy": 4,
+    "12 marker": 2,
+    "14 ?": 4,
+    "23 ?": 1,
+    "28 ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 71,
+     "y": 266,
+     "to": 98
+    }
+   ],
+   "items": [
+    {
+     "x": 311,
+     "y": 134,
+     "kind": 5,
+     "artifact": true
+    }
+   ],
+   "vendors": [],
+   "script_bytes": [
+    348
+   ]
+  },
+  {
+   "level": 99,
+   "name": "Mumakil Attack",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82f9ee0",
+   "entries": [
+    {
+     "x": 1217,
+     "y": 1089,
+     "b": [
+      0,
+      0,
+      7,
+      255
+     ]
+    },
+    {
+     "x": 1191,
+     "y": 1132,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "08 ladder/marker": 27,
+    "0b enemy": 15,
+    "0d ?": 2,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "13 torch": 5,
+    "14 ?": 4,
+    "18 ?": 1,
+    "2a ?": 3,
+    "2f ?": 5
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1414,
+     "y": 1336,
+     "to": 94
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 858,
+     "y": 348,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    524
+   ]
+  },
+  {
+   "level": 100,
+   "name": "Campsite",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fa258",
+   "entries": [
+    {
+     "x": 24,
+     "y": 258,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 70,
+     "y": 233,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "0b enemy": 4,
+    "0c ?": 1,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "13 torch": 1,
+    "14 ?": 4
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 475,
+     "y": 291,
+     "to": 101
+    },
+    {
+     "x": 476,
+     "y": 291,
+     "to": 92
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 201,
+     "y": 125,
+     "kind": 1
+    },
+    {
+     "x": 275,
+     "y": 425,
+     "kind": 3
+    }
+   ],
+   "script_bytes": [
+    64
+   ]
+  },
+  {
+   "level": 101,
+   "name": "Theoden's Charge",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fa38c",
+   "entries": [
+    {
+     "x": 298,
+     "y": 1311,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 328,
+     "y": 1318,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "08 ladder/marker": 19,
+    "0b enemy": 18,
+    "0c ?": 1,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "13 torch": 7,
+    "14 ?": 8,
+    "19 enemy": 8
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 12,
+     "y": 95,
+     "to": 99
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 126,
+     "y": 930,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    316,
+    8
+   ]
+  },
+  {
+   "level": 102,
+   "name": "Footpath",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fa6bc",
+   "entries": [
+    {
+     "x": 58,
+     "y": 50,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 24,
+     "y": 39,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 56,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 2,
+    "08 ladder/marker": 7,
+    "0a ground item": 6,
+    "0b enemy": 8,
+    "0c ?": 2,
+    "12 marker": 1,
+    "13 torch": 2,
+    "14 ?": 1,
+    "17 ?": 26,
+    "19 enemy": 13,
+    "22 ?": 2
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 787,
+     "y": 1108,
+     "to": 92
+    },
+    {
+     "x": 777,
+     "y": 1097,
+     "to": 63
+    }
+   ],
+   "items": [
+    {
+     "x": 759,
+     "y": 774,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 748,
+     "y": 770,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 770,
+     "y": 783,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 755,
+     "y": 781,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 743,
+     "y": 775,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 585,
+     "y": 760,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [],
+   "script_bytes": [
+    416,
+    412
+   ]
+  },
+  {
+   "level": 103,
+   "name": "Fork",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82faed0",
+   "entries": [
+    {
+     "x": 109,
+     "y": 651,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 150,
+     "y": 651,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 599,
+     "y": 244,
+     "b": [
+      1,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 631,
+     "y": 247,
+     "b": [
+      1,
+      1,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 914,
+     "y": 248,
+     "b": [
+      2,
+      0,
+      5,
+      255
+     ]
+    },
+    {
+     "x": 951,
+     "y": 242,
+     "b": [
+      2,
+      1,
+      5,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 13,
+    "08 ladder/marker": 7,
+    "0a ground item": 1,
+    "0b enemy": 8,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "14 ?": 1,
+    "17 ?": 12,
+    "19 enemy": 3,
+    "1c ?": 3,
+    "20 ?": 7
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 564,
+     "y": 209,
+     "to": 90
+    },
+    {
+     "x": 1020,
+     "y": 187,
+     "to": 91
+    }
+   ],
+   "items": [
+    {
+     "x": 71,
+     "y": 671,
+     "kind": 1,
+     "artifact": true
+    }
+   ],
+   "vendors": [
+    {
+     "x": 823,
+     "y": 643,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    420
+   ]
+  },
+  {
+   "level": 104,
+   "name": "Haradrim Camp",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fb300",
+   "entries": [
+    {
+     "x": 33,
+     "y": 1406,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 40,
+     "y": 1360,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 200,
+   "records": {
+    "03 door/exit": 2,
+    "04 ?": 1,
+    "05 ?": 9,
+    "08 ladder/marker": 31,
+    "0b enemy": 45,
+    "0c ?": 10,
+    "0d ?": 2,
+    "11 vendor": 1,
+    "12 marker": 4,
+    "15 ?": 14,
+    "19 enemy": 8,
+    "20 ?": 11
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1085,
+     "y": 12,
+     "to": 106
+    },
+    {
+     "x": 1325,
+     "y": 1581,
+     "to": 96
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 622,
+     "y": 1428,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    1000
+   ]
+  },
+  {
+   "level": 105,
+   "name": "Mt. Mindolluin",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fbaf0",
+   "entries": [
+    {
+     "x": 27,
+     "y": 1481,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 27,
+     "y": 1425,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 156,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 3,
+    "05 ?": 5,
+    "08 ladder/marker": 14,
+    "0b enemy": 29,
+    "0c ?": 1,
+    "0d ?": 2,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "15 ?": 14,
+    "17 ?": 19,
+    "18 ?": 1,
+    "20 ?": 14,
+    "22 ?": 4,
+    "23 ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 2041,
+     "y": 168,
+     "to": 103
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 1461,
+     "y": 890,
+     "kind": 1
+    },
+    {
+     "x": 97,
+     "y": 1298,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    148
+   ]
+  },
+  {
+   "level": 106,
+   "name": "Mumakil Camp",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fbf40",
+   "entries": [
+    {
+     "x": 1892,
+     "y": 450,
+     "b": [
+      0,
+      0,
+      6,
+      255
+     ]
+    },
+    {
+     "x": 1891,
+     "y": 487,
+     "b": [
+      0,
+      1,
+      6,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 140,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "05 ?": 4,
+    "08 ladder/marker": 25,
+    "0a ground item": 1,
+    "0b enemy": 15,
+    "0c ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "15 ?": 7,
+    "20 ?": 6,
+    "2a ?": 7
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 12,
+     "y": 656,
+     "to": 100
+    }
+   ],
+   "items": [
+    {
+     "x": 121,
+     "y": 494,
+     "kind": 88,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 99,
+     "y": 70,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    348
+   ]
+  },
+  {
+   "level": 107,
+   "name": "Outpost",
+   "region": "Pelennor Fields",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fc378",
+   "entries": [
+    {
+     "x": 33,
+     "y": 37,
+     "b": [
+      0,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 75,
+     "y": 16,
+     "b": [
+      0,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 2,
+    "05 ?": 6,
+    "08 ladder/marker": 9,
+    "0b enemy": 24,
+    "0c ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "13 torch": 2,
+    "19 enemy": 41,
+    "22 ?": 8
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1089,
+     "y": 1094,
+     "to": 102
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 207,
+     "y": 1014,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    692
+   ]
+  },
+  {
+   "level": 108,
+   "name": "Campsite",
+   "region": "Rohan",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fc8a0",
+   "entries": [
+    {
+     "x": 127,
+     "y": 490,
+     "b": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 171,
+     "y": 487,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 196,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "0b enemy": 1,
+    "0d ?": 1,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 2,
+    "15 ?": 4
+   },
+   "parts": 7,
+   "doors": [
+    {
+     "x": 464,
+     "y": 334,
+     "to": 32
+    },
+    {
+     "x": 475,
+     "y": 341,
+     "to": 128
+    },
+    {
+     "x": 467,
+     "y": 343,
+     "to": 32
+    },
+    {
+     "x": 477,
+     "y": 346,
+     "to": 128
+    },
+    {
+     "x": 470,
+     "y": 368,
+     "to": 32
+    },
+    {
+     "x": 473,
+     "y": 362,
+     "to": 32
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 336,
+     "y": 442,
+     "kind": 1
+    },
+    {
+     "x": 338,
+     "y": 452,
+     "kind": 1
+    },
+    {
+     "x": 328,
+     "y": 452,
+     "kind": 1
+    },
+    {
+     "x": 329,
+     "y": 449,
+     "kind": 1
+    },
+    {
+     "x": 334,
+     "y": 449,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    88,
+    132,
+    56,
+    44,
+    76,
+    44
+   ]
+  },
+  {
+   "level": 109,
+   "name": "Edoras Fields",
+   "region": "Rohan",
+   "boss": null,
+   "side": true,
+   "blob": "0x82fcd14",
+   "entries": [
+    {
+     "x": 36,
+     "y": 608,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 75,
+     "y": 605,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 5,
+    "08 ladder/marker": 2,
+    "0b enemy": 12,
+    "0c ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 1,
+    "15 ?": 1,
+    "17 ?": 15,
+    "1a orc spawn": 11
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 663,
+     "y": 96,
+     "to": 110
+    },
+    {
+     "x": 665,
+     "y": 97,
+     "to": 112
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 307,
+     "y": 50,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    288
+   ]
+  },
+  {
+   "level": 110,
+   "name": "Gap",
+   "region": "Rohan",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fcfe0",
+   "entries": [
+    {
+     "x": 52,
+     "y": 475,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 63,
+     "y": 511,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 1456,
+     "y": 575,
+     "b": [
+      1,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 1482,
+     "y": 585,
+     "b": [
+      1,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "same_parts": [
+    3,
+    4,
+    5
+   ],
+   "records": {
+    "01 ?": 9,
+    "03 door/exit": 2,
+    "05 ?": 13,
+    "07 ?": 8,
+    "08 ladder/marker": 2,
+    "0a ground item": 6,
+    "0b enemy": 11,
+    "0c ?": 3,
+    "0d ?": 1,
+    "10 ?": 2,
+    "11 vendor": 1,
+    "12 marker": 2,
+    "14 ?": 1,
+    "1a orc spawn": 23
+   },
+   "parts": 7,
+   "doors": [
+    {
+     "x": 5,
+     "y": 242,
+     "to": 112
+    },
+    {
+     "x": 6,
+     "y": 227,
+     "to": 112
+    },
+    {
+     "x": 9,
+     "y": 200,
+     "to": 112
+    }
+   ],
+   "items": [
+    {
+     "x": 130,
+     "y": 231,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 532,
+     "y": 118,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 558,
+     "y": 125,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1525,
+     "y": 348,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1576,
+     "y": 352,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1607,
+     "y": 328,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 1541,
+     "y": 233,
+     "kind": 0
+    },
+    {
+     "x": 1118,
+     "y": 542,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    856,
+    8,
+    1128
+   ]
+  },
+  {
+   "level": 111,
+   "name": "Deeping Outskirts",
+   "region": "Rohan",
+   "boss": null,
+   "side": true,
+   "blob": "0x82fda5c",
+   "entries": [
+    {
+     "x": 49,
+     "y": 108,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 42,
+     "y": 141,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 5,
+    "05 ?": 1,
+    "08 ladder/marker": 10,
+    "0a ground item": 1,
+    "0b enemy": 19,
+    "0d ?": 3,
+    "12 marker": 2,
+    "14 ?": 5,
+    "15 ?": 1,
+    "1a orc spawn": 28
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 554,
+     "y": 912,
+     "to": 108
+    }
+   ],
+   "items": [
+    {
+     "x": 181,
+     "y": 336,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [],
+   "script_bytes": [
+    2704
+   ]
+  },
+  {
+   "level": 112,
+   "name": "Hills",
+   "region": "Rohan",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fe320",
+   "entries": [
+    {
+     "x": 46,
+     "y": 322,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 100,
+     "y": 351,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "02 ?": 1,
+    "03 door/exit": 2,
+    "04 ?": 6,
+    "05 ?": 8,
+    "08 ladder/marker": 3,
+    "0b enemy": 13,
+    "0c ?": 5,
+    "0d ?": 2,
+    "0f ?": 2,
+    "11 vendor": 2,
+    "12 marker": 4,
+    "14 ?": 6,
+    "15 ?": 16,
+    "17 ?": 20,
+    "1a orc spawn": 22
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1241,
+     "y": 513,
+     "to": 108
+    },
+    {
+     "x": 1241,
+     "y": 513,
+     "to": 113
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 140,
+     "y": 158,
+     "kind": 0
+    },
+    {
+     "x": 488,
+     "y": 582,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    2100
+   ]
+  },
+  {
+   "level": 113,
+   "name": "Plains",
+   "region": "Rohan",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fec58",
+   "entries": [
+    {
+     "x": 28,
+     "y": 301,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 45,
+     "y": 348,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 2,
+    "08 ladder/marker": 7,
+    "0b enemy": 14,
+    "0c ?": 3,
+    "0f ?": 2,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 1,
+    "15 ?": 2,
+    "17 ?": 4,
+    "1a orc spawn": 9
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 953,
+     "y": 110,
+     "to": 114
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 494,
+     "y": 686,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    444
+   ]
+  },
+  {
+   "level": 114,
+   "name": "Snowbourne Trail",
+   "region": "Rohan",
+   "boss": null,
+   "side": false,
+   "blob": "0x82fef70",
+   "entries": [
+    {
+     "x": 1740,
+     "y": 872,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 1824,
+     "y": 871,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 9,
+    "06 ?": 1,
+    "08 ladder/marker": 8,
+    "0a ground item": 4,
+    "0b enemy": 22,
+    "0c ?": 5,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 4,
+    "14 ?": 1,
+    "15 ?": 15,
+    "17 ?": 4,
+    "1a orc spawn": 28
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 220,
+     "y": 7,
+     "to": 112
+    },
+    {
+     "x": 220,
+     "y": 9,
+     "to": 111
+    }
+   ],
+   "items": [
+    {
+     "x": 2057,
+     "y": 76,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 2064,
+     "y": 86,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 2046,
+     "y": 98,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1973,
+     "y": 73,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 990,
+     "y": 106,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    328
+   ]
+  },
+  {
+   "level": 115,
+   "name": "Caves",
+   "region": "Shelob's Lair",
+   "boss": null,
+   "side": false,
+   "blob": "0x82ff414",
+   "entries": [
+    {
+     "x": 80,
+     "y": 1177,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 81,
+     "y": 1210,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 1363,
+     "y": 128,
+     "b": [
+      1,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 1368,
+     "y": 169,
+     "b": [
+      1,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 92,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 2,
+    "05 ?": 11,
+    "08 ladder/marker": 2,
+    "0a ground item": 3,
+    "0b enemy": 8,
+    "10 ?": 23,
+    "12 marker": 1,
+    "14 ?": 1,
+    "15 ?": 3,
+    "17 ?": 14,
+    "1b breakable": 4,
+    "21 ?": 31
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 1434,
+     "y": 119,
+     "to": 116
+    },
+    {
+     "x": 4,
+     "y": 1223,
+     "to": 117
+    }
+   ],
+   "items": [
+    {
+     "x": 860,
+     "y": 1085,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1078,
+     "y": 1115,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 220,
+     "y": 855,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [],
+   "script_bytes": [
+    428,
+    484
+   ]
+  },
+  {
+   "level": 116,
+   "name": "Lair",
+   "region": "Shelob's Lair",
+   "boss": "Shelob",
+   "side": false,
+   "blob": "0x82ffab8",
+   "entries": [
+    {
+     "x": 89,
+     "y": 1954,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 70,
+     "y": 1973,
+     "b": [
+      0,
+      1,
+      0,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 20,
+    "08 ladder/marker": 3,
+    "0a ground item": 3,
+    "0b enemy": 20,
+    "0c ?": 1,
+    "0f ?": 2,
+    "10 ?": 5,
+    "11 vendor": 4,
+    "12 marker": 2,
+    "13 torch": 10,
+    "14 ?": 1,
+    "15 ?": 2,
+    "17 ?": 11,
+    "1b breakable": 18,
+    "21 ?": 39,
+    "24 ?": 1
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 4,
+     "y": 1969,
+     "to": 115
+    }
+   ],
+   "items": [
+    {
+     "x": 357,
+     "y": 1074,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 372,
+     "y": 1015,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 358,
+     "y": 934,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 605,
+     "y": 241,
+     "kind": 1
+    },
+    {
+     "x": 160,
+     "y": 259,
+     "kind": 3
+    },
+    {
+     "x": 513,
+     "y": 1972,
+     "kind": 3
+    },
+    {
+     "x": 711,
+     "y": 1973,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    700
+   ]
+  },
+  {
+   "level": 117,
+   "name": "Tunnel Mouth",
+   "region": "Shelob's Lair",
+   "boss": null,
+   "side": false,
+   "blob": "0x8300150",
+   "entries": [
+    {
+     "x": 97,
+     "y": 1972,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 107,
+     "y": 2006,
+     "b": [
+      0,
+      1,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 126,
+     "y": 1715,
+     "b": [
+      1,
+      0,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 111,
+     "y": 1743,
+     "b": [
+      1,
+      1,
+      0,
+      255
+     ]
+    },
+    {
+     "x": 451,
+     "y": 785,
+     "b": [
+      2,
+      0,
+      3,
+      255
+     ]
+    },
+    {
+     "x": 423,
+     "y": 793,
+     "b": [
+      2,
+      1,
+      3,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 64,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 15,
+    "08 ladder/marker": 2,
+    "0a ground item": 6,
+    "0b enemy": 34,
+    "0c ?": 2,
+    "10 ?": 9,
+    "12 marker": 4,
+    "14 ?": 1,
+    "17 ?": 16,
+    "1b breakable": 11,
+    "21 ?": 42,
+    "24 ?": 2
+   },
+   "parts": 3,
+   "doors": [
+    {
+     "x": 20,
+     "y": 1781,
+     "to": 115
+    },
+    {
+     "x": 369,
+     "y": 760,
+     "to": 13
+    },
+    {
+     "x": 20,
+     "y": 2022,
+     "to": 10
+    },
+    {
+     "x": 347,
+     "y": 744,
+     "to": 13
+    }
+   ],
+   "items": [
+    {
+     "x": 603,
+     "y": 1282,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 324,
+     "y": 1301,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 530,
+     "y": 1453,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 401,
+     "y": 1595,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 501,
+     "y": 1389,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 221,
+     "y": 1458,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [],
+   "script_bytes": [
+    496,
+    456
+   ]
+  },
+  {
+   "level": 118,
+   "name": "Campsite",
+   "region": "Amon Sul",
+   "boss": null,
+   "side": false,
+   "blob": "0x8300ab4",
+   "entries": [],
+   "part0_bytes": 32,
+   "records": {},
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    8
+   ]
+  },
+  {
+   "level": 119,
+   "name": "Hills",
+   "region": "Amon Sul",
+   "boss": null,
+   "side": false,
+   "blob": "0x8300b14",
+   "entries": [],
+   "part0_bytes": 32,
+   "records": {},
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    8
+   ]
+  },
+  {
+   "level": 120,
+   "name": "Marsh",
+   "region": "Amon Sul",
+   "boss": null,
+   "side": false,
+   "blob": "0x8300b74",
+   "entries": [],
+   "part0_bytes": 32,
+   "records": {},
+   "parts": 2,
+   "doors": [],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    8
+   ]
+  },
+  {
+   "level": 121,
+   "name": "Tower",
+   "region": "Amon Sul",
+   "boss": null,
+   "side": false,
+   "blob": "0x8300bd4",
+   "entries": [
+    {
+     "x": 44,
+     "y": 669,
+     "b": [
+      0,
+      0,
+      1,
+      255
+     ]
+    },
+    {
+     "x": 419,
+     "y": 665,
+     "b": [
+      0,
+      1,
+      7,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 1,
+    "0b enemy": 3,
+    "12 marker": 2,
+    "13 torch": 5,
+    "18 ?": 6
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 35,
+     "y": 689,
+     "to": 0
+    }
+   ],
+   "items": [],
+   "vendors": [],
+   "script_bytes": [
+    368
+   ]
+  },
+  {
+   "level": 122,
+   "name": "Approach",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x8300e20",
+   "entries": [
+    {
+     "x": 19,
+     "y": 143,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 17,
+     "y": 177,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 100,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 1,
+    "08 ladder/marker": 23,
+    "0a ground item": 3,
+    "0b enemy": 23,
+    "0c ?": 1,
+    "0d ?": 2,
+    "0f ?": 4,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "14 ?": 1,
+    "16 enemy": 2,
+    "1d ?": 3
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1906,
+     "y": 615,
+     "to": 123
+    }
+   ],
+   "items": [
+    {
+     "x": 756,
+     "y": 66,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 777,
+     "y": 59,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 736,
+     "y": 148,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 57,
+     "y": 607,
+     "kind": 0
+    },
+    {
+     "x": 647,
+     "y": 89,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    56
+   ]
+  },
+  {
+   "level": 123,
+   "name": "Campsite",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x83010fc",
+   "entries": [
+    {
+     "x": 12,
+     "y": 209,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 15,
+     "y": 241,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 48,
+   "records": {
+    "03 door/exit": 3,
+    "05 ?": 1,
+    "0b enemy": 5,
+    "11 vendor": 2,
+    "12 marker": 1,
+    "13 torch": 1,
+    "14 ?": 4,
+    "15 ?": 14
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 477,
+     "y": 269,
+     "to": 2
+    },
+    {
+     "x": 476,
+     "y": 277,
+     "to": 93
+    },
+    {
+     "x": 463,
+     "y": 271,
+     "to": 92
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 375,
+     "y": 178,
+     "kind": 3
+    },
+    {
+     "x": 227,
+     "y": 149,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    892
+   ]
+  },
+  {
+   "level": 124,
+   "name": "Edge",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x8301460",
+   "entries": [
+    {
+     "x": 44,
+     "y": 259,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 44,
+     "y": 291,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 542,
+     "y": 148,
+     "b": [
+      1,
+      0,
+      4,
+      255
+     ]
+    },
+    {
+     "x": 589,
+     "y": 144,
+     "b": [
+      1,
+      1,
+      4,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 9,
+    "08 ladder/marker": 9,
+    "0b enemy": 17,
+    "0c ?": 12,
+    "0d ?": 4,
+    "0f ?": 2,
+    "10 ?": 1,
+    "11 vendor": 2,
+    "12 marker": 3,
+    "14 ?": 2,
+    "15 ?": 9,
+    "17 ?": 7,
+    "1d ?": 19
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1132,
+     "y": 711,
+     "to": 127
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 822,
+     "y": 828,
+     "kind": 0
+    },
+    {
+     "x": 46,
+     "y": 457,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    996
+   ]
+  },
+  {
+   "level": 125,
+   "name": "Foothills",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x8301af8",
+   "entries": [
+    {
+     "x": 59,
+     "y": 910,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 55,
+     "y": 945,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 2,
+    "05 ?": 13,
+    "08 ladder/marker": 12,
+    "0b enemy": 16,
+    "0c ?": 3,
+    "0d ?": 1,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 5,
+    "14 ?": 1,
+    "15 ?": 3,
+    "16 enemy": 1,
+    "17 ?": 6,
+    "1d ?": 40,
+    "22 ?": 7
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 772,
+     "y": 145,
+     "to": 129
+    },
+    {
+     "x": 772,
+     "y": 140,
+     "to": 124
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 108,
+     "y": 221,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    984
+   ]
+  },
+  {
+   "level": 126,
+   "name": "Narrow Pass",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x8302190",
+   "entries": [
+    {
+     "x": 18,
+     "y": 142,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 18,
+     "y": 200,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 168,
+   "records": {
+    "03 door/exit": 1,
+    "05 ?": 2,
+    "08 ladder/marker": 11,
+    "0b enemy": 11,
+    "10 ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 1,
+    "1d ?": 3
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 2547,
+     "y": 167,
+     "to": 122
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 2240,
+     "y": 333,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    156
+   ]
+  },
+  {
+   "level": 127,
+   "name": "SE Mts. Edge",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x83023e0",
+   "entries": [
+    {
+     "x": 35,
+     "y": 182,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 35,
+     "y": 217,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 32,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 2,
+    "05 ?": 12,
+    "08 ladder/marker": 3,
+    "0a ground item": 1,
+    "0b enemy": 13,
+    "0c ?": 3,
+    "11 vendor": 1,
+    "12 marker": 4,
+    "14 ?": 1,
+    "15 ?": 7,
+    "17 ?": 8,
+    "1d ?": 28,
+    "22 ?": 2
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 700,
+     "y": 1020,
+     "to": 123
+    }
+   ],
+   "items": [
+    {
+     "x": 377,
+     "y": 1100,
+     "kind": 88,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 167,
+     "y": 416,
+     "kind": 0
+    }
+   ],
+   "script_bytes": [
+    476
+   ]
+  },
+  {
+   "level": 128,
+   "name": "Hidden Trail",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x8302858",
+   "entries": [
+    {
+     "x": 48,
+     "y": 1133,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 47,
+     "y": 1172,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "02 ?": 1,
+    "03 door/exit": 1,
+    "05 ?": 15,
+    "08 ladder/marker": 34,
+    "0a ground item": 2,
+    "0b enemy": 19,
+    "0c ?": 2,
+    "0f ?": 2,
+    "10 ?": 4,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 1,
+    "16 enemy": 1,
+    "17 ?": 9,
+    "1d ?": 14
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 1143,
+     "y": 121,
+     "to": 126
+    }
+   ],
+   "items": [
+    {
+     "x": 1087,
+     "y": 715,
+     "kind": 13,
+     "artifact": false
+    },
+    {
+     "x": 1042,
+     "y": 694,
+     "kind": 13,
+     "artifact": false
+    }
+   ],
+   "vendors": [
+    {
+     "x": 300,
+     "y": 283,
+     "kind": 1
+    }
+   ],
+   "script_bytes": [
+    360
+   ]
+  },
+  {
+   "level": 129,
+   "name": "Storm",
+   "region": "White Mountains",
+   "boss": null,
+   "side": false,
+   "blob": "0x8302d10",
+   "entries": [
+    {
+     "x": 12,
+     "y": 177,
+     "b": [
+      0,
+      0,
+      2,
+      255
+     ]
+    },
+    {
+     "x": 40,
+     "y": 204,
+     "b": [
+      0,
+      1,
+      2,
+      255
+     ]
+    }
+   ],
+   "part0_bytes": 40,
+   "records": {
+    "03 door/exit": 1,
+    "04 ?": 3,
+    "05 ?": 1,
+    "08 ladder/marker": 2,
+    "0b enemy": 9,
+    "0c ?": 3,
+    "0d ?": 1,
+    "11 vendor": 1,
+    "12 marker": 1,
+    "14 ?": 1,
+    "1d ?": 19
+   },
+   "parts": 2,
+   "doors": [
+    {
+     "x": 392,
+     "y": 607,
+     "to": 48
+    }
+   ],
+   "items": [],
+   "vendors": [
+    {
+     "x": 231,
+     "y": 184,
+     "kind": 2
+    }
+   ],
+   "script_bytes": [
+    568
+   ]
+  }
+ ],
+ "heroes": [
+  {
+   "name": "Gandalf",
+   "chapters": [
+    [
+     51,
+     55,
+     54,
+     52,
+     56,
+     57,
+     53,
+     50
+    ],
+    [
+     113,
+     114,
+     111,
+     112,
+     108
+    ],
+    [
+     128,
+     126,
+     122,
+     123
+    ],
+    [
+     97,
+     105,
+     103,
+     90,
+     91,
+     95,
+     100
+    ],
+    [
+     69,
+     73,
+     72,
+     71,
+     63,
+     67,
+     68,
+     60,
+     61,
+     59,
+     58
+    ]
+   ]
+  },
+  {
+   "name": "Aragorn",
+   "chapters": [
+    [
+     51,
+     55,
+     54,
+     52,
+     56,
+     57,
+     53,
+     50
+    ],
+    [
+     32,
+     34,
+     30,
+     31,
+     23,
+     20,
+     21,
+     19,
+     22
+    ],
+    [
+     88,
+     87,
+     85,
+     86
+    ],
+    [
+     2,
+     3,
+     0,
+     1,
+     24,
+     15,
+     14
+    ],
+    [
+     25,
+     107,
+     102,
+     92,
+     60,
+     61,
+     59,
+     58
+    ]
+   ]
+  },
+  {
+   "name": "\u00c9owyn",
+   "chapters": [
+    [
+     109,
+     110,
+     112,
+     108
+    ],
+    [
+     32,
+     34,
+     30,
+     31
+    ],
+    [
+     125,
+     129,
+     48,
+     124,
+     127,
+     123
+    ],
+    [
+     93,
+     104,
+     96,
+     106,
+     100,
+     101
+    ],
+    [
+     99,
+     94,
+     98
+    ]
+   ]
+  },
+  {
+   "name": "Frodo",
+   "chapters": [
+    [
+     79,
+     76,
+     78,
+     77,
+     89,
+     74,
+     80,
+     75,
+     12,
+     8,
+     13,
+     10
+    ],
+    [
+     117,
+     115,
+     116
+    ],
+    [
+     6,
+     9,
+     5,
+     4,
+     7,
+     42,
+     43,
+     41,
+     40
+    ],
+    [
+     27,
+     29,
+     28,
+     26
+    ],
+    [
+     18,
+     16,
+     17
+    ]
+   ]
+  }
+ ],
+ "slides": [
+  {
+   "i": 0,
+   "level": 3,
+   "type": 4,
+   "next": 1
+  },
+  {
+   "i": 1,
+   "level": 3,
+   "type": 5,
+   "next": 2
+  },
+  {
+   "i": 2,
+   "level": 3,
+   "type": 5,
+   "next": 3
+  },
+  {
+   "i": 3,
+   "level": 3,
+   "type": 5,
+   "next": 4
+  },
+  {
+   "i": 4,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 5,
+   "level": 3,
+   "type": 4,
+   "next": 6
+  },
+  {
+   "i": 6,
+   "level": 3,
+   "type": 5,
+   "next": 7
+  },
+  {
+   "i": 7,
+   "level": 3,
+   "type": 5,
+   "next": 8
+  },
+  {
+   "i": 8,
+   "level": 3,
+   "type": 5,
+   "next": 9
+  },
+  {
+   "i": 9,
+   "level": 3,
+   "type": 5,
+   "next": 10
+  },
+  {
+   "i": 10,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 11,
+   "level": 3,
+   "type": 4,
+   "next": 12
+  },
+  {
+   "i": 12,
+   "level": 3,
+   "type": 5,
+   "next": 13
+  },
+  {
+   "i": 13,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 14,
+   "level": 3,
+   "type": 4,
+   "next": 15
+  },
+  {
+   "i": 15,
+   "level": 3,
+   "type": 5,
+   "next": 16
+  },
+  {
+   "i": 16,
+   "level": 3,
+   "type": 5,
+   "next": 17
+  },
+  {
+   "i": 17,
+   "level": 3,
+   "type": 5,
+   "next": 18
+  },
+  {
+   "i": 18,
+   "level": 3,
+   "type": 5,
+   "next": 19
+  },
+  {
+   "i": 19,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 20,
+   "level": 4,
+   "type": 4,
+   "next": 71
+  },
+  {
+   "i": 21,
+   "level": 3,
+   "type": 4,
+   "next": 22
+  },
+  {
+   "i": 22,
+   "level": 3,
+   "type": 5,
+   "next": 23
+  },
+  {
+   "i": 23,
+   "level": 3,
+   "type": 5,
+   "next": 24
+  },
+  {
+   "i": 24,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 25,
+   "level": 4,
+   "type": 4,
+   "next": 71
+  },
+  {
+   "i": 26,
+   "level": 3,
+   "type": 4,
+   "next": 27
+  },
+  {
+   "i": 27,
+   "level": 3,
+   "type": 5,
+   "next": 28
+  },
+  {
+   "i": 28,
+   "level": 3,
+   "type": 5,
+   "next": 29
+  },
+  {
+   "i": 29,
+   "level": 3,
+   "type": 5,
+   "next": 30
+  },
+  {
+   "i": 30,
+   "level": 3,
+   "type": 5,
+   "next": 31
+  },
+  {
+   "i": 31,
+   "level": 3,
+   "type": 5,
+   "next": 32
+  },
+  {
+   "i": 32,
+   "level": 3,
+   "type": 5,
+   "next": 33
+  },
+  {
+   "i": 33,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 34,
+   "level": 3,
+   "type": 4,
+   "next": 35
+  },
+  {
+   "i": 35,
+   "level": 3,
+   "type": 5,
+   "next": 36
+  },
+  {
+   "i": 36,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 37,
+   "level": 3,
+   "type": 4,
+   "next": 38
+  },
+  {
+   "i": 38,
+   "level": 3,
+   "type": 5,
+   "next": 39
+  },
+  {
+   "i": 39,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 40,
+   "level": 3,
+   "type": 4,
+   "next": 41
+  },
+  {
+   "i": 41,
+   "level": 3,
+   "type": 5,
+   "next": 42
+  },
+  {
+   "i": 42,
+   "level": 3,
+   "type": 5,
+   "next": 43
+  },
+  {
+   "i": 43,
+   "level": 3,
+   "type": 5,
+   "next": 44
+  },
+  {
+   "i": 44,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 45,
+   "level": 3,
+   "type": 4,
+   "next": 46
+  },
+  {
+   "i": 46,
+   "level": 3,
+   "type": 5,
+   "next": 47
+  },
+  {
+   "i": 47,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 48,
+   "level": 3,
+   "type": 4,
+   "next": 49
+  },
+  {
+   "i": 49,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 50,
+   "level": 3,
+   "type": 4,
+   "next": 51
+  },
+  {
+   "i": 51,
+   "level": 3,
+   "type": 5,
+   "next": 52
+  },
+  {
+   "i": 52,
+   "level": 3,
+   "type": 5,
+   "next": 53
+  },
+  {
+   "i": 53,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 54,
+   "level": 3,
+   "type": 4,
+   "next": 55
+  },
+  {
+   "i": 55,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 56,
+   "level": 3,
+   "type": 4,
+   "next": 57
+  },
+  {
+   "i": 57,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 58,
+   "level": 3,
+   "type": 4,
+   "next": 59
+  },
+  {
+   "i": 59,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 60,
+   "level": 3,
+   "type": 4,
+   "next": 61
+  },
+  {
+   "i": 61,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 62,
+   "level": 3,
+   "type": 4,
+   "next": 63
+  },
+  {
+   "i": 63,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 64,
+   "level": 3,
+   "type": 4,
+   "next": 65
+  },
+  {
+   "i": 65,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 66,
+   "level": 3,
+   "type": 4,
+   "next": 67
+  },
+  {
+   "i": 67,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 68,
+   "level": 3,
+   "type": 4,
+   "next": 69
+  },
+  {
+   "i": 69,
+   "level": 4,
+   "type": 6,
+   "next": 71
+  },
+  {
+   "i": 70,
+   "level": 4,
+   "type": 4,
+   "next": 71
+  },
+  {
+   "i": 71,
+   "level": 19,
+   "type": 8,
+   "next": 0
+  },
+  {
+   "i": 72,
+   "level": 156,
+   "type": 55,
+   "next": 255
+  },
+  {
+   "i": 73,
+   "level": 52,
+   "type": 69,
+   "next": 255
+  },
+  {
+   "i": 74,
+   "level": 190,
+   "type": 186,
+   "next": 173
+  },
+  {
+   "i": 75,
+   "level": 199,
+   "type": 5,
+   "next": 5
+  },
+  {
+   "i": 76,
+   "level": 8,
+   "type": 0,
+   "next": 0
+  },
+  {
+   "i": 77,
+   "level": 48,
+   "type": 0,
+   "next": 0
+  },
+  {
+   "i": 78,
+   "level": 180,
+   "type": 5,
+   "next": 127
+  },
+  {
+   "i": 79,
+   "level": 2,
+   "type": 0,
+   "next": 0
+  }
+ ],
+ "chains": [
+  {
+   "first": 0,
+   "slides": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "mode": 4
+  },
+  {
+   "first": 5,
+   "slides": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "mode": 4
+  },
+  {
+   "first": 11,
+   "slides": [
+    11,
+    12,
+    13
+   ],
+   "mode": 4
+  },
+  {
+   "first": 14,
+   "slides": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "mode": 4
+  },
+  {
+   "first": 20,
+   "slides": [
+    20
+   ],
+   "mode": 4
+  },
+  {
+   "first": 21,
+   "slides": [
+    21,
+    22,
+    23,
+    24
+   ],
+   "mode": 4
+  },
+  {
+   "first": 25,
+   "slides": [
+    25
+   ],
+   "mode": 4
+  },
+  {
+   "first": 26,
+   "slides": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ],
+   "mode": 4
+  },
+  {
+   "first": 34,
+   "slides": [
+    34,
+    35,
+    36
+   ],
+   "mode": 4
+  },
+  {
+   "first": 37,
+   "slides": [
+    37,
+    38,
+    39
+   ],
+   "mode": 4
+  },
+  {
+   "first": 40,
+   "slides": [
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "mode": 4
+  },
+  {
+   "first": 45,
+   "slides": [
+    45,
+    46,
+    47
+   ],
+   "mode": 4
+  },
+  {
+   "first": 48,
+   "slides": [
+    48,
+    49
+   ],
+   "mode": 4
+  },
+  {
+   "first": 50,
+   "slides": [
+    50,
+    51,
+    52,
+    53
+   ],
+   "mode": 4
+  },
+  {
+   "first": 54,
+   "slides": [
+    54,
+    55
+   ],
+   "mode": 4
+  },
+  {
+   "first": 56,
+   "slides": [
+    56,
+    57
+   ],
+   "mode": 4
+  }
+ ]
+}
