@@ -494,3 +494,13 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
 - `tools/page/split.py PAGE OUTDIR --version vNNN` cuts the page into modules (HTML pieces, main-script pieces at top-level statements with their comment block, every later script), each with a generated header (feature, source lines, ROM offsets written, IWRAM/EWRAM offsets touched, window.__ names, element ids); `tools/page/build.py OUTDIR OUT [--check LIVE]` joins them without headers.
 - v293: 50 modules in recomp/page/src, rebuilt page byte-identical to live. Workflow in recomp/page/README.md.
 - Big modules are whole functions (startGame 1630 lines, wideP2 700): cutting inside a function would change its closures, so they stay whole for now.
+
+## Story-script survey (Phase 1.5, 2026-12-03)
+
+`tools/story/survey.py ROM recomp/page/src docs/story-survey` reads every level's object data from the original ROM and
+writes docs/story-survey/survey.md (+ .json): per level its entry points, doors and where they lead, Artifacts, vendors,
+record counts by type and script-section size, plus each hero's chapter order and the story slide chains. Totals: 130
+levels, 179 doors, 8 Artifacts, 82,620 script bytes. A level's record parts are variants of the same rooms (same records
+at the same places), so records are counted once. The slide table does not say which level a chain starts: the last
+slide's +0x24 byte is the setState2 mode, and the level comes from story progress ([0x030041BC]) at run time. Many record
+types are still unnamed ('?'); a joined level must keep every door, Artifact, vendor and script the survey lists.
