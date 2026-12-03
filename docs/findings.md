@@ -477,3 +477,8 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
 - `tools/bytemap/check.sh LIVE_SITE NEW_SITE ROM OUTDIR`: byte map of both (the new one must pass) and `change_report.py`: site files added/removed/changed, page lines changed grouped by feature comment, and every 4 KB page of the built ROM that differs with the features that write there.
 - v292 -> v293 check: index.html (4 one-line changes: region data size/version keys, PACK finds), maps/x/R51data.wasm (+24 bytes: the palantír), ROM 0x1E45000-0x1E47000 (the region data block). Matches what v293 was.
 - rom-writes.js now owns big placeholder blocks too (REGION is zeros at build time, filled by regions.js), and owners come from the headline of a comment block (tools/bytemap/owners.py for the Python tools).
+
+## Scripted test runs for every update (2026-12-03, Phase 1.5)
+- `tools/test/update-tests.sh SITE OUTDIR` (~12 min, cloud): walk-1p and walk-p2 (5 warps across the Isengard region, the hero must move at each), cards (page writes, page_cards.py), online (online-pair.js: both pages' sync hashes equal, no banner), save-load (region-late.js RELOAD=1: story level -> level change into the region -> auto-save -> leave -> reload lands back in level 51). One PASS/FAIL line each, exit = number of failures.
+- v293: all 5 PASS (online hashes equal at frames 1440/1560; reload back in level 51 in play).
+- Not covered yet: walking through each cave/building door of the region (needs door positions per region) and the engine-side card check.
