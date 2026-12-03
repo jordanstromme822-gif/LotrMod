@@ -465,3 +465,10 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
 - Why earlier runs never started the game: the watcher wrapped every 16 MB+ array, including the engine's own wasm bytes (WebAssembly.instantiate refuses a Proxy) and the built ROM passed to File/Blob. Now only arrays made inside buildGame are watched and its result leaves unwrapped.
 - Copies made with `slice()` skip the Uint8Array constructor, so `installHeroes(romBytes)` (all the early patches) was invisible until slice was hooked too.
 - Recording each changed byte as its own run (zero bytes in the T32 pictures break runs) made 6.9 million entries; one span per `.set()` call keeps it to a few hundred.
+
+## Card checks, page side (2026-12-03, Phase 1.5)
+- `tools/bytemap/page-watch.js` (init script for region-walk.js: `PASSES=1 INJ=tools/bytemap/page-watch.js PROBE=tools/bytemap/page-dump.js`) records every page write into game memory per 64-byte card, with the page line. `python3 tools/bytemap/page_cards.py SITE dump1.json dump2.json` names owners and fails on page writes outside game RAM, into the ROM at run time, or two page features on one card without a reason in page-allow.json.
+- v293, 1P + 2P walk on the Isengard region: 16 cards, 0 problems. Writers: v194 feel hook, v247 sky palettes (palette RAM and the EWRAM copy at 0x0201B1C0), v279 autosave mailbox, orcslots quiver mailbox, v177 chasing-enemy flag, LOCAL_P.
+- 2-player engines keep each game's palette RAM 0x48000 past its EWRAM (rotk_pal only knows 1-player).
+- The 65 RAM addresses the hooks name in 0x0203E000-0x0203FFFF: no address has two different names in two tools.
+- Still to do: the engine side (the game's own CPU stores, DMA, VRAM/OAM/save) needs a store hook in the gbarecomp runtime and an engine rebuild on the build box (recomp/link/one/README.md).
