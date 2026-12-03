@@ -1,0 +1,10 @@
+{
+  "about": "Places where a later patch is meant to change bytes an earlier patch already changed. tools/bytemap/rom-writes.js fails on any overlap outside these ranges. 'at' is a ROM offset range (end not included).",
+  "allow": [
+    { "at": "0x307f0-0x307f4", "why": "tools/orcslots.py puts its bl flip_r in the R slot that tools/nodelete.py freed (it checks for the c046c046 nodelete left)" },
+    { "at": "0x36b36-0x36b3a", "why": "tools/noquickskill.py re-points the call tools/nolanguage.py made (it checks for nolanguage's 67f063fe)" },
+    { "at": "0x6ee38-0x6ef28", "why": "Gandalf's skill table A: v203 sets it up, v226 Wisps then rewrites entry 1 in it" },
+    { "at": "0x759c8-0x759cc", "why": "v214 Blinding Aura repoints the skill pointer v203 set (it checks v203's value first)" },
+    { "at": "0x1600000-0x1601000", "why": "Gandalf's table copies: v214 makes tables E-H from A-D, v226 Wisps rewrites entry 1 in every table" }
+  ]
+}
