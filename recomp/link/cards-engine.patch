@@ -1,0 +1,71 @@
+--- a/src/recompile/emit_function.cpp	2026-12-03 13:44:57.193195280 +0000
++++ b/src/recompile/emit_function.cpp	2026-12-03 13:43:35.338422627 +0000
+@@ -680,6 +680,14 @@
+ 
+             std::string line = armv4t::format_ir(ins);
+             appendf(out, "    /* %08X  %s */\n", pc, line.c_str());
++            // LotrMod card checks (Phase 1.5): name the guest PC of every store so a test build's write observer can
++            // say which code wrote each card. ROTK_STORE_PC is empty unless the engine is built with ROTK_CARDS.
++            {
++                using armv4t::IrOp;
++                const bool st = ins.op == IrOp::STR || ins.op == IrOp::STRB || ins.op == IrOp::STRH ||
++                    ins.op == IrOp::SWP || ins.op == IrOp::SWPB || (ins.op == IrOp::STM && !ins.block.load);
++                if (st) appendf(out, "    ROTK_STORE_PC(0x%08Xu);\n", pc);
++            }
+ 
+             bool ni = false;
+             // A verified RAM fragment can begin at any instruction, including
+--- a/src/gba/gba_bus.cpp	2026-12-03 13:45:08.604566841 +0000
++++ b/src/gba/gba_bus.cpp	2026-12-03 13:44:43.009954820 +0000
+@@ -455,6 +455,10 @@
+                                          width, old, new_value);
+ }
+ 
++// LotrMod card checks: the guest PC of the store in flight (set by ROTK_STORE_PC in generated code, PC|1 by the
++// interpreter) and the DMA channel running (0 = none). Read only by a test build's write observer (recomp/link/rotk-cards.h).
++extern "C" { uint32_t g_rotk_store_pc = 0; uint32_t g_rotk_dma = 0; }
++
+ void GbaBus::write8(uint32_t addr, uint8_t v) {
+     auto region = classify(addr);
+     auto off    = resolve_offset(addr, region);
+--- a/src/gba/gba_io.cpp	2026-12-03 13:45:08.604577064 +0000
++++ b/src/gba/gba_io.cpp	2026-12-03 13:44:43.010776120 +0000
+@@ -260,8 +260,12 @@
+ //
+ // Phase 2.5 scope: immediate-mode (start_mode=0), no-repeat. Other
+ // timings (VBlank, HBlank, sound FIFO, video) land in 2.6+.
++extern "C" uint32_t g_rotk_dma;
++namespace { struct RotkDma { uint32_t prev; explicit RotkDma(uint32_t v) : prev(g_rotk_dma) { g_rotk_dma = v; } ~RotkDma() { g_rotk_dma = prev; } }; }
++
+ void GbaIo::run_immediate_dma(int channel) {
+     if (!bus_) return;
++    RotkDma rotk_dma(uint32_t(channel) + 1u);   // LotrMod card checks: DMA writes are owned by their channel
+     uint32_t base = 0xB0u + static_cast<uint32_t>(channel) * 12u;
+     uint32_t sad = load_u32(&io_[base + 0]) & 0x0FFFFFFFu;
+     uint32_t dad = load_u32(&io_[base + 4]) & 0x0FFFFFFFu;
+@@ -365,6 +369,7 @@
+ // (run_sound_fifo_dma); DMA3 video-capture mode 3 is not modeled.
+ void GbaIo::run_timed_dma(int start_mode) {
+     if (!bus_) return;
++    RotkDma rotk_dma(0xF0u | uint32_t(start_mode));
+     static long long dma_watch = -2;
+     if (dma_watch == -2) {
+         const char* e = std::getenv("GBARECOMP_DMA_WATCH_ADDR");
+--- a/src/runtime/runtime_arm_default_aborts.cpp	2026-12-03 13:44:57.197694697 +0000
++++ b/src/runtime/runtime_arm_default_aborts.cpp	2026-12-03 13:44:43.011346224 +0000
+@@ -1121,6 +1121,7 @@
+ };
+ }  // namespace
+ 
++extern "C" uint32_t g_rotk_store_pc;
+ extern "C" void runtime_force_interp_step(void) {
+     using gbarecomp::active_bus;
+     gba::GbaBus* bus = active_bus();
+@@ -1143,6 +1144,7 @@
+     // state the recomp does — without this the co-sim's prefetch sub-hash split every
+     // BIOS instruction. On a yield, return without executing (step_once re-enters
+     // next iteration), exactly as the generated function returns to the runner.
++    g_rotk_store_pc = g_cpu.R[15] | 1u;   // LotrMod card checks: stores made by the interpreter
+     g_runtime_force_interp_step_active = 1;
+     const bool should_yield = runtime_should_yield();
+     g_runtime_force_interp_step_active = 0;
