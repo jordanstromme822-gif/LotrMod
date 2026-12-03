@@ -489,3 +489,8 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
 - v293, 1P + 2P walks: 3322 cards written; 24 in the mod area. Only foreign writer there: 0x0804DEFE, the game's EEPROM read routine (0x0804DEE8), which the hooks use to read save blocks into their own buffers (allowed with that reason). 94 game cards are written by hook code (expected: hooks change game state).
 - The game itself uses EWRAM up to at least 0x0203ED80 (save routines at 0x08032EDE..), so mod RAM must stay at 0x0203F000 and above.
 - /tmp/rc persists between sessions here: the build box at /tmp/rc/b2 had a full older setup; gbarecomp/build and weblinkrt there are Makefile builds (use cmake without -G Ninja, or another dir).
+
+## Page from modules (2026-12-03, Phase 1.5)
+- `tools/page/split.py PAGE OUTDIR --version vNNN` cuts the page into modules (HTML pieces, main-script pieces at top-level statements with their comment block, every later script), each with a generated header (feature, source lines, ROM offsets written, IWRAM/EWRAM offsets touched, window.__ names, element ids); `tools/page/build.py OUTDIR OUT [--check LIVE]` joins them without headers.
+- v293: 50 modules in recomp/page/src, rebuilt page byte-identical to live. Workflow in recomp/page/README.md.
+- Big modules are whole functions (startGame 1630 lines, wideP2 700): cutting inside a function would change its closures, so they stay whole for now.
