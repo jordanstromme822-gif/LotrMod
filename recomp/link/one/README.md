@@ -58,8 +58,8 @@ the build box's copy (bigmapfuncs + autosavefuncs). Page engine keys ?v=279 (rec
 ## Card-check test engine (2026-12-03, Phase 1.5)
 Test build only, never published: records which guest code writes each 64-byte card of game memory.
 - gbarecomp: after the patches above, `patch -p1 < ../cards-engine.patch` (recompiler emits ROTK_STORE_PC before each
-  store; g_rotk_store_pc / g_rotk_dma globals; DMA channels marked). emcompat/compat.h gets the ROTK_STORE_PC macro
-  (empty unless -DROTK_CARDS; see tools/bytemap/README in docs/findings.md 2026-12-03).
+  store; g_rotk_store_pc / g_rotk_dma globals; DMA channels marked). The ROTK_STORE_PC macro is in ../../web/compat.h
+  (empty unless -DROTK_CARDS), so emcompat/compat.h built from it has it too.
 - Generate from the page ROM (dump /data/game.gba from the running page), then
   `EXTRA_FLAGS=-DROTK_CARDS bash build-shards.sh` and
   `EXTRA_FLAGS=-DROTK_CARDS EXTRA_EXPORTS=_rotk_cards_on,_rotk_cards_table,_rotk_cards_size,_rotk_cards_dropped, NO_COPY=1 bash relink.sh`.
