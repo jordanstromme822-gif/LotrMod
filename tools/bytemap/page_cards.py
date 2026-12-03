@@ -26,18 +26,13 @@ if out_path in args: args.remove(out_path)
 site, dumps = args[0], args[1:]
 
 src = open(os.path.join(site, 'index.html'), encoding='utf8').read().split('\n')
-NAME = re.compile(r'//.*?\b(v\d{2,3}[a-z]?\b[^.;]{0,80}|tools/[\w/.-]+)')
+sys.path.insert(0, HERE)
+from owners import owner as line_owner
 def owner(where):
     f, _, ln = where.rpartition(':')
     if where in ('test', '?'): return where
     if f != 'index.html': return f
-    ln = int(ln); m = NAME.search(src[ln - 1] if ln <= len(src) else '')
-    if m: return m.group(1).strip()
-    for i in range(ln - 2, max(-1, ln - 400), -1):
-        if re.match(r'\s*//', src[i]):
-            m = NAME.search(src[i])
-            if m: return m.group(1).strip()
-    return 'line %d' % ln
+    return line_owner(src, int(ln) - 1)
 
 # RAM the hooks name
 claims = defaultdict(list)

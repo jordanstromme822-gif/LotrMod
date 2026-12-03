@@ -38,6 +38,7 @@ const WATCH = () => {
         if (at === 0 && n >= BIG) return o.set(src.__raw || src, 0);
         // record the span this call really changes (first to last changed byte; equal bytes inside it were written too)
         let a = 0, z = n; while (a < n && o[at + a] === src[a]) a++; while (z > a && o[at + z - 1] === src[z - 1]) z--; if (z > a) rec(o, at + a, z - a, line, true);
+        else if (n >= 4096) rec(o, at, n, line, true);   // a big block that changes nothing yet: a placeholder filled later (REGION), still owned
         return o.set(src, at); };
       if (k === '__raw') return o;
       const v = o[k]; return typeof v === 'function' ? v.bind(o) : v; },
@@ -48,7 +49,7 @@ const WATCH = () => {
   // copies made with slice() don't pass through the constructor (installHeroes starts from romBytes.slice())
   { const sl = Real.prototype.slice; Real.prototype.slice = function (...a) { const r = sl.apply(this, a); return on && r.length >= BIG ? wrap(r) : r; }; }
   // only arrays made while buildGame runs are watched (the engine's own wasm bytes are big too and must stay real)
-  let on = false; window.__bmRun = (f) => { on = true; try { const v = f(); return (v && v.__raw) || v; } finally { on = false; } };
+  let on = false; window.__bmRun = (f) => { on = true; try { const v = f(); const r = (v && v.__raw) || v; window.__bmBuilt = r; return r; } finally { on = false; } };
   // a watched array is a Proxy, which IndexedDB can't store (the page caches its ROMs there): store the real array
   const un = (v, d = 0) => { if (!v || typeof v !== 'object' || d > 3) return v; if (v.__raw) return v.__raw; if (Array.isArray(v)) return v.map(x => un(x, d + 1));
     if (Object.getPrototypeOf(v) === Object.prototype) { const o = {}; for (const k of Object.keys(v)) o[k] = un(v[k], d + 1); return o; } return v; };
@@ -85,13 +86,22 @@ const WATCH = () => {
     if (process.env.BM_VERBOSE) console.log(Math.round((Date.now() - t0) / 1000) + 's', JSON.stringify(st));
     await p.waitForTimeout(20000); } }
   const log = await p.evaluate(() => { window.__bmDone = 1; return window.__bmLog; });
+  // a SHA-256 of every 4 KB page of the built ROM, so tools/bytemap/change-report.js can say which pages an update changes
+  const pages = await p.evaluate(async () => { const g = window.__bmBuilt, out = [];
+    for (let a = 0; a < g.length; a += 4096) { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', g.slice(a, a + 4096)));
+      out.push(Array.from(h.subarray(0, 8), x => x.toString(16).padStart(2, '0')).join('')); } return out; });
   await b.close();
   // owners from the page source: nearest comment above the line naming a version or a tool
   const src = fs.readFileSync(path.join(dir, 'index.html'), 'utf8').split('\n');
   const NAME = /\/\/.*?\b(v\d{2,3}[a-z]?\b[^.;]{0,80}|tools\/[\w\/.-]+)/;
   // a comment on the line itself, else the nearest whole-line comment above (a trailing comment belongs to its own line)
   const owner = (line) => { const own = NAME.exec(src[line - 1] || ''); if (own) return own[1].trim();
-    for (let i = line - 2; i >= 0 && i > line - 400; i--) { if (!/^\s*\/\//.test(src[i] || '')) continue; const m = NAME.exec(src[i]); if (m) return m[1].trim(); } return 'line ' + line; };
+    const CM = /^\s*\/\//, BARE = /\b(v\d{2,3}[a-z]?\b[^.;]{0,80}|tools\/[\w\/.-]+)/;
+    for (let j = line - 2; j >= 0 && j > line - 400; j--) { if (!CM.test(src[j] || '')) continue;
+      let top = j; while (top > 0 && CM.test(src[top - 1])) top--;   // the block's headline names the feature
+      for (let k = top; k <= j; k++) { const m = BARE.exec(src[k].split('//').slice(1).join('//')); if (m) return m[1].trim(); }
+      j = top; }
+    return 'line ' + line; };
   const own = new Map(); const ranges = [];
   for (const [off, len, line] of log) { if (!own.has(line)) own.set(line, owner(line)); ranges.push({ start: off, end: off + len, line, owner: own.get(line) }); }
   // merge touching runs from the same line
@@ -105,7 +115,7 @@ const WATCH = () => {
     overlaps.push({ start: Math.max(x.off, y.off), end: Math.min(x.end, y.end), first: { line: x.line, owner: own.get(x.line) }, then: { line: y.line, owner: own.get(y.line) } }); }
   const key = o => o.first.owner + ' | ' + o.then.owner; const groups = {};
   for (const o of overlaps) { const k = key(o); (groups[k] = groups[k] || { first: o.first, then: o.then, ranges: [] }).ranges.push([o.start, o.end]); }
-  const out = { rom: path.basename(ROM), writes: log.length, ranges: merged.map(r => ({ start: '0x' + r.start.toString(16), end: '0x' + r.end.toString(16), bytes: r.bytes, line: r.line, owner: r.owner })), overlaps: Object.values(groups).map(g => ({ ...g, bytes: g.ranges.reduce((s, [a, c]) => s + c - a, 0), ranges: g.ranges.slice(0, 8).map(([a, c]) => '0x' + a.toString(16) + '-0x' + c.toString(16)) })) };
+  const out = { rom: path.basename(ROM), size: pages.length * 4096, pages, writes: log.length, ranges: merged.map(r => ({ start: '0x' + r.start.toString(16), end: '0x' + r.end.toString(16), bytes: r.bytes, line: r.line, owner: r.owner })), overlaps: Object.values(groups).map(g => ({ ...g, bytes: g.ranges.reduce((s, [a, c]) => s + c - a, 0), ranges: g.ranges.slice(0, 8).map(([a, c]) => '0x' + a.toString(16) + '-0x' + c.toString(16)) })) };
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
   console.log('writes', log.length, 'ranges', merged.length, 'overlap groups', out.overlaps.length);
   // must pass: every overlap has to sit inside a range in allow.json, each with the reason the later patch may replace

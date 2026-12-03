@@ -472,3 +472,8 @@ Built by `tools/siege/build.py ROM OUT --base 0x1500000`, put in the page by `re
 - 2-player engines keep each game's palette RAM 0x48000 past its EWRAM (rotk_pal only knows 1-player).
 - The 65 RAM addresses the hooks name in 0x0203E000-0x0203FFFF: no address has two different names in two tools.
 - Still to do: the engine side (the game's own CPU stores, DMA, VRAM/OAM/save) needs a store hook in the gbarecomp runtime and an engine rebuild on the build box (recomp/link/one/README.md).
+
+## Change report (2026-12-03, Phase 1.5)
+- `tools/bytemap/check.sh LIVE_SITE NEW_SITE ROM OUTDIR`: byte map of both (the new one must pass) and `change_report.py`: site files added/removed/changed, page lines changed grouped by feature comment, and every 4 KB page of the built ROM that differs with the features that write there.
+- v292 -> v293 check: index.html (4 one-line changes: region data size/version keys, PACK finds), maps/x/R51data.wasm (+24 bytes: the palantír), ROM 0x1E45000-0x1E47000 (the region data block). Matches what v293 was.
+- rom-writes.js now owns big placeholder blocks too (REGION is zeros at build time, filled by regions.js), and owners come from the headline of a comment block (tools/bytemap/owners.py for the Python tools).
