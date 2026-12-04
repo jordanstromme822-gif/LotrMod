@@ -619,7 +619,9 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   flood and sound; others have `ambience: false`). window.__mountainsDbgs[level] per layer; __mtnView carries the level.
 - pack.py: level entries take 'at' (the Valley's (0, 0) inside the Hornburg block), 'drop_off_land' drops records left on
   void or key tiles, and records whose moved position would pass 0xFFFF (scripted sentinels) stay where they are.
-- Doors: Helm's Deep's Fords pass has two stacked touch boxes (a box is at most 255 px tall) 296 px in from the map edge
+- Doors: Helm's Deep's Fords pass has four stacked touch boxes 296 px in from the map edge. **A door's touch box must be
+  under 128 px each way**: the game reads w and h as signed bytes, so a 200 px tall box never fires (the first build's
+  doors did nothing until split)
   (the camera is not clamped, so the door keeps ~300 px from the edge) -> Isengard entry 4; Isengard's south road end
   below the barricade (unblock [4224, 15944, 4344, 16000]) -> Helm's Deep entry 3 (420, 2280). Campfire: the Valley's
   own fire (0x11 kind 1) at region (5124, 1657), travel id "helmsdeep".

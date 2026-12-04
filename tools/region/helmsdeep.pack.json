@@ -64,19 +64,37 @@
    296,
    2084,
    24,
-   200,
+   100,
    51,
    4,
-   "the Fords of Isen pass, west edge of the Westfold (north half): out to Isengard's south road (its entry 4, below the barricade)"
+   "the Fords of Isen pass, west edge of the Westfold: out to Isengard's south road (its entry 4, below the barricade); 4 stacked touch boxes, each under 128 px tall (the game reads the box height as a signed byte)"
+  ],
+  [
+   296,
+   2184,
+   24,
+   100,
+   51,
+   4,
+   "the same pass, box 2 of 4"
   ],
   [
    296,
    2284,
    24,
-   190,
+   100,
    51,
    4,
-   "the same pass, south half (one touch box is at most 255 px tall)"
+   "the same pass, box 3 of 4"
+  ],
+  [
+   296,
+   2384,
+   24,
+   90,
+   51,
+   4,
+   "the same pass, box 4 of 4"
   ]
  ],
  "arrivals": [

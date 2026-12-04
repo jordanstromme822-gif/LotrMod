@@ -9,7 +9,8 @@ PACK.json (pack.py's config) for such a region:
       walked into on the region's own ground.
   "keep_types": record types kept from the merged levels' later groups (default: enemies 0x0B 0x16 0x1D, wargs
       0x22, vendors 0x11, markers 0x08 0x0C; the scripted waves 0x19 / 0x17 / 0x21 need their own scripts).
-  "doors": [[x, y, w, h, level, entry, "note"], ...] region px: new doors (type 3 record, touch box w x h px) with the
+  "doors": [[x, y, w, h, level, entry, "note"], ...] region px: new doors (type 3 record, touch box w x h px, each under
+      128: the game reads them as signed bytes, a taller box never fires; stack boxes for a wide pass) with the
       game's 0x12 marker beside each, e.g. the door back into the next region.
   "arrivals": [[x, y, id, facing, "note"], ...] region px: new entry points (both players, the second 24 px right), the
       targets of other regions' doors.
@@ -26,6 +27,7 @@ def door_records(P):
     beside it, for the base's group 0"""
     out = []
     for x, y, w, h, level, entry, *note in P.get('doors', []):
+        assert 0 < w < 128 and 0 < h < 128, ('door box must be under 128 px each way (signed bytes)', x, y, w, h)
         out.append(struct.pack('<4sHHBBBBB3s', b'\x03\0\0\0', x, y, w, h, entry, level, 0, b'\xff\xff\xff'))
         out.append(struct.pack('<4sHHHH', b'\x12\0\0\0', x + 2, y - 9, 0, 0xFFFF))
     return out
