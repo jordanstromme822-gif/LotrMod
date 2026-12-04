@@ -1,0 +1,86 @@
+{
+ "name": "Fangorn",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square (picture 19); Fangorn draws its own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "props",
+   "why": "the Entwood's own trees, bushes and stones, each with its root shadow, plus hand cuts",
+   "env": {
+    "CMASK": "7",
+    "SHADOW": "1",
+    "LEVELS": "37,38,39,36"
+   },
+   "run": [
+    [
+     "tools/region/props_scan.py",
+     "{ROM}",
+     "{OUT}",
+     "tools/region/fangorn.cuts.json"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the four Entwood levels as a stair from Isengard's pass to the eaves, grass between, forest earth past the walkable wood",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/fangorn.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "each band of rows within the engine's tile budget (the Entwash band is nearly full on its own)",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{ground}",
+     "tools/region/fangorn.pack.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "forest",
+   "why": "the deep wood (a wall of the groves' own trees) and walkable groves between the trails",
+   "run": [
+    [
+     "tools/region/forest.py",
+     "{props}/props.pkl",
+     "{zonefit}",
+     "tools/region/fangorn.pack.json",
+     "tools/region/fangorn.forest.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file: the four levels' objects in one, the door back to Isengard, the campfire",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{forest}",
+     "tools/region/fangorn.pack.json",
+     "{OUT}"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}

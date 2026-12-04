@@ -1,0 +1,155 @@
+"""Grow a forest over a region's open ground from the game's own trees (Fangorn, 2026-12-04).
+
+python3 tools/region/forest.py PROPS.pkl REGION_DIR PACK.json CONFIG.json OUT_DIR
+
+Fangorn as Tolkien has it: an old, close, tangled wood, walkable only where the trails and glades are. Two kinds of
+ground (CONFIG, all region px):
+- "walk": the polygon heroes may walk in. Inside it, trees from "inner" stand with room to pass between them (every
+  spot under a tree and one spot round it plain, walkable, off the trails and glades), "spacing" px apart.
+- Outside it, the deep wood: trees from "deep" packed as close as their pictures allow (a tree may stand on any new
+  ground, never on a placed level), then every spot there is blocked, so the edge of the region is a wall of trees and
+  the picture never shows the empty map past it.
+"trails": [{"pts": [[x, y], ...], "w": px}] and "glades": [[x, y, r]] stay clear of trees (the trails also cut through
+the deep wood: a door at a trail's end leads out). "keep_clear": [[x, y, r]] (entries, doors).
+Every tree only uses tiles that each tile-set zone it shows in already loads (PACK.json 'zones', 'margin'), so the
+forest costs no VRAM: a band whose level has its own trees (the Entwash) gets those ("per_zone" ids replace the lists).
+Placements are random but seeded; OUT_DIR gets REGION_DIR's files with the new region.pkl and forest.json (placed).
+"""
+import collections, json, os, pickle, random, shutil, sys
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+props_path, rdir, pack_path, cfg_path, out = sys.argv[1:6]
+P = pickle.load(open(props_path, 'rb')); C = json.load(open(cfg_path)); PK = json.load(open(pack_path))
+os.makedirs(out, exist_ok=True)
+for f in os.listdir(rdir):
+    if f not in ('region.pkl', 'region.png'): shutil.copy(os.path.join(rdir, f), os.path.join(out, f))
+R = pickle.load(open(os.path.join(rdir, 'region.pkl'), 'rb')); GA, GB, GC = R['GA'], R['GB'], R['GC']
+H8, W8 = len(GA), len(GA[0])
+BYNAME = {q[k]: q for q in P for k in ('name', 'key') if q.get(k)}
+def getp(i): return P[i] if isinstance(i, int) else BYNAME[i]      # a number, a cut's name, or a scanned prop's "L:x:y"
+
+def mask_poly(pts):
+    m = Image.new('L', (W8, H8), 0); ImageDraw.Draw(m).polygon([(x / 8, y / 8) for x, y in pts], fill=1); return np.array(m) > 0
+walk = mask_poly(C['walk'])
+inblock = np.zeros((H8, W8), bool)
+for b in R['blocks']: inblock[b['y'] * 4:(b['y'] + b['h']) * 4, b['x'] * 4:(b['x'] + b['w']) * 4] = True
+clear = np.zeros((H8, W8), bool)
+for tr in C.get('trails', []):
+    m = Image.new('L', (W8, H8), 0); d = ImageDraw.Draw(m)
+    pts = [(x / 8, y / 8) for x, y in tr['pts']]; r = tr['w'] / 16
+    d.line(pts, fill=1, width=int(tr['w'] / 8))
+    for x, y in pts: d.ellipse([x - r, y - r, x + r, y + r], fill=1)
+    clear |= np.array(m) > 0
+for x, y, r in C.get('glades', []) + C.get('keep_clear', []):
+    yy, xx = np.ogrid[:H8, :W8]; clear |= (yy - y / 8) ** 2 + (xx - x / 8) ** 2 <= (r / 8) ** 2
+walk |= clear                                    # trails run on through the deep wood
+deep = ~walk & ~inblock
+takenA = np.zeros((H8, W8), bool); takenB = np.zeros((H8, W8), bool)    # a real lower tile / an upper tile placed
+ZM = PK.get('margin', 8); LIM = (PK.get('max_a', 944) - 1, 512); zsets = []
+for a_, b_ in PK['zones']:
+    rows = range(max(0, (a_ - ZM) * 4), min(H8, (b_ + ZM) * 4))
+    zsets.append((a_ - ZM, b_ + ZM, {GA[y][x][0] for y in rows for x in range(W8)}, {GB[y][x][0] for y in rows for x in range(W8)}))
+_gc = collections.Counter(GA[y][x][0] for y in range(H8) for x in range(W8) if GB[y][x][0] == 0 and (GC[y][x] & 7) == 0)
+GROUND = {t for t, k in _gc.items() if k >= 6}           # plain ground tiles (grass, the groves' earth)
+def real(p, y, x):
+    """the tree's own lower tile here: not see-through, and not plain ground under its crown (that takes the region's)"""
+    a = p['A'][y][x]
+    return a is not None and not (p.get('tmask') and p['tmask'][y][x]) and not (p['B'][y][x][0] and a[0] in GROUND)
+MASKS = {}
+def masks(i, p):
+    if i not in MASKS:
+        h, w = len(p['A']), len(p['A'][0])
+        MASKS[i] = (np.array([[real(p, y, x) for x in range(w)] for y in range(h)]),
+                    np.array([[p['B'][y][x][0] != 0 for x in range(w)] for y in range(h)]),
+                    np.array([[not (p['A'][y][x] is None and p['B'][y][x][0] == 0) for x in range(w)] for y in range(h)]))
+    return MASKS[i]
+def tiles(p):
+    ta = {p['A'][y][x][0] for y, x in spots(p) if real(p, y, x)}
+    return ta, {t[0] for r in p['B'] for t in r if t[0]}
+def zones_at(y0, h):
+    c0, c1 = y0 // 4, (y0 + h - 1) // 4
+    return [z for z, (lo, hi, _, _) in enumerate(zsets) if c0 < hi and c1 >= lo]
+def free(p, y0):
+    """every zone the tree shows in can load its tiles: already there, or room left in that zone's budget"""
+    ta, tb = tiles(p)
+    return all(len(za | ta) <= LIM[0] and len(zb | tb) <= LIM[1] for z in zones_at(y0, len(p['A'])) for _, _, za, zb in [zsets[z]])
+def plain(y, x):
+    return (0 <= y < H8 and 0 <= x < W8 and walk[y, x] and not clear[y, x] and not inblock[y, x] and not takenA[y, x] and not takenB[y, x]
+            and GB[y][x][0] == 0 and (GC[y][x] & 7) == 0 and GA[y][x][0] != 0)
+def spots(p):
+    return [(y, x) for y in range(len(p['A'])) for x in range(len(p['A'][0])) if not (p['A'][y][x] is None and p['B'][y][x][0] == 0)]
+log = []
+def stamp(i, p, y0, x0):
+    ta, tb = tiles(p)
+    for z in zones_at(y0, len(p['A'])): zsets[z][2].update(ta); zsets[z][3].update(tb)
+    for y, x in spots(p):
+        r = real(p, y, x)
+        if r: GA[y0 + y][x0 + x] = p['A'][y][x]; takenA[y0 + y, x0 + x] = True
+        if p['B'][y][x][0]: GB[y0 + y][x0 + x] = p['B'][y][x]; takenB[y0 + y, x0 + x] = True
+        if p['C'][y][x] is not None and (r or p['B'][y][x][0]): GC[y0 + y][x0 + x] = p['C'][y][x]
+    log.append([i, x0 * 8, y0 * 8])
+def ids_for(kind, y0, default=None, h=16):
+    """the trees for every zone the spot shows in (a band whose level has its own trees lists them in "per_zone")"""
+    out = []
+    for z in zones_at(max(0, y0), h): out += C.get('per_zone', {}).get(str(z), {}).get(kind, default if default is not None else C[kind]['ids'])
+    return out
+
+# the deep wood, packed as the Entwood's own groves are: each tree's crown (upper layer) may stand over the trunk
+# (lower layer) of a tree behind it, so it only needs no other upper tile and no other real lower tile in its spots.
+# Rows north to south, every spot of a row tried in a shuffled order.
+GBn = np.array([[t[0] != 0 for t in r] for r in GB])
+land = np.array([[t[0] != 0 for t in r] for r in GA])     # the region's land (past it: nothing, never on screen)
+okB = deep & ~clear & ~inblock & ~GBn & land                # where a crown may go
+okA = deep & ~clear & ~inblock & land                       # where a trunk may go
+base = np.zeros((H8, W8), bool)                              # every foot placed so far
+def ellipses(g0, g1, flat):
+    out = {}
+    for g in range(g0, g1 + 1):
+        gy = int(g / flat); ey, ex = np.ogrid[-gy:gy + 1, -g:g + 1]; out[g] = (gy, (ey * flat) ** 2 + ex ** 2 < g * g)
+    return out
+def pack(passes, okA, okB, label):
+    """each pass: {"ids", "gap": [min, max] spots between feet (drawn for each tree, so no grid shows), "flat": how much
+    closer they may stand north-south (< 1: further, so no tree hides straight behind another), "kind" (per_zone key),
+    "seed"}; rows north to south, every spot of a row tried in a shuffled order"""
+    for k, dc in enumerate(passes):
+        rnd = random.Random(dc.get('seed', 1 + k)); n = 0
+        G0, G1 = dc.get('gap', [10, 16]); ELL = ellipses(G0, G1, dc.get('flat', 1.0)); kind = dc.get('kind', 'deep')
+        for y0 in range(-4, H8, dc.get('row', 1)):
+            xs = list(range(-4, W8)); rnd.shuffle(xs)
+            for x0 in xs:
+                i = rnd.choice(ids_for(kind, y0, dc['ids'])); p = getp(i); h, w = len(p['A']), len(p['A'][0])
+                if y0 < 0 or x0 < 0 or y0 + h > H8 or x0 + w > W8: continue
+                mA, mB, mS = masks(i, p)
+                sb = (slice(y0, y0 + h), slice(x0, x0 + w))
+                if (mB & ~(okB[sb] & ~takenB[sb])).any() or (mA & ~(okA[sb] & ~takenA[sb])).any(): continue
+                if (mS & (clear[sb] | inblock[sb])).any(): continue
+                fy, fx = y0 + h - 2, x0 + w // 2; g8 = rnd.randint(G0, G1); gy, ell = ELL[g8]
+                win = base[max(0, fy - gy):fy + gy + 1, max(0, fx - g8):fx + g8 + 1]
+                e = ell[max(0, gy - fy):, max(0, g8 - fx):][:win.shape[0], :win.shape[1]]
+                if (win & e).any(): continue
+                if not free(p, y0): continue
+                stamp(i, p, y0, x0); n += 1; base[fy, fx] = True
+        print(label, 'pass', k, kind, n)
+# the deep wood: passes in "deep" (the trees, then undergrowth in the gaps)
+pack(C['deep'] if isinstance(C['deep'], list) else [C['deep']], okA, okB, 'deep wood')
+# the walkable wood: groves of trees on the patches of forest earth (region.py's "patches") inside the walk outline,
+# farther apart (a hero passes between the trunks; crowns are walked under, as in the Entwood's own groves)
+if C.get('groves'):
+    gc_ = C['groves']; tn = [R['tone_names'].index(t) for t in gc_['tones']]
+    on_tone = np.kron(np.isin(R['tone_at'], tn), np.ones((4, 4), bool))[:H8, :W8]
+    on_tone = ndimage.binary_erosion(on_tone, iterations=gc_.get('inset', 1))
+    gok = walk & on_tone & ~clear & ~inblock
+    pack(gc_['passes'], gok, gok & ~GBn, 'groves')
+# the deep wood is a wall: every spot there is blocked
+nb = 0
+for y, x in zip(*np.nonzero(deep & ~clear)):
+    if (GC[y][x] & 7) == 0: nb += 1
+    GC[y][x] = 1
+print('deep wood spots blocked', nb)
+# the new ground is all low ground, as the levels' own edges are (bit 3 = raised: the levels' plateaus and bridges)
+for y, x in zip(*np.nonzero(~inblock)): GC[y][x] &= 7
+print('zone tiles A', [len(z[2]) for z in zsets], 'B', [len(z[3]) for z in zsets])
+R['walk'] = walk & ~deep | clear
+pickle.dump(R, open(os.path.join(out, 'region.pkl'), 'wb'))
+json.dump(dict(placed=log), open(os.path.join(out, 'forest.json'), 'w'))

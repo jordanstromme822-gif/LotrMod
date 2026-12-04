@@ -1,0 +1,72 @@
+{
+ "slot": 37,
+ "tileset_level": 37,
+ "levels": [
+  {
+   "level": 37,
+   "block": "Clearing"
+  },
+  {
+   "level": 38,
+   "block": "Copse"
+  },
+  {
+   "level": 39,
+   "block": "Entwash"
+  },
+  {
+   "level": 36,
+   "block": "Campsite"
+  }
+ ],
+ "walked": [
+  38,
+  39,
+  36
+ ],
+ "campfire_level": 36,
+ "zones": [
+  [
+   0,
+   35
+  ],
+  [
+   35,
+   102
+  ],
+  [
+   102,
+   168
+  ],
+  [
+   168,
+   243
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 3,
+ "interiors": {},
+ "doors": [
+  [
+   24,
+   7100,
+   24,
+   110,
+   51,
+   3,
+   "the west gate: out to Isengard's east pass (entry 3)"
+  ]
+ ],
+ "arrivals": [
+  [
+   150,
+   7130,
+   1,
+   1,
+   "in from Isengard's east pass"
+  ]
+ ],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "why_base": "the second half of the region window (0x1E80000-0x2000000, 1.5 MB): Isengard keeps the first (0x1C80000, up to 2 MB), so walking between neighbours never rewrites the map the game is reading"
+}
