@@ -21,10 +21,21 @@
   // the one there (st.win says which is in, per engine and per page copy). Doors between regions are already covered
   // by the region banner, so the swap is never seen. The window holds map data only, never code.
   const WIN = { at: 0x1C80000, end: 0x2000000 };
-  const REGIONS = (window.__regionsTest || [{ level: 51, name: "Isengard", file: "maps/x/R51data.wasm?v=293", size: 1861532 }])
-    .map((r) => Object.assign({ at: WIN.at, levels: [r.level] }, r));
+  // v296 (Fangorn, the first door from one region into another): the window is two halves, and regions next to each
+  // other are built for different halves (Isengard 0x1C80000, up to 2 MB; Fangorn 0x1E80000, up to 1.5 MB). The region
+  // the hero walks into is already in its half before the door, and a half is only ever rewritten while the game is in
+  // a region of the other half, whose maps it never reads. So no swap can land on the wrong frame: a 1-player game, a
+  // 2-player game and both pages of an online game all read the same bytes on every frame, whenever the page's write
+  // happened. The engine finds its zone table (tools/bigmap bm_frame, 'BMP2') at the window's start only, so the page
+  // writes there one table listing the zones of every region in the window (each region file starts with its own).
+  const REGIONS = (window.__regionsTest || [
+    { level: 51, name: "Isengard", file: "maps/x/R51data.wasm?v=296", at: 0x1C80000, size: 1862468 },
+    { level: 37, name: "Fangorn", file: "maps/x/R37data.wasm?v=296", at: 0x1E80000, size: 1403380 },
+  ]).map((r) => Object.assign({ at: WIN.at, levels: [r.level] }, r));
+  const TABLE_ROOM = 32;   // zone entries room at the window's start (tools/region/pack.py 'table_room' of the first half's regions)
   const NEXT = 0x030041F8, LEVEL = 0x03004174;
-  const st = { got: REGIONS.map(() => null), win: new Map(), put: REGIONS.map(() => null), swaps: 0, held: null, heldMs: 0, err: null };   // put[i]: the engine holding region i
+  // st.win: who -> Map(half's start -> region) ; put[i]: the engine holding region i
+  const st = { got: REGIONS.map(() => null), win: new Map(), put: REGIONS.map(() => null), swaps: 0, held: null, heldMs: 0, err: null };
   window.__regionsState = st;
   const bufs = [];   // page-side copies of the cartridge that later engines are made from (P2 joining)
   const get = async (r, i) => {
@@ -36,37 +47,55 @@
   };
   const loads = REGIONS.map((r, i) => { const p = get(r, i); p.then(() => fill(), () => {}); return p; });
   const of = (lv) => REGIONS.findIndex((r) => r.levels.includes(lv));
-  // put region i into a cartridge buffer (the engine's own or a page copy); who = the key st.win remembers it by
-  const put = (b, i, who) => { const r = REGIONS[i], d = st.got[i]; if (!b || !d || b.length < r.at + r.size) return false; b.set(d, r.at); st.win.set(who, i); return true; };
+  const halves = [...new Set(REGIONS.map((r) => r.at))];
+  const holds = (who, i) => { const m = st.win.get(who); return !!m && m.get(REGIONS[i].at) === i; };
+  const mark = (who, i) => { let m = st.win.get(who); if (!m) st.win.set(who, (m = new Map())); m.set(REGIONS[i].at, i); };
+  // the zone table at the window's start: the entries of every region this cartridge holds (tableOf below)
+  // put region i into a cartridge buffer (a page copy); who = the key st.win remembers it by
+  const put = (b, i, who) => { const r = REGIONS[i], d = st.got[i]; if (!b || !d || b.length < r.at + r.size) return false; b.set(d, r.at); mark(who, i); b.set(tableOf(who), WIN.at); return true; };
+  const tableOf = (who) => { const m = st.win.get(who); const ents = [];
+    for (const [, i] of (m || new Map())) { const d = st.got[i]; if (!d || d[0] !== 0x42 || d[1] !== 0x4D) continue; const n = d[4] | d[5] << 8; for (let k = 0; k < n; k++) ents.push(d.subarray(8 + 32 * k, 40 + 32 * k)); }
+    const t = new Uint8Array(8 + 32 * TABLE_ROOM); t.set([0x42, 0x4D, 0x50, 0x32, Math.min(ents.length, TABLE_ROOM)]);
+    ents.slice(0, TABLE_ROOM).forEach((e, k) => t.set(e, 8 + 32 * k)); return t; };
   // the engine running now (1-player and 2-player on this page: link games share one cartridge buffer; online, each
-  // page swaps its own at the same game moment)
+  // page has its own)
   const engine = () => { const M = window.__wideM; if (!M || !M._rotk_rom || !M.HEAPU8) return null; return M; };
   const levels = (M) => { try { const iw = M._rotk_iwram(), H = M.HEAPU8; return [H[iw + (NEXT & 0x7fff)], H[iw + (LEVEL & 0x7fff)]]; } catch (e) { return [0, 0]; } };
-  // which region a cartridge should hold now: the one the game is in or heading for, else the one already there, else
-  // the first (the region the story starts in)
-  const want = (M) => { if (M) { const [nx, lv] = levels(M); const a = of(nx), b = of(lv); if (a >= 0) return a; if (b >= 0) return b; } return 0; };
+  // which region each half should hold now: the one the game is in or heading for, if it is in that half; else the one
+  // already there; else the first region of that half that has arrived
+  const wantHalf = (M, at, who) => {
+    if (M) { const [nx, lv] = levels(M); for (const l of [nx, lv]) { const i = of(l); if (i >= 0 && REGIONS[i].at === at) return i; } }
+    const m = st.win.get(who); if (m && m.has(at)) return m.get(at);
+    const i = REGIONS.findIndex((r, j) => r.at === at && st.got[j]); return i >= 0 ? i : REGIONS.findIndex((r) => r.at === at);
+  };
   // the engine's cartridge: written only where it differs (an engine made from a page copy already holds that copy's
-  // region), so a game that never changes region never has its cartridge written while it runs
+  // regions), so a game that never changes region never has its cartridge written while it runs
+  const write = (M, at, d) => {
+    const p = M._rotk_rom(), n = M._rotk_rom_size(); if (!p || n < at + d.length) return false;
+    const w = M.HEAPU8.subarray(p + at, p + at + d.length); let k = 0; while (k < d.length && w[k] === d[k]) k++;
+    if (k < d.length) { w.set(d.subarray(k), k); return true; } return false;
+  };
   const putEngine = (M, i) => {
     try {
-      const r = REGIONS[i], d = st.got[i], p = M._rotk_rom(), n = M._rotk_rom_size(); if (!p || !d || n < r.at + r.size) return false;
-      const w = M.HEAPU8.subarray(p + r.at, p + r.at + r.size); let k = 0; while (k < d.length && w[k] === d[k]) k++;
-      if (k < d.length) { w.set(d.subarray(k), k); st.swaps++; }
-      st.win.set(M, i); st.put = REGIONS.map((_, j) => (j === i ? M : null)); return true;
+      const r = REGIONS[i], d = st.got[i]; if (!d) return false;
+      if (!M._rotk_rom() || M._rotk_rom_size() < r.at + r.size) return false;
+      if (write(M, r.at, d)) st.swaps++;
+      mark(M, i); write(M, WIN.at, tableOf(M));
+      st.put = REGIONS.map((_, j) => (holds(M, j) ? M : st.put[j] === M ? null : st.put[j])); return true;
     } catch (e) {} return false;
   };
   const fill = () => {
     const M = engine();
-    for (const b of bufs) { const i = want(M); if (st.win.get(b) !== i && st.got[i]) put(b.buf, i, b); }
-    if (M && !st.win.has(M)) { const i = want(M); if (st.got[i]) putEngine(M, i); }
+    for (const b of bufs) for (const at of halves) { const i = wantHalf(M, at, b); if (i >= 0 && !holds(b, i) && st.got[i]) put(b.buf, i, b); }
+    if (M) for (const at of halves) { const i = wantHalf(M, at, M); if (i >= 0 && !holds(M, i) && st.got[i]) putEngine(M, i); }
   };
   window.__regions = REGIONS;
   // wait: the region the game starts in is in before returning (2-player and online), the others come when needed.
   // Otherwise put in what has arrived and keep the buffer, so the right region goes in when it comes.
   window.__regionsIn = async (game, wait = true) => {
-    const i = want(engine());
-    if (wait) { await loads[i]; const b = { buf: game }; bufs.push(b); put(game, i, b); return game; }
-    bufs.push({ buf: game }); fill(); return game;
+    const b = { buf: game }; bufs.push(b);
+    if (wait) { await Promise.all(loads); fill(); return game; }   // link games: every region in before they start
+    fill(); return game;
   };
   window.__regionsTrack = (buf) => { bufs.push({ buf }); fill(); };
   // the hold: before the game loads a region level whose data isn't in its cartridge yet
@@ -82,13 +111,14 @@
     if (M) {
       const [nx, lv] = levels(M);
       let need = of(nx); if (need < 0) need = of(lv);
-      if (need >= 0 && st.win.get(M) === need) need = -1;
+      if (need >= 0 && holds(M, need)) need = -1;
       if (need >= 0 && st.got[need]) {
         // swap now: page copies too, so a P2 who joins later starts with the same cartridge
         putEngine(M, need);
-        for (const b of bufs) if (st.win.get(b) !== need) put(b.buf, need, b);
+        for (const b of bufs) if (!holds(b, need)) put(b.buf, need, b);
         need = -1;
       }
+      fill();   // the other half: the neighbours come in while the hero is away from them
       let link = false; try { link = !!(M._rotk_link_on && M._rotk_link_on()); } catch (e) {}
       if (need >= 0 && !link) {   // still downloading: hold the 1-player game at the door (link games had theirs before starting)
         if (!st.held) { st.held = { M, since: performance.now(), level: REGIONS[need].level }; }

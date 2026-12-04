@@ -30,11 +30,12 @@ def grid8(L):
             for k in range(16): A[y * 4 + k // 4][x * 4 + k % 4] = c[0][k]; B[y * 4 + k // 4][x * 4 + k % 4] = c[1][k]; C[y * 4 + k // 4][x * 4 + k % 4] = c[2][k]
     return A, B, C
 G8 = {L: grid8(L) for L in LVS}
+CMASK = int(os.environ.get('CMASK', '255'))   # CMASK=7: walk bytes' flag bits above 7 don't stop a tile being ground (the Entwood's grass has 8)
 gc = collections.Counter()
 for L, (a, b, c) in G8.items():
     for y in range(len(a)):
         for x in range(len(a[0])):
-            if b[y][x][0] == 0 and c[y][x] == 0: gc[a[y][x]] += 1
+            if b[y][x][0] == 0 and (c[y][x] & CMASK) == 0: gc[a[y][x]] += 1
 GROUND = {k for k, n in gc.items() if n >= 6}
 
 def tile_rgb(t):
@@ -43,6 +44,15 @@ def tile_rgb(t):
     if t[1] & 0x800: p = p[::-1]
     return rgb[(t[1] >> 12) * 16 + p], p != 0
 
+# SHADOW=1: a prop takes the dark ground tiles next to it (its shadow), up to 2 spots out
+SHADOW = os.environ.get('SHADOW') == '1'
+_lum = {}
+def lum(t):
+    if t not in _lum:
+        p = pix(pixels[t[0]]); _lum[t] = float((rgb[(t[1] >> 12) * 16 + p] @ np.array([.3, .59, .11])).mean())
+    return _lum[t]
+if SHADOW: GLUM = float(np.median([lum(t) for t in GROUND]))
+def dark(t): return lum(t) < GLUM * 0.72
 props = []
 for L, (a, b, c) in G8.items():
     h, w = len(a), len(a[0])
@@ -63,11 +73,20 @@ for L, (a, b, c) in G8.items():
             ys = [p[0] for p in comp]; xs = [p[1] for p in comp]
             y1, y2, x1, x2 = min(ys), max(ys), min(xs), max(xs)
             if y2 - y1 >= 16 or x2 - x1 >= 16 or y1 == 0 or x1 == 0 or y2 >= h - 1 or x2 >= w - 1: continue
-            cs = set(comp)
+            cs = set(comp); key = '%d:%d:%d' % (L, x1, y1)  # a name that stays when the list changes (forest configs)
+            if SHADOW:                                # its shadow on the ground round it comes with it (the Entwood's roots)
+                for _ in range(2):
+                    for y, x in list(cs):
+                        for dy in (-1, 0, 1):
+                            for dx in (-1, 0, 1):
+                                q = (y + dy, x + dx)
+                                if 0 < q[0] < h - 1 and 0 < q[1] < w - 1 and q not in cs and b[q[0]][q[1]][0] == 0 and dark(a[q[0]][q[1]]):
+                                    cs.add(q)
+                y1, y2 = min(p[0] for p in cs), max(p[0] for p in cs); x1, x2 = min(p[1] for p in cs), max(p[1] for p in cs)
             pa = [[a[y][x] if (y, x) in cs else None for x in range(x1, x2 + 1)] for y in range(y1, y2 + 1)]
             pb = [[b[y][x] if (y, x) in cs else (0, 0) for x in range(x1, x2 + 1)] for y in range(y1, y2 + 1)]
             pc = [[c[y][x] if (y, x) in cs else None for x in range(x1, x2 + 1)] for y in range(y1, y2 + 1)]
-            props.append(dict(level=L, x=x1, y=y1, A=pa, B=pb, C=pc, n=len(comp)))
+            props.append(dict(level=L, x=x1, y=y1, A=pa, B=pb, C=pc, n=len(comp), key=key))
 for name, (L, x0, y0, x1, y1, *how) in (json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}).items():
     a, b, c = G8[L]                                   # how 'all': keep every spot (paving counts as ground otherwise)
     odd = (lambda y, x: True) if how == ['all'] else (lambda y, x: b[y][x][0] != 0 or a[y][x] not in GROUND or (c[y][x] & 7) != 0)
@@ -75,6 +94,31 @@ for name, (L, x0, y0, x1, y1, *how) in (json.load(open(sys.argv[3])) if len(sys.
                       A=[[a[y][x] if odd(y, x) else None for x in range(x0, x1)] for y in range(y0, y1)],
                       B=[[b[y][x] if odd(y, x) else (0, 0) for x in range(x0, x1)] for y in range(y0, y1)],
                       C=[[c[y][x] if odd(y, x) else None for x in range(x0, x1)] for y in range(y0, y1)]))
+# MOUNDS=k (the Entwood): each prop standing alone on grass again, with its earth round it: the box grown k spots to
+# the sides and down to the first all-green row, keeping every spot of its lower half that is not green (the root mound
+# and its edge), named "mound_N". Only where that part's rim is all green and nothing else stands in it.
+MK = int(os.environ.get('MOUNDS', '0'))
+def green(t):
+    c, o = tile_rgb(t)
+    if not o.any(): return False
+    m = c[o].mean(0); return m[1] > m[0] * 1.08 and m[1] > m[2]
+for n_, p in enumerate(list(props) if MK else []):
+    if p.get('name'): continue
+    L = p['level']; a, b, c = G8[L]; h, w = len(a), len(a[0]); ph, pw = len(p['A']), len(p['A'][0])
+    x1, x2, y1 = p['x'] - MK, p['x'] + pw + MK, p['y']
+    if x1 < 0 or x2 > w: continue
+    own = {(p['y'] + y, p['x'] + x) for y in range(ph) for x in range(pw) if p['A'][y][x] is not None or p['B'][y][x][0]}
+    y2 = next((y + 1 for y in range(p['y'] + ph, min(h, p['y'] + ph + MK + 3)) if all(green(a[y][x]) for x in range(x1, x2))), None)
+    if y2 is None: continue
+    low = p['y'] + ph // 2                         # the crown's part of the box only keeps the prop's own spots
+    rim = [(y, x) for y in range(low, y2) for x in range(x1, x2) if y == y2 - 1 or x in (x1, x2 - 1)]
+    if not all(green(a[y][x]) and b[y][x][0] == 0 for y, x in rim): continue
+    if any((b[y][x][0] or (c[y][x] & 7)) and (y, x) not in own for y in range(low, y2) for x in range(x1, x2)): continue
+    keep = lambda y, x: (y, x) in own or (y >= low and not green(a[y][x]))
+    props.append(dict(level=L, x=x1, y=y1, name='mound_%d' % n_, n=-2,
+                      A=[[a[y][x] if keep(y, x) else None for x in range(x1, x2)] for y in range(y1, y2)],
+                      B=[[b[y][x] if (y, x) in own else (0, 0) for x in range(x1, x2)] for y in range(y1, y2)],
+                      C=[[c[y][x] if keep(y, x) else None for x in range(x1, x2)] for y in range(y1, y2)]))
 # a prop whose lower layer has see-through pixels shows the backdrop colour (bright blue) through them off its map
 for p in props:
     p['tmask'] = [[a is not None and bool((pix(pixels[a[0]]) == 0).any()) for a in r] for r in p['A']]

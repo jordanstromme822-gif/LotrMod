@@ -22,21 +22,33 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'siege')); sys.path.insert(0, os.path.join(HERE, '..', 'join'))
 from romlib import Rom, LEVELS, OBJECTS
 from spawns import parse_groups, build_groups
+from cells import rom_tiles
 
 rom_path, rdir, cfg_path, out_dir = sys.argv[1:5]
 P = json.load(open(cfg_path))
 BASE = int(P.get('base', '0x1C80000'), 16)
 CPU = 0x08000000 + BASE
-SLOT, FF, TB, CAMP = P['slot'], P['flooded_field'], P['tower_base'], P['campsite']
+GENERIC = 'levels' in P                      # any region (Fangorn, 2026-12-04): its levels' objects merged by PACK.json 'levels'
+if GENERIC:
+    SLOT = P['slot']; FF = P.get('tileset_level', SLOT)
+else:
+    SLOT, FF, TB, CAMP = P['slot'], P['flooded_field'], P['tower_base'], P['campsite']
 BLANK = 0
 R = Rom(rom_path)
 reg = pickle.load(open(os.path.join(rdir, 'region.pkl'), 'rb'))
 GA, GB, GC, W, H = reg['GA'], reg['GB'], reg['GC'], reg['W'], reg['H']
 blocks = {b['name']: b for b in reg['blocks']}
-jb, cb = blocks[P['join_block']], blocks[P['campsite_block']]
-TBX, TBY = (jb['x'] + P['join_TX']) * 32, jb['y'] * 32            # Tower Base's (0,0) in region px
-FFX, FFY = jb['x'] * 32, (jb['y'] + P['join_FY']) * 32            # Flooded Field's
-CPX, CPY = cb['x'] * 32, cb['y'] * 32                             # Campsite's
+# PACK.json 'unblock': [[x0, y0, x1, y1] px, ...] spots of real ground there that are blocked become walkable (a mountain
+# pass opened for a door into the next region; mountains and stamped pieces, the 'key' tile, stay blocked)
+for x0, y0, x1, y1 in P.get('unblock', []):
+    for y in range(y0 // 8, y1 // 8):
+        for x in range(x0 // 8, x1 // 8):
+            if (GC[y][x] & 7) == 1 and not isinstance(GA[y][x][0], tuple) and GA[y][x][0] and GB[y][x][0] == 0: GC[y][x] = 0
+if not GENERIC:
+    jb, cb = blocks[P['join_block']], blocks[P['campsite_block']]
+    TBX, TBY = (jb['x'] + P['join_TX']) * 32, jb['y'] * 32            # Tower Base's (0,0) in region px
+    FFX, FFY = jb['x'] * 32, (jb['y'] + P['join_FY']) * 32            # Flooded Field's
+    CPX, CPY = cb['x'] * 32, cb['y'] * 32                             # Campsite's
 ZONES, M = P['zones'], P['margin']
 assert ZONES[0][0] == 0 and ZONES[-1][1] == H and all(a[1] == b[0] for a, b in zip(ZONES, ZONES[1:]))
 
@@ -96,7 +108,7 @@ def lists(used, n, idx, first):
 listsA = lists(usedA, nA, idxA, firstA); listsB = lists(usedB, nB, idxB, firstB)
 for l in listsA + listsB: assert all(a < b for a, b in zip(l, l[1:]))
 uniq = sorted(t for t in set(ordA) | set(ordB) if isinstance(t, int))
-pix_of = dict(zip(uniq, R.tiles(R.entry(FF)[14], uniq)))
+pix_of = dict(zip(uniq, rom_tiles(R, R.entry(FF)[14], uniq)))   # (the Entwood tileset's empty tile is swapped to 0, cells.py)
 for s_ in range(NZ): pix_of[('mark', s_)] = bytes([((s_ + 1) & 15) * 0x11]) * 32
 for t in ordA:                                # tools/region/mountains.py's key tile: every pixel one colour index
     if isinstance(t, tuple) and t[0] == 'key': pix_of[t] = bytes([(t[1] & 15) * 0x11]) * 32
@@ -123,14 +135,34 @@ use = collections.Counter(cdefs)
 MAXD = P.get('max_defs', 1000)
 def dist(a, b):
     return sum((4 if (x == 0) != (y == 0) else 1) for x, y in zip(a, b) if x != y)
+if P.get('walk_mask'):                         # the Entwood: flag bits above the walk kind (grass = 8) are not walls, and
+    WM = P['walk_mask']                        # no spot may change between walkable and blocked
+    def dist(a, b):
+        return sum((1000 if ((x & WM) in (1, 2)) != ((y & WM) in (1, 2)) else (4 if (x & WM) != (y & WM) else 1))
+                   for x, y in zip(a, b) if x != y)
 remap = {}
 keep = sorted(use, key=lambda d: -use[d])
-if len(keep) > MAXD:
+if len(keep) > MAXD and P.get('walk_mask'):
+    # every shape of walls (the walk kinds without the flag bits) keeps one def of its own, the most used; the slots
+    # left go to the most used of the rest. A rare def then only loses flag bits (raised), never a wall.
+    shape = lambda d: bytes(v & P['walk_mask'] for v in d)
+    first = {}
+    for d in keep: first.setdefault(shape(d), d)
+    assert len(first) <= MAXD, ('wall shapes', len(first))
+    fs = set(first.values()); common = list(first.values()) + [d for d in keep if d not in fs][:MAXD - len(first)]
+    cs = set(common); rare = [d for d in keep if d not in cs]
+    full = bytes([1] * 16)
+    if full not in cs: common = [full] + common[:-1]; rare = [d for d in keep if d not in set(common)]
+    for d in rare: remap[d] = min(common, key=lambda c: (dist(d, c), -use[c]))
+elif len(keep) > MAXD:
     common, rare = keep[:MAXD], keep[MAXD:]
     full = bytes([1] * 16)
     if full not in common: common = [full] + common[:-1]; rare = [d for d in keep if d not in set(common)]
     for d in rare: remap[d] = min(common, key=lambda c: (dist(d, c), -use[c]))
 changed = sum(use[d] * sum(x != y for x, y in zip(d, remap[d])) for d in remap)
+if P.get('walk_mask'):
+    flips = sum(use[d] * sum(((x & WM) in (1, 2)) != ((y & WM) in (1, 2)) for x, y in zip(d, remap[d])) for d in remap)
+    print('walk defs remapped: spots that changed walkable <-> blocked', flips)
 cdefs = [remap.get(d, d) for d in cdefs]
 defs = [bytes([1] * 16)]; didx = {defs[0]: 0}; cellsC = []
 for d in cdefs:
@@ -154,20 +186,21 @@ def split_part(d):
     return parse_groups(d[8:]), d[op:osc], d[osc:ot], d[ot:], cnt
 def move(it, dx, dy):
     it = bytearray(it); x, y = struct.unpack('<HH', it[4:8]); struct.pack_into('<HH', it, 4, x + dx, y + dy); return bytes(it)
-fsub, fents, fparts = obj_parts(FF)
-tsub, tents, tparts = obj_parts(TB)
-csub, cents, cparts = obj_parts(CAMP)
-KEEP_TB = {0x1A, 0x0B, 0x08, 0x03}           # orc spawns, enemies, ladders/markers, the door to 57 (+ its 0x12 trigger below)
-tb_items = [move(it, TBX, TBY) for g in split_part(tparts[1])[0] for it in g['items'] if it[0] in KEEP_TB]
-tb_items += [move(it, TBX, TBY) for g in split_part(tparts[1])[0] for it in g['items'] if it[0] in (0x12, 0x02)]   # the door's trigger marker and frame
-tun = [it for g in split_part(tparts[2])[0] for it in g['items'] if it[0] == 3 and it[0xB] == P['tunnel']]
-def near(it, d, r=40):
-    (x, y), (a, b) = struct.unpack('<HH', it[4:8]), struct.unpack('<HH', d[4:8]); return abs(x - a) <= r and abs(y - b) <= r
-tb_items += [move(it, TBX, TBY) for it in tun]
-tb_items += [move(it, TBX, TBY) for g in split_part(tparts[2])[0] for it in g['items'] if it[0] == 0x12 and any(near(it, d) for d in tun)]
-KEEP_CAMP = set(P.get('campsite_types', [0x0B, 0x0C, 0x11, 0x12, 0x03]))
-camp_groups = [dict(b1=g['b1'], items=[move(it, CPX, CPY) for it in g['items'] if it[0] in KEEP_CAMP]) for g in split_part(cparts[1])[0]]
-camp_groups = [g for g in camp_groups if g['items']]
+if not GENERIC:
+    fsub, fents, fparts = obj_parts(FF)
+    tsub, tents, tparts = obj_parts(TB)
+    csub, cents, cparts = obj_parts(CAMP)
+    KEEP_TB = {0x1A, 0x0B, 0x08, 0x03}           # orc spawns, enemies, ladders/markers, the door to 57 (+ its 0x12 trigger below)
+    tb_items = [move(it, TBX, TBY) for g in split_part(tparts[1])[0] for it in g['items'] if it[0] in KEEP_TB]
+    tb_items += [move(it, TBX, TBY) for g in split_part(tparts[1])[0] for it in g['items'] if it[0] in (0x12, 0x02)]   # the door's trigger marker and frame
+    tun = [it for g in split_part(tparts[2])[0] for it in g['items'] if it[0] == 3 and it[0xB] == P['tunnel']]
+    def near(it, d, r=40):
+        (x, y), (a, b) = struct.unpack('<HH', it[4:8]), struct.unpack('<HH', d[4:8]); return abs(x - a) <= r and abs(y - b) <= r
+    tb_items += [move(it, TBX, TBY) for it in tun]
+    tb_items += [move(it, TBX, TBY) for g in split_part(tparts[2])[0] for it in g['items'] if it[0] == 0x12 and any(near(it, d) for d in tun)]
+    KEEP_CAMP = set(P.get('campsite_types', [0x0B, 0x0C, 0x11, 0x12, 0x03]))
+    camp_groups = [dict(b1=g['b1'], items=[move(it, CPX, CPY) for it in g['items'] if it[0] in KEEP_CAMP]) for g in split_part(cparts[1])[0]]
+    camp_groups = [g for g in camp_groups if g['items']]
 # orc bands placed for the story (PACK.json 'orc_bands': [[x, y, orcs], ...] region px): the game's own Isengard orc
 # spawn record (type 0x1A, as Flooded Field's and Tower Base's: +8 orcs, +9 = 4), each moved to the nearest open,
 # walkable spot off the roads within 96 px
@@ -201,44 +234,54 @@ for x, y, n, mode in P.get('wolves', []):
 finds = []
 for x, y, kind in P.get('finds', []):
     bx, by = open_spot(x, y); finds.append(struct.pack('<4sHHBBBB', b'\x0a\0\0\0', bx, by, kind, 0, 0, 0))
-def merged(part):
-    groups, paths, scripts, tail, cnt = split_part(part)
-    out = []
-    for g in groups:
-        items = []
-        for it in g['items']:
-            if it[0] == 3 and it[0xB] == TB: continue                     # the door to Tower Base
-            if it[0] == 0x12 and struct.unpack('<HH', it[4:8]) == (568, 9): continue   # its marker
-            items.append(move(it, FFX, FFY))
-        out.append(dict(b1=g['b1'], items=items))
-    # into the first group (always live; later groups are switched on by the part's scripts)
-    out[0]['items'] += tb_items + [it for g in camp_groups for it in g['items']] + orc_bands + wolves + finds
-    p = bytearray(8) + build_groups(out)
-    o_paths = len(p); p += paths
-    o_scripts = len(p); p += scripts
-    o_tail = len(p); p += tail
-    struct.pack_into('<HHHH', p, 0, o_paths, o_scripts, cnt, o_tail)
-    return bytes(p)
-newparts = [fparts[0]] + [merged(p) for p in fparts[1:]]
-def shift(e, dx, dy):
-    x, y = struct.unpack('<HH', e[:4]); return struct.pack('<HH', x + dx, y + dy) + e[4:]
-ents = [shift(e, FFX, FFY) for e in fents]                     # entry 0: Flooded Field's (both players)
-ents += [shift(e, TBX, TBY) for e in tents if e[4] == 1]       # entry 1: Tower Base's north entry
-# entry 2 (v274 campfire travel): beside the Campsite's campfire (its 0x11 record of kind 1), both players a step below
-# the fire facing it, where travelling to this campsite puts you
-fires = [struct.unpack('<HH', it[4:8]) for g in split_part(cparts[1])[0] for it in g['items'] if it[0] == 0x11 and it[8] == 1]
-assert fires, 'no campfire in the Campsite'
-FIREX, FIREY = fires[0][0] + CPX, fires[0][1] + CPY
-for pl, (dx, dy) in enumerate([(-20, 55), (20, 58)]):
-    x, y = FIREX + dx, FIREY + dy
-    assert GA[y // 8][x // 8][0] and not (GC[y // 8][x // 8] & 7) in (1, 2), ('campfire entry blocked', x, y)
-    ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
-sub = bytes([fsub[0], 2, fsub[2], tsub[3]]) + bytes(fsub[3:8]) + b'\xff\xff\xff'    # as tools/join/level.py
+# region-to-region doors and their arrival spots (PACK.json 'doors', 'arrivals'; Isengard <-> Fangorn, 2026-12-04)
+from pack_objects import door_records, arrivals
+finds += door_records(P)
+if GENERIC:
+    from pack_objects import merge_levels
+    newparts, ents, sub, FIREX, FIREY, oinfo = merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, orc_bands + wolves + finds, GA, GC)
+else:
+    def merged(part):
+        groups, paths, scripts, tail, cnt = split_part(part)
+        out = []
+        for g in groups:
+            items = []
+            for it in g['items']:
+                if it[0] == 3 and it[0xB] == TB: continue                     # the door to Tower Base
+                if it[0] == 0x12 and struct.unpack('<HH', it[4:8]) == (568, 9): continue   # its marker
+                items.append(move(it, FFX, FFY))
+            out.append(dict(b1=g['b1'], items=items))
+        # into the first group (always live; later groups are switched on by the part's scripts)
+        out[0]['items'] += tb_items + [it for g in camp_groups for it in g['items']] + orc_bands + wolves + finds
+        p = bytearray(8) + build_groups(out)
+        o_paths = len(p); p += paths
+        o_scripts = len(p); p += scripts
+        o_tail = len(p); p += tail
+        struct.pack_into('<HHHH', p, 0, o_paths, o_scripts, cnt, o_tail)
+        return bytes(p)
+    newparts = [fparts[0]] + [merged(p) for p in fparts[1:]]
+    def shift(e, dx, dy):
+        x, y = struct.unpack('<HH', e[:4]); return struct.pack('<HH', x + dx, y + dy) + e[4:]
+    ents = [shift(e, FFX, FFY) for e in fents]                     # entry 0: Flooded Field's (both players)
+    ents += [shift(e, TBX, TBY) for e in tents if e[4] == 1]       # entry 1: Tower Base's north entry
+    # entry 2 (v274 campfire travel): beside the Campsite's campfire (its 0x11 record of kind 1), both players a step below
+    # the fire facing it, where travelling to this campsite puts you
+    fires = [struct.unpack('<HH', it[4:8]) for g in split_part(cparts[1])[0] for it in g['items'] if it[0] == 0x11 and it[8] == 1]
+    assert fires, 'no campfire in the Campsite'
+    FIREX, FIREY = fires[0][0] + CPX, fires[0][1] + CPY
+    for pl, (dx, dy) in enumerate([(-20, 55), (20, 58)]):
+        x, y = FIREX + dx, FIREY + dy
+        assert GA[y // 8][x // 8][0] and not (GC[y // 8][x // 8] & 7) in (1, 2), ('campfire entry blocked', x, y)
+        ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
+    ents += arrivals(P, GA, GC)                                  # entry 3 on: other regions' doors arrive here
+    sub = bytes([fsub[0], 2, fsub[2], tsub[3]]) + bytes(fsub[3:8]) + b'\xff\xff\xff'    # as tools/join/level.py
 assert len(sub) == 0xC
 
 # ---- write -------------------------------------------------------------------------------------------------------
 NZ = len(ZONES)
-out = bytearray(8 + 0x20 * NZ)
+# PACK.json 'table_room' (entries): room after the zone table for the page to list the zones of every region in the
+# storage window (the engine reads the table at the window's start only; v296 keeps two regions in at once)
+out = bytearray(8 + 0x20 * max(NZ, P.get('table_room', 0)))
 def add_raw(payload):
     while len(out) % 4: out.append(0)
     p = CPU + len(out); out.extend(payload); return p
@@ -312,9 +355,9 @@ tables = struct.pack('<I', LEVELS - 0x08000000 + 0x4C * SLOT) + struct.pack('<19
 open(os.path.join(out_dir, 'tables.bin'), 'wb').write(tables)
 info = dict(slot=SLOT, base=BASE, size=len(out), cells=[W, H], zones=ZONES, slotsA=nA, slotsB=nB, tilesA=len(ordA), tilesB=len(ordB),
             metasA=len(metaA), metasB=len(metaB), walk_defs=len(defs), defs_remapped=len(remap), spots_changed=changed,
-            campfire_px=[FIREX, FIREY], tower_base_px=[TBX, TBY], flooded_field_px=[FFX, FFY], campsite_px=[CPX, CPY],
-            entries=[struct.unpack('<HH', e[:4]) + (e[4:].hex(),) for e in ents], tb_items=len(tb_items),
-            camp_items=sum(len(g['items']) for g in camp_groups), orc_bands=[list(struct.unpack('<HHB', b[4:9])) for b in orc_bands], wolves=[list(struct.unpack('<HHB', b[4:9])) for b in wolves], checks=[[hex(a), hex(v)] for a, v in checks],
+            campfire_px=[FIREX, FIREY], **(oinfo if GENERIC else dict(tower_base_px=[TBX, TBY], flooded_field_px=[FFX, FFY], campsite_px=[CPX, CPY])),
+            entries=[struct.unpack('<HH', e[:4]) + (e[4:].hex(),) for e in ents],
+            **({} if GENERIC else dict(tb_items=len(tb_items), camp_items=sum(len(g['items']) for g in camp_groups))), orc_bands=[list(struct.unpack('<HHB', b[4:9])) for b in orc_bands], wolves=[list(struct.unpack('<HHB', b[4:9])) for b in wolves], checks=[[hex(a), hex(v)] for a, v in checks],
             doors=[[i, struct.unpack('<HH', it[4:8]), it[0xB], it[0xA]] for i, part in enumerate(newparts[1:], 1) for g in split_part(part)[0] for it in g['items'] if it[0] == 3],
             triggers=[[i, struct.unpack('<HH', it[4:8])] for i, part in enumerate(newparts[1:], 1) for g in split_part(part)[0] for it in g['items'] if it[0] == 0x12],
             level_entry=[hex(x) for x in entry], object_entry=[hex(x) for x in obj])

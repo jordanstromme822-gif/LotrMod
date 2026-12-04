@@ -44,9 +44,10 @@ def digest(paths):
         h.update(p.encode())
         if os.path.isfile(p): h.update(hashlib.sha256(open(p, 'rb').read()).digest())
         elif os.path.isdir(p):
+            code = p.startswith(os.path.join(REPO, 'tools') + os.sep)   # a tool's folder: only its code, not the configs beside it
             for f in sorted(os.listdir(p)):
                 q = os.path.join(p, f)
-                if os.path.isfile(q) and not f.startswith('.'): h.update(f.encode() + hashlib.sha256(open(q, 'rb').read()).digest())
+                if os.path.isfile(q) and not f.startswith('.') and (not code or f.endswith('.py')): h.update(f.encode() + hashlib.sha256(open(q, 'rb').read()).digest())
     return h.hexdigest()
 
 ids = [s['id'] for s in R['steps']]

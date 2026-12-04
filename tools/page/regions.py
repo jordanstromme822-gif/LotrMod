@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Put built regions into the page modules (v296, 2026-12-04).
+
+    python3 tools/page/regions.py MODULE_DIR PACK_DIR [PACK_DIR ...] --v V
+
+For each tools/region/pack.py output (region.bin, tables.bin, region.json): the slot's level and object table entries
+(the g.set(hexBytes(...), 0xADDR) lines in the buildgame module, added after the last region's if missing) and the
+region file's size and ?v= in the region loader (043-regionsjs.html, maps/x/R<slot>data.wasm). Copy the region.bin
+files to the site as maps/x/R<slot>data.wasm yourself.
+"""
+import json, os, re, struct, sys
+d = sys.argv[1]; V = sys.argv[sys.argv.index('--v') + 1]
+packs = [a for a in sys.argv[2:] if not a.startswith('--') and a != V]
+bg = os.path.join(d, '007-buildgame.js'); rj = os.path.join(d, '043-regionsjs.html')
+B = open(bg, encoding='utf-8', newline='').read(); J = open(rj, encoding='utf-8', newline='').read()
+for p in packs:
+    info = json.load(open(os.path.join(p, 'region.json'))); t = open(os.path.join(p, 'tables.bin'), 'rb').read()
+    size = os.path.getsize(os.path.join(p, 'region.bin')); slot = info['slot']
+    lv_at = struct.unpack('<I', t[:4])[0]; lv = t[4:0x50]; ob_at = struct.unpack('<I', t[0x50:0x54])[0]; ob = t[0x54:0x60]
+    for at, b in ((lv_at, lv), (ob_at, ob)):
+        pat = r'g\.set\(hexBytes\("[0-9a-f]+"\), 0x%X\);' % at
+        n = len(re.findall(pat, B)); assert n == 1, ('table line for 0x%X: %d' % (at, n))
+        B = re.sub(pat, 'g.set(hexBytes("%s"), 0x%X);' % (b.hex(), at), B)
+    pat = r'file: "maps/x/R%ddata\.wasm\?v=\d+", at: 0x%X, size: \d+' % (slot, info['base'])
+    assert len(re.findall(pat, J)) == 1, ('region line', slot)
+    J = re.sub(pat, 'file: "maps/x/R%ddata.wasm?v=%s", at: 0x%X, size: %d' % (slot, V, info['base'], size), J)
+    assert info['base'] + size <= 0x2000000
+    print('slot', slot, 'at 0x%X' % info['base'], 'size', size, 'end 0x%X' % (info['base'] + size))
+open(bg, 'w', encoding='utf-8', newline='').write(B); open(rj, 'w', encoding='utf-8', newline='').write(J)

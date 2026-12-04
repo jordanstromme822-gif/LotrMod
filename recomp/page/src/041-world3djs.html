@@ -21,7 +21,7 @@
   const HERO_TAB = [["All", ""], ["Gandalf", ""], ["Aragorn", "Legolas · Gimli"], ["Éowyn", ""], ["Frodo", "Sam"], ["Bonus", ""]];
   // How high each land sits (world units): mountains and Mordor up, rivers and fields low.
   const RISE = { "Crack of Doom": 9, "Mt Doom": 7, "Cirith Ungol": 6, "Orc Tower": 6.5, "Shelob's Lair": 4.5, "Morgul": 4, "Gorgoroth": 3.5,
-    "White Mountains": 6, "Dimholt": 5, "Dunharrow": 4.5, "Paths of the Dead": 3.5, "Isengard": 2.5, "Rohan": 1.5, "Entwood": 2,
+    "White Mountains": 6, "Dimholt": 5, "Dunharrow": 4.5, "Paths of the Dead": 3.5, "Isengard": 2.5, "Rohan": 1.5, "Fangorn": 2,
     "Hornburg": 3, "Minas Tirith": 5, "Balcony": 6, "Pelennor Beacon": 3, "Pelennor Battle": 1, "Pelennor Fields": 0.6, "Ithilien": 2,
     "Docks": 0.2, "Anduin River": 0, "Corsair Flagship": 0.3, "Ice Cave": 5, "Dwarf Halls": 1.5, "Amon Sul": 3 };
 
@@ -210,7 +210,9 @@
   })().catch(() => {});
   // v248 regions (tools/region): screens the game now joins into one level. `of` = each screen's top-left in the region
   // (px); the region is placed from screen `at` and drawn from its own picture.
-  const W3R = [{ at: 51, src: "maps/x/R51.webp?v=292", w: 7392, h: 16000, of: { 50: [4032, 4480], 51: [3520, 13056], 55: [5376, 10208] } }];
+  const W3R = [{ at: 51, src: "maps/x/R51.webp?v=292", w: 7392, h: 16000, of: { 50: [4032, 4480], 51: [3520, 13056], 55: [5376, 10208] } },
+    // v296 Fangorn: the four Entwood screens as a stair through one wood (tools/region/fangorn.region.json)
+    { at: 37, src: "maps/x/R37.webp?v=296", w: 8096, h: 7776, of: { 37: [832, 5632], 38: [2816, 3520], 39: [4832, 1376], 36: [6816, 384] } }];
   const regOf = (l) => W3R.find((r) => r.of[l]);
   const offOf = (L0, l) => {   // the move of screen l, with region screens kept where they are in their region
     const r = regOf(l); if (!r || !L0.T[r.at] || !L0.T[l]) return OFF[l];

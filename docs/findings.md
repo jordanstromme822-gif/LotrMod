@@ -550,3 +550,21 @@ region it was built on (reg/isen10). The recipe's new `landmarks` step builds it
 ground samples and a few shadow pixels differ; placement score at Orthanc 23.3 vs 25.4 before, picture the same).
 The page module (recomp/page/src/026) now draws a LANDMARKS list (window.__landmarks = each one's debug; __orthancDbg =
 the first); tools/page/landmarks.py writes the list. v295: update tests all PASS, built ROM identical.
+
+## Fangorn, the second region, and the first door between regions (Phase 3, v296, 2026-12-04)
+
+- The four Entwood levels (Clearing 37, Copse 38, Entwash 39, Campsite 36, tileset 0x88D150C) don't fit one tile-set
+  band together (the Entwash alone uses 939 of the 944 lower tiles), so they stand as a stair, each in its own band:
+  Clearing in the south-west by Isengard's east pass, Campsite at the north-east eaves. Slot 37 holds the region.
+- Entwood tiles: the empty tile is 40 and grass is 0 (tools/join/cells.py SWAP swaps them so the tools' blank stays 0);
+  grass walk bytes carry bit 3 (raised), so walls are `(c & 7) in (1, 2)`. The 4 levels together use 1448 distinct
+  walk defs (limit 1024): pack.py 'walk_mask' keeps one def per wall shape and only flag bits differ in the rest.
+- The big-map camera is not clamped at the region's edge: past it the level backdrop shows (water in the Entwood), so
+  walkable ground keeps ~300 px from the map edges.
+- Storage window in two halves (v296): Isengard at 0x1C80000 (up to 2 MB), Fangorn at 0x1E80000 (up to 1.5 MB). A half
+  is only rewritten while the game is in a region of the other half, so no write can land on a frame where the game
+  reads it: this is the frame-exact swap the v294 note asked for, with no engine change. bm_frame reads its BMP2 table
+  at 0x09C80000 only, so the page writes one merged table there (Isengard's file keeps room for 32 zones). The
+  cartridge buffer is now 0x2000000 long. Link games (2-player, online) wait for every region before they start.
+- Door records between regions: type 3 record with the target level and entry, the 0x12 marker beside it, both in
+  object group 0 (pack PACK.json 'doors'); arrivals are new entries (both players, the second 24 px right).

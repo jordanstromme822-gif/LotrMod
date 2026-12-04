@@ -37,6 +37,19 @@ R, lv, rgb, grids, pixels = load(rom, levels)
 
 # ---- land (cells, relative to the region origin) --------------------------------------------------------------------
 own = np.load(CFG['own']); G, X0, Y0 = CFG['grid']
+if CFG.get('land_poly'):                      # optional hand outline ([[x, y], ...] layout px) instead of the border map's
+    from PIL import ImageDraw                 # land, for a region whose blocks were rearranged (Fangorn, 2026-12-04)
+    m = Image.new('L', (own.shape[1], own.shape[0]), 0)
+    ImageDraw.Draw(m).polygon([((x - X0) / G, (y - Y0) / G) for x, y in CFG['land_poly']], fill=1)
+    mk = np.array(m) > 0
+    if CFG.get('land_near'):                  # and only within px of another outline (the walkable wood): the far deep wood
+        ln = CFG['land_near']                 # is left out, nothing there is ever on screen (smaller region file)
+        from scipy import ndimage
+        m2 = Image.new('L', (own.shape[1], own.shape[0]), 0)
+        ImageDraw.Draw(m2).polygon([((x - X0) / G, (y - Y0) / G) for x, y in ln['poly']], fill=1)
+        r = ln['px'] / G; yy, xx = np.ogrid[-int(r) - 1:int(r) + 2, -int(r) - 1:int(r) + 2]
+        mk &= ndimage.binary_dilation(np.array(m2) > 0, structure=yy * yy + xx * xx <= r * r)
+    own = np.where(mk, CFG['index'], -1)
 RX, RY = CFG['origin_px']                     # layout px of cell (0, 0) before trimming
 ys, xs = np.where(own == CFG['index'])
 bx0, by0 = (X0 + xs.min() * G - RX) // 32 - 1, (Y0 + ys.min() * G - RY) // 32 - 1
@@ -68,6 +81,10 @@ land = ndimage.map_coordinates(soft, np.meshgrid(fy, fx, indexing='ij'), order=1
 inblock = np.zeros((H, W), int) - 1
 for i, b in enumerate(blocks): inblock[b['y']:b['y'] + b['h'], b['x']:b['x'] + b['w']] = i
 land |= inblock >= 0
+if CFG.get('land_to_edge'):                    # land that reaches the map's border runs on to it (the camera stops at the
+    edge = np.zeros_like(land)                 # border, so a strip of nothing there would be seen: Fangorn's west gate)
+    edge[:3, :] = edge[-3:, :] = edge[:, :3] = edge[:, -3:] = True
+    land |= ndimage.binary_dilation(land, iterations=3) & edge
 
 
 # ---- 8 px grids ---------------------------------------------------------------------------------------------------
@@ -129,18 +146,22 @@ for L in levels:
             for k in range(16): col_votes[c[0][k]][c[2][k]] += 1; src_count[c[0][k]] += 1
 col_of = {k: v.most_common(1)[0][0] for k, v in col_votes.items()}
 def tpx(k): return shore8.tile_px(k, pixels, rgb)
-def plain_cell(c):                              # a cell of plain walkable ground: nothing on top, no water, walkable
+def plain_cell(c, grass=False, earth=False):    # a cell of plain walkable ground: nothing on top, no water, walkable
     if any(t[0] != BLANK for t in c[1]) or any((v & 7) in (1, 2) for v in c[2]): return False
     im, tr = cell_img(c, pixels, rgb)
     if tr.any(): return False
     lum = im.mean(-1); r, g, b_ = im[..., 0], im[..., 1], im[..., 2]
+    if grass:                                     # a tone of grass (Fangorn): green is the ground; no blue water, no dark holes
+        return not ((b_ > g + 10).mean() > 0.01 or (lum < 40).mean() > 0.06)
+    if earth:                                     # a tone of forest earth (Fangorn's deep wood): mostly not green, no water
+        return (g > r + 10).mean() < 0.1 and (b_ > g + 10).mean() <= 0.01 and (lum < 40).mean() < 0.2
     if (g > r + 10).mean() > 0.01 or ((r > 140) & (g > 130) & (b_ < 120)).mean() > 0.01 or (lum < 40).mean() > 0.06: return False
     if (lum > 130).mean() > 0.03: return False                # light road bricks are not plain ground
     return True
 tones = {}
 for name, t in CFG['tones'].items():
     cnt = collections.Counter(c for L in t['levels'] for row in grids[L] for c in row)
-    top = [c for c, n in cnt.most_common() if plain_cell(c)][:t.get('top', 12)]
+    top = [c for c, n in cnt.most_common() if plain_cell(c, t.get('grass'), t.get('earth'))][:t.get('top', 12)]
     keys = {k for c in top for k in c[0]}
     cols = {tuple(int(u) for u in v) for k in keys for v in tpx(k)[0].reshape(-1, 3)}
     def gk_ok(k, cols=cols):
@@ -154,10 +175,18 @@ for name, t in CFG['tones'].items():
         im, tr = tpx(k)
         if tr.any() or (np.linalg.norm(im.reshape(-1, 3) - med, axis=1) > spread).sum() > 2: return False
         q = im.reshape(-1, 3).astype(np.float32); warm = (q[:, 0] + q[:, 1]) / 2 - q[:, 2]
+        if t.get('grass') or t.get('earth'): return True
         if ((warm > 18) & (q[:, 0] > 110)).any(): return False          # road-brick beige
         medwarm = (med[0] + med[1]) / 2 - med[2]
         return ((-warm > 25).sum() <= 4) and warm.mean() > medwarm - 7   # blue blots (water rim pieces)
     gkeys = sorted(k for k in (allk if t.get('wide') else keys) if (k in keys or gk_ok(k)) and calm(k))
+    if t.get('grass') == 'pure':                  # grass only: no earth specks (the earth is a tone of its own here)
+        def _g(k):
+            im, tr = tpx(k); q = im[~tr].reshape(-1, 3); return len(q) and q[:, 1].mean() > q[:, 0].mean() * 1.08
+        gkeys = [k for k in gkeys if _g(k)]
+    if t.get('earth') or t.get('one_palette'):    # forest earth (or any tone asking): only its own palette row (the groves' raised lip has another)
+        prow = collections.Counter(k[1] >> 12 for c in top for k in c[0]).most_common(1)[0][0]
+        gkeys = [k for k in gkeys if k[1] >> 12 == prow]
     tones[name] = dict(keys=gkeys, src=[src8(L) for L in t['levels']], cols=cols, levels=t['levels'])
     print('tone', name, 'plain cells', len(top), 'gravel tiles', len(gkeys))
 
@@ -173,8 +202,26 @@ tone_names = list(tones)
 # blocks, with a wobbly (noise) outline
 tone_at = np.zeros((H, W), int)
 for ti, tn in enumerate(tone_names[1:], 1):
+    if 'outside' in CFG['tones'][tn]: continue
     d_ = np.min([dist_b[i] for i, b in enumerate(blocks) if b['tone'] == tn], axis=0)
     tone_at[d_ + noise * CFG.get('blend', 3) < CFG['tones'][tn].get('radius', 6)] = ti
+# a tone with "outside" (a polygon, layout px) covers the ground past that outline instead (Fangorn's deep wood floor,
+# 2026-12-04), only where the nearest block has the tone named in "with" (so each band keeps its own level's tiles)
+if any('outside' in t for t in CFG['tones'].values()):
+    from PIL import ImageDraw
+    near = np.argmin(dist_b, axis=0)
+    for ti, tn in enumerate(tone_names):
+        t = CFG['tones'][tn]
+        if 'outside' not in t: continue
+        m = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(m).polygon([((x - RX) / 32 - bx0, (y - RY) / 32 - by0) for x, y in t['outside']], fill=1)
+        ins = np.array(m) > 0
+        sd = ndimage.distance_transform_edt(~ins) - ndimage.distance_transform_edt(ins)   # cells past the outline (< 0 inside)
+        mine = np.array([b['tone'] == t['with'] for b in blocks])[near]
+        tone_at[(sd + noise * CFG.get('blend', 3) > t.get('margin', 1)) & mine] = ti
+        if t.get('patches') is not None:          # and groves of it inside the outline: wherever a finer noise is high
+            n2 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 7).normal(0, 1, (H, W)), 4.5); n2 /= n2.std()
+            tone_at[ins & mine & (n2 > t['patches'])] = ti
 
 # ---- edge cleanup: things a block edge cut through (fill.py's rules) -------------------------------------------------
 def is_obj(y8, x8, gset):
@@ -265,7 +312,7 @@ def caps(line, edge_pos, outward, along0, horizontal):
             runs.append((i, j)); i = j
         else: i += 1
     for a, b_ in runs:
-        r = (b_ - a) / 2.0; c = (a + b_) / 2.0; depth = max(12.0, min(r * nrng.uniform(0.7, 1.1), 110.0))
+        r = (b_ - a) / 2.0; c = (a + b_) / 2.0; depth = max(12.0, min(r * nrng.uniform(0.7, 1.1), CFG.get('cap_max', 110.0)))
         wob = nrng.normal(0, 1, 64).cumsum(); wob = (wob - wob.mean()) * 1.5
         for t in range(int(depth) + 1):
             half = r * np.sqrt(max(0.0, 1 - (t / depth) ** 2)) + wob[min(63, t // 2)]
@@ -379,12 +426,82 @@ if band8.any():
     n8 = ndimage.gaussian_filter(np.random.default_rng(21).normal(0, 1, (H8, W8)), 2.5); n8 /= n8.std()
     sm = ndimage.gaussian_filter(np.kron(tone_at, np.ones((4, 4))).astype(np.float32), 3.0)
     fine = np.clip(np.round(sm + 0.35 * n8), 0, len(tone_names) - 1).astype(int)
+    if any('outside' in t for t in CFG['tones'].values()):
+        # tones that are not neighbours in the list (Fangorn's floors): the mean of their numbers would be a third tone,
+        # so each spot takes the one of its two strongest tones the same wobble picks
+        t8 = np.kron(tone_at, np.ones((4, 4), int))
+        ind = np.stack([ndimage.gaussian_filter((t8 == ti).astype(np.float32), 3.0) for ti in range(len(tone_names))])
+        o = np.argsort(-ind, axis=0); t1, t2 = o[0], o[1]
+        i1 = np.take_along_axis(ind, t1[None], 0)[0]; i2 = np.take_along_axis(ind, t2[None], 0)[0]
+        fine = np.where(i2 - i1 + 0.7 * n8 * np.sign(t2 - t1) > 0, t2, t1)
     sp_all = sorted((int(y), int(x)) for y, x in zip(*np.where(band8)))
     for y, x in sp_all: GA[y][x] = VOID
     for ti, tn in enumerate(tone_names):
         sp = [p for p in sp_all if fine[p] == ti]
         gravel8.synth(GA, GB, GC, sp, tones[tn]['keys'], tones[tn]['src'], col_of, VOID, seed=77 + ti)
         for y, x in sp: GC[y][x] = col_of[GA[y][x]]
+# ---- earth meets grass (tones with "outside", Fangorn 2026-12-04): the strip where they touch is drawn again from both
+# tones' tiles and the in-between tiles the levels use where their earth meets their grass (tiles seen next to both), so
+# the forest floor ends in the game's own ragged fringe, not a hard 8 px line
+if any('outside' in t for t in CFG['tones'].values()):
+    ek = set().union(*[set(tones[tn]['keys']) for tn in tone_names if 'outside' in CFG['tones'][tn]])
+    gk_ = set().union(*[set(tones[tn]['keys']) for tn in tone_names if 'outside' not in CFG['tones'][tn]])
+    srcs = [src8(L) for L in levels]; Hc, Vc = gravel8.pair_counts(srcs)
+    nbr = collections.defaultdict(set)
+    for (a, b_), n in list(Hc.items()) + list(Vc.items()):
+        if n >= 2: nbr[a].add(b_); nbr[b_].add(a)
+    mid = {k for k in nbr if k not in ek and k not in gk_ and nbr[k] & ek and nbr[k] & gk_ and not tpx(k)[1].any() and k in col_of
+           and (col_of[k] & 7) == 0}
+    gcache = {}
+    def greenish(k):                              # a tile that reads as grass (mean colour green), else earth
+        if k not in gcache:
+            im, tr = tpx(k); q = im[~tr].reshape(-1, 3).astype(np.float32)
+            gcache[k] = None if not len(q) else bool(q[:, 1].mean() > q[:, 0].mean() * 1.08)
+        return gcache[k]
+    cls = [[greenish(GA[y][x]) if isinstance(GA[y][x], tuple) and GA[y][x] != VOID and isinstance(GA[y][x][0], int) else None
+            for x in range(W8)] for y in range(H8)]
+    isE = np.array([[v is False for v in r] for r in cls]); isG = np.array([[v is True for v in r] for r in cls])
+    strip = ndimage.binary_dilation(isE, iterations=1) & ndimage.binary_dilation(isG, iterations=1) & open8 & ~near
+    # The levels draw that fringe with lower and upper tiles shaped to the edge (a grass lip laid over the earth). Each
+    # edge spot here takes the tiles of a spot in the levels with the same shape round it (which of its 8 neighbours
+    # read as grass, which as earth), the one that best continues its left and upper neighbours.
+    def comp_green(a, b_):
+        im, tr = tpx(a); im = im.copy()
+        if b_ is not None and b_[0] != BLANK:
+            ib, tb = tpx(b_); im[~tb] = ib[~tb]
+        q = im.reshape(-1, 3); return bool(q[:, 1].mean() > q[:, 0].mean() * 1.08)
+    bank = collections.defaultdict(list); sAB = []
+    for L in levels:
+        g = grids[L]; h8, w8 = len(g) * 4, len(g[0]) * 4
+        A_ = [[None] * w8 for _ in range(h8)]; B_ = [[None] * w8 for _ in range(h8)]; C_ = [[0] * w8 for _ in range(h8)]
+        for y, row in enumerate(g):
+            for x, c in enumerate(row):
+                for k in range(16): A_[y * 4 + k // 4][x * 4 + k % 4] = c[0][k]; B_[y * 4 + k // 4][x * 4 + k % 4] = c[1][k]; C_[y * 4 + k // 4][x * 4 + k % 4] = c[2][k]
+        ok = [[(C_[y][x] & 7) == 0 and not tpx(A_[y][x])[1].any() and (B_[y][x][0] == BLANK or tpx(B_[y][x])[1].any())
+               for x in range(w8)] for y in range(h8)]
+        lab = [[comp_green(A_[y][x], B_[y][x]) if ok[y][x] else None for x in range(w8)] for y in range(h8)]
+        for y in range(1, h8 - 1):
+            for x in range(1, w8 - 1):
+                m = tuple(lab[y + dy][x + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+                if None in m or len(set(m)) == 1: continue
+                bank[m].append((A_[y][x], B_[y][x]))
+        sAB.append([[(A_[y][x], B_[y][x]) for x in range(w8)] for y in range(h8)])
+    Hc2, Vc2 = gravel8.pair_counts(sAB)
+    labR = np.where(isG, 1, np.where(isE, 0, -1))
+    rng_e = np.random.default_rng(61); n_e = n_b = 0
+    edge = [(int(y), int(x)) for y, x in zip(*np.where(strip)) if 0 < y < H8 - 1 and 0 < x < W8 - 1]
+    for y, x in sorted(edge):
+        m = labR[y - 1:y + 2, x - 1:x + 2]
+        if (m < 0).any() or (m == m[1, 1]).all(): continue
+        cand = bank.get(tuple(bool(v) for v in m.reshape(-1)))
+        if not cand: continue
+        cs = sorted(set(cand))
+        sc = np.array([(Hc2[((GA[y][x - 1], GB[y][x - 1]), c)] + 1) * (Vc2[((GA[y - 1][x], GB[y - 1][x]), c)] + 1) * (cand.count(c) ** 0.5)
+                       for c in cs], np.float64)
+        c = cs[rng_e.choice(len(cs), p=sc / sc.sum())]
+        GA[y][x], GB[y][x] = c; col_of.setdefault(c[0], col_votes[c[0]].most_common(1)[0][0]); GC[y][x] = col_of[c[0]]
+        n_e += 1; n_b += c[1][0] != BLANK
+    print('earth edge spots', n_e, 'with an upper fringe', n_b, 'edge shapes known', len(bank))
 # ---- shores where water runs off a block ---------------------------------------------------------------------------
 skeys = [k for k in src_count if all(tuple(int(u) for u in v) in set().union(*[t['cols'] for t in tones.values()]) | SH for v, tr in [tpx(k)] for v in v[~tr])] if False else None
 grav_col = set().union(*[t['cols'] for t in tones.values()])
@@ -400,12 +517,15 @@ OK_COL = grav_col | {k for k, n in SHORE_COL.items() if n >= 40}
 def key_ok(k):
     im, tr = tpx(k)
     landpx = im[~tr]
-    if any(int(v[1]) > int(v[0]) + 6 for v in landpx): return False
+    if not CFG.get('shore_green') and any(int(v[1]) > int(v[0]) + 6 for v in landpx): return False   # (Fangorn: the levels' own grassy lips)
     return all(tuple(int(u) for u in v) in OK_COL for v in landpx)
 skeys = [k for k in src_count if key_ok(k)]
 for k in skeys: col_of.setdefault(k, col_votes[k].most_common(1)[0][0])
 fixed_for_shore = ~open8
-n8 = shore8.synth(GA, GB, GC, DW, fixed_for_shore, pixels, rgb, skeys, col_of, grav_col, lip=CFG.get('lip', 1.5), shape=CFG.get('shape', 20.0))
+# the shore's dark lip is any colour the plain ground does not use; where the forest earth is a tone of its own
+# (Fangorn), the levels' rocky brown lips share colours with it, so only the grass counts as plain ground there
+rim_base = set().union(*[tones[tn]['cols'] for tn in tone_names if 'outside' not in CFG['tones'][tn]]) if CFG.get('shore_green') else grav_col
+n8 = shore8.synth(GA, GB, GC, DW, fixed_for_shore, pixels, rgb, skeys, col_of, rim_base, lip=CFG.get('lip', 1.5), shape=CFG.get('shape', 20.0))
 print('shore tiles', n8)
 
 # ---- roads: paved ways copied from the game's own road (straight stretches of the Flooded Field's road, given as
@@ -536,7 +656,8 @@ for x0, y0, x1, y1, *how in CFG.get('open', []):
 # ---- save + pictures ------------------------------------------------------------------------------------------------
 GB = [[(t if t != VOID else (BLANK, 0)) for t in row] for row in GB]
 info = dict(name=CFG['name'], W=int(W), H=int(H), origin_cell=[int(bx0), int(by0)], blocks=[dict(name=b['name'], x=int(b['x']), y=int(b['y']), w=int(b['w']), h=int(b['h'])) for b in blocks])
-pickle.dump(dict(info, GA=GA, GB=GB, GC=GC, land=land, road=road8), open(os.path.join(out, 'region.pkl'), 'wb'))
+extra = dict(tone_at=tone_at, tone_names=tone_names) if any('outside' in t for t in CFG['tones'].values()) else {}
+pickle.dump(dict(info, GA=GA, GB=GB, GC=GC, land=land, road=road8, **extra), open(os.path.join(out, 'region.pkl'), 'wb'))
 json.dump(info, open(os.path.join(out, 'region.json'), 'w'), indent=1)
 build.BLANK = BLANK
 rgb_v = rgb.copy(); rgb_v[::16] = (70, 104, 118)
