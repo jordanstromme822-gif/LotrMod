@@ -504,3 +504,11 @@ levels, 179 doors, 8 Artifacts, 82,620 script bytes. A level's record parts are 
 at the same places), so records are counted once. The slide table does not say which level a chain starts: the last
 slide's +0x24 byte is the setState2 mode, and the level comes from story progress ([0x030041BC]) at run time. Many record
 types are still unnamed ('?'); a joined level must keep every door, Artifact, vendor and script the survey lists.
+
+## Door walks in the update tests (Phase 1.5, 2026-12-04)
+
+tools/test/update-tests.sh check 6 "doors": for each covered door of the region (DOORS="name:x,y:level ...", default
+Orthanc 5745,10450 -> 57 and the tunnel mouth 5505,10790 -> 54) it warps beside the door and walks up into it, in
+1-player and 2-player (BOTH=1 warps the second hero alongside), four runs side by side. Pass: the game is in play in the
+expected level, the picture inside isn't black (mean brightness of the play area >= 20), no page errors. region-walk.js
+now logs "level k {lv, st}" after each walk (DOORWAIT ms first). v293: all six checks pass (~16 min).

@@ -6,7 +6,8 @@
 # 3. cards     page writes into game memory from both walks (tools/bytemap/page_cards.py)
 # 4. online    two pages playing online with each other: both pages' sync hashes must match, no error banner
 # 5. save-load 1-player from a story level through a level change into the region, auto-save, leave, reload: back in the region
-# Pictures and logs go to OUTDIR. Takes ~12 minutes (long run: cloud). ROM /tmp/rc/perf/orig.gba, save = the 2026-11-20 backup.
+# 6. doors     walk into Orthanc's door (-> 57) and the tunnel mouth (-> 54), 1-player and 2-player: the right level, a picture, no errors
+# Pictures and logs go to OUTDIR. Takes ~16 minutes (long run: cloud). ROM /tmp/rc/perf/orig.gba, save = the 2026-11-20 backup.
 SITE=$1; OUT=$2; D=$(cd "$(dirname "$0")" && pwd); R=$(dirname "$(dirname "$D")")
 [ -z "$SITE" ] || [ -z "$OUT" ] && { echo "usage: update-tests.sh SITE OUTDIR"; exit 2; }
 mkdir -p "$OUT"
@@ -65,5 +66,33 @@ if any(l.startswith('pageerror') for l in L): why.append('page errors')
 print('; '.join(why)); sys.exit(1 if why else 0)
 E
 ); res save-load $? "$m"
+# doors: warp beside each covered door of the region and walk up into it (the four runs go side by side)
+DOORS=${DOORS:-"orthanc:5745,10450:57 tunnel:5505,10790:54"}
+for d in $DOORS; do IFS=: read n xy want <<< "$d"
+  for mode in 1p p2; do
+    if [ $mode = 1p ]; then e="ONEP=1"; ms=4000; else e="P2=0,1 BOTH=1"; ms=6000; fi
+    ( env $e SHOT="$OUT/door-$n-$mode" WARPS="$xy" WALK=ArrowUp WMS=$ms WAIT=6000 DOORWAIT=10000 \
+        timeout 600 node "$D/region-walk.js" "$SITE" 51 10 > "$OUT/door-$n-$mode.log" 2>&1 ) &
+  done
+done; wait
+m=$(python3 - "$OUT" $DOORS <<'E2'
+import sys, json, os
+from PIL import Image, ImageStat
+out, why = sys.argv[1], []
+for d in sys.argv[2:]:
+    n, xy, want = d.split(':')
+    for mode in ('1p', 'p2'):
+        k = 'door-%s-%s' % (n, mode); L = open(os.path.join(out, k + '.log')).read().split('\n')
+        lv = [json.loads(l.split(' ', 2)[2]) for l in L if l.startswith('level ')]
+        if any(l.startswith('pageerror') for l in L): why.append(k + ': page errors')
+        if not lv: why.append(k + ': never reached the door'); continue
+        if lv[-1].get('lv') != int(want) or lv[-1].get('st') != 1: why.append('%s: level %s state %s (want %s, in play)' % (k, lv[-1].get('lv'), lv[-1].get('st'), want))
+        try:
+            im = Image.open(os.path.join(out, k + '-k0.png')).convert('L'); w, h = im.size
+            if ImageStat.Stat(im.crop((0, h // 10, w, h * 85 // 100))).mean[0] < 20: why.append(k + ': black picture inside')
+        except OSError: why.append(k + ': no picture')
+print('; '.join(why)); sys.exit(1 if why else 0)
+E2
+); res doors $? "$m"
 [ $fails = 0 ] && echo "update tests: PASS" || echo "update tests: $fails FAILED"
 exit $fails
