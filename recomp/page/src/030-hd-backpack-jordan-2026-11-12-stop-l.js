@@ -1,6 +1,6 @@
 //@ module: 030-hd-backpack-jordan-2026-11-12-stop-l.js
 //@ feature: HD Backpack (Jordan, 2026-11-12: "Stop limiting to gba"): see recomp/playroom/hd-backpack.py.
-//@ from: v293 page lines 8510-8810
+//@ from: v294 page lines 8510-8810
 //@ iwram: 0x1FE0 0x1FE4 0x1FE5 0x1FE6 0x1FE7 0x3C00 0x3F59 0x4144 0x41B0 0x41B8 0x41BC 0x41C0 0x41C4
 //@ ewram: 0x3F2A0 0x3F2A4 0x3F520 0x3F604 0x3F740 0x3F840 0x3F868 0x3F990 0x3F991 0x3FF00 0x3FF01 0x3FFE0
 //@ sets: __gameText __gameTextSeq __hdBpOn __hdBpRing __padOwn

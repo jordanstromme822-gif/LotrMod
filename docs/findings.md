@@ -525,3 +525,19 @@ arguments. Random placements that are live are frozen: props.py --freeze writes 
 props as fixed ones (isengard.ring-props.json reproduces props8 exactly, with no region.pkl inputs); scatter.py
 --replay places an earlier run's scatter.json (needed because scatter keeps clear of PACK orc bands and wolves, and the
 bands added in v287/v290 moved one of 4,220 debris pieces when re-rolled).
+
+## Storage bank: one region window (Phase 2, v294, 2026-12-04)
+
+The cartridge past 16 MB is nearly full: 0x1000000-0x14FFB48 and 0x1610000-0x1C22FBC hold earlier mod data, Isengard's
+region file sits at 0x1C80000-0x1E4679C, leaving ~1.8 MB (one more region) below the GBA's 32 MB limit. So every region
+is built for one shared window (0x1C80000 to 0x2000000, 3.5 MB) and the page swaps the region in when the game heads
+into it (recomp/page/src/043-regionsjs.html): NEXT 0x030041F8 or LEVEL 0x03004174 names a level of a region whose data
+isn't in the window -> write it (only bytes that differ), page copies too (P2 joining builds from them); a 1-player game
+holds at the door if the file is still downloading. Link games (2-player, online) get the starting region before they
+start and swap the same way without a hold (both GBAs of a link engine share one cartridge; online each page swaps at
+the same game moment). Test hook: window.__regionsTest replaces the region list (tools/test region-walk.js INIT_JS,
+online-pair.js INIT_JS/ENDPROBE; region-walk BACK=<level> makes the game's own level change back). Test: a stand-in
+region of zeros for level 57 swaps in on entering Orthanc and Isengard swaps back on returning, cartridge bytes checked,
+in 1-player, 2-player and online (hashes equal). Known limit: a door straight from one region into another swaps while
+the old map may still be drawn for the ~17 frames before the load, under the region banner; online that could read
+different collision for those frames, so region-to-region doors need a frame-exact swap when the first one is built.

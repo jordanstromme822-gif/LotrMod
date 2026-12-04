@@ -1,6 +1,6 @@
 //@ module: 020-makesharphd.js
 //@ feature: v235: the 3x HD picture is scaled to the screen's own pixels here (Catmull-Rom + contrast-adaptive sharpening).
-//@ from: v293 page lines 6168-6607
+//@ from: v294 page lines 6168-6607
 //@ sets: __auraLast __gdOff __rotkLookSnap __shOff __wideLog
 //@ reads: __aliveDbg __aliveOff __auraS __auraX __gdDbg __gfxLow __hudB __lbGlow __preOff __rotkLook __shDbg __shTagsDbg __sharpK __shieldFrac __torchFX __trapOff __upOff __wideM
   function makeSharpHD(gl) {

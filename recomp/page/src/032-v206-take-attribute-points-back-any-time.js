@@ -1,6 +1,6 @@
 //@ module: 032-v206-take-attribute-points-back-any-time.js
 //@ feature: v206 Take attribute points back any time (Jordan, 2026-11-20: "stats placed should allow me to unplace them
-//@ from: v293 page lines 9424-9499
+//@ from: v294 page lines 9424-9499
 //@ iwram: 0x3C00 0x3F59 0x41B0 0x41BC 0x41BD 0x41BE 0x41BF
 //@ sets: __statRefund
 //@ reads: __mirrorIw __mp __romFull __wideM

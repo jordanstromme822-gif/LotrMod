@@ -1,6 +1,6 @@
 //@ module: 016-v177-jordan-2026-11-16.js
 //@ feature: Enemies in 16 facings (v177, Jordan 2026-11-16: "Next do enemies"): their in-between pictures, gzipped next to the page.
-//@ from: v293 page lines 5938-5963
+//@ from: v294 page lines 5938-5963
 //@ sets: __enemy16 __enemy16P __toggleEnemyChase __toggleFree __wideLog
 //@ reads: __mp __turn16 __wideM
 //@ elements: freeSetup

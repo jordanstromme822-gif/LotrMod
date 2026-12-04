@@ -1,6 +1,6 @@
 //@ module: 029-hud-icons-backpack-step-1-jordan-2026.js
 //@ feature: HUD icons (Backpack step 1, Jordan 2026-11-12): Ent Water, Fresh and Dried Kingsfoil at the top right while playing,
-//@ from: v293 page lines 8468-8509
+//@ from: v294 page lines 8468-8509
 //@ iwram: 0x3C00 0x3F59 0x41B0
 //@ reads: __mp __wideM
 //@ elements: mpCanvas

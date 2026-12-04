@@ -1,6 +1,6 @@
 //@ module: 003-part.js
 //@ feature: Hero table written by tools/heroes.py: 8 heroes x 16 bytes at ROM 0x9E700 (freed Spanish text bank), u16 values in this order.
-//@ from: v293 page lines 2275-2292
+//@ from: v294 page lines 2275-2292
 (() => {
   // Hero table written by tools/heroes.py: 8 heroes x 16 bytes at ROM 0x9E700 (freed Spanish text bank), u16 values in this order.
   const TABLE = 0x9E700;

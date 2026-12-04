@@ -1,6 +1,6 @@
 //@ module: 005-hero-stats-hook-tools-heroes-py-the-g.js
 //@ feature: Hero stats hook (tools/heroes.py): the game's "set starting attributes" function jumps to a routine that
-//@ from: v293 page lines 2395-2582
+//@ from: v294 page lines 2395-2582
 //@ sets: __romInCloud
 //@ elements: dlGame dlStatus drop play rom romBuiltIn romBuiltStatus romStatus
   // Hero stats hook (tools/heroes.py): the game's "set starting attributes" function jumps to a routine that
