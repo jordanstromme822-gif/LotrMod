@@ -9,7 +9,8 @@ One command builds a region, every step from the original ROM up:
   each stamped place: forge yard, kennels, Fangorn's eaves, the Fords road, war camp, Watchwood, dam; last the region
   file). Each step's `why` says what it adds and in which version it went live.
 - Steps whose command, tools and input files haven't changed are skipped, so after a config edit only that step and the
-  ones after it run again (an edit to any tool in tools/region re-runs every step that uses one, about 3 minutes).
+  ones after it run again (an edit to any tool in tools/region re-runs every step that uses one, about 3 minutes; the
+  configs beside the tools only count for the steps that name them).
 - `--check SITE_DIR` compares the region file, the mountain layer data and its two atlases with a published site
   (maps/x/R51data.wasm, M51data.wasm, M51r.png, M51g.png). On 2026-12-04 the rebuild matches v293 byte for byte.
 - WORK_DIR holds the game's own tiles: keep it out of the repo.
@@ -37,6 +38,22 @@ directory, and point `pack`'s input at the new step. Random placements are kept 
 `isengard.scatter-placed.json` (scatter.py `--replay`), so a new orc band or zone never moves what players have seen.
 
 ## A new region
+
+Fangorn (`fangorn.build.json`, v296) is the second: the four Entwood levels walked as one wood. Its steps:
+`props_scan.py` with CMASK=7 (the Entwood's grass walk bytes carry flag bit 8) and SHADOW=1 (each tree keeps its root
+shadow), `region.py` (a `land_poly` outline instead of the border map, `land_near` keeps only the land within 640 px of
+the walkable wood, `land_to_edge`; earth tones with `outside`/`with`/`patches` lay the groves' own forest floor past the
+walk outline and as groves inside it, and their edge with the grass takes the levels' own fringe tiles), `zonefit.py`
+(a band whose level fills the 944 lower tiles on its own, like the Entwash, has the new ground's rarest extra tiles
+swapped for look-alikes it already loads), `forest.py` (`fangorn.forest.json`: the deep wood packed like the groves,
+undergrowth, walkable groves, trails and glades kept clear), `pack.py` with `levels` (the base level's objects whole,
+the others' merged into its group 0, doors into the walked levels gone), `doors` and `arrivals` (region-to-region
+doors), `base` and `walk_mask`, and `w3d_plain.py` (the 3D World picture). `render.py` draws any step's region.pkl.
+
+Regions next to each other must sit in different halves of the storage window (pack `base`: 0x1C80000 for the first
+half, up to 2 MB, `table_room` 32 there; 0x1E80000 for the second, up to 1.5 MB), so walking between them never rewrites
+the map the game is reading. `python3 tools/page/regions.py recomp/page/src WORK/pack [...] --v V` puts built region
+files into the page modules (table entries, sizes), then tools/page/build.py builds the page.
 
 Copy the recipe: its border map comes from the same `borders.py` (all regions in one map), its own joins and blocks
 replace the Isengard ones, and `isengard.region.json` shows the region config (blocks at their 3D World cells,

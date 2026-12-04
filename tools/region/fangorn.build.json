@@ -80,6 +80,20 @@
      "{OUT}"
     ]
    ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R37.webp)",
+   "run": [
+    [
+     "tools/region/w3d_plain.py",
+     "{ROM}",
+     "{forest}",
+     "37,38,39,36",
+     "4992,64",
+     "{OUT}/R37.webp"
+    ]
+   ]
   }
  ],
  "check": {}

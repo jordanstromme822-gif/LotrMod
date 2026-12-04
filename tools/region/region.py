@@ -81,6 +81,10 @@ land = ndimage.map_coordinates(soft, np.meshgrid(fy, fx, indexing='ij'), order=1
 inblock = np.zeros((H, W), int) - 1
 for i, b in enumerate(blocks): inblock[b['y']:b['y'] + b['h'], b['x']:b['x'] + b['w']] = i
 land |= inblock >= 0
+if CFG.get('land_to_edge'):                    # land that reaches the map's border runs on to it (the camera stops at the
+    edge = np.zeros_like(land)                 # border, so a strip of nothing there would be seen: Fangorn's west gate)
+    edge[:3, :] = edge[-3:, :] = edge[:, :3] = edge[:, -3:] = True
+    land |= ndimage.binary_dilation(land, iterations=3) & edge
 
 
 # ---- 8 px grids ---------------------------------------------------------------------------------------------------
@@ -308,7 +312,7 @@ def caps(line, edge_pos, outward, along0, horizontal):
             runs.append((i, j)); i = j
         else: i += 1
     for a, b_ in runs:
-        r = (b_ - a) / 2.0; c = (a + b_) / 2.0; depth = max(12.0, min(r * nrng.uniform(0.7, 1.1), 110.0))
+        r = (b_ - a) / 2.0; c = (a + b_) / 2.0; depth = max(12.0, min(r * nrng.uniform(0.7, 1.1), CFG.get('cap_max', 110.0)))
         wob = nrng.normal(0, 1, 64).cumsum(); wob = (wob - wob.mean()) * 1.5
         for t in range(int(depth) + 1):
             half = r * np.sqrt(max(0.0, 1 - (t / depth) ** 2)) + wob[min(63, t // 2)]
@@ -513,12 +517,15 @@ OK_COL = grav_col | {k for k, n in SHORE_COL.items() if n >= 40}
 def key_ok(k):
     im, tr = tpx(k)
     landpx = im[~tr]
-    if any(int(v[1]) > int(v[0]) + 6 for v in landpx): return False
+    if not CFG.get('shore_green') and any(int(v[1]) > int(v[0]) + 6 for v in landpx): return False   # (Fangorn: the levels' own grassy lips)
     return all(tuple(int(u) for u in v) in OK_COL for v in landpx)
 skeys = [k for k in src_count if key_ok(k)]
 for k in skeys: col_of.setdefault(k, col_votes[k].most_common(1)[0][0])
 fixed_for_shore = ~open8
-n8 = shore8.synth(GA, GB, GC, DW, fixed_for_shore, pixels, rgb, skeys, col_of, grav_col, lip=CFG.get('lip', 1.5), shape=CFG.get('shape', 20.0))
+# the shore's dark lip is any colour the plain ground does not use; where the forest earth is a tone of its own
+# (Fangorn), the levels' rocky brown lips share colours with it, so only the grass counts as plain ground there
+rim_base = set().union(*[tones[tn]['cols'] for tn in tone_names if 'outside' not in CFG['tones'][tn]]) if CFG.get('shore_green') else grav_col
+n8 = shore8.synth(GA, GB, GC, DW, fixed_for_shore, pixels, rgb, skeys, col_of, rim_base, lip=CFG.get('lip', 1.5), shape=CFG.get('shape', 20.0))
 print('shore tiles', n8)
 
 # ---- roads: paved ways copied from the game's own road (straight stretches of the Flooded Field's road, given as

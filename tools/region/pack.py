@@ -279,7 +279,9 @@ assert len(sub) == 0xC
 
 # ---- write -------------------------------------------------------------------------------------------------------
 NZ = len(ZONES)
-out = bytearray(8 + 0x20 * NZ)
+# PACK.json 'table_room' (entries): room after the zone table for the page to list the zones of every region in the
+# storage window (the engine reads the table at the window's start only; v296 keeps two regions in at once)
+out = bytearray(8 + 0x20 * max(NZ, P.get('table_room', 0)))
 def add_raw(payload):
     while len(out) % 4: out.append(0)
     p = CPU + len(out); out.extend(payload); return p

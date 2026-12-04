@@ -1,5 +1,8 @@
 {
  "name": "Fangorn",
+ "shore_green": 1,
+ "cap_max": 320,
+ "lip": 6,
  "why": "Fangorn as one region (2026-12-04). The Entwood levels are rearranged from the 3D World row into a stair from the south-west (where Isengard's east pass comes out) to the north-east eaves: the big-map engine loads one tile set per band of rows, and no two Entwood levels fit in one set, so each sits in its own band of rows.",
  "own": "{borders}/own.npy",
  "grid": [
@@ -102,10 +105,12 @@
   },
   "campsite": {
    "levels": [
-    36
+    36,
+    38
    ],
    "top": 12,
-   "grass": "pure"
+   "grass": "pure",
+   "why": "the Campsite's own grass cells are few and speckled; its band takes the Copse's grass with them"
   },
   "floor_clearing": {
    "levels": [
@@ -385,16 +390,16 @@
  "seed": 3,
  "walk_poly": [
   [
-   5200,
+   5468,
    12000
   ],
   [
-   5300,
-   13150
+   5468,
+   13140
   ],
   [
    6500,
-   13300
+   13140
   ],
   [
    8200,
@@ -413,16 +418,16 @@
    9200
   ],
   [
-   13100,
+   12964,
    7600
   ],
   [
-   13000,
-   5900
+   12964,
+   5964
   ],
   [
    12000,
-   5700
+   5964
   ],
   [
    10200,
@@ -445,16 +450,16 @@
  "land_near": {
   "poly": [
    [
-    5200,
+    5468,
     12000
    ],
    [
-    5300,
-    13150
+    5468,
+    13140
    ],
    [
     6500,
-    13300
+    13140
    ],
    [
     8200,
@@ -473,16 +478,16 @@
     9200
    ],
    [
-    13100,
+    12964,
     7600
    ],
    [
-    13000,
-    5900
+    12964,
+    5964
    ],
    [
     12000,
-    5700
+    5964
    ],
    [
     10200,
@@ -502,5 +507,6 @@
    ]
   ],
   "px": 640
- }
+ },
+ "land_to_edge": 1
 }

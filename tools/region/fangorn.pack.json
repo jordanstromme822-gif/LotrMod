@@ -48,19 +48,19 @@
  "interiors": {},
  "doors": [
   [
+   284,
+   7095,
    24,
-   7100,
-   24,
-   110,
+   120,
    51,
    3,
-   "the west gate: out to Isengard's east pass (entry 3)"
+   "the west gate, where the trail meets the trees: out to Isengard's east pass (entry 3)"
   ]
  ],
  "arrivals": [
   [
-   150,
-   7130,
+   400,
+   7140,
    1,
    1,
    "in from Isengard's east pass"

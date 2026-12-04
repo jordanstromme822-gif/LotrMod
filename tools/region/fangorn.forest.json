@@ -2,16 +2,16 @@
  "why": "Fangorn as Tolkien has it: old, close and tangled, walkable only along the trails and in the glades of the Entwood levels; the rest is a wall of trees",
  "walk": [
   [
-   32,
+   300,
    6336
   ],
   [
-   132,
-   7486
+   300,
+   7476
   ],
   [
    1332,
-   7636
+   7476
   ],
   [
    3032,
@@ -30,16 +30,16 @@
    3536
   ],
   [
-   7932,
+   7796,
    1936
   ],
   [
-   7832,
-   236
+   7796,
+   300
   ],
   [
    6832,
-   36
+   300
   ],
   [
    5032,
@@ -61,10 +61,6 @@
  "trails": [
   {
    "pts": [
-    [
-     60,
-     7150
-    ],
     [
      300,
      7150
@@ -317,5 +313,6 @@
     "seed": 4
    }
   ]
- }
+ },
+ "why_inset": "the walkable wood keeps 300 px from the map's edges: the camera follows the hero past the edge, so the deep wood must fill the view there"
 }

@@ -132,10 +132,10 @@
  ],
  "doors": [
   [
-   6340,
-   6180,
-   60,
-   60,
+   6320,
+   6170,
+   80,
+   80,
    37,
    1,
    "the east pass: into Fangorn (its west gate, entry 1)"
@@ -149,5 +149,6 @@
    2,
    "back from Fangorn, on the east pass"
   ]
- ]
+ ],
+ "table_room": 32
 }

@@ -45,6 +45,10 @@ for x, y, r in C.get('glades', []) + C.get('keep_clear', []):
     yy, xx = np.ogrid[:H8, :W8]; clear |= (yy - y / 8) ** 2 + (xx - x / 8) ** 2 <= (r / 8) ** 2
 walk |= clear                                    # trails run on through the deep wood
 deep = ~walk & ~inblock
+# water and shores the ground step laid past a block's edge (a river running on into a pool): no tree stands on them
+# or right beside them, so a pool keeps its whole shore
+_land0 = np.kron(np.asarray(R['land'], bool), np.ones((4, 4), bool))[:H8, :W8]     # the region's land (water included)
+wet = ndimage.binary_dilation(np.array([[(c & 7) != 0 for c in r] for r in GC]) & _land0 & ~inblock, iterations=C.get('wet_gap', 2))
 takenA = np.zeros((H8, W8), bool); takenB = np.zeros((H8, W8), bool)    # a real lower tile / an upper tile placed
 ZM = PK.get('margin', 8); LIM = (PK.get('max_a', 944) - 1, 512); zsets = []
 for a_, b_ in PK['zones']:
@@ -123,7 +127,7 @@ def pack(passes, okA, okB, label):
                 mA, mB, mS = masks(i, p)
                 sb = (slice(y0, y0 + h), slice(x0, x0 + w))
                 if (mB & ~(okB[sb] & ~takenB[sb])).any() or (mA & ~(okA[sb] & ~takenA[sb])).any(): continue
-                if (mS & (clear[sb] | inblock[sb])).any(): continue
+                if (mS & (clear[sb] | inblock[sb] | wet[sb])).any(): continue
                 fy, fx = y0 + h - 2, x0 + w // 2; g8 = rnd.randint(G0, G1); gy, ell = ELL[g8]
                 win = base[max(0, fy - gy):fy + gy + 1, max(0, fx - g8):fx + g8 + 1]
                 e = ell[max(0, gy - fy):, max(0, g8 - fx):][:win.shape[0], :win.shape[1]]
@@ -139,7 +143,7 @@ if C.get('groves'):
     gc_ = C['groves']; tn = [R['tone_names'].index(t) for t in gc_['tones']]
     on_tone = np.kron(np.isin(R['tone_at'], tn), np.ones((4, 4), bool))[:H8, :W8]
     on_tone = ndimage.binary_erosion(on_tone, iterations=gc_.get('inset', 1))
-    gok = walk & on_tone & ~clear & ~inblock
+    gok = walk & on_tone & ~clear & ~inblock & land & ~wet
     pack(gc_['passes'], gok, gok & ~GBn, 'groves')
 # the deep wood is a wall: every spot there is blocked
 nb = 0
