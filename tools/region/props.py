@@ -1,6 +1,6 @@
 """Place the game's own props (tools/region/props_scan.py) in a region block (2026-11-23).
 
-python3 tools/region/props.py PROPS.pkl PLACE.json OUT.pkl
+python3 tools/region/props.py PROPS.pkl PLACE.json OUT.pkl [--freeze FROZEN.json]
 
 PLACE.json: {"w": cells, "h": cells, "centre8": [x8, y8], "props": [[index or cut name, dx, dy, "note"], ...]} with dx, dy the
 prop's top-left in px from centre8 (snapped to 8 px). Each prop keeps its own tiles and collision; the spots around
@@ -29,6 +29,7 @@ for i, dx, dy, *note in C['props']:
             if p.get('tmask') and p['tmask'][y][x]: a = None    # see-through lower tile: let the ground grow there instead
             GA[yy][xx] = a; GB[yy][xx] = p['B'][y][x]; GC[yy][xx] = p['C'][y][x] if a is not None or p['B'][y][x][0] else None
 def getp(i): return P[i] if isinstance(i, int) else next(q for q in P if q.get('name') == i)
+frozen = []
 if C.get('scatter'):
     R = pickle.load(open(C['region'], 'rb')); RA, RB, RC = R['GA'], R['GB'], R['GC']; RR = R.get('road')   # keep roads clear
     bx, by = C['cell'][0] * 4, C['cell'][1] * 4
@@ -70,7 +71,7 @@ if C.get('scatter'):
             sd = grp.get('same_spacing', 0) / 8                  # the same prop no nearer than this to itself
             if any((y0 - a) ** 2 + (x0 - b) ** 2 < sd * sd for a, b in placed_at[i]): continue
             if len(placed_at[i]) >= grp.get('max_each', 1 << 30): continue
-            placed_at[i].append((y0, x0))
+            placed_at[i].append((y0, x0)); frozen.append([i, (x0 - cx8) * 8, (y0 - cy8) * 8, 'scattered'])
             for y in range(h):
                 for x in range(w):
                     if p['A'][y][x] is None and p['B'][y][x][0] == 0: continue
@@ -80,3 +81,7 @@ if C.get('scatter'):
         print('scatter', grp['ids'], n)
 print('props placed', len(C['props']), 'spots', len(used))
 pickle.dump(dict(GA=GA, GB=GB, GC=GC, W=W, H=H), open(out, 'wb'))
+if '--freeze' in sys.argv:   # the same placement with the random scatter written out as fixed props (needs no region.pkl)
+    F = {k: v for k, v in C.items() if k not in ('scatter', 'region', 'zone_region', 'zones', 'zone_margin', 'cell', 'radius')}
+    F['props'] = C['props'] + frozen
+    json.dump(F, open(sys.argv[sys.argv.index('--freeze') + 1], 'w'), indent=0)

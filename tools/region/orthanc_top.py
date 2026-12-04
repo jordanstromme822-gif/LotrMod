@@ -2,12 +2,16 @@
 The tower's outer faces repeat every 6 tile rows shifted one tile inward (their silhouette edge too, on layer B), so a
 horn = that face (left half) + its mirror (right half), narrowing one tile per side every 6 rows to a spear point
 (Tolkien: four piers opening into horns, 'their pinnacles sharp as the points of spears'). A ledge on layer B along the
-tower's old top row hides the change from the old faces to the horns."""
-import sys, pickle, numpy as np
-sys.path.insert(0,'/home/user/lotrmod/tools/join'); sys.path.insert(0,'/home/user/lotrmod/tools/siege')
+tower's old top row hides the change from the old faces to the horns.
+
+    python3 tools/region/orthanc_top.py ROM WORLD.pkl HORNS.pkl   (WORLD.pkl: tools/join/fill.py's joined Flooded Field
+    + Tower Base; HORNS.pkl: the horns' tiles and the fixes to the world's tower top, for tools/region/orthanc_block.py)"""
+import os, sys, pickle, numpy as np
+_T = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(_T, 'join')); sys.path.insert(0, os.path.join(_T, 'siege'))
 from cells import load, pix
-sys.path.insert(0,"/home/user/lotrmod/tools/siege")
-d=pickle.load(open('jn3/world.pkl','rb')); GA,GB=d['GA'],d['GB']
+HORNS = sys.argv[3] if len(sys.argv) > 3 else 'orth/horns.pkl'
+d=pickle.load(open(sys.argv[2] if len(sys.argv) > 2 else 'jn3/world.pkl','rb')); GA,GB=d['GA'],d['GB']
 R, lv, rgb, grids, pixels = load(sys.argv[1] if len(sys.argv)>1 else 'orig.gba', [50,51,55])
 FL=0x400
 def flip(t): return (t[0], t[1]^FL) if t[0] else t
@@ -39,7 +43,7 @@ for r in range(NROW):
         if A[r][mc] is not None: A[r][c]=flip(A[r][mc])
         if B[r][mc][0]: B[r][c]=flip(B[r][mc])
         if C[r][mc] is not None: C[r][c]=C[r][mc]
-pickle.dump(dict(A=A,B=B,C=C,X0=X0,NROW=NROW), open('orth/horns.pkl','wb'))
+pickle.dump(dict(A=A,B=B,C=C,X0=X0,NROW=NROW), open(HORNS,'wb'))
 print('A tiles', sum(a is not None for row in A for a in row), 'B', sum(b[0]>0 for row in B for b in row))
 
 # ---- ledge + polished floor where the horns meet the old top -------------------------------------------------------
@@ -99,4 +103,4 @@ for Y in range(0,6):
             for YY in range(Y+1,20):
                 if GA[YY][X][0] and (GA[YY][X][1]>>12)==8: fixA.append((Y,X,GA[YY][X])); break
 print('slit fixes', fixA)
-pickle.dump(dict(A=A,B=B,C=C,X0=X0,NROW=NROW,newpix=newpix,fixA=fixA), open('orth/horns.pkl','wb'))
+pickle.dump(dict(A=A,B=B,C=C,X0=X0,NROW=NROW,newpix=newpix,fixA=fixA), open(HORNS,'wb'))

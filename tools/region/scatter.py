@@ -1,6 +1,6 @@
 """Scatter the game's own small props over a whole region's open ground (Isengard's valley floor), 2026-11-25.
 
-python3 tools/region/scatter.py PROPS.pkl MTN_DIR PACK.json CONFIG.json OUT_DIR
+python3 tools/region/scatter.py PROPS.pkl MTN_DIR PACK.json CONFIG.json OUT_DIR [--replay PLACED.json]
 
 The Ring block got its props by hand and by props.py's scatter; the plain round it (north to the hills, the west and
 south) stayed bare for long walks, against the region rule 'something every 30-60 s of walking'. This runs after
@@ -45,7 +45,23 @@ def free(p, y0):
     return all(ta <= za and tb <= zb for lo, hi, za, zb in zsets if c0 < hi and c1 >= lo)
 def getp(i): return P[i] if isinstance(i, int) else next(q for q in P if q.get('name') == i)
 centres, placed_at, log = [], collections.defaultdict(list), []
-for grp in C['groups']:
+def stamp(i, p, y0, x0):
+    h, w = len(p['A']), len(p['A'][0])
+    for y in range(h):
+        for x in range(w):
+            if p['A'][y][x] is None and p['B'][y][x][0] == 0: continue
+            a = None if p.get('tmask') and p['tmask'][y][x] else p['A'][y][x]
+            if a is None: a = GA[y0 + y][x0 + x]   # see-through lower tile: the ground already there shows through
+            GA[y0 + y][x0 + x] = a; GB[y0 + y][x0 + x] = p['B'][y][x]; GC[y0 + y][x0 + x] = p['C'][y][x] if p['C'][y][x] is not None else GC[y0 + y][x0 + x]
+            taken[y0 + y, x0 + x] = True
+    placed_at[i].append((y0, x0)); centres.append((y0 + h // 2, x0 + w // 2)); log.append([i, x0 * 8, y0 * 8])
+# --replay PLACED.json (an earlier run's scatter.json): put the same props at the same places, no dice, so later changes
+# (a new orc band's clear ring, a new zone) never move what is already live
+REPLAY = sys.argv[sys.argv.index('--replay') + 1] if '--replay' in sys.argv else None
+for i, x, y in (json.load(open(REPLAY))['placed'] if REPLAY else []):
+    stamp(i, getp(i), y // 8, x // 8)
+if REPLAY: print('replayed', len(log))
+for grp in ([] if REPLAY else C['groups']):
     rnd = random.Random(grp.get('seed', 1)); d8 = grp['spacing'] / 8; sd = grp.get('same_spacing', 0) / 8; n = 0
     for _ in range(grp['count'] * 300):
         if n >= grp['count']: break
@@ -56,14 +72,7 @@ for grp in C['groups']:
         if len(placed_at[i]) >= grp.get('max_each', 1 << 30) or any((y0 - a) ** 2 + (x0 - b) ** 2 < sd * sd for a, b in placed_at[i]): continue
         if not all(plain(y0 + y, x0 + x) for y in range(-1, h + 1) for x in range(-1, w + 1)): continue
         if not free(p, y0): continue
-        for y in range(h):
-            for x in range(w):
-                if p['A'][y][x] is None and p['B'][y][x][0] == 0: continue
-                a = None if p.get('tmask') and p['tmask'][y][x] else p['A'][y][x]
-                if a is None: a = GA[y0 + y][x0 + x]   # see-through lower tile: the ground already there shows through
-                GA[y0 + y][x0 + x] = a; GB[y0 + y][x0 + x] = p['B'][y][x]; GC[y0 + y][x0 + x] = p['C'][y][x] if p['C'][y][x] is not None else GC[y0 + y][x0 + x]
-                taken[y0 + y, x0 + x] = True
-        placed_at[i].append((y0, x0)); centres.append((cy, cx)); log.append([i, x0 * 8, y0 * 8]); n += 1
+        stamp(i, p, y0, x0); n += 1
     print('group', grp['ids'][:4], '...', n)
 pickle.dump(R, open(os.path.join(out, 'region.pkl'), 'wb'))
 json.dump(dict(placed=log), open(os.path.join(out, 'scatter.json'), 'w'))
