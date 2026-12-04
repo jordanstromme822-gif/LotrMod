@@ -1,6 +1,6 @@
 //@ module: 022-impact-effects-jordan-2026-11-17-i-l.js
 //@ feature: Impact effects (Jordan, 2026-11-17: "I love Gandalf's aura, can you do a full overhaul on animations to make them feel modern").
-//@ from: v294 page lines 6614-6862
+//@ from: v295 page lines 6614-6862
 //@ sets: __FX __fxOff __fxView __wideLog
 //@ reads: __fxManual __wideM
   // Impact effects (Jordan, 2026-11-17: "I love Gandalf's aura, can you do a full overhaul on animations to make them feel modern").

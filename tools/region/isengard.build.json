@@ -38,6 +38,8 @@
    "run": [["tools/region/stamps.py", "{ROM}", "{warcamp}", "tools/region/isengard.watchwood.json", "{OUT}"]]},
   {"id": "dam", "why": "the broken dam of the Isen (v292)",
    "run": [["tools/region/stamps.py", "{ROM}", "{watchwood}", "tools/region/isengard.dam.json", "{OUT}"]]},
+  {"id": "landmarks", "why": "Orthanc's horns and cast shadow, drawn by the page (v247); tools/page/landmarks.py puts layer.json in the page",
+   "run": [["tools/region/landmark.py", "{ground}", "tools/region/isengard.orthanc.json", "{OUT}"]]},
   {"id": "pack", "why": "the region file: tile zones, tables, finds (Palantir v293), orc bands",
    "run": [["tools/region/pack.py", "{ROM}", "{dam}", "tools/region/isengard.pack.json", "{OUT}"]]}
  ],

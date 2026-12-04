@@ -1,6 +1,6 @@
 //@ module: 011-wide-4-3-60-fps-the-p.js
 //@ feature: ---------------- Wide 4:3, 60 fps: the PC app's engine in the page (Jordan, 2026-11-07) ----------------
-//@ from: v294 page lines 4717-5020
+//@ from: v295 page lines 4717-5020
 //@ sets: __keyBusy __keyPump __lastErr __mp __wideLog __wideM
 //@ reads: __applyCpu __autoTick __cloudSaved __keepPicture __linkRom __mediaState __p2Tick __preAudio __refindIwram __regionsIn __regionsTrack __seamTurbo __slog
 //@ elements: game mpBanner p2Load p2Pick

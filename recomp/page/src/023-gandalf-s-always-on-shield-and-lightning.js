@@ -1,6 +1,6 @@
 //@ module: 023-gandalf-s-always-on-shield-and-lightning.js
 //@ feature: Gandalf's always-on Shield and Lightning Blade (Jordan, 2026-11-20; idea from a knight-mage whose hits build a barrier).
-//@ from: v294 page lines 6863-7523
+//@ from: v295 page lines 6863-7523
 //@ sets: __auraS __auraX __baCast __baLeft __baT __dashFx __dashLeft __dashTrail __fxView __gsShown __gsState __gsView __lbCast __lbGlow __lbLeft __lbStrike __shieldFrac __wideLog
 //@ reads: __FX __fxOff __gsBaCd __gsDash __gsTabB __gsVial __gsWisp __mp
 //@ elements: fxCanvas

@@ -1,6 +1,6 @@
 //@ module: 012-widep2.js
 //@ feature: Each call (1 player, then again when P2 joins) gets its own timers; dispose() stops them.
-//@ from: v294 page lines 5021-5720
+//@ from: v295 page lines 5021-5720
 //@ sets: __mirrorIw __p2 __p2Tick
 //@ reads: __bAct __lastErr __romFull __slog __wideLog
 //@ elements: lvBtn mpBanner p2Btn p2Pick saveNote

@@ -1,6 +1,6 @@
 //@ module: 028-gbrhost.js
 //@ feature: Story map (Jordan, 2026-11-09): every hero's story as a grid, left to right, one block per screen. Screens two
-//@ from: v294 page lines 8155-8467
+//@ from: v295 page lines 8162-8474
 //@ iwram: 0x41B0
 //@ sets: __lvName __smData
 //@ reads: __mp __wideM

@@ -1,6 +1,6 @@
 //@ module: 025-v255-isengard-s-mountains.js
 //@ feature: v255 Isengard's mountains (tools/region/mountains.py): ridges grown from the game's own mountain levels, drawn over
-//@ from: v294 page lines 7608-7906
+//@ from: v295 page lines 7608-7906
 //@ iwram: 0x4174
 //@ ewram: 0x48000
 //@ sets: __ambDbg __mountains __mountainsDbg __mtnView

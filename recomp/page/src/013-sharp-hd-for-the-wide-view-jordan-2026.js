@@ -1,6 +1,6 @@
 //@ module: 013-sharp-hd-for-the-wide-view-jordan-2026.js
 //@ feature: Sharp HD for the wide view (Jordan, 2026-11-07: "Upgrade graphics"): the same passes as Classic's picture
-//@ from: v294 page lines 5721-5827
+//@ from: v295 page lines 5721-5827
 //@ iwram: 0x41B0 0x41F8
 //@ sets: __rotkLook __rotkLookSnap __rotkWasMenu
 //@ reads: __dayT __rotkNightForce __sunT __wideM

@@ -1,6 +1,6 @@
 //@ module: 017-v183-one-game-p2.js
 //@ feature: v183: one-game P2 (the second game is switched off): only P1's game, whose queue is the one that empties.
-//@ from: v294 page lines 5964-6023
+//@ from: v295 page lines 5964-6023
 //@ iwram: 0x3C00 0x41A4 0x41B0
 //@ ewram: 0x3FC00 0x3FC40 0x3FC41
 //@ sets: __applyCpu __freeActive __freeDir8 __freeStick __stickUser __toggleCpu

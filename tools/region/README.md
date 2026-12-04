@@ -19,6 +19,16 @@ To put a build on the Play Room page: `python3 recomp/playroom/forge-v282.py LIV
 Not in the recipe yet: the far plain, earth bank and water pictures (drop.py, water.py; they need whole-level pictures
 from tools/storymap/cap.py) and the 3D World picture (w3d.py); they change rarely and stay as published.
 
+## Landmarks (tall buildings drawn over the picture)
+
+A landmark is a building taller than the map can hold: its upper part is a picture the page draws over the game's
+picture (heroes walk behind it) with its cast shadow, placed to the pixel by matching ground samples. One config per
+landmark (`isengard.orthanc.json`: the picture, the block it stands on, the offsets, shadow lean and strength),
+`landmark.py REGION_DIR CONFIG OUT` makes its layer.json (the recipe's `landmarks` step), and
+`python3 tools/page/landmarks.py recomp/page/src WORK/landmarks/layer.json [more layer.json ...]` puts the list in the
+page's landmark module (it draws every one; the hook keeps its v247 name, window.__orthanc). Every landmark needs its
+map block to hold the building's lower part and its footprint blocked, as orthanc_block.py does for Orthanc.
+
 ## Adding a place to a region
 
 Add a stamps config (`isengard.<place>.json`), add a step after the last stamp step that reads the previous step's

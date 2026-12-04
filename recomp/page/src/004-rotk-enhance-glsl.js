@@ -1,6 +1,6 @@
 //@ module: 004-rotk-enhance-glsl.js
 //@ feature: ROTK_ENHANCE_GLSL
-//@ from: v294 page lines 2293-2394
+//@ from: v295 page lines 2293-2394
   const ROTK_ENHANCE_GLSL = `/*
 	Return of the King Play Room: scene enhance pass (runs on the game's own pixels, before SABR).
 	- Environment: gentle vibrance, local contrast (unsharp mask) and a little depth in the shadows.

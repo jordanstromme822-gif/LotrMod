@@ -1,6 +1,6 @@
 //@ module: 010-play-together-online-2.js
 //@ feature: ---------------- Play together: online 2-player link play (Jordan, 2026-11-06) ----------------
-//@ from: v294 page lines 4572-4716
+//@ from: v295 page lines 4572-4716
 //@ sets: __onlineMenu __onlineStart
 //@ reads: __mp
 //@ elements: mpCancel mpField mpGames mpHost mpPick mpStatus p2Pick play

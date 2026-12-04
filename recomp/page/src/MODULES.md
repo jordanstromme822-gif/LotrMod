@@ -1,4 +1,4 @@
-# Play Room page modules (v294)
+# Play Room page modules (v295)
 
 Built by `python3 tools/page/build.py recomp/page/src OUT.html`; made by tools/page/split.py. Lines = page lines. ROM = ROM offsets the module writes; RAM = game IWRAM/EWRAM offsets it touches.
 
@@ -30,7 +30,7 @@ Built by `python3 tools/page/build.py recomp/page/src OUT.html`; made by tools/p
 | 023-gandalf-s-always-on-shield-and-lightning.js | 661 | Gandalf's always-on Shield and Lightning Blade (Jordan, 2026-11-20; idea from a knight-mag |  |  |
 | 024-v213-gold-border-on-better-gear.js | 84 | v213 Gold border on better gear (Jordan, 2026-11-20: "items in your inventory that have a  |  |  |
 | 025-v255-isengard-s-mountains.js | 299 | v255 Isengard's mountains (tools/region/mountains.py): ridges grown from the game's own mo |  | 1 iw, 1 ew |
-| 026-v247-orthanc-s-four-horns.js | 73 | v247 Orthanc's four horns (tools/region/orthanc): drawn from the tower's own tiles as a la |  | 1 iw, 0 ew |
+| 026-v247-orthanc-s-four-horns.js | 80 | v247 Orthanc's four horns (tools/region/orthanc): drawn from the tower's own tiles as a la |  | 1 iw, 0 ew |
 | 027-widehost.js | 175 | Canvas size = the picture area in the screen's own pixels (checked on resize and turning t |  |  |
 | 028-gbrhost.js | 313 | Story map (Jordan, 2026-11-09): every hero's story as a grid, left to right, one block per |  | 1 iw, 0 ew |
 | 029-hud-icons-backpack-step-1-jordan-2026.js | 42 | HUD icons (Backpack step 1, Jordan 2026-11-12): Ent Water, Fresh and Dried Kingsfoil at th |  | 3 iw, 0 ew |

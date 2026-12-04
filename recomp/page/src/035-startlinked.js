@@ -1,6 +1,6 @@
 //@ module: 035-startlinked.js
 //@ feature: Sound: this player's GBA only.
-//@ from: v294 page lines 9734-9887
+//@ from: v295 page lines 9741-9894
 //@ iwram: 0x3D9A 0x3F46 0x5820
 //@ sets: __mp __mpAudio
 //@ reads: __cloudSaved __preAudio

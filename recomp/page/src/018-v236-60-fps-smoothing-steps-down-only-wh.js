@@ -1,6 +1,6 @@
 //@ module: 018-v236-60-fps-smoothing-steps-down-only-wh.js
 //@ feature: v236: 60 fps smoothing steps down only while the screen can't keep up (the engine's ticks a second, one per refresh),
-//@ from: v294 page lines 6024-6104
+//@ from: v295 page lines 6024-6104
 //@ iwram: 0x41B0
 //@ ewram: 0x3FFF1
 //@ sets: __smooth __smoothFix __toggleSkin __wideLog
