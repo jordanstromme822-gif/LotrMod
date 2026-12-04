@@ -222,6 +222,16 @@ if any('outside' in t for t in CFG['tones'].values()):
         if t.get('patches') is not None:          # and groves of it inside the outline: wherever a finer noise is high
             n2 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 7).normal(0, 1, (H, W)), 4.5); n2 /= n2.std()
             tone_at[ins & mine & (n2 > t['patches'])] = ti
+    # no specks: earth islands and grass holes of a few cells read as holes in the ground, so they join their surroundings
+    if CFG.get('tone_clean'):
+        et = np.isin(tone_at, [tone_names.index(tn) for tn in tone_names if 'outside' in CFG['tones'][tn]])
+        keep = ndimage.binary_closing(ndimage.binary_opening(et, iterations=CFG['tone_clean']), iterations=CFG['tone_clean']) | (et & ~ndimage.binary_dilation(~et, iterations=CFG['tone_clean'] + 1))
+        back0 = np.array([tone_names.index(CFG['tones'][tn]['with']) if 'outside' in CFG['tones'][tn] else ti_ for ti_, tn in enumerate(tone_names)])
+        fwd0 = {ti_: [tone_names.index(tn) for tn in tone_names if CFG['tones'][tn].get('with') == tone_names[ti_]] for ti_ in range(len(tone_names))}
+        for c in zip(*np.nonzero(et & ~keep)): tone_at[c] = back0[tone_at[c]]
+        for c in zip(*np.nonzero(~et & keep)):
+            f = fwd0.get(tone_at[c], [])
+            if f: tone_at[c] = f[0]
     # glades kept as grass (Fangorn's named places: Derndingle's bowl, Wellinghall's lawn): [x, y, r] layout px; an
     # earth tone there goes back to the grass tone it was laid "with"
     back = np.array([tone_names.index(CFG['tones'][tn]['with']) if 'outside' in CFG['tones'][tn] else ti_ for ti_, tn in enumerate(tone_names)])

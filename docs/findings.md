@@ -568,3 +568,23 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   cartridge buffer is now 0x2000000 long. Link games (2-player, online) wait for every region before they start.
 - Door records between regions: type 3 record with the target level and entry, the 0x12 marker beside it, both in
   object group 0 (pack PACK.json 'doors'); arrivals are new entries (both players, the second 24 px right).
+
+## Fangorn through the art method (v297, 2026-12-04)
+
+- Layout: the v296 wood was mostly open lawn between the levels. region.py `patches` -0.35 (about two thirds forest floor
+  with groves), `tone_clean` 1 (no earth specks or grass holes of a cell or two), `grass_keep` [x, y, r(, r_out)] (layout
+  px) keeps a glade's grass and lays forest floor round it out to r_out for its ring of trees. Every place is within ~25 s
+  (90 px/s) of the next: gate, Clearing, Derndingle, Copse, Wellinghall, Entwash, Treebeard's Hill, Campsite.
+- Lore places (forest.py `place` stamps a cut whole, `rings` stands trees round a glade, `arc` [deg, deg] for part of it):
+  Derndingle (Entmoot) at region (1750, 4650): grass bowl ringed by Copse trees and bushes; Wellinghall at (3880, 1960):
+  L39's bank with a hollow (cut 'all') behind a half ring of Entwash trees; Treebeard's Hill at (6800, 2300): L39's long
+  raised ridge (cut 'all' so its grassy lips stay). A cut without 'all' drops every ground tile, which breaks ledges whose
+  lips are grass.
+- Light: LIGHT_LOOKS group "Fangorn" for level 37 (darker, greener, more vignette and AO). Sound: 025 module's Fangorn
+  block (leaves, creaks, the Entwash falls by distance, a rare far "hoom-hom"), window.__fangornSound for tests.
+- Size: Fangorn's half holds 1.5 MB; land_near 480 px keeps the file at 1,498,544 bytes (640 px made 1.56 MB).
+- build.py: a {CFG:path} config now counts in its step's skip check (it used to be missed, so a region config edit
+  rebuilt nothing).
+- Online door test: walking two heroes into a door from outside is timing-sensitive (if one game's hero reaches it a
+  frame apart, the seam gives up and the game opens its pause menu); put both heroes inside the box in both link games
+  (probe writes via _rotk_link_iwram(0/1)) and take one step.

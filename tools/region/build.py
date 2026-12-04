@@ -63,6 +63,9 @@ for st in R['steps']:
             p = a if os.path.isabs(a) else os.path.join(REPO, a)
             if os.path.exists(p) and not p.startswith(d + os.sep) and p != d:
                 reads.add(os.path.dirname(p) if os.path.isfile(p) and p.startswith(work + os.sep) else p)
+    for c in st['run']:   # a {CFG:path} config is written into the step's own folder: its repo file is the input
+        for a in c:
+            for m in re.findall(r'\{CFG:([^}]+)\}', a): reads.add(os.path.join(REPO, m))
     for c in cmds:   # the tool's own folder holds the helpers it imports
         if c[0].endswith('.py'): reads.add(os.path.dirname(os.path.join(REPO, c[0])))
     key = digest(sorted(reads) + [json.dumps(cmds), json.dumps(st.get('env', {}))])
