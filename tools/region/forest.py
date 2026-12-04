@@ -99,6 +99,34 @@ def ids_for(kind, y0, default=None, h=16):
     for z in zones_at(max(0, y0), h): out += C.get('per_zone', {}).get(str(z), {}).get(kind, default if default is not None else C[kind]['ids'])
     return out
 
+# named places first (Fangorn's lore places, 2026-12-04): "place": [[piece, x, y, "note"], ...] stamps a piece (a cut
+# or a scanned prop) whole at region px (its top-left), and no tree stands on it or within "place_gap" spots of it.
+# "rings": [{"at": [x, y], "r": px, "step": px, "ids": [...], "seed": n, "arc": [deg, deg] (0 = east, 90 = south;
+# default the whole circle)}] stands trees round a glade, foot on the circle (Derndingle's hedge of trees round the Entmoot's bowl); the glade itself goes in "glades".
+levelblock = inblock.copy()
+placed = np.zeros((H8, W8), bool)
+for i, x, y, *_ in C.get('place', []):
+    p = getp(i); y0, x0 = int(y) // 8, int(x) // 8
+    stamp(i, p, y0, x0)
+    for yy, xx in spots(p): placed[y0 + yy, x0 + xx] = True
+    print('placed', i, x, y, _[0] if _ else '')
+placed = ndimage.binary_dilation(placed, iterations=C.get('place_gap', 2)) if placed.any() else placed
+inblock |= placed
+for rg in C.get('rings', []):
+    rnd = random.Random(rg.get('seed', 7)); cx, cy = rg['at']; r = rg['r']; a_lo, a_hi = [np.radians(v) for v in rg.get('arc', [0, 360])]; n_ = max(3, int((a_hi - a_lo) * r / rg['step'])); k = 0
+    a0 = a_lo if 'arc' in rg else rnd.random() * 2 * np.pi; miss = collections.Counter()
+    for j in range(n_):
+        a = a0 + (a_hi - a_lo) * (j + 0.5 * ('arc' in rg)) / n_ + rnd.uniform(-0.12, 0.12); rr = r + rnd.uniform(-0.08, 0.08) * r
+        i = rnd.choice(rg['ids']); p = getp(i); h, w = len(p['A']), len(p['A'][0])
+        fx, fy = cx + rr * np.cos(a), cy + rr * np.sin(a)          # the foot (bottom middle) on the circle
+        x0, y0 = int(fx / 8) - w // 2, int(fy / 8) - h + 2
+        if y0 < 0 or x0 < 0 or y0 + h > H8 or x0 + w > W8: continue
+        mA, mB, mS = masks(i, p); sb = (slice(y0, y0 + h), slice(x0, x0 + w))
+        why = 'place' if (mS & inblock[sb]).any() else 'water' if (mS & wet[sb]).any() else 'tree' if (mB & takenB[sb]).any() or (mA & takenA[sb]).any() else 'tiles' if not free(p, y0) else ''
+        if why: miss[why] += 1; continue
+        stamp(i, p, y0, x0); k += 1
+    print('ring', rg['at'], 'trees', k, 'of', n_, dict(miss))
+
 # the deep wood, packed as the Entwood's own groves are: each tree's crown (upper layer) may stand over the trunk
 # (lower layer) of a tree behind it, so it only needs no other upper tile and no other real lower tile in its spots.
 # Rows north to south, every spot of a row tried in a shuffled order.
@@ -152,7 +180,7 @@ for y, x in zip(*np.nonzero(deep & ~clear)):
     GC[y][x] = 1
 print('deep wood spots blocked', nb)
 # the new ground is all low ground, as the levels' own edges are (bit 3 = raised: the levels' plateaus and bridges)
-for y, x in zip(*np.nonzero(~inblock)): GC[y][x] &= 7
+for y, x in zip(*np.nonzero(~levelblock)): GC[y][x] &= 7
 print('zone tiles A', [len(z[2]) for z in zsets], 'B', [len(z[3]) for z in zsets])
 R['walk'] = walk & ~deep | clear
 pickle.dump(R, open(os.path.join(out, 'region.pkl'), 'wb'))

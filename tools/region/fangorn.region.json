@@ -178,7 +178,7 @@
    "with": "clearing",
    "margin": 1,
    "earth": 1,
-   "patches": 0.55
+   "patches": -0.35
   },
   "floor_copse": {
    "levels": [
@@ -246,7 +246,7 @@
    "with": "copse",
    "margin": 1,
    "earth": 1,
-   "patches": 0.55
+   "patches": -0.35
   },
   "floor_entwash": {
    "levels": [
@@ -314,7 +314,7 @@
    "with": "entwash",
    "margin": 1,
    "earth": 1,
-   "patches": 0.55
+   "patches": -0.35
   },
   "floor_campsite": {
    "levels": [
@@ -382,7 +382,7 @@
    "with": "campsite",
    "margin": 1,
    "earth": 1,
-   "patches": 0.55
+   "patches": -0.35
   }
  },
  "blend": 3,
@@ -506,7 +506,23 @@
     10600
    ]
   ],
-  "px": 640
+  "px": 480
  },
- "land_to_edge": 1
+ "land_to_edge": 1,
+ "grass_keep": [
+  [
+   6918,
+   10314,
+   300,
+   480
+  ],
+  [
+   9148,
+   7794,
+   200,
+   330
+  ]
+ ],
+ "why_grass_keep": "Derndingle's bowl and Wellinghall's lawn stay grass (region px + 5168, 5664)",
+ "tone_clean": 1
 }
