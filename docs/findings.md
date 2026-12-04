@@ -541,3 +541,12 @@ region of zeros for level 57 swaps in on entering Orthanc and Isengard swaps bac
 in 1-player, 2-player and online (hashes equal). Known limit: a door straight from one region into another swaps while
 the old map may still be drawn for the ~17 frames before the load, under the region banner; online that could read
 different collision for those frames, so region-to-region doors need a frame-exact swap when the first one is built.
+
+## Landmark layers as a pattern (Phase 2, v295, 2026-12-04)
+
+tools/region/landmark.py (general form of tools/region/orthanc/layer.py: picture, block, offsets, shadow base/foot/lean/
+fade/strength from a config, tools/region/isengard.orthanc.json) reproduces the v247 Orthanc layer exactly from the
+region it was built on (reg/isen10). The recipe's new `landmarks` step builds it from today's ground instead (only the
+ground samples and a few shadow pixels differ; placement score at Orthanc 23.3 vs 25.4 before, picture the same).
+The page module (recomp/page/src/026) now draws a LANDMARKS list (window.__landmarks = each one's debug; __orthancDbg =
+the first); tools/page/landmarks.py writes the list. v295: update tests all PASS, built ROM identical.

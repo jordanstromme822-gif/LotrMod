@@ -1,6 +1,6 @@
 //@ module: 021-page-side-of-the-wide-view-engine-pictu.js
 //@ feature: Page side of the wide-view engine: pictures, buttons and sound go through one shared block in the engine's memory.
-//@ from: v294 page lines 6608-6613
+//@ from: v295 page lines 6608-6613
 //@ sets: __wideHold
   // Page side of the wide-view engine: pictures, buttons and sound go through one shared block in the engine's memory.
   window.__wideHold = (ms) => {

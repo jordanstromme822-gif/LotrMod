@@ -1,6 +1,6 @@
 //@ module: 024-v213-gold-border-on-better-gear.js
 //@ feature: v213 Gold border on better gear (Jordan, 2026-11-20: "items in your inventory that have a higher item level
-//@ from: v294 page lines 7524-7607
+//@ from: v295 page lines 7524-7607
 //@ sets: __goldGear
 //@ reads: __romFull
   // v213 Gold border on better gear (Jordan, 2026-11-20: "items in your inventory that have a higher item level

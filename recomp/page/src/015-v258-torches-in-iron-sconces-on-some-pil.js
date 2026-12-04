@@ -1,6 +1,6 @@
 //@ module: 015-v258-torches-in-iron-sconces-on-some-pil.js
 //@ feature: v258 torches in iron sconces on some pillars at night (see recomp/playroom/torches-v258.py). Level -> [map x, map y of
-//@ from: v294 page lines 5863-5937
+//@ from: v295 page lines 5863-5937
 //@ sets: __fullRes __gfxLow __gfxLowMem __gfxSet __toggleGfx __toggleLight __torchFX
 //@ reads: __mp __wideM
 //@ elements: gfxSetup lightSetup

@@ -1,6 +1,6 @@
 //@ module: 008-keep-the-sound-on-jordan-2026-11-09.js
 //@ feature: Keep the sound on (Jordan, 2026-11-09: "Audio doesn't work"). Phones suspend or interrupt the page's sound when
-//@ from: v294 page lines 2879-2941
+//@ from: v295 page lines 2879-2941
 //@ sets: __e16wait __mediaState __wakeAudio
 //@ reads: __enemy16 __enemy16P __onlineStart __preAudio __slog
 //@ elements: mpCancel mpField p2Load play playStatus

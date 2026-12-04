@@ -1,0 +1,2 @@
+{"name": "Orthanc", "level": 51, "picture": "tools/region/orthanc/orthanc_top.png", "block": 0, "dx": 1888, "dy": -512,
+ "ground_dy": 512, "base_h": 330, "foot": 300, "lean": [0.85, 0.12], "fade": 1600, "dark": 0.42}
