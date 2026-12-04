@@ -1,6 +1,6 @@
 //@ module: 019-v202-bolt-tip-and-bow-per-picture.js
 //@ feature: v202: bolt tip and bow per picture (tools/xbbig/xbbig.json, 32x32 sprite pixels; the sprite sits at object - (16, 27))
-//@ from: v293 page lines 6105-6167
+//@ from: v294 page lines 6105-6167
 //@ sets: __XB_TIP
 //@ reads: __auraAny __itemsDbg __wideM
   // v202: bolt tip and bow per picture (tools/xbbig/xbbig.json, 32x32 sprite pixels; the sprite sits at object - (16, 27))

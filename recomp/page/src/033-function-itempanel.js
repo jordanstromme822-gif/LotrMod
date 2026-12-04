@@ -1,6 +1,6 @@
 //@ module: 033-function-itempanel.js
 //@ feature: Frodo and Legolas (Jordan, 2026-11-10): their arrow slots push the game's text under the slots into 3 scrolling
-//@ from: v293 page lines 9500-9561
+//@ from: v294 page lines 9500-9561
 //@ iwram: 0x1FE0 0x3C00 0x3F59 0x4144 0x41B0 0x41B8 0x41BC 0x41C0 0x41C4
 //@ ewram: 0x3F520 0x3F740
 //@ reads: __hdBpOn __mp __wideM

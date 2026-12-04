@@ -1,6 +1,6 @@
 //@ module: 026-v247-orthanc-s-four-horns.js
 //@ feature: v247 Orthanc's four horns (tools/region/orthanc): drawn from the tower's own tiles as a layer over the game's picture,
-//@ from: v293 page lines 7907-7979
+//@ from: v294 page lines 7907-7979
 //@ iwram: 0x4174
 //@ sets: __orthanc __orthancDbg
 //@ reads: __wideM

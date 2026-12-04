@@ -1,6 +1,6 @@
 //@ module: 031-v203-hd-forge-shrine.js
 //@ feature: v203 HD Forge / Shrine (Jordan, 2026-11-20: "There are no items for sale, you could randomly generate items there"
-//@ from: v293 page lines 8811-9423
+//@ from: v294 page lines 8811-9423
 //@ iwram: 0x1C90 0x1C91 0x1C92 0x1C93 0x3C00 0x3F59 0x4144 0x41B0 0x41BC 0x41C0 0x41F8
 //@ ewram: 0x3F520 0x3F605 0x3F840 0x3F868
 //@ sets: __hdShopDbg __hdShopOn

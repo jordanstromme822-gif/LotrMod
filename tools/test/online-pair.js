@@ -3,7 +3,8 @@
 // a db holding SAVE as each player's saved games). Host picks LEVEL (default 51). Once both games are in the level it
 // runs PROBE (a JS file evaluated in the host page, may return a promise) and logs both pages' hash checks.
 // Env: SAVE=<save json> (default the 2026-11-20 backup), LEVEL, SHOT=<png prefix>, LAG=<ms one way, default 40>,
-// GPROBE=<js file evaluated in the guest page at the same time>, WAIT=<ms after the probe, default 30000>.
+// GPROBE=<js file evaluated in the guest page at the same time>, WAIT=<ms after the probe, default 30000>,
+// INIT_JS=<init script for both pages>, ENDPROBE=<js file evaluated in both pages at the end, logged as 'end A|B'>.
 // ROM: /tmp/rc/perf/orig.gba.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [dir] = process.argv.slice(2);
@@ -47,6 +48,7 @@ const STUB = ([who, save]) => {
     await p.exposeFunction('__relayOut', (s) => { lastP[who].set(JSON.parse(s).room, s); const q = pages[who === 'A' ? 'B' : 'A']; setTimeout(() => q.evaluate((x) => window.__relayIn && window.__relayIn(x), s).catch(() => {}), LAG); });
     await p.exposeFunction('__relayHello', () => { const o = who === 'A' ? 'B' : 'A'; for (const s of lastP[o].values()) setTimeout(() => p.evaluate((x) => window.__relayIn && window.__relayIn(x), s).catch(() => {}), LAG); });
     await p.addInitScript(STUB, [who, SAVE]);
+    if (process.env.INIT_JS) await p.addInitScript({ path: process.env.INIT_JS });
     await p.addInitScript(([sv]) => { if (location.hostname !== 'site.test') return; try { if (!sessionStorage.getItem('__init')) { localStorage.setItem('rotk-wide-sav', JSON.stringify(Object.assign({}, sv, { at: Date.now() }))); sessionStorage.setItem('__init', '1'); } } catch (e) {} }, [SAVE]);
     p.on('pageerror', e => console.log(who, 'pageerror', e.message));
     p.on('console', m => { const t = m.text(); if (/campfire|seam|online|link|Lost|error/i.test(t) && !/GL Driver|GPU stall|Failed to load/.test(t)) console.log(who, 'console', t.slice(0, 200)); });
@@ -100,6 +102,7 @@ const STUB = ([who, save]) => {
   const TICKS = +(process.env.TICKS || 6), tp = process.env.TPROBE ? fs.readFileSync(process.env.TPROBE, 'utf8') : null;
   for (let k = 0; k < TICKS; k++) { await A.waitForTimeout(+(process.env.WAIT || 30000) / TICKS); await A.screenshot({ path: SHOT + '-A' + (k + 1) + '.jpg', type: 'jpeg', quality: 60 }); await B.screenshot({ path: SHOT + '-B' + (k + 1) + '.jpg', type: 'jpeg', quality: 60 }); console.log('t' + k, JSON.stringify([await st(A), await st(B)]), tp ? JSON.stringify(await A.evaluate(tp).catch(e => 'err ' + e.message)) : ''); }
   console.log('sync after', JSON.stringify(await sync(A)), JSON.stringify(await sync(B)));
+  if (process.env.ENDPROBE) for (const [w, p] of [['A', A], ['B', B]]) console.log('end', w, JSON.stringify(await p.evaluate(fs.readFileSync(process.env.ENDPROBE, 'utf8')).catch(e => 'err ' + e.message)));
   if (process.env.HOOK) for (const [w, p] of [['A', A], ['B', B]]) console.log(w, 'starts', JSON.stringify(await p.evaluate(() => window.__startLog).catch(() => null)));
   for (const [w, p] of [['A', A], ['B', B]]) console.log(w, 'log', JSON.stringify(await p.evaluate(() => (window.__wideLog || []).slice(-8)).catch(() => null)));
   await b.close();

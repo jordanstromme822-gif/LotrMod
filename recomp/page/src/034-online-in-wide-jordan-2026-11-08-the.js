@@ -1,6 +1,6 @@
 //@ module: 034-online-in-wide-jordan-2026-11-08-the.js
 //@ feature: Online in Wide (Jordan, 2026-11-08): the same lockstep as the Classic link below (each page runs both games and
-//@ from: v293 page lines 9562-9733
+//@ from: v294 page lines 9562-9733
 //@ iwram: 0x3D9A 0x3F46 0x5820
 //@ sets: __mirrorIw __mp __wideLog __wideM
 //@ reads: __cloudSaved __linkRom __preAudio __regionsIn

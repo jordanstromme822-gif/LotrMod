@@ -1,4 +1,4 @@
-# Play Room page modules (v293)
+# Play Room page modules (v294)
 
 Built by `python3 tools/page/build.py recomp/page/src OUT.html`; made by tools/page/split.py. Lines = page lines. ROM = ROM offsets the module writes; RAM = game IWRAM/EWRAM offsets it touches.
 
@@ -47,7 +47,7 @@ Built by `python3 tools/page/build.py recomp/page/src OUT.html`; made by tools/p
 | 040-hdpagesjs.html | 524 | v224 "Modern classic" (Jordan, 2026-11-20: "Can we upgrade the stat menu skills menu and i |  | 9 iw, 0 ew |
 | 041-world3djs.html | 804 | 3D World (Jordan, 2026-11-20: "a fully interactive interconnected 3d model of each charact |  |  |
 | 042-regiondoors.html | 1 | one-line script |  |  |
-| 043-regionsjs.html | 77 | Per-region loading. A region's game data (tools/region/pack.py region.bin: the BMP2 zone t |  |  |
+| 043-regionsjs.html | 102 | Per-region loading. A region's game data (tools/region/pack.py region.bin: the BMP2 zone t |  |  |
 | 044-seamlessjs.html | 517 | Seamless journey, one big level (Jordan, 2026-11-20: "Interconnect each level in a 3Dimens |  |  |
 | 045-campfirejs.html | 301 | Campfire travel (plan Phase 2: "Campsites unlock when you enter their area after its quest |  | 7 iw, 0 ew |
 | 046-savebackupjs.html | 48 | Save backups (v277, plan Phase 2 "save migration before save-on-exit"). Save on exit will  |  |  |

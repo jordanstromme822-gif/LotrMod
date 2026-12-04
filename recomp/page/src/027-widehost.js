@@ -1,6 +1,6 @@
 //@ module: 027-widehost.js
 //@ feature: Canvas size = the picture area in the screen's own pixels (checked on resize and turning the phone).
-//@ from: v293 page lines 7980-8154
+//@ from: v294 page lines 7980-8154
 //@ sets: __fullRes __gbaFrame __gbaView __hudB __wideLog
 //@ reads: __capF __fxView __gfxLow __gfxSet __hdBpOn __hdPgOn __hdShopOn __mountains __orthanc
   const WideHost = {

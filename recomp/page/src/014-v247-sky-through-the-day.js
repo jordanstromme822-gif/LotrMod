@@ -1,6 +1,6 @@
 //@ module: 014-v247-sky-through-the-day.js
 //@ feature: v247 sky through the day: each outside level's sky colours (its sky palette bank) move between its morning, noon,
-//@ from: v293 page lines 5828-5862
+//@ from: v294 page lines 5828-5862
 //@ iwram: 0x41B0 0x41F8
 //@ ewram: 0x1B090 0x48000
 //@ reads: __LORE __mp __wideM

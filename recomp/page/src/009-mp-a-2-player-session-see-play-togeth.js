@@ -1,6 +1,6 @@
 //@ module: 009-mp-a-2-player-session-see-play-togeth.js
 //@ feature: mp: a 2-player session (see "Play together"), or null for solo play.
-//@ from: v293 page lines 2942-4571
+//@ from: v294 page lines 2942-4571
 //@ ewram: 0x3F500
 //@ sets: __arrowInfo __arrowL __arrowMode __audioChain __auto __autoTick __bAct __bPick __btLeft __btSec __cloudRestored __cloudSaved __gameState __grab __grabInfo __hitStepLock __iwram __lBlip __lastErr __refindIwram __romBytes __romFull __skCost __slog __slotUndo __stepHit __stepPick __undo __xbPick
 //@ reads: __baLeft __dashLeft __forcePlay __freeActive __freeDir8 __freeStick __hdBpOn __keyBusy __lbLeft __mirrorIw __mp __onlineMenu __stickUser __wideHold __wideM
