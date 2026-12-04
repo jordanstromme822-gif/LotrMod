@@ -154,9 +154,54 @@
     ]
    ],
    "w": 96
+  },
+  {
+   "pts": [
+    [
+     2830,
+     4300
+    ],
+    [
+     2450,
+     4450
+    ],
+    [
+     2080,
+     4600
+    ]
+   ],
+   "w": 96
+  },
+  {
+   "pts": [
+    [
+     4760,
+     2400
+    ],
+    [
+     4400,
+     2300
+    ],
+    [
+     4100,
+     2250
+    ]
+   ],
+   "w": 96
   }
  ],
- "glades": [],
+ "glades": [
+  [
+   1750,
+   4650,
+   250
+  ],
+  [
+   3980,
+   2130,
+   170
+  ]
+ ],
  "keep_clear": [
   [
    851,
@@ -314,5 +359,89 @@
    }
   ]
  },
- "why_inset": "the walkable wood keeps 300 px from the map's edges: the camera follows the hero past the edge, so the deep wood must fill the view there"
+ "why_inset": "the walkable wood keeps 300 px from the map's edges: the camera follows the hero past the edge, so the deep wood must fill the view there",
+ "place": [
+  [
+   "treebeard_hill",
+   6800,
+   2300,
+   "Treebeard's Hill: the stony hill at the eastern eaves where Merry and Pippin met Treebeard"
+  ],
+  [
+   "hall_den",
+   3880,
+   1960,
+   "Wellinghall: Treebeard's home, a hall in the hillside at the wood's north side"
+  ]
+ ],
+ "rings": [
+  {
+   "at": [
+    1750,
+    4650
+   ],
+   "r": 330,
+   "step": 60,
+   "ids": [
+    "38:33:50",
+    "38:173:69",
+    "38:121:134",
+    "38:103:17",
+    "38:19:114"
+   ],
+   "seed": 13
+  },
+  {
+   "at": [
+    1750,
+    4650
+   ],
+   "r": 370,
+   "step": 115,
+   "ids": [
+    "38:122:17",
+    "38:161:29",
+    "38:43:34",
+    "38:118:75",
+    "38:149:129",
+    "38:13:161"
+   ],
+   "seed": 11,
+   "why": "Derndingle, where the Entmoot sat: a wide bowl ringed by a hedge of tall trees"
+  },
+  {
+   "at": [
+    1750,
+    4650
+   ],
+   "r": 440,
+   "step": 115,
+   "ids": [
+    "38:122:17",
+    "38:161:29",
+    "38:43:34",
+    "38:118:75",
+    "38:149:129",
+    "38:13:161"
+   ],
+   "seed": 12
+  },
+  {
+   "at": [
+    3980,
+    2130
+   ],
+   "r": 230,
+   "step": 100,
+   "ids": [
+    "entwash_tree"
+   ],
+   "arc": [
+    120,
+    420
+   ],
+   "seed": 14,
+   "why": "Wellinghall: Treebeard's hall, open to the south, trees standing round it like pillars"
+  }
+ ]
 }

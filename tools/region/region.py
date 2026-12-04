@@ -222,6 +222,21 @@ if any('outside' in t for t in CFG['tones'].values()):
         if t.get('patches') is not None:          # and groves of it inside the outline: wherever a finer noise is high
             n2 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 7).normal(0, 1, (H, W)), 4.5); n2 /= n2.std()
             tone_at[ins & mine & (n2 > t['patches'])] = ti
+    # glades kept as grass (Fangorn's named places: Derndingle's bowl, Wellinghall's lawn): [x, y, r] layout px; an
+    # earth tone there goes back to the grass tone it was laid "with"
+    back = np.array([tone_names.index(CFG['tones'][tn]['with']) if 'outside' in CFG['tones'][tn] else ti_ for ti_, tn in enumerate(tone_names)])
+    yy_, xx_ = np.mgrid[:H, :W]
+    fwd = {ti_: [tone_names.index(tn) for tn in tone_names if CFG['tones'][tn].get('with') == tone_names[ti_]] for ti_ in range(len(tone_names))}
+    for gx, gy, gr, *ring in CFG.get('grass_keep', []):
+        cx_, cy_ = (gx - RX) / 32 - bx0, (gy - RY) / 32 - by0
+        d2 = (yy_ + 0.5 - cy_) ** 2 + (xx_ + 0.5 - cx_) ** 2
+        if ring:      # [x, y, r, r_out]: the forest floor all round the glade out to r_out, where its ring of trees stands
+            m_ = (d2 > (gr / 32) ** 2) & (d2 <= (ring[0] / 32) ** 2)
+            for c in zip(*np.nonzero(m_)):
+                f = fwd.get(back[tone_at[c]], [])
+                if f: tone_at[c] = f[0]
+        m_ = d2 <= (gr / 32) ** 2
+        tone_at[m_] = back[tone_at[m_]]
 
 # ---- edge cleanup: things a block edge cut through (fill.py's rules) -------------------------------------------------
 def is_obj(y8, x8, gset):

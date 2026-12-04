@@ -1,9 +1,9 @@
 //@ module: 025-v255-isengard-s-mountains.js
 //@ feature: v255 Isengard's mountains (tools/region/mountains.py): ridges grown from the game's own mountain levels, drawn over
 //@ from: v295 page lines 7608-7906
-//@ iwram: 0x4174
+//@ iwram: 0x3C00 0x4174 0x41B0 0x41F8
 //@ ewram: 0x48000
-//@ sets: __ambDbg __mountains __mountainsDbg __mtnView
+//@ sets: __ambDbg __fangornSound __mountains __mountainsDbg __mtnView
 //@ reads: __mp __preAudio __wideM
   // v255 Isengard's mountains (tools/region/mountains.py): ridges grown from the game's own mountain levels, drawn over
   // the game's picture wherever the map shows its 'key' tile (one colour no region tile uses). Heroes, enemies and
@@ -303,4 +303,56 @@
         amb.wind = +wv.toFixed(3); amb.water = +wa.toFixed(2); amb.steam = +st.toFixed(2);
       } catch (e) { amb.err = String(e); } }, 250);
     })();
+  })();
+
+  // v297 Fangorn's sound (plan step 8, "life", 2026-12-04): Tolkien's wood is quiet, close and old. The leaves
+  // whisper overhead in slow waves, a bough creaks now and then, the Entwash's falls rush when you are near them and,
+  // very rarely, far off in the trees, a deep slow "hoom-hom" (an Ent). WebAudio on the game's own player
+  // (window.__preAudio), following the hero while the Fangorn region (level 37) is played; fades out on leaving.
+  (() => {
+    const FALLS = [[5264, 1640], [5464, 2104], [5900, 2282]];   // the Entwash level's three falls, region px
+    let A = null, out = null, leaves = null, falls = null, nextCreak = 0, nextHoom = 0;
+    const dbg = { leaves: 0, falls: 0, creaks: 0, hooms: 0 }; window.__fangornSound = dbg;
+    const noise = (ctx) => { const n = ctx.sampleRate * 4, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; return s; };
+    const filt = (type, f, q) => { const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; };
+    const chain = (src, nodes) => { let n = src; for (const f of nodes) { n.connect(f); n = f; } const g = A.createGain(); g.gain.value = 0; n.connect(g); g.connect(out); src.start(); return g; };
+    const setup = () => {
+      const ctx = window.__preAudio; if (!ctx || ctx.state !== "running") return false;
+      A = ctx; out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+      const lf = filt("bandpass", 2200, 0.6); leaves = { g: chain(noise(ctx), [filt("highpass", 900), lf]), f: lf, wave: 0.5 };
+      falls = { g: chain(noise(ctx), [filt("lowpass", 1400), filt("highpass", 160)]) };
+      return true;
+    };
+    // a bough creaking: a slow rough buzz whose pitch sags, through a narrow wooden resonance
+    const creak = (t, vol) => { const o = A.createOscillator(), g = A.createGain(), bp = filt("bandpass", 380 + Math.random() * 260, 7), f0 = 55 + Math.random() * 40, len = 0.5 + Math.random() * 0.8;
+      o.type = "sawtooth"; o.frequency.setValueAtTime(f0 * 1.25, t); o.frequency.exponentialRampToValueAtTime(f0, t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.12); g.gain.setValueAtTime(vol, t + len * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(bp); bp.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.05); dbg.creaks++; };
+    // far off, an Ent: two deep humming notes, "hoom" then a lower "hom", soft, with a long echo through the trees
+    const hoom = (t, vol) => { const lp = filt("lowpass", 420), dl = A.createDelay(1.5), fb = A.createGain(); dl.delayTime.value = 0.6; fb.gain.value = 0.35;
+      lp.connect(out); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(out);
+      const note = (t0, f, len) => { const o = A.createOscillator(), o2 = A.createOscillator(), g = A.createGain(); o.type = "triangle"; o2.type = "sine"; o.frequency.value = f; o2.frequency.value = f * 2.01;
+        const g2 = A.createGain(); g2.gain.value = 0.35; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(lp);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.35); g.gain.setValueAtTime(vol, t0 + len - 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+        o.start(t0); o2.start(t0); o.stop(t0 + len + 0.05); o2.stop(t0 + len + 0.05); };
+      const f = 72 + Math.random() * 10; note(t, f, 1.3); note(t + 1.45, f * 0.84, 1.8); dbg.hooms++; };
+    setInterval(() => { try {
+      if (!A && !setup()) return;
+      const M = window.__wideM; if (!M || !M._rotk_iwram) return;
+      const mp = window.__mp, onl = !!(mp && mp.online && mp.iwram), H = M.HEAPU8, iw = onl ? mp.iwram() : M._rotk_iwram();
+      const here = H[iw + 0x41B0] === 1 && H[iw + 0x41F8] === 37 && H[iw + 0x4174] === 37 && A.state === "running", t = A.currentTime;
+      out.gain.setTargetAtTime(here ? 1 : 0, t, here ? 0.8 : 0.12);
+      if (!here) return;
+      const r8 = (a) => H[iw + a], o = (r8(0x3c00) | r8(0x3c01) << 8 | r8(0x3c02) << 16 | r8(0x3c03) << 24) >>> 0;
+      let x = 0, y = 0; if (o >= 0x02000000 && o < 0x02040000) { const ew = onl && mp.ewram ? mp.ewram() : M._rotk_ewram(), e = ew + o - 0x02000000; x = H[e + 0xae] | H[e + 0xaf] << 8; y = H[e + 0xb2] | H[e + 0xb3] << 8; }
+      let fa = 0; for (const [fx, fy] of FALLS) fa = Math.max(fa, 1 - Math.min(1, Math.hypot(fx - x, fy - y) / 700));
+      leaves.wave = Math.max(0.1, Math.min(1, leaves.wave + (Math.random() - 0.5) * 0.12));
+      const lv = 0.035 * (0.3 + 0.7 * leaves.wave) * (1 - 0.6 * fa);
+      leaves.g.gain.setTargetAtTime(lv, t, 0.9); leaves.f.frequency.setTargetAtTime(1500 + 1500 * leaves.wave, t, 1.0);
+      falls.g.gain.setTargetAtTime(0.11 * fa * fa, t, 0.3);
+      if (t > nextCreak) { if (nextCreak) creak(t + Math.random() * 0.2, 0.025 + Math.random() * 0.03); nextCreak = t + 7 + Math.random() * 14; }
+      if (t > nextHoom) { if (nextHoom && Math.random() < 0.6) hoom(t + 0.1, 0.05 + Math.random() * 0.03); nextHoom = t + 70 + Math.random() * 70; }
+      dbg.leaves = +lv.toFixed(3); dbg.falls = +fa.toFixed(2);
+    } catch (e) { dbg.err = String(e); } }, 250);
   })();

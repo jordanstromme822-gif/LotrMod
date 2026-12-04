@@ -16,6 +16,9 @@
     const looks = {
       menu: L({ Clean: 0.0, SunSh: 0.0, TorchSh: 0.0, FireK: 0.0, TreeK: 0.0, ShadeK: 0.0, Water: 0.0, Relief: 0.5, Clarity: 0.5, Vig: 0.14, Sun: 0.06, GlowK: 0.8, Sat: 1.15, Gain: [1.05, 1.04, 1.02], HiTint: [0.04, 0.03, 0.0], ShadowTint: [0.0, 0.0, 0.03] }),
       Woods: L({ ShadowTint: [-0.01, 0.02, 0.035], HiTint: [0.03, 0.035, 0.0], Gain: [1.03, 1.06, 0.98], Sat: 1.18, Sun: 0.16, Vig: 0.26 }),
+      // Fangorn (v297, 2026-12-04): "dim and stuffy" (Tolkien): the light comes green and low through the leaves,
+      // shadows deepen under the trees, a faint green haze hangs in the air.
+      Fangorn: L({ ShadowTint: [-0.025, 0.01, 0.01], HiTint: [0.0, 0.03, 0.0], Gain: [0.86, 0.93, 0.82], Sat: 1.0, Sun: 0.04, GlowK: 0.6, Vig: 0.45, AO: 0.35, Mist: 0.1, MistCol: [0.3, 0.4, 0.28], Fog: 0.04, FogCol: [0.1, 0.16, 0.08], GlowTint: [0.88, 1.0, 0.7] }),
       Plains: L({ ShadowTint: [0.0, 0.0, 0.03], HiTint: [0.06, 0.04, 0.0], Gain: [1.06, 1.04, 0.97], Sat: 1.14, Sun: 0.18 }),
       "River & water": L({ WaterCol: [0.12, 0.45, 0.55], ShadowTint: [-0.02, 0.015, 0.05], HiTint: [0.03, 0.03, 0.02], Gain: [1.0, 1.04, 1.06], Sat: 1.16, GlowTint: [0.8, 0.95, 1.0] }),
       "Ships & docks": L({ WaterCol: [0.12, 0.38, 0.55], ShadowTint: [-0.01, 0.01, 0.05], HiTint: [0.05, 0.03, 0.0], Gain: [1.02, 1.02, 1.03], Sat: 1.1, Fog: 0.05, FogCol: [0.35, 0.42, 0.5] }),
@@ -35,7 +38,7 @@
       Mordor: L({ SunSh: 0.3, Night: 0.55, NightTint: [0.78, 0.5, 0.45], TorchK: 0.9, TorchCol: [1.0, 0.7, 0.45], Ash: 0.8, Mist: 0.22, MistCol: [0.3, 0.12, 0.08], AO: 0.4, Vig: 0.4, Sun: 0.0, GlowK: 1.25, GlowTint: [1.0, 0.55, 0.25], ShadowTint: [0.04, 0.0, -0.01], HiTint: [0.04, 0.0, -0.01], Gain: [1.04, 0.97, 0.92] }),
       level: base,
     };
-    const GROUPS = [["Woods", [19, 20, 21, 22, 23, 36, 37, 38, 59, 60]], ["Plains", [92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 109, 110, 112, 114]], ["River & water", [0, 2, 3, 39]], ["Ships & docks", [14, 15, 24, 25]], ["Camps & houses", [1, 61, 108, 111, 113]], ["Snow & ice", [48, 122, 123, 124, 125, 126, 127, 128, 129]], ["Lava", [16, 17, 18, 28, 29, 42]], ["Wasteland", [26, 27, 40, 41, 43, 50, 51]], ["Mountains", [6, 7, 8, 10, 12, 13, 74, 75, 76, 77, 78, 79, 80]], ["Red rock", [30, 31, 32, 34]], ["Fortress", [4, 5, 9, 46, 47, 53, 55, 56, 57, 58]], ["City", [63, 67, 68, 69, 71, 72, 73, 90, 91]], ["Dwarf halls", [49, 81, 82, 83, 84]], ["Caves", [52, 54, 85, 86, 87, 88, 89, 115, 116, 117]], ["Ruins", [121]], ["Helm's Deep", [46, 47]], ["Mordor", [6, 7, 8, 10, 12, 13, 58]]];
+    const GROUPS = [["Woods", [19, 20, 21, 22, 23, 36, 38, 59, 60]], ["Fangorn", [37]], ["Plains", [92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 109, 110, 112, 114]], ["River & water", [0, 2, 3, 39]], ["Ships & docks", [14, 15, 24, 25]], ["Camps & houses", [1, 61, 108, 111, 113]], ["Snow & ice", [48, 122, 123, 124, 125, 126, 127, 128, 129]], ["Lava", [16, 17, 18, 28, 29, 42]], ["Wasteland", [26, 27, 40, 41, 43, 50, 51]], ["Mountains", [6, 7, 8, 10, 12, 13, 74, 75, 76, 77, 78, 79, 80]], ["Red rock", [30, 31, 32, 34]], ["Fortress", [4, 5, 9, 46, 47, 53, 55, 56, 57, 58]], ["City", [63, 67, 68, 69, 71, 72, 73, 90, 91]], ["Dwarf halls", [49, 81, 82, 83, 84]], ["Caves", [52, 54, 85, 86, 87, 88, 89, 115, 116, 117]], ["Ruins", [121]], ["Helm's Deep", [46, 47]], ["Mordor", [6, 7, 8, 10, 12, 13, 58]]];
     const byLevel = {}; for (const [g, ls] of GROUPS) for (const n of ls) byLevel[n] = g;
     // Day and night run on play time (v171): 4 min of play is day, 4 min is night. nightness 0 = day, 1 = night.
     let playT = 0; try { playT = +localStorage.getItem("rotk-playT") || 0; } catch (e) {}

@@ -29,8 +29,8 @@
   // happened. The engine finds its zone table (tools/bigmap bm_frame, 'BMP2') at the window's start only, so the page
   // writes there one table listing the zones of every region in the window (each region file starts with its own).
   const REGIONS = (window.__regionsTest || [
-    { level: 51, name: "Isengard", file: "maps/x/R51data.wasm?v=296", at: 0x1C80000, size: 1862468 },
-    { level: 37, name: "Fangorn", file: "maps/x/R37data.wasm?v=296", at: 0x1E80000, size: 1403380 },
+    { level: 51, name: "Isengard", file: "maps/x/R51data.wasm?v=297", at: 0x1C80000, size: 1862468 },
+    { level: 37, name: "Fangorn", file: "maps/x/R37data.wasm?v=297", at: 0x1E80000, size: 1513944 },
   ]).map((r) => Object.assign({ at: WIN.at, levels: [r.level] }, r));
   const TABLE_ROOM = 32;   // zone entries room at the window's start (tools/region/pack.py 'table_room' of the first half's regions)
   const NEXT = 0x030041F8, LEVEL = 0x03004174;
