@@ -231,6 +231,11 @@
         // Campsite) walked as one wood in slot 37, its data in the window's second half (0x1E80000, maps/x/R37data.wasm).
         g.set(hexBytes("e813e909f41ae909cc1ee90924ffea0900000000000000006c18f809c4f8f90900000000000000006ca9fc09f0e7fc0900000000000000005428e80974b28d08909d28080000000000000104"), 0x6A554);
         g.set(hexBytes("0000000048c8fe091e000000"), 0x6C2AC);
+        // v298 Helm's Deep region (tools/region/helmsdeep.build.json): the Hornburg, the Deeping Wall, the Coomb and the
+        // Westfold as one level in slot 46, its data in the window's second half too (0x1E80000, maps/x/R46data.wasm;
+        // Fangorn and Helm's Deep never border, so the page swaps them there only while the game is in neither).
+        g.set(hexBytes("f8b8e80990c0e8096cc2e809a0c1e9090000000000000000c85ced09fc5bee090000000000000000c469ee09488dee0900000000000000002413e809e4f09008909d28080000000000000000"), 0x6A800);
+        g.set(hexBytes("000000007c8cef0903000000"), 0x6C318);
         g.set(hexBytes("0000500900085009940a500950325009000000000000000058b2500914da50090000000000000000acf95009b02051090000000000000000547f9008e4f09008909d28080000000000000000"), 0x6A7B4);
         g.set(hexBytes("000000006c48510903000000"), 0x6C30C);
         game = g; }

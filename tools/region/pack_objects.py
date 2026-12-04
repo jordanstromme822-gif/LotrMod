@@ -13,10 +13,12 @@ PACK.json (pack.py's config) for such a region:
       game's 0x12 marker beside each, e.g. the door back into the next region.
   "arrivals": [[x, y, id, facing, "note"], ...] region px: new entry points (both players, the second 24 px right), the
       targets of other regions' doors.
+  "at": [x, y] px in a level entry: the level's (0, 0) inside its block (Helm's Deep: the Valley inside the Hornburg block).
+  "drop_off_land": [types]: records of these types standing where the region has no ground left are dropped.
   "campfire_level": the level whose campfire (0x11 record of kind 1) is the region's fireside entry (id 2, as Isengard)
 Entries: the base level's own (ids as they are), then the arrivals, then the campfire's (id 2).
 """
-import struct
+import collections, struct
 
 
 def door_records(P):
@@ -43,7 +45,16 @@ def arrivals(P, GA, GC):
 def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra, GA, GC):
     lv = P['levels']; walked = set(P.get('walked', []))
     keep = set(P.get('keep_types', [0x0B, 0x16, 0x1D, 0x22, 0x11, 0x08, 0x0C]))
-    off = {e['level']: (blocks[e['block']]['x'] * 32, blocks[e['block']]['y'] * 32) for e in lv}
+    off = {e['level']: (blocks[e['block']]['x'] * 32 + e.get('at', [0, 0])[0], blocks[e['block']]['y'] * 32 + e.get('at', [0, 0])[1]) for e in lv}
+    # 'drop_off_land': records of these types whose spot is no longer ground (void, or under the mountains' key tile)
+    # are left out (Helm's Deep: the Hornburg's torches and orcs in the opened sky and the Valley's cut forest strip)
+    dtypes = set(P.get('drop_off_land', []))
+    def on_land(it):
+        if it[0] not in dtypes: return True
+        x, y = pos(it); x //= 8; y //= 8
+        if not (0 <= y < len(GA) and 0 <= x < len(GA[0])): return False
+        t = GA[y][x][0]; return bool(t) and not isinstance(t, tuple)
+    dropped = collections.Counter()
     pos = lambda it: struct.unpack('<HH', it[4:8])
 
     def doors_gone(items):            # the doors into walked levels and the 0x12 marker next to each (within 64 px)
@@ -61,7 +72,10 @@ def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra,
         for gi, g in enumerate(groups):
             for it in g['items']:
                 if gone(it): continue
-                if gi == 0 or it[0] in keep: added.append(move(it, dx, dy)); n += 1
+                if gi == 0 or it[0] in keep:
+                    m_ = move(it, dx, dy)
+                    if on_land(m_): added.append(m_); n += 1
+                    else: dropped[m_[0]] += 1
         counts[L] = n
     B = lv[0]['level']; bx, by = off[B]
     bsub, bents, bparts = obj_parts(B)
@@ -70,6 +84,11 @@ def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra,
         groups, paths, scripts, tail, cnt = split_part(part)
         gone = doors_gone([it for g in groups for it in g['items']])
         out = [dict(b1=g['b1'], items=[move(it, bx, by) for it in g['items'] if not gone(it)]) for g in groups]
+        for g in out:
+            keep_ = [it for it in g['items'] if on_land(it)]
+            for it in g['items']:
+                if not on_land(it): dropped[it[0]] += 1
+            g['items'] = keep_
         out[0]['items'] += added + extra
         p = bytearray(8) + build_groups(out)
         o_paths = len(p); p += paths
@@ -94,5 +113,6 @@ def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra,
             x, y = FX + dx, FY + dy
             assert walkable(x, y), ('campfire entry blocked', x, y)
             ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
-    info = dict(level_px={str(L): list(o) for L, o in off.items()}, merged_records=counts, new_doors=len(P.get('doors', [])))
+    info = dict(level_px={str(L): list(o) for L, o in off.items()}, merged_records=counts, new_doors=len(P.get('doors', [])),
+                **({'dropped_off_land': {hex(k): v for k, v in dropped.items()}} if dtypes else {}))
     return newparts, ents, bytes(bsub[:0xC]), FX, FY, info

@@ -1,0 +1,121 @@
+{
+ "slot": 46,
+ "tileset_level": 46,
+ "levels": [
+  {
+   "level": 46,
+   "block": "Hornburg"
+  },
+  {
+   "level": 47,
+   "block": "Hornburg",
+   "at": [
+    1296,
+    480
+   ]
+  }
+ ],
+ "walked": [
+  46,
+  47
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "campfire_level": 47,
+ "zones": [
+  [
+   0,
+   34
+  ],
+  [
+   34,
+   171
+  ]
+ ],
+ "margin": 8,
+ "max_a": 1020,
+ "first_zone": 1,
+ "interiors": {},
+ "doors": [
+  [
+   296,
+   2084,
+   24,
+   200,
+   51,
+   4,
+   "the Fords of Isen pass, west edge of the Westfold (north half): out to Isengard's south road (its entry 4, below the barricade)"
+  ],
+  [
+   296,
+   2284,
+   24,
+   190,
+   51,
+   4,
+   "the same pass, south half (one touch box is at most 255 px tall)"
+  ]
+ ],
+ "arrivals": [
+  [
+   420,
+   2280,
+   3,
+   1,
+   "in from Isengard's south road, at the Fords pass, facing east"
+  ]
+ ],
+ "orc_bands": [
+  [
+   700,
+   2620,
+   3
+  ],
+  [
+   2300,
+   3500,
+   4
+  ],
+  [
+   3500,
+   2300,
+   4
+  ],
+  [
+   1700,
+   4700,
+   3
+  ],
+  [
+   4900,
+   3900,
+   3
+  ]
+ ],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "why_base": "the second half of the region window (0x1E80000-0x2000000, 1.5 MB), shared with Fangorn: Helm's Deep only borders Isengard (in lore Fangorn and the Deep don't meet), so walking between neighbours never rewrites the map the game is reading"
+}

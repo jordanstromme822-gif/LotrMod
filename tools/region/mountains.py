@@ -20,7 +20,7 @@ for now, past the old edge).
 
 CONFIG: levels, rock_pal, ground_pal (source), band_out (spots past the land edge), border (spots along the map's border that are always mountains), band_in (spots of land edge
 covered, hides the old edge lip), terrace [period, first] (spots), shade [start, length, max] (spots, darkening),
-road_gap (spots kept clear around roads), block_gap, open [[x0, y0, x1, y1] px rects with no mountains], recolour
+road_gap (spots kept clear around roads), block_gap, block_void (the blocks' open spots take mountains), open [[x0, y0, x1, y1] px rects with no mountains], recolour
 {palette index: [r, g, b]} for the source rock palette, seed, key [palette row, index].
 
 OUT_DIR: region.pkl (the map with key tiles), region.png (preview with the mountains drawn), mountains.bin (zlib:
@@ -115,9 +115,18 @@ if road is not None:
     excl |= passes
 for b in R['blocks']:
     m = CFG.get('block_gap', 2)
-    excl[max(0, b['y'] * 4 - m):b['y'] * 4 + b['h'] * 4 + m, max(0, b['x'] * 4 - m):b['x'] * 4 + b['w'] * 4 + m] = True
+    ys_, xs_ = slice(max(0, b['y'] * 4 - m), b['y'] * 4 + b['h'] * 4 + m), slice(max(0, b['x'] * 4 - m), b['x'] * 4 + b['w'] * 4 + m)
+    if CFG.get('block_void'):   # the block's own open spots take mountains too (the Hornburg's sky above the Deep, Helm's Deep 2026-12-04)
+        bm = np.zeros_like(void); bm[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
+        excl |= bm & ~void
+    else: excl[ys_, xs_] = True
 for x0, y0, x1, y1 in CFG.get('open', []):
-    excl[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
+    if CFG.get('open_wobble'):   # its sides wavy (noise, up to open_wobble spots), not a ruler's line (Helm's Deep's Fords pass)
+        r_ = np.zeros_like(void); r_[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
+        sd_ = ndimage.distance_transform_edt(r_) - ndimage.distance_transform_edt(~r_)
+        nzo = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 4).standard_normal(void.shape), 4)
+        excl |= sd_ + nzo / nzo.std() * CFG['open_wobble'] > 0
+    else: excl[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
 d_land = ndimage.distance_transform_edt(void)          # void spots: distance to land
 d_void = ndimage.distance_transform_edt(land)          # land spots: distance to void
 # where the land runs close to the map's border there is no room past its edge: the mountains take the land there
@@ -128,6 +137,9 @@ nz = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5)).standard_
 nz2 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 1).standard_normal((H8, W8)), 6)
 d_border += nz / nz.std() * CFG.get('border_wobble', 5)      # a wavy line, not a ruler's
 M = ((void & (d_land <= CFG.get('band_out', 64))) | (land & (d_void <= CFG.get('band_in', 2) + np.clip(nz2 / nz2.std() * CFG.get('edge_wobble', 4), 0, None))) | (d_border < CFG.get('border', 40))) & ~excl
+if CFG.get('min_piece'):        # crumbs of rock left by the open rects' wavy sides go
+    lab_, n_ = ndimage.label(M); sz_ = ndimage.sum(M, lab_, range(1, n_ + 1))
+    M &= ~np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if v < CFG['min_piece']])
 dM = ndimage.distance_transform_edt(M)                 # how deep into the mountains
 per, first = CFG.get('terrace', [12, 7])
 yy, xx = np.mgrid[0:H8, 0:W8]

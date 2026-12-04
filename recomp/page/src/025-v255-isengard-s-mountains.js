@@ -9,8 +9,15 @@
   // the game's picture wherever the map shows its 'key' tile (one colour no region tile uses). Heroes, enemies and
   // effects cover the key, so they stay in front of the rock. The map spot under each mountain spot is blocked.
   // Works in 1-player, P2 and online (all draw through WideHost). Data: maps/x/M51.bin (zlib), rock and ground atlases.
-  (() => {
-    const O = {"bin":"maps/x/M51data.wasm?v=293","rock":"maps/x/M51r.png?v=293","ground":"maps/x/M51g.png?v=293","nRock":4891,"nGround":385,"rows":[0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,7,7,7,7,7,7,7,12,7,7,7,7,7,7,7,7,7,12,12,7,7,7,7,7,7,12,12,7,7,7,7,7,7,7,7,7,7,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,9,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,8,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,7,15,9,9,8,9,9,9,9,9,9,9,9,9,8,9,9,9,9,9,9,9,9,15,9,9,9,15,15,9,9,12,15,8,9,9,9,9,9,9,9,9,9,9,9,9,9,7,9,9,9,9,7,12,7,12,15,15,15,15,15,15,15,15,15,15,15,9,12,9,7,7,7,9,9,7,9,7,9,7,7,9,7,7,9,9,7,7,9,9,9,9,7,12,12,12,12,12,12,12,12,12,12,12,12,9,9,9,12,12,8,9,9,9,15,15,15,15,15,15,15,15,15,15,15,7,12,15,15,15,15,12,12,9,9,12,12,12,12,15,12,7,7,7,15,15,15,15,15,12,15,12,12,12,12,12,12,12,12,9,12,12,12,12,9,15],"key":[8,1],"shade":0.35,"level":51,"plain":"maps/x/M51p.png?v=272","face":"maps/x/M51f.png?v=272","plainY":7400,"water":"maps/x/M51w.png?v=272","vents":[[6204,10732],[6116,10844],[5836,10788],[5620,10860],[4676,13188],[4476,13020],[4708,13340],[4692,13548],[4332,13036],[4612,13060],[3828,13052],[3524,13364],[3516,13220],[3508,13828],[3588,13068],[3492,13676],[3788,13364],[3580,13500],[4004,13412],[4372,13572],[4012,13732],[4012,13588],[4660,13812],[4444,13804],[3708,13828],[4864,9770,1],[4920,9794],[4984,9850],[5144,10082,1],[5055,10122],[5073,10138],[5168,10202],[4408,15770,1],[4620,7024,2]],"wolves":[[1804,3004],[1844,3020],[1764,3028],[1812,2964],[5604,2804],[5644,2820],[5564,2828],[5612,2764],[1604,7604],[1644,7620],[1564,7628],[1612,7564],[2604,10604],[2644,10620],[2564,10628],[2612,10564]]};
+  // v298 (Helm's Deep): one mountain layer per region, each drawn only while its own level is shown (tools/page/mountains.py
+  // sets a region's entry from tools/region/mountains.py's output). Isengard's layer keeps its drop, flood and sound.
+  const MTN_LAYERS = [
+    {"bin":"maps/x/M51data.wasm?v=293","rock":"maps/x/M51r.png?v=293","ground":"maps/x/M51g.png?v=293","nRock":4891,"nGround":385,"rows":[0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,7,7,7,7,7,7,7,12,7,7,7,7,7,7,7,7,7,12,12,7,7,7,7,7,7,12,12,7,7,7,7,7,7,7,7,7,7,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,9,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,8,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,7,15,9,9,8,9,9,9,9,9,9,9,9,9,8,9,9,9,9,9,9,9,9,15,9,9,9,15,15,9,9,12,15,8,9,9,9,9,9,9,9,9,9,9,9,9,9,7,9,9,9,9,7,12,7,12,15,15,15,15,15,15,15,15,15,15,15,9,12,9,7,7,7,9,9,7,9,7,9,7,7,9,7,7,9,9,7,7,9,9,9,9,7,12,12,12,12,12,12,12,12,12,12,12,12,9,9,9,12,12,8,9,9,9,15,15,15,15,15,15,15,15,15,15,15,7,12,15,15,15,15,12,12,9,9,12,12,12,12,15,12,7,7,7,15,15,15,15,15,12,15,12,12,12,12,12,12,12,12,9,12,12,12,12,9,15],"key":[8,1],"shade":0.35,"level":51,"plain":"maps/x/M51p.png?v=272","face":"maps/x/M51f.png?v=272","plainY":7400,"water":"maps/x/M51w.png?v=272","vents":[[6204,10732],[6116,10844],[5836,10788],[5620,10860],[4676,13188],[4476,13020],[4708,13340],[4692,13548],[4332,13036],[4612,13060],[3828,13052],[3524,13364],[3516,13220],[3508,13828],[3588,13068],[3492,13676],[3788,13364],[3580,13500],[4004,13412],[4372,13572],[4012,13732],[4012,13588],[4660,13812],[4444,13804],[3708,13828],[4864,9770,1],[4920,9794],[4984,9850],[5144,10082,1],[5055,10122],[5073,10138],[5168,10202],[4408,15770,1],[4620,7024,2]],"wolves":[[1804,3004],[1844,3020],[1764,3028],[1812,2964],[5604,2804],[5644,2820],[5564,2828],[5612,2764],[1604,7604],[1644,7620],[1564,7628],[1612,7564],[2604,10604],[2644,10620],[2564,10628],[2612,10564]]},
+    {"bin":"maps/x/M46data.wasm?v=298","rock":"maps/x/M46r.png?v=298","ground":"maps/x/M46g.png?v=298","nRock":1987,"nGround":187,"rows":[0,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,14,8,8,8,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,10,10,10,10,10,10,11,10,10,10,11,10,10,10,10,11,10,10,10,10,10,10,11,8,10,10,10,10,10,10,10,10,11,8,11,10,14,11,11,11,14,10,14,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11],"key":[13,9],"shade":0.35,"level":46,"ambience":false},
+  ];
+  const mtnDraws = [];
+  window.__mountains = (u8, off, w, h) => { for (const d of mtnDraws) d(u8, off, w, h); };
+  for (const O of MTN_LAYERS) (() => {
     let RK = null, GR = null, SH = null, W8 = 0, H8 = 0, rock = null, ground = null, plain = null, PW = 0, PH = 0, face = null, FW = 0, FH = 0, last = [0, 0], miss = 0, dbg = {};
     const img = (url, cb) => { try { const im = new Image(); im.onload = () => { try { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); cb(x.getImageData(0, 0, im.width, im.height).data, im.width); } catch (e) {} }; im.src = url; } catch (e) {} };
     // atlases: 8x8 tiles in rows of 64; tile i -> flat arrays (rock: rgba 256 bytes, ground: 64 palette indices)
@@ -36,8 +43,8 @@
     } catch (e) { dbg.err = String(e); } })();
     const RG = O.rows;
     const conv = (c) => [(c & 31) << 3 | (c & 31) >> 2, (c >> 5 & 31) << 3 | (c >> 5 & 31) >> 2, (c >> 10 & 31) << 3 | (c >> 10 & 31) >> 2];
-    window.__mountainsDbg = { info: () => Object.assign({ data: !!RK, rock: !!rock, ground: !!ground, plain: !!plain, face: !!face, last, miss }, dbg) };
-    window.__mountains = (u8, off, w, h) => {
+    const dbgO = { info: () => Object.assign({ data: !!RK, rock: !!rock, ground: !!ground, plain: !!plain, face: !!face, last, miss }, dbg) }; (window.__mountainsDbgs = window.__mountainsDbgs || {})[O.level] = dbgO; if (O.level === 51) window.__mountainsDbg = dbgO;
+    mtnDraws.push((u8, off, w, h) => {
       const M = window.__wideM; if (!M || !RK || !rock || !ground || (O.plain && (!plain || !face)) || (O.water && !water) || !M._rotk_iwram || !M._rotk_ewram || w < 240 || h < 160) return;
       // the shown game: online = this page's player, otherwise game 0; 2-player engines keep the palette RAM 0x48000
       // after the game's EWRAM (rotk_pal only knows the 1-player game)
@@ -51,7 +58,7 @@
       const K = conv(pal[O.key[0] * 16 + O.key[1]]), k0 = K[0], k1 = K[1], k2 = K[2];
       const isKey = (x, y) => { const k = off + (y * w + x) * 3; return u8[k] === k0 && u8[k + 1] === k1 && u8[k + 2] === k2; };
       const ex = r32(0x20F8) - ((w - 240) >> 1), ey = r32(0x20FC) - ((h - 160) >> 1);   // camera (0x030020F8/FC, as the hit effects use): level px of the picture's (0, 0)
-      window.__mtnView = { x: ex + (w >> 1), y: ey + (h >> 1), t: performance.now() };   // the ambience's listener
+      window.__mtnView = { x: ex + (w >> 1), y: ey + (h >> 1), t: performance.now(), level: O.level };   // the ambience's listener
       const inM = (px, py) => { const sx = px >> 3, sy = py >> 3; return sx >= 0 && sy >= 0 && sx < W8 && sy < H8 && GR[sy * W8 + sx] !== 0; };
       // samples: every 6th pixel on a coarse grid; does the picture's key agree with the map's mountain spots?
       const S = []; let anyKey = false, anyM = false;
@@ -234,13 +241,13 @@
           }
         }
       }
-    };
+    });
 
     // v266 Isengard's sound (plan step 8, "life"): wind over the plain, water lapping and bubbling in the drowned pits,
     // steam hissing from the vents and, now and then, a warg pack howling in the distance. Made in WebAudio on the game's
     // own sound player (window.__preAudio, so it starts from the same Play tap on phones); it follows the camera
     // (window.__mtnView, set each frame while Isengard is shown) and fades out within half a second of leaving it.
-    (() => {
+    if (O.ambience !== false) (() => {   // (Isengard's; v298 a layer can go without)
       let A = null, out = null, wind = null, water = null, steam = null, nextHowl = 0, nextBub = 0;
       const amb = { wind: 0, water: 0, steam: 0, howls: 0 }; window.__ambDbg = amb;
       const noise = (ctx, brown) => { const n = ctx.sampleRate * 4, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let l = 0;
@@ -284,7 +291,7 @@
         return [Math.min(1, wa / 28), Math.min(1, st / 1.6)]; };
       setInterval(() => { try {
         if (!A && !setup()) return;
-        const v = window.__mtnView, on = !!(v && performance.now() - v.t < 400) && A.state === "running", t = A.currentTime;
+        const v = window.__mtnView, on = !!(v && v.level === O.level && performance.now() - v.t < 400) && A.state === "running", t = A.currentTime;
         out.gain.setTargetAtTime(on ? 1 : 0, t, on ? 0.6 : 0.12);
         if (!on) return;
         const [wa, st] = near(v.x, v.y);
