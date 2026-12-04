@@ -512,3 +512,16 @@ Orthanc 5745,10450 -> 57 and the tunnel mouth 5505,10790 -> 54) it warps beside 
 1-player and 2-player (BOTH=1 warps the second hero alongside), four runs side by side. Pass: the game is in play in the
 expected level, the picture inside isn't black (mean brightness of the play area >= 20), no page errors. region-walk.js
 now logs "level k {lv, st}" after each walk (DOORWAIT ms first). v293: all six checks pass (~16 min).
+
+## Region pipeline as one command (Phase 2 item 1, 2026-12-04)
+
+tools/region/build.py RECIPE ROM WORK [--check SITE] runs a region's recipe (tools/region/isengard.build.json, 19 steps)
+with per-step skip-if-unchanged hashing; tools/region/README.md has the workflow. The Isengard rebuild from the ROM
+matches v293's R51data.wasm, M51data.wasm, M51r.png and M51g.png byte for byte (about 3 minutes from scratch).
+What it took: the inputs that were made by hand in scratch scripts became tools — borders.py (the border map, picture 19,
+from world-layout.json; Moria and the Paths of the Dead own no surface), orthanc_block.py (tower top fixes + the horns'
+footprint with each row's collision filled from first to last blocked spot), orthanc_top.py takes its paths as
+arguments. Random placements that are live are frozen: props.py --freeze writes a place config with the scattered
+props as fixed ones (isengard.ring-props.json reproduces props8 exactly, with no region.pkl inputs); scatter.py
+--replay places an earlier run's scatter.json (needed because scatter keeps clear of PACK orc bands and wolves, and the
+bands added in v287/v290 moved one of 4,220 debris pieces when re-rolled).
