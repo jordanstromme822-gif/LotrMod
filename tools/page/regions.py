@@ -16,11 +16,17 @@ B = open(bg, encoding='utf-8', newline='').read(); J = open(rj, encoding='utf-8'
 for p in packs:
     info = json.load(open(os.path.join(p, 'region.json'))); t = open(os.path.join(p, 'tables.bin'), 'rb').read()
     size = os.path.getsize(os.path.join(p, 'region.bin')); slot = info['slot']
-    lv_at = struct.unpack('<I', t[:4])[0]; lv = t[4:0x50]; ob_at = struct.unpack('<I', t[0x50:0x54])[0]; ob = t[0x54:0x60]
-    for at, b in ((lv_at, lv), (ob_at, ob)):
+    recs = []                                  # one 0x60-byte record per slot that loads the region (pack 'aliases', v300)
+    for k in range(0, len(t), 0x60):
+        r = t[k:k + 0x60]; recs += [(struct.unpack('<I', r[:4])[0], r[4:0x50]), (struct.unpack('<I', r[0x50:0x54])[0], r[0x54:0x60])]
+    for at, b in recs:
         pat = r'g\.set\(hexBytes\("[0-9a-f]+"\), 0x%X\);' % at
-        n = len(re.findall(pat, B)); assert n == 1, ('table line for 0x%X: %d' % (at, n))
-        B = re.sub(pat, 'g.set(hexBytes("%s"), 0x%X);' % (b.hex(), at), B)
+        n = len(re.findall(pat, B)); assert n <= 1, ('table line for 0x%X: %d' % (at, n))
+        line = 'g.set(hexBytes("%s"), 0x%X);' % (b.hex(), at)
+        if n: B = re.sub(pat, line, B)
+        else:                                  # a new slot: its lines go after the last region's, before the game is kept
+            end = '        game = g; }'; assert B.count(end) == 1
+            B = B.replace(end, '        ' + line + '\n' + end)
     pat = r'file: "maps/x/R%ddata\.wasm\?v=\d+", at: 0x%X, size: \d+' % (slot, info['base'])
     assert len(re.findall(pat, J)) == 1, ('region line', slot)
     J = re.sub(pat, 'file: "maps/x/R%ddata.wasm?v=%s", at: 0x%X, size: %d' % (slot, V, info['base'], size), J)

@@ -204,6 +204,11 @@ for name, t in CFG['tones'].items():
         gkeys = [k for k in gkeys if _g(k)]
     if t.get('lum'):                              # (Helm's Deep) tiles whose mean brightness is in [lo, hi]: light grass vs its dark patches
         lo_, hi_ = t['lum']; gkeys = [k for k in gkeys if lo_ <= tpx(k)[0].mean() <= hi_]
+    if t.get('warm'):                             # (Edoras) tiles whose mean warmth ((r + g) / 2 - b) is in [lo, hi]: Rohan's straw vs its grey earth
+        lo_, hi_ = t['warm']
+        def _w(k):
+            q = tpx(k)[0].reshape(-1, 3).astype(np.float32); return lo_ <= ((q[:, 0] + q[:, 1]) / 2 - q[:, 2]).mean() <= hi_
+        gkeys = [k for k in gkeys if _w(k)]
     if t.get('earth') or t.get('one_palette'):    # forest earth (or any tone asking): only its own palette row (the groves' raised lip has another)
         prow = collections.Counter(k[1] >> 12 for c in top for k in c[0]).most_common(1)[0][0]
         gkeys = [k for k in gkeys if k[1] >> 12 == prow]

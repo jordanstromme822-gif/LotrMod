@@ -45,7 +45,7 @@ for name, G in (('A', GA), ('B', GB)):
                     t = G[y][x]
                     if inblock[y, x]: fixed.add(t[0])
                     else: cnt[t[0]] += 1; flags[t[0]][t[1]] += 1
-            cand = [t for t in cnt if t not in fixed and t != 0]
+            cand = [t for t in cnt if t not in fixed and t != 0 and not isinstance(t, tuple)]   # never the mountains' key tile
             if not cand: raise SystemExit('zone %d layer %s: %d tiles, nothing left to swap' % (z, name, len(sets[z])))
             t = min(cand, key=lambda k: cnt[k])
             # the rows where t shows: every zone covering any of them must already hold the replacement
@@ -54,7 +54,7 @@ for name, G in (('A', GA), ('B', GB)):
             pool = set.intersection(*[sets[s] for s in need]) - {t}
             fl = flags[t].most_common(1)[0][0]
             im = shore8.tile_px((t, fl), pixels, rgb)[0]
-            best = min((r for r in pool if r != 0), key=lambda r: float(((shore8.tile_px((r, fl), pixels, rgb)[0] - im) ** 2).sum()))
+            best = min((r for r in pool if r != 0 and not isinstance(r, tuple)), key=lambda r: float(((shore8.tile_px((r, fl), pixels, rgb)[0] - im) ** 2).sum()))
             n = 0
             for y in ys:
                 for x in range(W8):

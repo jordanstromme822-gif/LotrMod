@@ -95,6 +95,42 @@
    51,
    4,
    "the same pass, box 4 of 4"
+  ],
+  [
+   5792,
+   4130,
+   24,
+   100,
+   108,
+   3,
+   "the Westfold's east pass, east edge: on along the mountains' feet to Edoras (the heartland region's entry 3, its west pass); 4 stacked touch boxes, each under 128 px tall"
+  ],
+  [
+   5792,
+   4230,
+   24,
+   100,
+   108,
+   3,
+   "the same pass, box 2 of 4"
+  ],
+  [
+   5792,
+   4330,
+   24,
+   100,
+   108,
+   3,
+   "the same pass, box 3 of 4"
+  ],
+  [
+   5792,
+   4430,
+   24,
+   80,
+   108,
+   3,
+   "the same pass, box 4 of 4"
   ]
  ],
  "arrivals": [
@@ -104,6 +140,13 @@
    3,
    1,
    "in from Isengard's south road, at the Fords pass, facing east"
+  ],
+  [
+   5660,
+   4300,
+   4,
+   2,
+   "in from Edoras' west pass, at the Westfold's east pass, facing west"
   ]
  ],
  "orc_bands": [
