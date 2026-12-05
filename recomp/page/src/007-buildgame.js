@@ -226,7 +226,7 @@
         // pictures (they end at 0x1C22FBC; v244's join at 0x1700000 overwrote part of them).
         g.set(REGION, 0x1C80000);
         g.set(hexBytes("5063c9095469c9092c6dc9098cf3cc0900000000000000007436dc09d4bcdf090000000000000000dc94e00960d3e00900000000000000003433c8092c729408c0b52808cc80290850000100"), 0x6A97C);
-        g.set(hexBytes("00000000c059e4091e000000"), 0x6C354);
+        g.set(hexBytes("00000000bc62e4091e000000"), 0x6C354);
         // v296 Fangorn region (tools/region/fangorn.build.json): the four Entwood levels (Clearing, Copse, Entwash,
         // Campsite) walked as one wood in slot 37, its data in the window's second half (0x1E80000, maps/x/R37data.wasm).
         g.set(hexBytes("e813e909f41ae909cc1ee90924ffea0900000000000000006c18f809c4f8f90900000000000000006ca9fc09f0e7fc0900000000000000005428e80974b28d08909d28080000000000000104"), 0x6A554);

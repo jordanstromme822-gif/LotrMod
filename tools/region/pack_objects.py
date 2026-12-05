@@ -20,6 +20,14 @@ PACK.json (pack.py's config) for such a region:
       variants of it, e.g. Edoras' door out leads to Dunharrow in Eowyn's part and to the Hidden Trail in Gandalf's).
   "campfire_level": the level whose campfire (0x11 record of kind 1) is the region's fireside entry (id 2, as Isengard)
 Entries: the base level's own (ids as they are), then the arrivals, then the campfire's (id 2).
+With "scripts": true (merge_scripted) also:
+  "off_map_types": {"55": [17]}: a merged level's records of these types are put off the map (Isengard: Tower Base's
+      own campfire; the region has one, the Campsite's).
+  "entries_from": [[55, 1]]: a merged level's own entry of that id, moved to its block, after the base's (Isengard:
+      Tower Base's north entry, where Orthanc's door puts you back out).
+  "campfire_first": entries in the order base, entries_from, campfire, arrivals (Isengard's, as before v302).
+  "borrow_doors": [[55, 1, 57], ...]: every hero whose part of level 55 has no door into 57 gets part 1's (and the 0x12
+      marker beside it): Isengard's tower and tunnel doors stay open to every hero, as they were before v302.
 """
 import collections, struct
 
@@ -161,14 +169,18 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
         for v in sorted(used): vslots[L][v] = vnext; vnext += 1
     assert vnext <= 3, ('more level variables than the game clears', vslots)
 
-    def fix_records(items, rn, dx, dy, L):
-        gone_doors = [pos(it) for it in items if it[0] == 3 and it[0xB] in walked]
+    offtypes = {int(k): set(v) for k, v in P.get('off_map_types', {}).items()}
+
+    def fix_records(items, rn, dx, dy, L, gone_doors=None):
+        # gone_doors: the level's doors into walked levels, from all its groups (Flooded Field's marker of its door to
+        # Tower Base is in another group than the door)
+        if gone_doors is None: gone_doors = [pos(it) for it in items if it[0] == 3 and it[0xB] in walked]
         out = []
         for it in items:
             m_ = bytearray(move(it, dx, dy))
             door = it[0] == 3 and it[0xB] in walked
             mark = it[0] == 0x12 and any(abs(pos(it)[0] - x) <= 64 and abs(pos(it)[1] - y) <= 64 for x, y in gone_doors)
-            if door or mark or not on_land(m_):
+            if door or mark or it[0] in offtypes.get(L, ()) or not on_land(m_):
                 struct.pack_into('<HH', m_, 4, *LS.OFF_MAP); dropped.append((L, it[0]))
             out.append(bytes(rn.record(m_)))
         return out
@@ -188,7 +200,8 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
     rnB = LS.Renumber(ident, ident, ident, {**ident, **vslots[B]}, bx, by, walked)
     bsub, bents, bparts = data[B]
     g0B, p0B, s0B, t0B, c0B = sections(bparts[0])
-    part0 = dict(groups=[dict(b1=g['b1'], items=fix_records(g['items'], rnB, bx, by, B)) for g in g0B],
+    gone = lambda gs: [pos(it) for g in gs for it in g['items'] if it[0] == 3 and it[0xB] in walked]
+    part0 = dict(groups=[dict(b1=g['b1'], items=fix_records(g['items'], rnB, bx, by, B, gone(g0B))) for g in g0B],
                  paths=move_paths(p0B, bx, by), scripts=[[rnB.command(c) for c in s] for s in s0B], tail=t0B, cnt=c0B)
     # the loader takes part 0's first group and first script only (0x0800C16C, 0x0800C3AC) and all of its paths
     assert len(part0['groups']) == 1 and len(part0['scripts']) >= 1, ('part 0 layout', len(part0['groups']), len(part0['scripts']))
@@ -215,7 +228,7 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
     for ci, combo in enumerate(combos):
         kb = combo[0]
         gB, pB, sB, tB, cB = sections(bparts[kb])
-        groups = [dict(b1=g['b1'], items=fix_records(g['items'], rnB, bx, by, B)) for g in gB]
+        groups = [dict(b1=g['b1'], items=fix_records(g['items'], rnB, bx, by, B, gone(g0B[:1] + gB))) for g in gB]
         paths = move_paths(pB, bx, by)
         scripts = [[rnB.command(c) for c in s] for s in sB]
         groups[0]['items'] += list(extra)
@@ -242,7 +255,17 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
             for j, g in enumerate(gkeep): gmap[g] = n0g + q0g + j
             assert max(gmap.values()) < 256 and max(smap.values()) < 256, ('region too big', L, len(gkeep), len(first))
             rn = LS.Renumber(gmap, smap, pmap, {**ident, **vslots[L]}, dx, dy, walked, LS.MERGED_DROP)
-            groups += [dict(b1=mg[g]['b1'], items=fix_records(mg[g]['items'], rn, dx, dy, L)) for g in gkeep]
+            groups += [dict(b1=mg[g]['b1'], items=fix_records(mg[g]['items'], rn, dx, dy, L, gone(mg))) for g in gkeep]
+            # PACK.json 'borrow_doors': a door of another hero's part of this level (and the 0x12 markers within 64 px),
+            # for heroes whose own part has none into that level; their (group, script) are 0 (none), so they go in group 0
+            for bl, bk, to in P.get('borrow_doors', []):
+                if bl != L or any(it[0] == 3 and it[0xB] == to for g in mg for it in g['items']): continue
+                bg = sections(mparts[bk])[0]
+                bd = [it for g in bg for it in g['items'] if it[0] == 3 and it[0xB] == to]
+                assert len(bd) == 1 and bd[0][0xC] == 0, ('borrow_doors', bl, bk, to)
+                near = [it for g in bg for it in g['items'] if it[0] == 0x12 and abs(pos(it)[0] - pos(bd[0])[0]) <= 64 and abs(pos(it)[1] - pos(bd[0])[1]) <= 64]
+                assert all(it[8:10] == b'\0\0' for it in near), ('borrowed marker runs a script', near)
+                groups[0]['items'] += [move(it, dx, dy) for it in bd + near]
             paths += move_paths(mp, dx, dy)
             done = set()
             for s in keep:
@@ -274,7 +297,9 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
     def shift(e, dx, dy):
         x, y = struct.unpack('<HH', e[:4]); return struct.pack('<HH', x + dx, y + dy) + e[4:]
     ents = [shift(e, bx, by) for e in bents]
-    ents += arrivals(P, GA, GC)
+    for L, eid in P.get('entries_from', []):
+        ents += [shift(e, *off[L]) for e in data[L][1] if e[4] == eid]
+    if not P.get('campfire_first'): ents += arrivals(P, GA, GC)
     FX = FY = None
     if 'campfire_level' in P:
         CL = P['campfire_level']; cx, cy = off[CL]
@@ -286,6 +311,7 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
             x, y = FX + dx, FY + dy
             assert wk(x, y), ('campfire entry blocked', x, y)
             ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
+    if P.get('campfire_first'): ents += arrivals(P, GA, GC)
     import collections as C_
     info = dict(level_px={str(L): list(o) for L, o in off.items()}, scripts=info_levels, hero_parts=heromap,
                 level_vars={str(k): v for k, v in vslots.items() if v}, scripts_kept=[list(x) for x in pruned], _rom_scripts=rom_scripts, off_map={'%d/0x%X' % k: n for k, n in C_.Counter(dropped).items()})

@@ -21,6 +21,9 @@ Goal (Jordan, 2026-11-24: each hero's story line is preserved): a joined region 
   ends it); 0x0800C4E0(s) runs one through the handler table 0x08050838. Scripts are never written to.
 - Level start (0x08031B38): 0x0800C0EC(0) spawns group 0, 0x0800C4E0(0) runs script 0, then group 1 / script 1 when
   the flags bit 0 is set. 0x0800C4AC(group, script) does both, skipping 0, and 1 when that bit is set.
+- The story variant 0x03003240 (what the sub table's "part each hero gets" is indexed by; set from 0x080507C2 at a
+  chapter's start, and by op 15, `u8 value [4]`): a merged level's op 15 changes it for the region's next load, as the
+  level did in the game (Tower Base sets 2 for Aragorn's line). Tower Base's start holds the hero ~150 frames (2.5 s).
 - 3 level variables at 0x0300322C (op 62 compares, op 63 sets), cleared at load.
 
 ## References (what the renumbering rewrites)
@@ -28,7 +31,7 @@ Script ops, offsets from the command start: obj = (group, item), gs = (group, sc
 1, 2, 3, 4, 13, 16, 35, 36, 37, 39, 41, 42, 43: obj [4] · 5: text u16 [4], gs [6] · 12: timer u16 [4], gs [6] ·
 18: obj [4], gs [6] · 19: level change, level [4], entry [5] · 21: gs [8] · 28: story slides + level change [4] ·
 30: obj [4], obj [6] · 31: obj [4], gs [6], path [8] · 32: xy [4], obj [8] · 33: xy [4], obj [8], gs [10] ·
-34: obj [4], path [10] · 48-51: group [4] (51 switches a group off) · 52: counter [4] (0 = hero id 0x03003240),
+34: obj [4], path [10] · 48-51: group [4] (51 switches a group off) · 52: counter [4] (0 = the story variant 0x03003240),
 gs [7] if true, [9] if false · 62: variable [4], gs [7] / [9] · 63: variable [4] · 68: gs [4] in a 2-player game,
 else gs [6]. No references: 0, 6, 7, 9, 15, 22, 25, 26, 45.
 Records, (group, script) offsets by type: 02: 16, path 11 · 03 (door): script 12 · 04: 14 and 16, path 8 · 05
@@ -58,4 +61,13 @@ Paths: u32 point count, then 8-byte points (x u16, y u16, byte, ff ff ff), level
 - Op 26 (a level's screen effect object, 0x0801CCE0(2) kept at 0x03003BB0) puts its pictures in the tile slots the
   region's ground uses: Edoras Fields' gave black squares all over the ground. A merged level's op 26 becomes the no-op.
 - EWRAM 0x0203FF90 started bits, 0x0203FF94 the level's block (0 = none), 0x0203FF98 the game's buffer address.
+- A door marker (0x12, (group, script) 0) within 64 px of a door that goes is put off the map with it, from any group
+  of the level (v302: Flooded Field's and four Rohan levels' markers sat in another group than their door and stayed as
+  stray door arrows).
+- Isengard (v302) uses the same path: levels 51 (base), 55 (Tower Base), 50 (Campsite). PACK.json `off_map_types`
+  (Tower Base's own campfire goes), `entries_from` (Tower Base's north entry stays entry 1), `campfire_first` (entry
+  order as before) and `borrow_doors` (the tower 57 and tunnel 54 doors stay open to every hero; in the game each was in
+  one hero part). Gandalf's and Legolas's Tower Base scene ends in a level change to the Campsite, which is now walked,
+  so it becomes the no-op. The Campsite's way out (groups 1-4, a door each) is chosen by its script from the story variant;
+  before v302 all four doors were live at once in group 0.
 - New ROM code needs an engine regen (recomp/link/one/regen.sh runs `levelscripts.py --funcs`).
