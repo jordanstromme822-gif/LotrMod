@@ -172,5 +172,59 @@
    "back from Helm's Deep, on the south road below the barricade"
   ]
  ],
- "table_room": 32
+ "table_room": 32,
+ "levels": [
+  {
+   "level": 51,
+   "block": "Flooded Field + Tower Base",
+   "at": [
+    0,
+    2848
+   ]
+  },
+  {
+   "level": 55,
+   "block": "Flooded Field + Tower Base",
+   "at": [
+    1856,
+    0
+   ]
+  },
+  {
+   "level": 50,
+   "block": "Campsite"
+  }
+ ],
+ "walked": [
+  50,
+  51,
+  55
+ ],
+ "campfire_level": 50,
+ "off_map_types": {
+  "55": [
+   17
+  ]
+ },
+ "entries_from": [
+  [
+   55,
+   1
+  ]
+ ],
+ "campfire_first": true,
+ "borrow_doors": [
+  [
+   55,
+   1,
+   57
+  ],
+  [
+   55,
+   2,
+   54
+  ]
+ ],
+ "scripts": true,
+ "why_scripts": "v302: Tower Base and the Campsite keep their own groups, scripts and paths like the other regions (story lines preserved, 2026-12-05; docs/level-scripts.md). Tower Base's campfire goes (the Campsite's is the region's), its north entry stays entry 1, and its tower and tunnel doors stay open to every hero as before"
 }

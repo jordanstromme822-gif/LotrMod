@@ -68,5 +68,7 @@
  ],
  "walk_mask": 7,
  "base": "0x1E80000",
- "why_base": "the second half of the region window (0x1E80000-0x2000000, 1.5 MB): Isengard keeps the first (0x1C80000, up to 2 MB), so walking between neighbours never rewrites the map the game is reading"
+ "why_base": "the second half of the region window (0x1E80000-0x2000000, 1.5 MB): Isengard keeps the first (0x1C80000, up to 2 MB), so walking between neighbours never rewrites the map the game is reading",
+ "scripts": true,
+ "why_scripts": "Every merged level keeps its own scripts, groups and paths (story lines preserved, 2026-12-05; docs/level-scripts.md)"
 }
