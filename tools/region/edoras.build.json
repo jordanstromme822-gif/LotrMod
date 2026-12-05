@@ -25,13 +25,28 @@
    ]
   },
   {
+   "id": "ridges",
+   "why": "ridges a level's edge cut through end in the game's own ridge tips (copied with their ground from the Rohan levels)",
+   "run": [
+    [
+     "tools/region/ridge_ends.py",
+     "{ROM}",
+     "{CFG:tools/region/edoras.region.json}",
+     "{ground}",
+     "{OUT}",
+     "--cost",
+     "20"
+    ]
+   ]
+  },
+  {
    "id": "mountains",
    "why": "the White Mountains round the heartland (ridges grown from the game's own mountain levels, grey limestone), passes at the doors",
    "run": [
     [
      "tools/region/mountains.py",
      "{ROM}",
-     "{ground}",
+     "{ridges}",
      "{CFG:tools/region/edoras.mountains.json}",
      "{OUT}"
     ]

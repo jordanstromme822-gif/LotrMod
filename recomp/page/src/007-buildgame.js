@@ -242,12 +242,12 @@
         // its data in the window's first half (0x1C80000, maps/x/R108data.wasm; it never borders Isengard, which shares it).
         // Slots 109 (Edoras Fields, Eowyn's first chapter) and 113 (the Plains, Gandalf's second) load the same region
         // with their own level's objects as the base (pack 'aliases').
-        g.set(hexBytes("2cc8c9092cd0c9090ce8c909cc8ecb090000000000000000f451d309b4f8d40900000000000000001c80d509a0bed5090000000000000000d050c809c87eaa08f8d1280874932a0840000100"), 0x6BA68);
-        g.set(hexBytes("00000000fcf8d7090d000000"), 0x6C600);
-        g.set(hexBytes("38d3c90938dbc9090ce8c909cc8ecb090000000000000000f451d309b4f8d40900000000000000001c80d509a0bed5090000000000000000d050c809c87eaa08f8d1280874932a0840000100"), 0x6BAB4);
-        g.set(hexBytes("00000000bcebd8090d000000"), 0x6C60C);
-        g.set(hexBytes("4cdec9094ce6c9090ce8c909cc8ecb090000000000000000f451d309b4f8d40900000000000000001c80d509a0bed5090000000000000000d050c809c87eaa08f8d1280874932a0840000100"), 0x6BBE4);
-        g.set(hexBytes("000000007cded9090d000000"), 0x6C63C);
+        g.set(hexBytes("34c8c90934d0c9091ce8c909dc8ecb0900000000000000004452d30904f9d40900000000000000002c81d509b0bfd5090000000000000000d850c809c87eaa08f8d1280874932a0840000100"), 0x6BA68);
+        g.set(hexBytes("000000000cfad7090d000000"), 0x6C600);
+        g.set(hexBytes("40d3c90940dbc9091ce8c909dc8ecb0900000000000000004452d30904f9d40900000000000000002c81d509b0bfd5090000000000000000d850c809c87eaa08f8d1280874932a0840000100"), 0x6BAB4);
+        g.set(hexBytes("00000000ccecd8090d000000"), 0x6C60C);
+        g.set(hexBytes("5cdec9095ce6c9091ce8c909dc8ecb0900000000000000004452d30904f9d40900000000000000002c81d509b0bfd5090000000000000000d850c809c87eaa08f8d1280874932a0840000100"), 0x6BBE4);
+        g.set(hexBytes("000000008cdfd9090d000000"), 0x6C63C);
         game = g; }
       // v247 lore colours (Jordan 2026-11-22): new level palettes for the purple lands, and each outside level's sky
       // keyframes (bank, own colours, morning/noon/dusk/night as BGR555 hex) for the day cycle below.
