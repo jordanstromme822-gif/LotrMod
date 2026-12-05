@@ -344,7 +344,82 @@
      "wobble": 14
     }
    ],
-   "why": "the Isen and the Deeping Stream from the Valley's own stream (wadeable, as in the Valley)"
+   "why": "the Isen and the Deeping Stream from the Valley's own stream (wadeable, as in the Valley) The eyot ('islands') stands in the Isen at the Fords, where the road crosses.",
+   "islands": [
+    [
+     6469,
+     16094,
+     70,
+     115
+    ]
+   ]
+  },
+  "track": {
+   "levels": [
+    46,
+    47
+   ],
+   "top": 40,
+   "grass": "pure",
+   "lum": [
+    50,
+    71
+   ],
+   "with": "coomb",
+   "redraw": false,
+   "paths": [
+    {
+     "pts": [
+      [
+       9184,
+       14944
+      ],
+      [
+       9144,
+       15464
+      ],
+      [
+       8994,
+       16064
+      ],
+      [
+       8694,
+       16664
+      ],
+      [
+       8244,
+       16914
+      ],
+      [
+       7644,
+       16914
+      ],
+      [
+       7044,
+       16564
+      ],
+      [
+       6694,
+       16214
+      ],
+      [
+       6494,
+       16094
+      ],
+      [
+       6194,
+       16054
+      ],
+      [
+       5874,
+       16054
+      ]
+     ],
+     "w": 120,
+     "wobble": 8
+    }
+   ],
+   "why": "the road from the Hornburg's stair down the Coomb, through the gap in Helm's Dike, round the spur and over the Fords of Isen (by the eyot) to the door: trodden grass, the levels' own darker grass"
   }
  },
  "blend": 3,

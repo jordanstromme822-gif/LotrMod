@@ -521,7 +521,7 @@ if band8.any():
 # the tone it was laid 'with'; the fringe pass below then gives the banks the levels' own edge tiles
 for ti, tn in enumerate(tone_names):
     t = CFG['tones'][tn]
-    if 'paths' not in t: continue
+    if 'paths' not in t or not t.get('redraw', True): continue   # 'redraw': false (a track of trodden grass): cells only
     yy8, xx8 = np.mgrid[:H8, :W8]; cx8, cy8 = (xx8 + 0.5) * 8, (yy8 + 0.5) * 8
     m8 = np.zeros((H8, W8), bool)
     for k_, pth in enumerate(t['paths']):
@@ -533,6 +533,10 @@ for ti, tn in enumerate(tone_names):
             d = np.minimum(d, np.hypot(cx8 - (ax + tt * vx), cy8 - (ay + tt * vy)))
         n5 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 41 + k_).normal(0, 1, (H8, W8)), 10); n5 /= n5.std()
         m8 |= d + n5 * pth.get('wobble', 24) < pth['w'] / 2
+    for ix, iy, irx, iry in t.get('islands', []):   # [x, y, rx, ry] layout px: dry ground left in the river (the Fords' eyot)
+        ex, ey = ix - RX - bx0 * 32, iy - RY - by0 * 32
+        n6 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 53).normal(0, 1, (H8, W8)), 3); n6 /= n6.std()
+        m8 &= ((cx8 - ex) / irx) ** 2 + ((cy8 - ey) / iry) ** 2 + 0.12 * n6 > 1
     m8 &= open8 & ~fixed8
     tk = set(tones[tn]['keys']); back_t = tone_names.index(t.get('with', tone_names[0]))
     wet = [(int(y), int(x)) for y, x in zip(*np.nonzero(m8))]

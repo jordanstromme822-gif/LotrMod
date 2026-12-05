@@ -625,3 +625,28 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   (the camera is not clamped, so the door keeps ~300 px from the edge) -> Isengard entry 4; Isengard's south road end
   below the barricade (unblock [4224, 15944, 4344, 16000]) -> Helm's Deep entry 3 (420, 2280). Campfire: the Valley's
   own fire (0x11 kind 1) at region (5124, 1657), travel id "helmsdeep".
+
+## Helm's Deep through the art method (v299, 2026-12-04)
+
+- Road: a `track` tone (region.py 'paths' with `"redraw": false`, so only cells, no 8 px river redraw) of the levels'
+  own darker grass, 120 px wide: from the Hornburg's stair down the Coomb, through the Dike's gap, round the spur's
+  foot and over the Fords to the door. The Hornburg tileset has no earth, so trodden grass is the road.
+- The Fords' eyot: a 'paths' tone takes `"islands": [[x, y, rx, ry]]` (layout px), dry ground left in the 8 px river.
+- stamps.py for a region that is not Isengard: `"tileset_level"` (46) names the ground tileset (tile ids go through
+  cells.rom_tiles, so a tileset whose empty tile is not 0 reads right); `"any": 1` lets a piece stand on blocked
+  ground (the cave mouth in the Deep); `"debrown"`, `"deyellow"`, `"min_group"` clean Rohan pieces (the dirt strip
+  at a wall's foot, dry grass round a stump, pebbles); the step also writes region.png with every piece drawn, which
+  the 3D World picture now uses. tools/page/mountains.py carries the layer's vents (smoke) into MTN_LAYERS.
+- Rohan's levels (108-114, tileset 0x8a98d5c) paint their ground: empty B tile 49; L110 ground rows 5, 6, 8, 9, 10
+  (cliff row 4); L111 ground 5, 6, 8, 9, 10, 11, 13 (wall face 12, courses 4); L113 0, 4, 5, 8, 9, 10 (A row 0 under
+  the halls is black void).
+- Lore places (helmsdeep.stamps.json): Helm's Dike = L111's stone-faced banks across the Coomb at y ~1950, breached
+  at the road, at the Deeping Stream (its culvert) and twice more; burnt farms = L113's hall dimmed and greyed with
+  smoke vents (two far apart; the Rohan maps repeat the hall themselves), one burnt to the ground (dead trees, embers);
+  the Glittering Caves = L110's cave mouth cut in an arch, greyed, at the head of the Deep. L111's hall with the watch
+  tower was tried and dropped: its ground cut leaves holes in the tower and specks round it.
+- Light: "Helm's Deep day" look (overcast, no sun, soft shadows, rain 0.55) replaces the Fortress look by day; the
+  night look rains 0.85. Rain is a `Rain` uniform in the final light shader (both LIGHT_FINAL strings): slanted
+  streaks in two depths, above the HUD only.
+- Sound: 025's Helm's Deep block (rain hiss and patter scaled by __rotkLook.Rain, wind gusts, the two rivers by
+  distance, thunder every 25-65 s, the Horn of Helm about every 3-4 min at half the chances), window.__helmsSound.

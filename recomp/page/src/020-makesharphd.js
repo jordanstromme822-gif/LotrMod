@@ -401,7 +401,7 @@
           gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, outs[0]); gl.bindSampler(2, linS); if (fu.Base) gl.uniform1i(fu.Base, 2);
           if (fu.Px) gl.uniform2f(fu.Px, 1.2 / w, 1.2 / h);
           for (const k of ["NightTint", "TorchCol", "MistCol"]) if (fu[k]) gl.uniform3fv(fu[k], cur[k]);
-          for (const k of ["Night", "TorchK", "Mist", "AO", "Ash"]) if (fu[k]) gl.uniform1f(fu[k], cur[k]);
+          for (const k of ["Night", "TorchK", "Mist", "AO", "Ash", "Rain"]) if (fu[k]) gl.uniform1f(fu[k], cur[k]);
           if (fu.HudY) gl.uniform1f(fu.HudY, hudY);
           if (fu.ItemN) { const its = itemsPos(stride, h) || [], n = Math.min(16, its.length), a = new Float32Array(48);
             for (let i = 0; i < n; i++) { a[i * 3] = its[i][0] - sx; a[i * 3 + 1] = its[i][1] - sy; a[i * 3 + 2] = its[i][2]; }

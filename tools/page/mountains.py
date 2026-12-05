@@ -19,6 +19,7 @@ info = json.load(open(os.path.join(mdir, 'mountains.json')))
 cfg = dict(bin='maps/x/M%ddata.wasm?v=%s' % (level, V), rock='maps/x/M%dr.png?v=%s' % (level, V), ground='maps/x/M%dg.png?v=%s' % (level, V),
            nRock=info['rock'], nGround=info['ground'], rows=info['ground_rows'], key=info['key'], shade=info['shade'], level=level)
 if '--ambience' not in sys.argv: cfg['ambience'] = False
+if info.get('vents'): cfg['vents'] = info['vents']   # smoke / steam plumes (tools/region/stamps.py vents: Helm's Deep's burnt farms)
 line = '    ' + json.dumps(cfg, separators=(',', ':')) + ','
 a = src.index('  const MTN_LAYERS = [\n') + len('  const MTN_LAYERS = [\n'); b = src.index('  ];\n', a)
 rows = src[a:b].split('\n')[:-1]

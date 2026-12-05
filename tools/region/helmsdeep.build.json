@@ -50,13 +50,26 @@
    ]
   },
   {
+   "id": "stamps",
+   "why": "v299 lore places from the game's own Rohan art: Helm's Dike, burnt Westfold farms with smoke, the mouth of the Glittering Caves",
+   "run": [
+    [
+     "tools/region/stamps.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/helmsdeep.stamps.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
    "id": "zonefit",
    "why": "tile sets fitted into VRAM per zone (the Hornburg block alone uses 1087 lower-layer tiles, so the zones split it at row 34)",
    "run": [
     [
      "tools/region/zonefit.py",
      "{ROM}",
-     "{mountains}",
+     "{stamps}",
      "{CFG:tools/region/helmsdeep.pack.json}",
      "{OUT}"
     ]
@@ -81,7 +94,7 @@
    "run": [
     [
      "tools/region/w3d_preview.py",
-     "{mountains}",
+     "{stamps}",
      "{OUT}/R46.webp"
     ]
    ]

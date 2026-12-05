@@ -1,0 +1,350 @@
+{
+ "why": "Helm's Deep v299 lore places from the game's own Rohan art (levels 110, 111, 113): Helm's Dike across the Coomb (Rohan's stone-faced banks, breached where the road and the Deeping Stream pass and in two more places, as Saruman's fire breached it), burnt Westfold farms (two of the same hall far apart, as the Rohan maps themselves repeat it, and one burnt to the ground: dead trees and smoking embers) (Rohirrim halls dimmed and greyed, smoke still rising, dead trees round them) and the mouth of the Glittering Caves at the head of the Deep.",
+ "tileset_level": 46,
+ "nudge": 48,
+ "sources": {
+  "110": "",
+  "111": "",
+  "113": ""
+ },
+ "source_opts": {
+  "110": {
+   "drop_rows": [
+    5,
+    6,
+    8,
+    9,
+    10
+   ],
+   "b_empty": 49
+  },
+  "111": {
+   "drop_rows": [
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    13
+   ],
+   "b_empty": 49
+  },
+  "113": {
+   "drop_rows": [
+    0,
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "b_empty": 49
+  }
+ },
+ "cuts": {
+  "dikeA": [
+   111,
+   0,
+   52,
+   51,
+   64,
+   {
+    "tight": 1,
+    "clear": [
+     [
+      232,
+      0,
+      304,
+      32
+     ]
+    ],
+    "debrown": 14,
+    "min_group": 400
+   }
+  ],
+  "dikeB": [
+   111,
+   98,
+   32,
+   132,
+   49,
+   {
+    "tight": 1,
+    "debrown": 14,
+    "min_group": 400
+   }
+  ],
+  "dikeC": [
+   111,
+   31,
+   66,
+   76,
+   79,
+   {
+    "tight": 1,
+    "debrown": 14,
+    "min_group": 400
+   }
+  ],
+  "dikeD": [
+   111,
+   60,
+   38,
+   96,
+   51,
+   {
+    "tight": 1,
+    "debrown": 14,
+    "min_group": 400
+   }
+  ],
+  "hallA": [
+   113,
+   33,
+   5,
+   76,
+   42,
+   {
+    "dim": 0.6,
+    "sat": 0.45,
+    "min_group": 60
+   }
+  ],
+  "stumpA": [
+   113,
+   9,
+   25,
+   20,
+   36,
+   {
+    "deyellow": 1,
+    "min_group": 30
+   }
+  ],
+  "stumpB": [
+   113,
+   96,
+   33,
+   106,
+   44,
+   {
+    "deyellow": 1,
+    "min_group": 30
+   }
+  ],
+  "stumpC": [
+   113,
+   36,
+   65,
+   48,
+   76,
+   {
+    "deyellow": 1,
+    "min_group": 30
+   }
+  ],
+  "cave": [
+   110,
+   82,
+   18,
+   102,
+   36,
+   {
+    "any": 1,
+    "dim": 0.6,
+    "sat": 0.35,
+    "poly": [
+     [
+      8,
+      144
+     ],
+     [
+      14,
+      70
+     ],
+     [
+      34,
+      30
+     ],
+     [
+      76,
+      14
+     ],
+     [
+      118,
+      30
+     ],
+     [
+      140,
+      70
+     ],
+     [
+      150,
+      144
+     ]
+    ],
+    "min_group": 40
+   }
+  ],
+  "hallA2": [
+   113,
+   33,
+   5,
+   76,
+   42,
+   {
+    "dim": 0.5,
+    "sat": 0.4,
+    "min_group": 60
+   }
+  ]
+ },
+ "place": [
+  [
+   111,
+   "dikeA",
+   2780,
+   1880,
+   "Helm's Dike, west end against the spur"
+  ],
+  [
+   111,
+   "dikeB",
+   3196,
+   1860,
+   "Helm's Dike"
+  ],
+  [
+   111,
+   "dikeC",
+   3620,
+   1880,
+   "Helm's Dike east of the road's gap"
+  ],
+  [
+   111,
+   "dikeD",
+   4100,
+   1880,
+   "Helm's Dike, then a wide breach to the stream's culvert"
+  ],
+  [
+   111,
+   "dikeC",
+   4900,
+   1880,
+   "Helm's Dike east of the Deeping Stream"
+  ],
+  [
+   111,
+   "dikeB",
+   5280,
+   1860,
+   "Helm's Dike, east end against the mountains"
+  ],
+  [
+   113,
+   "hallA",
+   1350,
+   3300,
+   "a burnt farm by the Fords road"
+  ],
+  [
+   113,
+   "hallA2",
+   3700,
+   2450,
+   "a burnt farm south of the Dike"
+  ],
+  [
+   113,
+   "stumpA",
+   1250,
+   3620,
+   "burnt trees"
+  ],
+  [
+   113,
+   "stumpB",
+   1760,
+   3220,
+   ""
+  ],
+  [
+   113,
+   "stumpB",
+   4150,
+   2520,
+   ""
+  ],
+  [
+   113,
+   "stumpC",
+   4430,
+   4260,
+   ""
+  ],
+  [
+   113,
+   "stumpA",
+   3560,
+   2850,
+   ""
+  ],
+  [
+   110,
+   "cave",
+   4960,
+   300,
+   "the mouth of the Glittering Caves (Aglarond) at the head of the Deep"
+  ],
+  [
+   113,
+   "stumpC",
+   4560,
+   4000,
+   "a farm burnt to the ground: its dead trees and the smoke of its embers"
+  ],
+  [
+   113,
+   "stumpA",
+   4720,
+   4120,
+   ""
+  ]
+ ],
+ "piece_vents": {
+  "113/hallA": [
+   [
+    170,
+    90,
+    1
+   ],
+   [
+    250,
+    150,
+    1
+   ]
+  ],
+  "113/hallA2": [
+   [
+    200,
+    110,
+    1
+   ]
+  ]
+ },
+ "vents": [
+  [
+   4650,
+   4090,
+   1
+  ],
+  [
+   4600,
+   4170,
+   1
+  ]
+ ]
+}

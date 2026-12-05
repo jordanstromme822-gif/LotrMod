@@ -18,11 +18,12 @@ CONFIG: {"sources": {"52": "props52.pkl" (in PROPS_DIR; "" = hand cuts only), ..
 "place": [[level, prop index or cut name, x, y, "note"], ...] (region px of the piece's top-left; the piece moves to the
 nearest spot within "nudge" px (default 64) where it and one spot round it are plain ground, clear of the others),
 "vents": [[x, y] steam or [x, y, 1] smoke, ...] (extra plumes for the layer), "piece_vents": {"level/piece":
-[[dx, dy(, 1)], ...]} (plumes from every placed copy of a piece, px from its top-left), "lore": "path to lore-colors json",
+[[dx, dy(, 1)], ...]} (plumes from every placed copy of a piece, px from its top-left), "lore": "path to lore-colors json", "tileset_level": the level whose tileset the region's ground uses (default 51),
 "source_opts": {"100": {"drop_rows": [14], "b_empty": 994}} (a level whose ground is painted: A tiles in those palette rows
 are ground and dropped, the rest drawn whole; B tile b_empty is nothing; "soft_green": n keeps the pixels of dropped tiles
 that aren't green (G over R and B by more than n), so a tree's foot painted into the grass stays)}. A cut may end with options {"key": 1, "tol": n}
 (also drop pixels coloured like the dropped rows) "clear": [[x0, y0, x1, y1] px, ...] and "sat": f (colour kept, 0 grey .. 1 as is), "dim": f (brightness), "tight": 1 (copies may touch other pieces, for a grove),
+"any": 1 (may stand on blocked ground, not only plain walkable ground: Helm's Deep's cave mouth in the Deep),
 "degreen": [[x0, y0, x1, y1] px, ...], "roots": y px (below it keep light groups, their outline and solid shadow only: no thin dark cracks), "flip": 1 (mirrored), "nodrop": 1 (keep the dropped rows in this cut) with "poly": [[x, y], ...] px (keep only
 inside this hand outline: a tent painted into the straw). A cut may also be {"compose": [[cut, dx, dy], ...], "tight": 1}: copies of other cuts
 drawn back to front (by their foot) into one piece, a grove ("over": 1 lets it cover the plain's scattered debris). "bright": lum (keep only light groups of "min" px or more and their dark outline below "outline").
@@ -71,10 +72,11 @@ print('key tile', KEY, 'blocked', KBLOCK)
 
 # the region's own tiles (Isengard: the Flooded Field tileset) for the ground under each piece
 RR = Rom(rom_path)
-FF_TS = RR.entry(51)[14]
+FF_TS = RR.entry(C.get('tileset_level', 51))[14]   # "tileset_level": the region's own tileset (Helm's Deep: 46)
+from cells import rom_tiles
 _ff = {}
 def ff_tile(t):
-    if t not in _ff: _ff[t] = pix(RR.tiles(FF_TS, [t])[0])
+    if t not in _ff: _ff[t] = pix(rom_tiles(RR, FF_TS, [t])[0])   # (a tileset whose empty tile is not 0 swaps ids)
     return _ff[t]
 
 lore = {}
@@ -204,6 +206,17 @@ def piece(L, key):
     for bx in opt.get('degreen', []):   # [x0, y0, x1, y1] px: drop green pixels there (a neighbour's leaves over this one's roots)
         c0 = img[bx[1]:bx[3], bx[0]:bx[2], :3].astype(int)
         img[bx[1]:bx[3], bx[0]:bx[2]][(c0[:, :, 1] > c0[:, :, 0] + 8) & (c0[:, :, 1] > c0[:, :, 2] + 8)] = 0
+    if 'debrown' in opt:   # drop earth-brown pixels (R over G and B by this much): the dirt strip at a Rohan wall's foot
+        c0 = img[:, :, :3].astype(int); n_ = opt['debrown']
+        img[(c0[:, :, 0] > c0[:, :, 1] + n_) & (c0[:, :, 0] > c0[:, :, 2] + n_ + 8) & (img[:, :, 3] > 0)] = 0
+    if opt.get('deyellow'):   # drop straw-yellow pixels (dry Rohan grass caught round a trunk's foot)
+        c0 = img[:, :, :3].astype(int)
+        img[(c0[:, :, 0] > 100) & (c0[:, :, 1] > 70) & (c0[:, :, 2] < c0[:, :, 1] - 30) & (img[:, :, 3] > 0)] = 0
+    if 'min_group' in opt:   # drop opaque groups (8 neighbours) under this many pixels: pebbles and tufts left by the cut
+        from scipy import ndimage as ndi
+        lab, nl = ndi.label(img[:, :, 3] > 0, structure=np.ones((3, 3)))
+        if nl:
+            sz = ndi.sum(np.ones_like(lab), lab, range(1, nl + 1)); img[np.isin(lab, [i + 1 for i in range(nl) if sz[i] < opt['min_group']])] = 0
     if 'dim' in opt: img[:, :, :3] = (img[:, :, :3] * opt['dim']).astype(np.uint8)
     if 'sat' in opt:   # tone a piece toward grey (Rohan's mossy rock in Isengard's bare stone): keep each pixel's brightness
         c = img[:, :, :3].astype(np.float32); l = c @ np.array([0.3, 0.59, 0.11], np.float32)
@@ -220,7 +233,7 @@ def piece(L, key):
             if sz <= 2: img[lab == i] = 0
     return img
 
-placed, pics, taken = [], [], set()
+placed, pics, taken, pic_at = [], [], set(), []
 vents = list(C.get('vents', []))
 for L, key, x, y, *note in C['place']:
     img = piece(L, key)
@@ -230,7 +243,9 @@ for L, key, x, y, *note in C['place']:
     tight = ck is not None and (isinstance(ck, dict) and ck.get('tight') or isinstance(ck, list) and len(ck) > 5 and ck[5].get('tight'))   # trees of a grove may touch
     ring = set(spots) if tight else {(yy + dy, xx + dx) for yy, xx in spots for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
     over = ck is not None and (isinstance(ck, dict) and ck.get('over') or isinstance(ck, list) and len(ck) > 5 and ck[5].get('over'))   # may cover the plain's scattered debris (not mountains)
+    anyg = ck is not None and isinstance(ck, list) and len(ck) > 5 and ck[5].get('any')   # may stand on blocked ground too (the Deep's floor)
     def plain(Y, X):
+        if anyg: return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and GA[Y][X] is not None and (Y, X) not in taken
         if over: return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and (Y, X) not in taken
         return 0 <= Y < H8 and 0 <= X < W8 and GR[Y * W8 + X] == 0 and GB[Y][X][0] == 0 and not ((GC[Y][X] or 0) & 7) and (Y, X) not in taken
     # the nearest spot (within NUDGE px) where the piece and one spot round it are plain ground, so paths stay open
@@ -252,9 +267,9 @@ for L, key, x, y, *note in C['place']:
             ground_key[gk] = len(grounds); grounds.append(gt); grows.append(row)
         RK[i] = rock_key[k]; GR[i] = ground_key[gk]; SH[i] = 0
         GA[Y][X] = KEY; GB[Y][X] = (0, 0); GC[Y][X] = KBLOCK
-    placed.append([L, key, X0 * 8, Y0 * 8, w * 8, h * 8] + note)
+    placed.append([L, key, X0 * 8, Y0 * 8, w * 8, h * 8] + note); at_px = (X0 * 8, Y0 * 8)
     for v in C.get('piece_vents', {}).get('%s/%s' % (L, key), []): vents.append([X0 * 8 + v[0], Y0 * 8 + v[1]] + v[2:])
-    pics.append(img)
+    pics.append(img); pic_at.append(at_px)
 # "water": [[[x, y], ...] px outline, ...]: plain spots inside become water with a mud bank (ground 0xFFFD), drawn by the
 # page like the drowned pits (moving water, wobbly shore with foam) plus a dark wet bank, as the plain has none of its own. Pieces are placed first, so water never covers them.
 if C.get('water'):
@@ -283,6 +298,11 @@ open(os.path.join(out, 'mountains.bin'), 'wb').write(zlib.compress(b'MTN1' + str
 R['GA'], R['GB'], R['GC'] = GA, GB, GC
 pickle.dump(R, open(os.path.join(out, 'region.pkl'), 'wb'))
 json.dump({'placed': placed, 'vents': vents}, open(os.path.join(out, 'stamps.json'), 'w'))
+# the preview (the mountains step's region.png with every piece drawn where it stands: the 3D World picture's source)
+if os.path.exists(os.path.join(mdir, 'region.png')):
+    pv = Image.open(os.path.join(mdir, 'region.png')).convert('RGBA')
+    for p, (px_, py_) in zip(pics, pic_at): pv.alpha_composite(Image.fromarray(p, 'RGBA'), (px_, py_))
+    pv.convert('RGB').save(os.path.join(out, 'region.png'))
 if pics:
     W = sum(p.shape[1] for p in pics) + 8 * len(pics); H = max(p.shape[0] for p in pics)
     sheet = Image.new('RGBA', (W, H), (90, 84, 80, 255)); x = 0
