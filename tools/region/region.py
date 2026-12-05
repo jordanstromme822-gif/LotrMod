@@ -163,7 +163,7 @@ def plain_cell(c, grass=False, earth=False, water=False, dark=False):    # a cel
         if tr.any(): return False
         lum = im.mean(-1)
         return lum.mean() < 50 and (lum < 12).mean() < 0.6 and (im.max(-1) < 110).mean() > 0.98 and not ((im[..., 2] > im[..., 0] + 30) & (im[..., 2] > 60)).any()   # no blue puddle bits
-    if any(t[0] != BLANK for t in c[1]) or any((v & 7) in (1, 2) for v in c[2]): return False
+    if any(t[0] != BLANK for t in c[1]) or (water != 'deep' and any((v & 7) in (1, 2) for v in c[2])): return False   # 'deep' water (Rohan's rivers): not wadeable
     im, tr = cell_img(c, pixels, rgb)
     if tr.any(): return False
     lum = im.mean(-1); r, g, b_ = im[..., 0], im[..., 1], im[..., 2]
@@ -375,8 +375,26 @@ for b, side, a0, a1, depth in water_notch:      # what stands against a water no
 for b in blocks:                                # 'keep': [x0, y0, x1, y1] block 8 px rects the edge cleanup leaves whole
     for x0_, y0_, x1_, y1_ in b.get('keep', []):
         cutobj = {p for p in cutobj if not (b['x'] * 4 + x0_ <= p[1] < b['x'] * 4 + x1_ and b['y'] * 4 + y0_ <= p[0] < b['y'] * 4 + y1_)}
+for b in blocks:                                # 'clear': [x0, y0, x1, y1] block 8 px rects cleared to new ground (a wall the
+    for x0_, y0_, x1_, y1_ in b.get('clear', []):   # map's edge cut through, too big for the cleanup above; Edoras 2026-12-05)
+        cutobj |= {(y, x) for y in range(b['y'] * 4 + y0_, b['y'] * 4 + y1_) for x in range(b['x'] * 4 + x0_, b['x'] * 4 + x1_)}
 print('cut edge pieces cleared', len(cutobj))
 for p in cutobj: fixed8[p] = False; open8[p] = True
+if CFG.get('rim_erode'):   # (Edoras) a level's bare earth that runs to its edge ends in a ruler line; its outer spots, a ragged
+    # 0-N deep, are cleared to new ground (grown from the tone round it), and the fringe pass gives the new edge its banks
+    RE = CFG['rim_erode']; ek_ = set().union(*[set(tones[tn]['keys']) for tn in tone_names if SPECIAL(tn)])
+    def earthy(k):
+        if not (isinstance(k, tuple) and isinstance(k[0], int)): return False
+        if k in ek_: return True
+        im, tr = tpx(k); q = im[~tr].reshape(-1, 3).astype(np.float32)
+        return len(q) > 0 and q.mean(0)[0] < 135 and q.mean(0)[2] > q.mean(0)[0] * 0.55 and abs(q.mean(0)[0] - q.mean(0)[1]) < 25   # brown-grey, not straw
+    eA = np.array([[earthy(GA[y][x]) and isinstance(GB[y][x], tuple) and GB[y][x][0] == BLANK and (GC[y][x] & 7) == 0 for x in range(W8)] for y in range(H8)])
+    rn_ = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 79).normal(0, 1, (H8, W8)), 1.8); rn_ /= rn_.std() or 1
+    er = fixed8 & eA & (ndimage.distance_transform_edt(~(open8 & ~fixed8)) + RE * 0.5 * rn_ < RE * 0.6)
+    # only whole runs of earth along the edge, not single spots next to an object
+    er &= ndimage.binary_opening(er | ~fixed8, iterations=1)
+    print('rim earth eroded', int(er.sum()))
+    for p in zip(*np.nonzero(er)): fixed8[p] = False; open8[p] = True
 
 # ---- water that runs off a block edge: closes in a shore (shore8), the rest of the new ground stays dry ----------
 DW = np.zeros((H8 * 8, W8 * 8), bool)
@@ -430,10 +448,48 @@ for b, side, a0, a1, depth in water_notch:
         mid, hw = (lo + hi) / 2, (hi - lo) / 2 * f
         lo, hi = int(round(mid - hw)), int(round(mid + hw))
         if hi > lo: DW[top - 1 - k, lo:hi] = True
+# rivers (Edoras, 2026-12-05): 'rivers': [{pts: [[x, y], ...] layout px, w: px, wobble: px}, ...] open water down each line,
+# the way a level's water runs off its edge (the levels' water is the see-through spots over the water layer); its banks
+# come from the shore pass below
+RV = np.zeros_like(DW)
+for k_, rv in enumerate(CFG.get('rivers', [])):
+    pts = [((x - RX) - bx0 * 32, (y - RY) - by0 * 32) for x, y in rv['pts']]
+    if rv.get('meander'):   # 'meander': [amp, wavelength] px: bends along the line, so no reach runs straight
+        amp, wl = rv['meander']; mr = np.random.default_rng(CFG.get('seed', 3) + 81 + k_)
+        P_ = np.array(pts, np.float64); seg = np.hypot(*np.diff(P_, axis=0).T); sd = np.concatenate([[0], seg.cumsum()])
+        ss = np.arange(0, sd[-1] + 1, 24.0); Q = np.stack([np.interp(ss, sd, P_[:, 0]), np.interp(ss, sd, P_[:, 1])], 1)
+        T = np.gradient(Q, axis=0); T /= np.hypot(*T.T)[:, None] + 1e-9; Nn = np.stack([-T[:, 1], T[:, 0]], 1)
+        ph = mr.uniform(0, 2 * np.pi); off = np.sin(2 * np.pi * ss / wl + ph) + ndimage.gaussian_filter1d(mr.normal(0, 1, len(ss)), wl / 48) * 2.5
+        off *= np.minimum(1, np.minimum(ss, ss[-1] - ss) / (wl / 4))   # the ends stay where they join
+        pts = [tuple(v) for v in Q + Nn * (amp * off)[:, None]]
+    xs_ = [p[0] for p in pts]; ys_ = [p[1] for p in pts]; pad = rv['w'] + 3 * rv.get('wobble', 20) + 16
+    X0_, Y0_ = max(0, int(min(xs_) - pad)), max(0, int(min(ys_) - pad)); X1_, Y1_ = min(W8 * 8, int(max(xs_) + pad)), min(H8 * 8, int(max(ys_) + pad))
+    if X1_ <= X0_ or Y1_ <= Y0_: continue
+    yy_, xx_ = np.mgrid[Y0_:Y1_, X0_:X1_].astype(np.float32) + 0.5
+    d = np.full(yy_.shape, 1e9, np.float32)
+    for (ax, ay), (bx_, by_) in zip(pts[:-1], pts[1:]):
+        vx, vy = bx_ - ax, by_ - ay; L2 = vx * vx + vy * vy or 1
+        tt = np.clip(((xx_ - ax) * vx + (yy_ - ay) * vy) / L2, 0, 1)
+        d = np.minimum(d, np.hypot(xx_ - (ax + tt * vx), yy_ - (ay + tt * vy)))
+    nz = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 71 + k_).normal(0, 1, ((Y1_ - Y0_) // 8 + 2, (X1_ - X0_) // 8 + 2)), 6)
+    nz /= nz.std() or 1
+    nz = np.kron(nz, np.ones((8, 8)))[:Y1_ - Y0_, :X1_ - X0_]
+    RV[Y0_:Y1_, X0_:X1_] |= d + nz * rv.get('wobble', 20) < rv['w'] / 2
+    print('river', rv.get('note', k_)[:40], 'px', int((d + nz * rv.get('wobble', 20) < rv['w'] / 2).sum()))
+if CFG.get('rivers'):   # a river keeps off a level's dry ground by a ragged margin of new grass (it met it in a straight cut
+    # along the level's edge); it still joins the levels' own water where that runs off their edge
+    lw8 = DW.reshape(H8, 8, W8, 8).mean(axis=(1, 3)) > 0.5
+    dry = fixed8 & ~lw8
+    rn = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 73).normal(0, 1, (H8, W8)), 2); rn /= rn.std() or 1
+    ok8 = (open8 & ~fixed8 & (ndimage.distance_transform_edt(~dry) + 1.2 * rn > CFG.get('river_margin', 3))) | lw8
+    DW |= RV & np.kron(ok8, np.ones((8, 8), bool))
 DW &= np.kron(open8 | fixed8, np.ones((8, 8), bool))
 
 # ---- ground next to the blocks: 8 px tiles one by one ---------------------------------------------------------------
 near = ndimage.binary_dilation(fixed8, iterations=8) & open8      # 2 cells
+if CFG.get('fringe') == 'tone':               # (Edoras) a ragged limit, not a straight line 2 cells out from the level's edge
+    nn = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 67).normal(0, 1, (H8, W8)), 1.5); nn /= nn.std()
+    near &= ndimage.distance_transform_edt(~fixed8) + 2.2 * nn < 6
 tb = np.zeros((H, W), bool)
 tb[:, 1:] |= tone_at[:, 1:] != tone_at[:, :-1]; tb[:, :-1] |= tone_at[:, 1:] != tone_at[:, :-1]
 tb[1:, :] |= tone_at[1:, :] != tone_at[:-1, :]; tb[:-1, :] |= tone_at[1:, :] != tone_at[:-1, :]
@@ -507,6 +563,10 @@ if band8.any():
     n8 = ndimage.gaussian_filter(np.random.default_rng(21).normal(0, 1, (H8, W8)), 2.5); n8 /= n8.std()
     sm = ndimage.gaussian_filter(np.kron(tone_at, np.ones((4, 4))).astype(np.float32), 3.0)
     fine = np.clip(np.round(sm + 0.35 * n8), 0, len(tone_names) - 1).astype(int)
+    BN = CFG.get('band_noise')                    # [sigma, amount] (Edoras): a ragged line, the levels' own grass and earth
+    if BN:                                        # mixing over a few tiles, instead of a smooth 8 px stair
+        n9 = ndimage.gaussian_filter(np.random.default_rng(23).normal(0, 1, (H8, W8)), BN[0]); n9 /= n9.std()
+        n8 = 0.5 * n8 + BN[1] * n9
     if any(SPECIAL(tn) for tn in CFG['tones']):
         # tones that are not neighbours in the list (Fangorn's floors): the mean of their numbers would be a third tone,
         # so each spot takes the one of its two strongest tones the same wobble picks
@@ -545,7 +605,10 @@ for ti, tn in enumerate(tone_names):
     m8 &= open8 & ~fixed8
     tk = set(tones[tn]['keys']); back_t = tone_names.index(t.get('with', tone_names[0]))
     wet = [(int(y), int(x)) for y, x in zip(*np.nonzero(m8))]
-    dry = [(int(y), int(x)) for y, x in zip(*np.nonzero(open8 & ~fixed8 & ~m8)) if GA[y][x] in tk]
+    dry_m = open8 & ~fixed8 & ~m8
+    if t.get('dry_own'):                          # (Edoras' tracks share the earth patches' tiles) only this tone's own cells dry
+        dry_m &= np.kron(tone_at == ti, np.ones((4, 4), bool))
+    dry = [(int(y), int(x)) for y, x in zip(*np.nonzero(dry_m)) if GA[y][x] in tk]
     for y, x in wet + dry: GA[y][x] = VOID
     gravel8.synth(GA, GB, GC, dry, tones[tone_names[back_t]]['keys'], tones[tone_names[back_t]]['src'], col_of, VOID, seed=131 + ti)
     gravel8.synth(GA, GB, GC, wet, tones[tn]['keys'], tones[tn]['src'], col_of, VOID, seed=137 + ti)
@@ -564,15 +627,36 @@ if any(SPECIAL(tn) for tn in CFG['tones']):
     mid = {k for k in nbr if k not in ek and k not in gk_ and nbr[k] & ek and nbr[k] & gk_ and not tpx(k)[1].any() and k in col_of
            and (col_of[k] & 7) == 0}
     gcache = {}
-    def greenish(k):                              # a tile that reads as grass (mean colour green), else earth
+    def isgrass(q):                              # mean colour green (blue water is not grass)
+        return bool(q[:, 1].mean() > q[:, 0].mean() * 1.08 and q[:, 2].mean() < q[:, 1].mean() + 12)
+    if CFG.get('fringe') == 'tone':               # (Edoras, 2026-12-05) Rohan's grass is straw gold, not green: a spot reads as grass
+        def tmean(ks):                            # when its colour is nearer the grass tiles' mean than the earth tiles'
+            q = [tpx(k)[0][~tpx(k)[1]].reshape(-1, 3).astype(np.float32) for k in ks]
+            return np.concatenate([v for v in q if len(v)]).mean(0)
+        g_ref, e_ref = tmean(gk_), tmean(ek)
+        def isgrass(q):
+            m = q.reshape(-1, 3).astype(np.float32).mean(0)
+            return bool(((m - g_ref) ** 2).sum() < ((m - e_ref) ** 2).sum() and m[2] < m[1] + 12)
+        print('fringe by tone colour: grass', g_ref.round(), 'earth', e_ref.round())
+    def greenish(k):                              # a tile that reads as grass, else earth
         if k not in gcache:
             im, tr = tpx(k); q = im[~tr].reshape(-1, 3).astype(np.float32)
-            gcache[k] = None if not len(q) else bool(q[:, 1].mean() > q[:, 0].mean() * 1.08 and q[:, 2].mean() < q[:, 1].mean() + 12)   # (blue water is not grass)
+            gcache[k] = None if not len(q) else isgrass(q)
         return gcache[k]
     cls = [[greenish(GA[y][x]) if isinstance(GA[y][x], tuple) and GA[y][x] != VOID and isinstance(GA[y][x][0], int) else None
             for x in range(W8)] for y in range(H8)]
+    if CFG.get('fringe') == 'tone':               # the region's own ground: grass or earth by which tone's tiles it is (a straw
+        for y in range(H8):                       # tile with a dark tuft is still grass)
+            for x in range(W8):
+                k = GA[y][x]
+                if k in gk_ and k not in ek: cls[y][x] = True
+                elif k in ek and k not in gk_: cls[y][x] = False
     isE = np.array([[v is False for v in r] for r in cls]); isG = np.array([[v is True for v in r] for r in cls])
-    strip = ndimage.binary_dilation(isE, iterations=1) & ndimage.binary_dilation(isG, iterations=1) & open8 & ~near
+    strip = ndimage.binary_dilation(isE, iterations=1) & ndimage.binary_dilation(isG, iterations=1) & (open8 | (fixed8 if CFG.get('fringe') == 'tone' else False)) & ~(near & ~(CFG.get('fringe') == 'tone'))
+    if CFG.get('fringe') == 'tone':               # (Edoras) the ground grown next to a level gets the same edge, and so does the
+        rim = fixed8 & ndimage.binary_dilation(open8 & ~fixed8, iterations=2)   # level's own plain ground in its outer 2 tiles
+        plain = np.array([[GA[y][x] in (gk_ | ek) and isinstance(GB[y][x], tuple) and GB[y][x][0] == BLANK and (GC[y][x] & 7) == 0 for x in range(W8)] for y in range(H8)])
+        strip &= ~fixed8 | (rim & plain)
     # The levels draw that fringe with lower and upper tiles shaped to the edge (a grass lip laid over the earth). Each
     # edge spot here takes the tiles of a spot in the levels with the same shape round it (which of its 8 neighbours
     # read as grass, which as earth), the one that best continues its left and upper neighbours.
@@ -580,7 +664,7 @@ if any(SPECIAL(tn) for tn in CFG['tones']):
         im, tr = tpx(a); im = im.copy()
         if b_ is not None and b_[0] != BLANK:
             ib, tb = tpx(b_); im[~tb] = ib[~tb]
-        q = im.reshape(-1, 3); return bool(q[:, 1].mean() > q[:, 0].mean() * 1.08 and q[:, 2].mean() < q[:, 1].mean() + 12)
+        return isgrass(im.reshape(-1, 3).astype(np.float32))
     bank = collections.defaultdict(list); sAB = []; bank4 = collections.defaultdict(list)
     BANK_OK = None
     if CFG.get('bank_cols'):                      # (Helm's Deep) edge tiles only in the tones' own colours: no torch-light rings as banks
@@ -779,6 +863,8 @@ for x0, y0, x1, y1, *how in CFG.get('open', []):
 GB = [[(t if t != VOID else (BLANK, 0)) for t in row] for row in GB]
 info = dict(name=CFG['name'], W=int(W), H=int(H), origin_cell=[int(bx0), int(by0)], blocks=[dict(name=b['name'], x=int(b['x']), y=int(b['y']), w=int(b['w']), h=int(b['h'])) for b in blocks])
 extra = dict(tone_at=tone_at, tone_names=tone_names) if any(SPECIAL(tn) for tn in CFG['tones']) else {}
+if CFG.get('rivers'):                         # where the water is (the levels' own and the rivers): mountains.py leaves it open
+    extra['water8'] = DW.reshape(H8, 8, W8, 8).mean(axis=(1, 3)) > 0.5
 pickle.dump(dict(info, GA=GA, GB=GB, GC=GC, land=land, road=road8, **extra), open(os.path.join(out, 'region.pkl'), 'wb'))
 json.dump(info, open(os.path.join(out, 'region.json'), 'w'), indent=1)
 build.BLANK = BLANK

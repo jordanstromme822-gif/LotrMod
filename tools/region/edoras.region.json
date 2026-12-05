@@ -188,7 +188,34 @@
     210
    ],
    "tone": "straw",
-   "clean": "nsew"
+   "clean": "nsew",
+   "clear": [
+    [
+     4,
+     4,
+     16,
+     11
+    ],
+    [
+     3,
+     11,
+     10,
+     12
+    ],
+    [
+     3,
+     12,
+     7,
+     13
+    ],
+    [
+     4,
+     19,
+     12,
+     25
+    ]
+   ],
+   "why_clear": "the cut wall stub and the burnt cart the map's top-left edge cut through"
   },
   {
    "name": "Gap",
@@ -257,14 +284,886 @@
    ],
    "blobs": [
     3.5,
-    1.0
+    1.5
    ],
    "with": "straw",
    "why": "the levels' grey earth, as rounded patches through the grass"
+  },
+  "track": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       11998,
+       17678
+      ],
+      [
+       12124,
+       17707
+      ],
+      [
+       12247,
+       17692
+      ],
+      [
+       12368,
+       17648
+      ],
+      [
+       12525,
+       17663
+      ],
+      [
+       12671,
+       17612
+      ],
+      [
+       12818,
+       17568
+      ],
+      [
+       12911,
+       17685
+      ],
+      [
+       13038,
+       17754
+      ],
+      [
+       13168,
+       17818
+      ],
+      [
+       13232,
+       17933
+      ],
+      [
+       13316,
+       18029
+      ],
+      [
+       13438,
+       18089
+      ],
+      [
+       13518,
+       18188
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Great West Road from the Westfold pass to the Hills",
+     "raw": [
+      [
+       330,
+       5110
+      ],
+      [
+       700,
+       5080
+      ],
+      [
+       1150,
+       5000
+      ],
+      [
+       1500,
+       5250
+      ],
+      [
+       1850,
+       5620
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       12862,
+       17248
+      ],
+      [
+       12918,
+       17448
+      ],
+      [
+       12818,
+       17568
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "up from the Deeping Outskirts",
+     "raw": [
+      [
+       1194,
+       4680
+      ],
+      [
+       1250,
+       4880
+      ],
+      [
+       1150,
+       5000
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       14748,
+       18398
+      ],
+      [
+       14814,
+       18548
+      ],
+      [
+       14796,
+       18711
+      ],
+      [
+       14818,
+       18868
+      ],
+      [
+       14857,
+       18986
+      ],
+      [
+       14869,
+       19105
+      ],
+      [
+       14831,
+       19229
+      ],
+      [
+       14829,
+       19350
+      ],
+      [
+       14868,
+       19468
+      ],
+      [
+       14943,
+       19591
+      ],
+      [
+       14952,
+       19730
+      ],
+      [
+       14968,
+       19868
+      ],
+      [
+       15098,
+       19933
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Hills to Edoras Fields",
+     "raw": [
+      [
+       3080,
+       5830
+      ],
+      [
+       3150,
+       6300
+      ],
+      [
+       3200,
+       6900
+      ],
+      [
+       3300,
+       7300
+      ],
+      [
+       3430,
+       7365
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       15098,
+       19938
+      ],
+      [
+       14918,
+       20068
+      ],
+      [
+       14826,
+       20196
+      ],
+      [
+       14715,
+       20312
+      ],
+      [
+       14668,
+       20468
+      ],
+      [
+       14598,
+       20572
+      ],
+      [
+       14497,
+       20654
+      ],
+      [
+       14421,
+       20754
+      ],
+      [
+       14389,
+       20884
+      ],
+      [
+       14342,
+       21004
+      ],
+      [
+       14251,
+       21093
+      ],
+      [
+       14168,
+       21188
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "Edoras Fields down past the Gap",
+     "raw": [
+      [
+       3430,
+       7370
+      ],
+      [
+       3250,
+       7500
+      ],
+      [
+       3000,
+       7900
+      ],
+      [
+       2500,
+       8620
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       14268,
+       21208
+      ],
+      [
+       14260,
+       21340
+      ],
+      [
+       14319,
+       21452
+      ],
+      [
+       14368,
+       21568
+      ],
+      [
+       14362,
+       21726
+      ],
+      [
+       14448,
+       21858
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Gap to the gates of Edoras",
+     "raw": [
+      [
+       2600,
+       8640
+      ],
+      [
+       2700,
+       9000
+      ],
+      [
+       2780,
+       9290
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       12728,
+       21068
+      ],
+      [
+       12666,
+       20947
+      ],
+      [
+       12577,
+       20837
+      ],
+      [
+       12557,
+       20699
+      ],
+      [
+       12518,
+       20568
+      ],
+      [
+       12526,
+       20448
+      ],
+      [
+       12510,
+       20326
+      ],
+      [
+       12518,
+       20206
+      ],
+      [
+       12570,
+       20089
+      ],
+      [
+       12616,
+       19972
+      ],
+      [
+       12609,
+       19851
+      ],
+      [
+       12574,
+       19727
+      ],
+      [
+       12569,
+       19606
+      ],
+      [
+       12599,
+       19487
+      ],
+      [
+       12618,
+       19368
+      ],
+      [
+       12650,
+       19248
+      ],
+      [
+       12666,
+       19123
+      ],
+      [
+       12701,
+       19004
+      ],
+      [
+       12772,
+       18895
+      ],
+      [
+       12836,
+       18785
+      ],
+      [
+       12849,
+       18660
+      ],
+      [
+       12834,
+       18526
+      ],
+      [
+       12850,
+       18401
+      ],
+      [
+       12917,
+       18291
+      ],
+      [
+       12987,
+       18182
+      ],
+      [
+       13020,
+       18063
+      ],
+      [
+       13035,
+       17938
+      ],
+      [
+       13068,
+       17818
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Gap's west end to the West Road",
+     "raw": [
+      [
+       1060,
+       8500
+      ],
+      [
+       850,
+       8000
+      ],
+      [
+       950,
+       6800
+      ],
+      [
+       1400,
+       5250
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       14068,
+       17888
+      ],
+      [
+       14121,
+       17767
+      ],
+      [
+       14201,
+       17661
+      ],
+      [
+       14302,
+       17568
+      ],
+      [
+       14365,
+       17452
+      ],
+      [
+       14385,
+       17312
+      ],
+      [
+       14431,
+       17186
+      ],
+      [
+       14524,
+       17089
+      ],
+      [
+       14612,
+       16988
+      ],
+      [
+       14668,
+       16868
+      ],
+      [
+       14738,
+       16761
+      ],
+      [
+       14825,
+       16668
+      ],
+      [
+       14929,
+       16590
+      ],
+      [
+       15012,
+       16493
+      ],
+      [
+       15057,
+       16367
+      ],
+      [
+       15105,
+       16243
+      ],
+      [
+       15199,
+       16155
+      ],
+      [
+       15316,
+       16087
+      ],
+      [
+       15408,
+       15998
+      ],
+      [
+       15467,
+       15882
+      ],
+      [
+       15532,
+       15772
+      ],
+      [
+       15618,
+       15678
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "north from the Hills to the Snowbourne",
+     "raw": [
+      [
+       2400,
+       5320
+      ],
+      [
+       3000,
+       4300
+      ],
+      [
+       3950,
+       3110
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       14128,
+       14768
+      ],
+      [
+       14179,
+       14648
+      ],
+      [
+       14246,
+       14531
+      ],
+      [
+       14243,
+       14396
+      ],
+      [
+       14268,
+       14268
+      ],
+      [
+       14294,
+       14146
+      ],
+      [
+       14341,
+       14027
+      ],
+      [
+       14335,
+       13901
+      ],
+      [
+       14302,
+       13771
+      ],
+      [
+       14319,
+       13648
+      ],
+      [
+       14358,
+       13528
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Snowbourne up to the Plains",
+     "raw": [
+      [
+       2460,
+       2200
+      ],
+      [
+       2600,
+       1700
+      ],
+      [
+       2690,
+       960
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       13418,
+       13708
+      ],
+      [
+       13345,
+       13603
+      ],
+      [
+       13233,
+       13537
+      ],
+      [
+       13116,
+       13477
+      ],
+      [
+       13044,
+       13370
+      ],
+      [
+       12968,
+       13268
+      ],
+      [
+       12916,
+       13140
+      ],
+      [
+       12805,
+       13052
+      ],
+      [
+       12714,
+       12950
+      ],
+      [
+       12668,
+       12818
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Plains toward the Entwash",
+     "raw": [
+      [
+       1750,
+       1140
+      ],
+      [
+       1300,
+       700
+      ],
+      [
+       1000,
+       250
+      ]
+     ]
+    }
+   ],
+   "why": "the tracks the Rohirrim ride between their places: the Great West Road in from the Westfold pass, south past the Gap to the gates of Edoras, north to the Snowbourne and the Plains toward the Entwash; each meets a level where the level's own way out was",
+   "dry_own": true,
+   "why_raw": "'raw' is each track's line (region px) as planned; 'pts' the same line bent into gentle curves (50 px either side every 700 px), as a ridden track winds"
   }
  },
  "blend": 3,
  "pool": 40,
  "seed": 3,
- "why_poly": "the heartland's outline (region px + 11668, 12568): the wold wide in the north, narrowing between mountain spurs past the Hills and Edoras Fields to Edoras at the mountains' foot; it reaches the map's edge at the Westfold pass (west), the Entwash (north) and Harrowdale (south)"
+ "why_poly": "the heartland's outline (region px + 11668, 12568): the wold wide in the north, narrowing between mountain spurs past the Hills and Edoras Fields to Edoras at the mountains' foot; it reaches the map's edge at the Westfold pass (west), the Entwash (north) and Harrowdale (south)",
+ "fringe": "tone",
+ "why_fringe": "the earth patches end in the levels' own ragged grass edge (a straw lip over the earth), found by colour: Rohan's grass is gold, so the green test of Fangorn's floor finds no edge",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "rivers": [
+  {
+   "pts": [
+    [
+     11668,
+     12688
+    ],
+    [
+     12368,
+     12818
+    ],
+    [
+     13068,
+     12898
+    ],
+    [
+     13968,
+     12738
+    ],
+    [
+     14968,
+     12758
+    ],
+    [
+     15568,
+     12988
+    ],
+    [
+     16848,
+     13128
+    ]
+   ],
+   "w": 220,
+   "wobble": 30,
+   "note": "the Entwash along the heartland's north edge, west to east toward the Anduin",
+   "meander": [
+    60,
+    1100
+   ]
+  },
+  {
+   "pts": [
+    [
+     13968,
+     15628
+    ],
+    [
+     13568,
+     15468
+    ],
+    [
+     13118,
+     14968
+    ],
+    [
+     12768,
+     14268
+    ],
+    [
+     12468,
+     13468
+    ],
+    [
+     12368,
+     12818
+    ]
+   ],
+   "w": 140,
+   "wobble": 24,
+   "note": "the Snowbourne, out of the Snowbourne Trail's west end, north to the Entwash",
+   "meander": [
+    63,
+    640
+   ]
+  },
+  {
+   "pts": [
+    [
+     15288,
+     15648
+    ],
+    [
+     14868,
+     15918
+    ],
+    [
+     14368,
+     15918
+    ],
+    [
+     13988,
+     15648
+    ]
+   ],
+   "w": 110,
+   "wobble": 20,
+   "note": "the Trail's southern channel, round to rejoin the Snowbourne",
+   "meander": [
+    49,
+    640
+   ]
+  },
+  {
+   "pts": [
+    [
+     16028,
+     15188
+    ],
+    [
+     16368,
+     15068
+    ],
+    [
+     16848,
+     14918
+    ]
+   ],
+   "w": 110,
+   "wobble": 20,
+   "note": "a stream off the White Mountains into the Trail's east end",
+   "meander": [
+    49,
+    640
+   ]
+  },
+  {
+   "pts": [
+    [
+     14018,
+     13428
+    ],
+    [
+     14048,
+     13068
+    ],
+    [
+     13968,
+     12768
+    ]
+   ],
+   "w": 100,
+   "wobble": 18,
+   "note": "the Plains' meres draining north to the Entwash",
+   "meander": [
+    70,
+    420
+   ]
+  }
+ ],
+ "why_rivers": "the rivers the levels' water belongs to: the Snowbourne leaves the Trail and runs north to the Entwash, which bounds the heartland in the north (lore: the Snowbourne joins the Entwash below Edoras; Fangorn and the Wold lie beyond); a mountain stream feeds the Trail from the east, and the Plains' meres drain into the Entwash.. Drawn as the levels draw water: see-through spots over the water layer, not walkable, with the shore pass's banks",
+ "rim_erode": 4,
+ "why_rim_erode": "Levels whose bare earth runs to their edge ended in ruler lines against the new grass; a ragged 0-4 spot band of that earth is grown over again from the grass round it."
 }

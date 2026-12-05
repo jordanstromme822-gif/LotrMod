@@ -1,0 +1,62 @@
+{
+ "Westfold pass arrival": [
+  420,
+  5110
+ ],
+ "Plains start": [
+  1756,
+  1133
+ ],
+ "Plains exit": [
+  2681,
+  942
+ ],
+ "Snowbourne east entry": [
+  3980,
+  3080
+ ],
+ "Snowbourne NW exit": [
+  2460,
+  2215
+ ],
+ "Deeping start": [
+  682,
+  3885
+ ],
+ "Deeping exit": [
+  1194,
+  4656
+ ],
+ "Hills start": [
+  1870,
+  5634
+ ],
+ "Hills exit": [
+  3065,
+  5825
+ ],
+ "Fields start": [
+  3460,
+  7360
+ ],
+ "Fields exit": [
+  4087,
+  6848
+ ],
+ "Gap west": [
+  1076,
+  8507
+ ],
+ "Gap east": [
+  2480,
+  8607
+ ],
+ "Edoras start": [
+  2751,
+  9770
+ ],
+ "Edoras door to Dunharrow": [
+  3090,
+  9620
+ ]
+}

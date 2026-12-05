@@ -92,6 +92,9 @@ print('source symbols', len(syms), 'contexts', len(idx))
 
 # ---- where: the band along the land's outline ---------------------------------------------------------------------
 void = np.array([[a[0] == 0 for a in row] for row in GA])
+blank0 = void.copy()
+if R.get('water8') is not None:               # (Edoras' rivers, 2026-12-05) water is not the void past the map's edge: no
+    void &= ~R['water8']                      # mountains or drop there; the game's water layer shows through it
 land = ~void
 excl = np.zeros_like(void)
 road = R.get('road')
@@ -200,10 +203,15 @@ for y, x in zip(*np.nonzero(passes & void)):          # the passes' ground: real
     c = (y // 4, x // 4)
     if c not in cellpick: cellpick[c] = plain[rnd.randrange(len(plain))]
     sy, sx = cellpick[c]; GA[y][x] = GA[sy * 4 + y % 4][sx * 4 + x % 4]; GB[y][x] = (0, 0); GC[y][x] = 1
+plain_u = plain                               # 'under_tone' [names]: the ground in the rock's gaps comes from those tones
+if CFG.get('under_tone') and R.get('tone_at') is not None:   # only (Edoras: bare earth; straw grass there read as holes)
+    plain_u = [c for c in plain if R['tone_names'][R['tone_at'][c]] in CFG['under_tone']] or plain
+    print('under-rock cells from', CFG['under_tone'], len(plain_u))
+deepM = ndimage.distance_transform_edt(M) > 1 if plain_u is not plain else np.zeros_like(M)   # land deep under the rock too
 for y, x in zip(*np.nonzero(M)):
-    if land[y, x]: under[(y, x)] = GA[y][x]; continue
+    if land[y, x] and not deepM[y, x]: under[(y, x)] = GA[y][x]; continue
     c = (y // 4, x // 4)
-    if c not in cellpick: cellpick[c] = plain[rnd.randrange(len(plain))]
+    if c not in cellpick: cellpick[c] = plain_u[rnd.randrange(len(plain_u))]
     sy, sx = cellpick[c]; under[(y, x)] = GA[sy * 4 + y % 4][sx * 4 + x % 4]
 
 # ---- layer data ----------------------------------------------------------------------------------------------------
@@ -281,6 +289,13 @@ if CFG.get('water'):
         vents += [[int(x * 8 + 4), int(y * 8 + 4)] for x, y in mine]
     M &= ~Wt; RK[Wt] = 0; GR[Wt] = 0xFFFE; SH[Wt] = 0
     print('water spots', int(Wt.sum()), 'vents', len(vents))
+# rivers (Edoras 2026-12-05, tools/region/region.py CFG 'rivers'): the river spots outside the levels are see-through,
+# and in a region the game's water layer behind them shows junk tiles, so they become page-drawn water as well (ground
+# 0xFFFE, key tiles, blocked). Spots inside a level that were already its own water are left to the game.
+if R.get('water8') is not None:
+    Wr = R['water8'] & blank0 & ~passes
+    M &= ~Wr; RK[Wr] = 0; GR[Wr] = 0xFFFE; SH[Wr] = 0; Wt = Wt | Wr
+    print('river spots', int(Wr.sum()))
 print('rock tiles', len(rock_tiles) - 1, 'ground tiles', len(ground_tiles) - 1)
 def atlas(tiles, mode):
     n = len(tiles); rows_ = (n + 63) // 64
@@ -294,6 +309,7 @@ blob = b'MTN1' + struct.pack('<HH', W8, H8) + RK.tobytes() + GR.tobytes() + SH.t
 open(os.path.join(out, 'mountains.bin'), 'wb').write(zlib.compress(blob, 9))
 info = dict(W8=W8, H8=H8, rock=len(rock_tiles), ground=len(ground_tiles), ground_rows=ground_rows, key=[KR, KI],
             shade=smax, spots=int(M.sum()), drop=int(P.sum()), water=int(Wt.sum()), vents=vents)
+if CFG.get('water_tone'): info['wtone'] = CFG['water_tone']   # the page's tone for the water picture [grey level, colour kept]
 json.dump(info, open(os.path.join(out, 'mountains.json'), 'w'))
 
 # ---- the map: key tiles, blocked ---------------------------------------------------------------------------------------

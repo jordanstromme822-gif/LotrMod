@@ -21,6 +21,9 @@ cfg = dict(bin='maps/x/M%ddata.wasm?v=%s' % (level, V), rock='maps/x/M%dr.png?v=
 if '--ambience' not in sys.argv: cfg['ambience'] = False
 if '--also' in sys.argv: cfg['also'] = [int(v) for v in sys.argv[sys.argv.index('--also') + 1].split(',')]   # other slots that load the region (Edoras)
 if info.get('vents'): cfg['vents'] = info['vents']   # smoke / steam plumes (tools/region/stamps.py vents: Helm's Deep's burnt farms)
+if info.get('water') and os.path.exists(os.path.join(mdir, 'water.png')):   # page-drawn water (Edoras' rivers): tools/region/water.py
+    cfg['water'] = 'maps/x/M%dw.png?v=%s' % (level, V)
+    if info.get('wtone'): cfg['wtone'] = info['wtone']
 line = '    ' + json.dumps(cfg, separators=(',', ':')) + ','
 a = src.index('  const MTN_LAYERS = [\n') + len('  const MTN_LAYERS = [\n'); b = src.index('  ];\n', a)
 rows = src[a:b].split('\n')[:-1]
@@ -33,5 +36,6 @@ open(f, 'w', encoding='utf-8', newline='').write(src)
 print('mountain layer', level, 'rock', info['rock'], 'ground', info['ground'], 'key', info['key'], 'layers', sorted(set(lv + [level])))
 if '--out' in sys.argv:
     o = os.path.join(sys.argv[sys.argv.index('--out') + 1], 'maps', 'x'); os.makedirs(o, exist_ok=True)
-    for a_, b_ in (('mountains.bin', 'M%ddata.wasm'), ('mountains-rock.png', 'M%dr.png'), ('mountains-ground.png', 'M%dg.png')):
+    for a_, b_ in (('mountains.bin', 'M%ddata.wasm'), ('mountains-rock.png', 'M%dr.png'), ('mountains-ground.png', 'M%dg.png'), ('water.png', 'M%dw.png')):
+        if a_ == 'water.png' and 'water' not in cfg: continue
         shutil.copy(os.path.join(mdir, a_), os.path.join(o, b_ % level))
