@@ -58,6 +58,16 @@ block, `drop_off_land`), and `w3d_preview.py` (the 3D World picture straight fro
 `python3 tools/page/mountains.py recomp/page/src WORK/mountains LEVEL V --out SITE` puts a region's mountain layer in the page. v299 adds a `stamps` step (`helmsdeep.stamps.json`: Helm's Dike, burnt farms, the Glittering Caves' mouth from
 the Rohan maps' own art), the road as a trodden-grass `track` tone and the Fords' eyot (`islands`).
 
+Edoras (`edoras.build.json`, v300) is the fourth: the seven Rohan levels (108-114, Edoras, the Gap, the Fields, the
+Hills, the Deeping Outskirts, the Plains, the Snowbourne Trail) each in its own zone (no two fit one VRAM tile set).
+New options: region.py tone `warm` (keep only tiles whose mean (r+g)/2-b is in range, for straw and earth), mountains
+`key` must avoid a palette row the sky keyframes rewrite (Rohan's row 14), pack `walk_shape: "blocked"` (wall shapes
+copy only blocked or open, for tile sets with few wall shapes left), and pack `aliases`: other story-start levels
+(109 Edoras Fields, 113 Plains) load the same region with their own start spot and first zone. An alias uses the base
+level's objects, not its own: with its own scripts the level turns on the BG3 water layer (level entry words 17-18),
+which writes into VRAM over the region's ground tiles (slots 159-222). `tools/join/cells.py` SWAP needs each tile set's
+empty tile (Rohan's is 49).
+
 Regions next to each other must sit in different halves of the storage window (pack `base`: 0x1C80000 for the first
 half, up to 2 MB, `table_room` 32 there; 0x1E80000 for the second, up to 1.5 MB), so walking between them never rewrites
 the map the game is reading. `python3 tools/page/regions.py recomp/page/src WORK/pack [...] --v V` puts built region

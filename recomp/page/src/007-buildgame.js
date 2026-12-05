@@ -234,10 +234,20 @@
         // v298 Helm's Deep region (tools/region/helmsdeep.build.json): the Hornburg, the Deeping Wall, the Coomb and the
         // Westfold as one level in slot 46, its data in the window's second half too (0x1E80000, maps/x/R46data.wasm;
         // Fangorn and Helm's Deep never border, so the page swaps them there only while the game is in neither).
-        g.set(hexBytes("fcb8e80994c0e80970c2e809a4c1e9090000000000000000eceaed0920eaee090000000000000000e8f7ee09cc1eef0900000000000000002813e809e4f09008909d28080000000000000000"), 0x6A800);
-        g.set(hexBytes("00000000001ef00903000000"), 0x6C318);
+        g.set(hexBytes("fcb8e80994c0e80970c2e809a4c1e9090000000000000000eceded0920edee090000000000000000e8faee094c22ef0900000000000000002813e809e4f09008909d28080000000000000000"), 0x6A800);
+        g.set(hexBytes("000000008021f00903000000"), 0x6C318);
         g.set(hexBytes("0000500900085009940a500950325009000000000000000058b2500914da50090000000000000000acf95009b02051090000000000000000547f9008e4f09008909d28080000000000000000"), 0x6A7B4);
         g.set(hexBytes("000000006c48510903000000"), 0x6C30C);
+        // v300 Edoras region (tools/region/edoras.build.json): the seven Rohan levels as one heartland in slot 108 (Edoras),
+        // its data in the window's first half (0x1C80000, maps/x/R108data.wasm; it never borders Isengard, which shares it).
+        // Slots 109 (Edoras Fields, Eowyn's first chapter) and 113 (the Plains, Gandalf's second) load the same region
+        // with their own level's objects as the base (pack 'aliases').
+        g.set(hexBytes("70bec9091cc5c9099cdac9095c81cb0900000000000000006432d40924d9d50900000000000000006c5cd609f09ad6090000000000000000d448c809c87eaa08f8d1280874932a0840000100"), 0x6BA68);
+        g.set(hexBytes("00000000b041d8090d000000"), 0x6C600);
+        g.set(hexBytes("24c8c909d0cec9099cdac9095c81cb0900000000000000006432d40924d9d50900000000000000006c5cd609f09ad6090000000000000000d448c809c87eaa08f8d1280874932a0840000100"), 0x6BAB4);
+        g.set(hexBytes("000000006099d8090d000000"), 0x6C60C);
+        g.set(hexBytes("e4d1c909e0d8c9099cdac9095c81cb0900000000000000006432d40924d9d50900000000000000006c5cd609f09ad6090000000000000000d448c809c87eaa08f8d1280874932a0840000100"), 0x6BBE4);
+        g.set(hexBytes("0000000010f1d8090d000000"), 0x6C63C);
         game = g; }
       // v247 lore colours (Jordan 2026-11-22): new level palettes for the purple lands, and each outside level's sky
       // keyframes (bank, own colours, morning/noon/dusk/night as BGR555 hex) for the day cycle below.

@@ -146,6 +146,8 @@ if len(keep) > MAXD and P.get('walk_mask'):
     # every shape of walls (the walk kinds without the flag bits) keeps one def of its own, the most used; the slots
     # left go to the most used of the rest. A rare def then only loses flag bits (raised), never a wall.
     shape = lambda d: bytes(v & P['walk_mask'] for v in d)
+    if P.get('walk_shape') == 'blocked':      # (Edoras: the Rohan maps have 1,384 wall shapes) only blocked vs not is a shape;
+        shape = lambda d: bytes((v & P['walk_mask']) in (1, 2) for v in d)   # a rare def may lose a ledge or slope kind
     first = {}
     for d in keep: first.setdefault(shape(d), d)
     assert len(first) <= MAXD, ('wall shapes', len(first))
@@ -242,6 +244,27 @@ finds += door_records(P)
 if GENERIC:
     from pack_objects import merge_levels
     newparts, ents, sub, FIREX, FIREY, oinfo = merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, orc_bands + wolves + finds, GA, GC)
+    # PACK.json 'aliases' (Edoras, 2026-12-05): more level slots that load this same region, each with its own level's
+    # objects as the base (its scripts, entries and story start) and the others merged as usual: the story starts a
+    # chapter in a walked level (Eowyn at Edoras Fields 109, Gandalf at the Plains 113), and those levels' own numbers
+    # now open the region there. [{"slot": 109, "parts": {"108": 5}, "first_zone": 4}, ...]: 'parts' picks which hero
+    # variant of a merged level to take (the door out of Edoras leads where that chapter goes on).
+    ALIASES = []
+    for al in P.get('aliases', []):
+        if al.get('base', al['slot']) == P['levels'][0]['level']:
+            # the region's own objects (the base level's parts: its heroes' doors), entry 0 moved to 'start' (the
+            # chapter's start spot): a level's own scripts can switch on its own effects (Edoras Fields' drew into
+            # the region's tile slots), so the alias keeps the base's
+            sx, sy, sf = al['start']
+            walk = lambda x, y: GA[y // 8][x // 8][0] and not (GC[y // 8][x // 8] & 7) in (1, 2)
+            assert walk(sx, sy) and walk(sx + 24, sy), ('alias start blocked', al)
+            ents2 = [struct.pack('<HHBBBB', sx + 24 * pl, sy, 0, pl, sf, 0xff) for pl in (0, 1)] + [e for e in ents if e[4] != 0]
+            ALIASES.append(dict(al, newparts=newparts, ents=ents2, sub=sub, info={}))
+            continue
+        lv2 = sorted(P['levels'], key=lambda e: e['level'] != al['slot'])
+        lv2 = [dict(e, part=al.get('parts', {}).get(str(e['level']), e.get('part', 1))) for e in lv2]
+        np2, ents2, sub2, _, _, oi2 = merge_levels(dict(P, levels=lv2), R, blocks, obj_parts, split_part, move, build_groups, orc_bands + wolves + finds, GA, GC)
+        ALIASES.append(dict(al, newparts=np2, ents=ents2, sub=sub2, info=oi2))
 else:
     def merged(part):
         groups, paths, scripts, tail, cnt = split_part(part)
@@ -277,13 +300,15 @@ else:
         ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
     ents += arrivals(P, GA, GC)                                  # entry 3 on: other regions' doors arrive here
     sub = bytes([fsub[0], 2, fsub[2], tsub[3]]) + bytes(fsub[3:8]) + b'\xff\xff\xff'    # as tools/join/level.py
+    ALIASES = []
 assert len(sub) == 0xC
 
 # ---- write -------------------------------------------------------------------------------------------------------
 NZ = len(ZONES)
+SLOTS = [SLOT] + [a['slot'] for a in ALIASES]  # the zone table lists every zone once per slot that loads the region
 # PACK.json 'table_room' (entries): room after the zone table for the page to list the zones of every region in the
 # storage window (the engine reads the table at the window's start only; v296 keeps two regions in at once)
-out = bytearray(8 + 0x20 * max(NZ, P.get('table_room', 0)))
+out = bytearray(8 + 0x20 * max(NZ * len(SLOTS), P.get('table_room', 0)))
 def add_raw(payload):
     while len(out) % 4: out.append(0)
     p = CPU + len(out); out.extend(payload); return p
@@ -303,22 +328,26 @@ while len(out) % 4: out.append(0)
 pTS = CPU + len(out); out.extend(hdr + b''.join(pixels))
 Z0 = P['first_zone']                          # the set the level loads with (the usual way in)
 pA0 = add_blob(lst(listsA[Z0])); pA1 = add_blob(lst(listsB[Z0]))
+for a in ALIASES: a['pA'] = (add_blob(lst(listsA[a['first_zone']])), add_blob(lst(listsB[a['first_zone']])))
 pMapA = add_blob(struct.pack('<HH', W, H) + struct.pack('<%dH' % len(cellsA), *cellsA), 1)
 pMetaA = add_blob(struct.pack('<I', len(metaA)) + b''.join(struct.pack('<16H', *m) for m in metaA), 1)
 pMapB = add_blob(struct.pack('<HH', W, H) + struct.pack('<%dH' % len(cellsB), *cellsB), 1)
 pMetaB = add_blob(struct.pack('<I', len(metaB)) + b''.join(struct.pack('<16H', *m) for m in metaB), 1)
 pDefs = add_blob(b''.join(defs))
 pCol = add_blob(struct.pack('<HH', len(defs), 0) + struct.pack('<%dH' % len(cellsC), *cellsC), 1)
-while len(out) % 4: out.append(0)
-pBlob = CPU + len(out)
-blob = bytearray(struct.pack('<HH', 4 + 8 * len(ents), len(ents)) + b''.join(ents))
-sub_at = len(blob); blob += sub[:0xC] + bytes(8 * len(newparts))
-while len(blob) % 4: blob.append(0)
-for i, p in enumerate(newparts):
-    pl = bytes(p) + b'\0' * (-len(p) % 4)
-    struct.pack_into('<H', blob, sub_at + 0xC + 8 * i, len(blob))
-    blob += struct.pack('<I', len(pl) << 8) + pl
-out.extend(blob)
+def obj_blob(ents, sub, newparts):
+    while len(out) % 4: out.append(0)
+    at = CPU + len(out)
+    blob = bytearray(struct.pack('<HH', 4 + 8 * len(ents), len(ents)) + b''.join(ents))
+    sub_at = len(blob); blob += sub[:0xC] + bytes(8 * len(newparts))
+    while len(blob) % 4: blob.append(0)
+    for i, p in enumerate(newparts):
+        pl = bytes(p) + b'\0' * (-len(p) % 4)
+        struct.pack_into('<H', blob, sub_at + 0xC + 8 * i, len(blob))
+        blob += struct.pack('<I', len(pl) << 8) + pl
+    out.extend(blob); return at
+pBlob = obj_blob(ents, sub, newparts)
+for a in ALIASES: a['pBlob'] = obj_blob(a['ents'], a['sub'], a['newparts'])
 # per zone: a layer A VRAM halfword whose value under this zone's set differs from its value under every other set
 cbA = (struct.unpack('<I', R.rom[0x69904:0x69908])[0] >> 2) & 3
 nmin = min(nA)
@@ -336,10 +365,11 @@ for s in range(NZ):
         chk = (0x06000000 + cbA * 0x4000 + MARK * 32, hw(listsA[s][MARK], 0))
     assert chk, s
     checks.append(chk)
-tab = bytearray(b'BMP2' + struct.pack('<I', NZ))
-for s, (a, b) in enumerate(ZONES):
-    tab += struct.pack('<IiiIHHIII', SLOT, -0x8000 if s == 0 else a * 32, 0x7FFF if s == NZ - 1 else b * 32,
-                       checks[s][0], checks[s][1], 0, pTS, pL[s][0], pL[s][1])
+tab = bytearray(b'BMP2' + struct.pack('<I', NZ * len(SLOTS)))
+for sl in SLOTS:
+    for s, (a, b) in enumerate(ZONES):
+        tab += struct.pack('<IiiIHHIII', sl, -0x8000 if s == 0 else a * 32, 0x7FFF if s == NZ - 1 else b * 32,
+                           checks[s][0], checks[s][1], 0, pTS, pL[s][0], pL[s][1])
 out[0:len(tab)] = tab
 
 entry = R.entry(SLOT)
@@ -354,6 +384,11 @@ obj = list(struct.unpack('<3I', R.rom[OBJECTS - 0x08000000 + 12 * SLOT:][:12]));
 os.makedirs(out_dir, exist_ok=True)
 open(os.path.join(out_dir, 'region.bin'), 'wb').write(out)
 tables = struct.pack('<I', LEVELS - 0x08000000 + 0x4C * SLOT) + struct.pack('<19I', *entry) + struct.pack('<I', OBJECTS - 0x08000000 + 12 * SLOT) + struct.pack('<3I', *obj)
+for a in ALIASES:                              # each alias slot: the region's level entry (its own first zone's sets) and objects
+    e2 = list(entry); e2[0], e2[1] = a['pA']
+    o2 = list(obj); o2[1] = a['pBlob']      # the base slot's words round the blob: Edoras Fields' own word 0 (0x08069A1C, tile
+                                           # animation for its own tile slots) wrote over the region's tiles in VRAM
+    tables += struct.pack('<I', LEVELS - 0x08000000 + 0x4C * a['slot']) + struct.pack('<19I', *e2) + struct.pack('<I', OBJECTS - 0x08000000 + 12 * a['slot']) + struct.pack('<3I', *o2)
 open(os.path.join(out_dir, 'tables.bin'), 'wb').write(tables)
 info = dict(slot=SLOT, base=BASE, size=len(out), cells=[W, H], zones=ZONES, slotsA=nA, slotsB=nB, tilesA=len(ordA), tilesB=len(ordB),
             metasA=len(metaA), metasB=len(metaB), walk_defs=len(defs), defs_remapped=len(remap), spots_changed=changed,
@@ -362,7 +397,10 @@ info = dict(slot=SLOT, base=BASE, size=len(out), cells=[W, H], zones=ZONES, slot
             **({} if GENERIC else dict(tb_items=len(tb_items), camp_items=sum(len(g['items']) for g in camp_groups))), orc_bands=[list(struct.unpack('<HHB', b[4:9])) for b in orc_bands], wolves=[list(struct.unpack('<HHB', b[4:9])) for b in wolves], checks=[[hex(a), hex(v)] for a, v in checks],
             doors=[[i, struct.unpack('<HH', it[4:8]), it[0xB], it[0xA]] for i, part in enumerate(newparts[1:], 1) for g in split_part(part)[0] for it in g['items'] if it[0] == 3],
             triggers=[[i, struct.unpack('<HH', it[4:8])] for i, part in enumerate(newparts[1:], 1) for g in split_part(part)[0] for it in g['items'] if it[0] == 0x12],
-            level_entry=[hex(x) for x in entry], object_entry=[hex(x) for x in obj])
+            level_entry=[hex(x) for x in entry], object_entry=[hex(x) for x in obj],
+            aliases=[dict(slot=a['slot'], first_zone=a['first_zone'], entries=[struct.unpack('<HH', e[:4]) + (e[4:].hex(),) for e in a['ents']],
+                          doors=[[i, struct.unpack('<HH', it[4:8]), it[0xB], it[0xA]] for i, part in enumerate(a['newparts'][1:], 1) for g in split_part(part)[0] for it in g['items'] if it[0] == 3],
+                          **a['info']) for a in ALIASES])
 # caves and buildings entered from the region (PACK.json 'interiors': {level: 'cave' | 'building'}): the page covers
 # their doors (darkness closing in / the doorway's shade) instead of a black screen; any other door target is a
 # change of region (or the story screens, level 0)
