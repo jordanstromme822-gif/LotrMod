@@ -74,7 +74,9 @@ for d in $DOORS; do IFS=: read n xy want wms <<< "$d"
   for mode in 1p p2; do
     if [ $mode = 1p ]; then e="ONEP=1"; ms=4000; else e="P2=0,1 BOTH=1"; ms=6000; fi
     [ -n "$wms" ] && ms=$wms
-    ( env $e SHOT="$OUT/door-$n-$mode" WARPS="$xy" WALK=ArrowUp WMS=$ms WAIT=6000 DOORWAIT=10000 \
+    # v302: both doors stand in Tower Base, whose story start now runs when a hero first steps onto it and holds the
+    # hero ~150 frames (2.5 s; headless with four browsers that is over a minute): walk until the level changes
+    ( env $e SHOT="$OUT/door-$n-$mode" WARPS="$xy" WALK=ArrowUp WMS=${DOORWALK:-240000} UNTIL_LEVEL=1 WAIT=1000 DOORWAIT=10000 \
         timeout 600 node "$D/region-walk.js" "$SITE" 51 10 > "$OUT/door-$n-$mode.log" 2>&1 ) &
   done
 done; wait

@@ -242,8 +242,8 @@ for x, y, kind in P.get('finds', []):
 from pack_objects import door_records, arrivals
 finds += door_records(P)
 if GENERIC:
-    from pack_objects import merge_levels
-    newparts, ents, sub, FIREX, FIREY, oinfo = merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, orc_bands + wolves + finds, GA, GC)
+    from pack_objects import merge_levels, merge_scripted
+    newparts, ents, sub, FIREX, FIREY, oinfo = (merge_scripted if P.get('scripts') else merge_levels)(P, R, blocks, obj_parts, split_part, move, build_groups, orc_bands + wolves + finds, GA, GC)
     # PACK.json 'aliases' (Edoras, 2026-12-05): more level slots that load this same region, each with its own level's
     # objects as the base (its scripts, entries and story start) and the others merged as usual: the story starts a
     # chapter in a walked level (Eowyn at Edoras Fields 109, Gandalf at the Plains 113), and those levels' own numbers
@@ -335,6 +335,19 @@ pMapB = add_blob(struct.pack('<HH', W, H) + struct.pack('<%dH' % len(cellsB), *c
 pMetaB = add_blob(struct.pack('<I', len(metaB)) + b''.join(struct.pack('<16H', *m) for m in metaB), 1)
 pDefs = add_blob(b''.join(defs))
 pCol = add_blob(struct.pack('<HH', len(defs), 0) + struct.pack('<%dH' % len(cellsC), *cellsC), 1)
+# PACK.json 'scripts' (merge_scripted): each region part's runtime script table, stored once in ROM; the part's sub table
+# entry holds its address at +4 and the level load hook (tools/levelscripts) points the game's script table there
+ROM_SCRIPTS = oinfo.pop('_rom_scripts', None) if GENERIC else None
+rs_at = {}
+if ROM_SCRIPTS:
+    for i, t in enumerate(ROM_SCRIPTS):
+        if t is None: continue
+        blk, table = t
+        while len(out) % 4: out.append(0)
+        rs_at[i] = CPU + len(out); out.extend(blk)
+        while len(out) % 4: out.append(0)
+        struct.pack_into('<I', out, rs_at[i] - CPU, CPU + len(out)); out.extend(table)
+    print('scripts in ROM (bytes per part):', [len(t[1]) if t else 0 for t in ROM_SCRIPTS])
 def obj_blob(ents, sub, newparts):
     while len(out) % 4: out.append(0)
     at = CPU + len(out)
@@ -344,8 +357,26 @@ def obj_blob(ents, sub, newparts):
     for i, p in enumerate(newparts):
         pl = bytes(p) + b'\0' * (-len(p) % 4)
         struct.pack_into('<H', blob, sub_at + 0xC + 8 * i, len(blob))
+        if newparts is NEWPARTS and i in rs_at: struct.pack_into('<I', blob, sub_at + 0xC + 8 * i + 4, rs_at[i])
         blob += struct.pack('<I', len(pl) << 8) + pl
     out.extend(blob); return at
+# the loader builds the group, path and script tables of part 0 + the hero's part in a 0x2C00-byte EWRAM buffer
+# (0x0300324C); a record there is 8 bytes longer than in the part (its live object and state)
+def runtime_bytes(p0, p):
+    n = 0
+    for q, only_first in ((p0, True), (p, False)):
+        gs, paths, scripts, _, _ = split_part(q)
+        for g in (gs[:1] if only_first else gs): n += 2 + 2 * len(g['items']) + sum(len(it) + 8 for it in g['items']) + 2
+        n += len(paths) + (0 if only_first else len(scripts))
+    return n + 16
+# with PACK.json 'scripts' the load hook (tools/levelscripts) gives the region the second half of the layer B metatile
+# buffer instead (0x4000 bytes; the region's maps are read from ROM, the menus' VRAM save uses the first half); the
+# loader unpacks the parts in the 0x8000-byte layer A one
+RT = [runtime_bytes(newparts[0], p) + 4 + 8 * len(ents) for p in newparts[1:]]
+ROOM = 0x4000 if ROM_SCRIPTS else 0x2C00
+print('object parts (bytes):', [len(p) for p in newparts], 'in the level buffer (%d):' % ROOM, RT)
+assert max(RT) <= ROOM and len(newparts[0]) + max(len(p) for p in newparts) <= 0x8000, 'object parts too big for the level buffer'
+NEWPARTS = newparts
 pBlob = obj_blob(ents, sub, newparts)
 for a in ALIASES: a['pBlob'] = obj_blob(a['ents'], a['sub'], a['newparts'])
 # per zone: a layer A VRAM halfword whose value under this zone's set differs from its value under every other set

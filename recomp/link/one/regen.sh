@@ -15,6 +15,7 @@ python3 /home/user/lotrmod/recomp/link/turn16funcs.py /home/user/lotrmod/tools/t
 python3 /home/user/lotrmod/recomp/link/feelfuncs.py game-link$T.toml
 python3 /home/user/lotrmod/tools/bigmap/bigmapfuncs.py game-link$T.toml
 python3 /home/user/lotrmod/recomp/link/autosavefuncs.py /home/user/lotrmod/tools/autosave/autosave.sym game-link$T.toml
+python3 /home/user/lotrmod/tools/levelscripts/levelscripts.py --funcs game-link$T.toml
 rm -rf gen$T && gbarecomp/build/gba_recompile --rom link$T.gba --config game-link$T.toml --codegen-shards 8 --out gen$T > gen$T.log 2>&1
 python3 /home/user/lotrmod/recomp/orcslots/genpatch.py gen$T /home/user/lotrmod/tools/orcslots/orcslots.sym | tail -1
 rm -rf one$T && mkdir one$T
