@@ -22,7 +22,7 @@
     const log = (window.__wideLog = []);
     try {
       const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1", rom)), (x) => x.toString(16).padStart(2, "0")).join("");
-      const V = "?v=281";   // v180: page writes travel with the buttons (rotk_link_op / outbox)
+      const V = "?v=301";   // v301: level-script hooks   // v180: page writes travel with the buttons (rotk_link_op / outbox)
       const fetchBin = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return new Uint8Array(await r.arrayBuffer()); };
       if (!window.createRotkLink) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "wide/rotk-link.js" + V; sc.onload = res; sc.onerror = rej; document.body.appendChild(sc); });
       const [parts, toml, bios] = await Promise.all([Promise.all([0, 1, 2].map((i) => fetchBin("wide/rotk-link-" + i + ".wasm" + V))), fetch("wide/game-link.txt").then((r) => r.text()), fetch("wide/bios.txt").then((r) => r.text()).then((t) => unb64(t.trim()))]);
