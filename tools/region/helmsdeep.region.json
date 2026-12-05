@@ -1,0 +1,356 @@
+{
+ "name": "Helm's Deep",
+ "why": "Helm's Deep and the Westfold as one region (Phase 3 region 3, 2026-12-04). The Hornburg and the Deeping Wall (levels 46 + 47 joined, tools/region/hornburg.py) stand at the head of the Deeping-coomb; the Coomb opens south (the wall's face looks down the screen) to Helm's Dike and the Westfold; the Isen runs down the west edge with the Fords where the road from Isengard comes in. The Deeping Stream runs out of the culvert under the wall, down the Coomb and across the Westfold to the Isen.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 4,
+ "origin_px": [
+  5800,
+  13700
+ ],
+ "land_poly": [
+  [
+   8715,
+   14280
+  ],
+  [
+   9100,
+   14320
+  ],
+  [
+   10150,
+   14650
+  ],
+  [
+   10300,
+   14300
+  ],
+  [
+   10330,
+   14000
+  ],
+  [
+   10450,
+   13850
+  ],
+  [
+   10650,
+   13820
+  ],
+  [
+   10620,
+   14050
+  ],
+  [
+   10700,
+   14350
+  ],
+  [
+   10760,
+   14700
+  ],
+  [
+   10790,
+   14900
+  ],
+  [
+   10790,
+   15330
+  ],
+  [
+   10990,
+   15520
+  ],
+  [
+   11150,
+   15600
+  ],
+  [
+   11300,
+   16300
+  ],
+  [
+   11450,
+   16850
+  ],
+  [
+   11550,
+   17100
+  ],
+  [
+   11550,
+   19000
+  ],
+  [
+   10000,
+   19150
+  ],
+  [
+   8400,
+   19050
+  ],
+  [
+   7000,
+   19150
+  ],
+  [
+   6050,
+   19000
+  ],
+  [
+   6000,
+   17500
+  ],
+  [
+   6030,
+   16280
+  ],
+  [
+   5600,
+   16280
+  ],
+  [
+   5600,
+   15830
+  ],
+  [
+   6060,
+   15830
+  ],
+  [
+   6150,
+   15450
+  ],
+  [
+   6500,
+   15400
+  ],
+  [
+   6750,
+   15900
+  ],
+  [
+   7100,
+   16400
+  ],
+  [
+   7600,
+   16700
+  ],
+  [
+   8000,
+   16850
+  ],
+  [
+   8150,
+   16300
+  ],
+  [
+   8350,
+   15600
+  ],
+  [
+   8550,
+   15000
+  ],
+  [
+   8680,
+   14690
+  ]
+ ],
+ "land_to_edge": 8,
+ "blocks": [
+  {
+   "name": "Hornburg",
+   "pkl": "{hornburg}/hornburg.pkl",
+   "cell": [
+    91,
+    18
+   ],
+   "tone": "coomb",
+   "clean": "s",
+   "caps": false,
+   "void_open": 1
+  }
+ ],
+ "source_levels": [
+  46,
+  47
+ ],
+ "tones": {
+  "coomb": {
+   "levels": [
+    46,
+    47
+   ],
+   "top": 12,
+   "grass": "pure",
+   "lum": [
+    72,
+    100
+   ],
+   "why": "the Coomb's light grass"
+  },
+  "deep": {
+   "levels": [
+    46
+   ],
+   "top": 12,
+   "dark": 1,
+   "inside": [
+    [
+     [
+      8500,
+      13700
+     ],
+     [
+      11200,
+      13700
+     ],
+     [
+      11200,
+      15150
+     ],
+     [
+      10830,
+      15150
+     ],
+     [
+      10560,
+      15060
+     ],
+     [
+      10400,
+      14960
+     ],
+     [
+      9860,
+      14700
+     ],
+     [
+      9100,
+      14540
+     ],
+     [
+      8500,
+      14500
+     ]
+    ]
+   ],
+   "with": "coomb",
+   "why": "the Deep behind the wall and its gorge: the Hornburg's own dark ground",
+   "wob": 0.2
+  },
+  "coomb_dark": {
+   "levels": [
+    46,
+    47
+   ],
+   "top": 40,
+   "grass": "pure",
+   "lum": [
+    50,
+    71
+   ],
+   "blobs": [
+    7,
+    1.1
+   ],
+   "with": "coomb",
+   "why": "the levels' darker grass patches, as rounded patches"
+  },
+  "stream": {
+   "levels": [
+    47
+   ],
+   "top": 12,
+   "water": 1,
+   "with": "coomb",
+   "paths": [
+    {
+     "pts": [
+      [
+       6450,
+       15200
+      ],
+      [
+       6490,
+       16200
+      ],
+      [
+       6420,
+       17100
+      ],
+      [
+       6510,
+       18000
+      ],
+      [
+       6400,
+       18900
+      ],
+      [
+       6450,
+       19400
+      ]
+     ],
+     "w": 230,
+     "wobble": 30
+    },
+    {
+     "pts": [
+      [
+       10415,
+       15390
+      ],
+      [
+       10360,
+       15700
+      ],
+      [
+       10250,
+       16050
+      ],
+      [
+       9970,
+       16550
+      ],
+      [
+       9700,
+       16950
+      ],
+      [
+       9100,
+       17500
+      ],
+      [
+       8200,
+       17900
+      ],
+      [
+       7300,
+       18100
+      ],
+      [
+       6500,
+       18220
+      ]
+     ],
+     "w": 150,
+     "wobble": 14
+    }
+   ],
+   "why": "the Isen and the Deeping Stream from the Valley's own stream (wadeable, as in the Valley)"
+  }
+ },
+ "blend": 3,
+ "pool": 40,
+ "seed": 3,
+ "tone_clean": 1,
+ "shore_green": 1,
+ "bank_cols": 1
+}

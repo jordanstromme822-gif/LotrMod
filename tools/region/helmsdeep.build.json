@@ -1,0 +1,91 @@
+{
+ "name": "Helm's Deep",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square (picture 19); Helm's Deep draws its own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "hornburg",
+   "why": "the Hornburg and the Deeping Wall: levels 46 and 47 joined as one block (the Siege map's join), its void and the Valley's forest strip left open",
+   "run": [
+    [
+     "tools/region/hornburg.py",
+     "{ROM}",
+     "{OUT}/hornburg.pkl",
+     "{OUT}/hornburg.png"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the Coomb's grass, the Deep's dark ground, the Isen and the Deeping Stream round the Hornburg block",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/helmsdeep.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "mountains",
+   "why": "the White Mountains round the Coomb and the Deep (ridges grown from the game's own mountain levels, grey limestone), a pass at the Fords for the road to Isengard",
+   "run": [
+    [
+     "tools/region/mountains.py",
+     "{ROM}",
+     "{ground}",
+     "{CFG:tools/region/helmsdeep.mountains.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "tile sets fitted into VRAM per zone (the Hornburg block alone uses 1087 lower-layer tiles, so the zones split it at row 34)",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/helmsdeep.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file: the Hornburg's and the Valley's objects in one, the Fords door to Isengard, the campfire, orc bands",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{zonefit}",
+     "{CFG:tools/region/helmsdeep.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R46.webp): the ground with the mountains drawn round it",
+   "run": [
+    [
+     "tools/region/w3d_preview.py",
+     "{mountains}",
+     "{OUT}/R46.webp"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}

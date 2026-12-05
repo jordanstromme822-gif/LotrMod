@@ -50,6 +50,13 @@ undergrowth, walkable groves, trails and glades kept clear), `pack.py` with `lev
 the others' merged into its group 0, doors into the walked levels gone), `doors` and `arrivals` (region-to-region
 doors), `base` and `walk_mask`, and `w3d_plain.py` (the 3D World picture). `render.py` draws any step's region.pkl.
 
+Helm's Deep (`helmsdeep.build.json`, v298) is the third: `hornburg.py` joins the Hornburg and its Valley as one block and
+leaves open what the region's ground should cover, `region.py` lays the Coomb's grass with dark patches (`blobs`), the
+Deep's dark ground (`inside`), and the Isen and the Deeping Stream (`paths`), `mountains.py` grows the White Mountains
+(`block_void`, `open` with `open_wobble` for the Fords pass), `zonefit.py` and `pack.py` (`at` for a level placed inside a
+block, `drop_off_land`), and `w3d_preview.py` (the 3D World picture straight from the mountains preview).
+`python3 tools/page/mountains.py recomp/page/src WORK/mountains LEVEL V --out SITE` puts a region's mountain layer in the page.
+
 Regions next to each other must sit in different halves of the storage window (pack `base`: 0x1C80000 for the first
 half, up to 2 MB, `table_room` 32 there; 0x1E80000 for the second, up to 1.5 MB), so walking between them never rewrites
 the map the game is reading. `python3 tools/page/regions.py recomp/page/src WORK/pack [...] --v V` puts built region

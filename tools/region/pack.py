@@ -185,7 +185,9 @@ def split_part(d):
     op, osc, cnt, ot = struct.unpack('<HHHH', d[:8])
     return parse_groups(d[8:]), d[op:osc], d[osc:ot], d[ot:], cnt
 def move(it, dx, dy):
-    it = bytearray(it); x, y = struct.unpack('<HH', it[4:8]); struct.pack_into('<HH', it, 4, x + dx, y + dy); return bytes(it)
+    it = bytearray(it); x, y = struct.unpack('<HH', it[4:8])
+    if x + dx > 0xFFFF or y + dy > 0xFFFF: return bytes(it)   # off-map sentinels (Helm's Deep's scripted records at 0xFFxx) stay
+    struct.pack_into('<HH', it, 4, x + dx, y + dy); return bytes(it)
 if not GENERIC:
     fsub, fents, fparts = obj_parts(FF)
     tsub, tents, tparts = obj_parts(TB)

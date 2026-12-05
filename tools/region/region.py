@@ -31,6 +31,9 @@ import build
 
 rom, cfg_path, out = sys.argv[1:4]
 CFG = json.load(open(cfg_path))
+# a tone laid by shape rather than by its nearest block: past an outline ('outside', Fangorn's deep wood floor), inside
+# outlines ('inside') or along paths ('paths': the Deeping Stream and the Isen, Helm's Deep 2026-12-04)
+def SPECIAL(tn): t = CFG['tones'][tn]; return 'outside' in t or 'inside' in t or 'paths' in t or 'blobs' in t
 os.makedirs(out, exist_ok=True)
 levels = sorted({b['level'] for b in CFG['blocks'] if 'level' in b} | set(CFG.get('source_levels', [])))
 R, lv, rgb, grids, pixels = load(rom, levels)
@@ -80,11 +83,18 @@ fx = (RX + (cx + bx0) * 32 + 16 - X0) / G - 0.5; fy = (RY + (cy + by0) * 32 + 16
 land = ndimage.map_coordinates(soft, np.meshgrid(fy, fx, indexing='ij'), order=1) > 0.5
 inblock = np.zeros((H, W), int) - 1
 for i, b in enumerate(blocks): inblock[b['y']:b['y'] + b['h'], b['x']:b['x'] + b['w']] = i
+if any(b.get('void_open') for b in blocks):     # (Helm's Deep) a block's cells left wholly open are not land unless the outline says so
+    for i, b in enumerate(blocks):
+        if not b.get('void_open'): continue
+        for cy_ in range(b['h']):
+            for cx_ in range(b['w']):
+                if all(b['A8'][cy_ * 4 + k // 4][cx_ * 4 + k % 4] is None for k in range(16)): inblock[b['y'] + cy_, b['x'] + cx_] = -1
 land |= inblock >= 0
 if CFG.get('land_to_edge'):                    # land that reaches the map's border runs on to it (the camera stops at the
     edge = np.zeros_like(land)                 # border, so a strip of nothing there would be seen: Fangorn's west gate)
     edge[:3, :] = edge[-3:, :] = edge[:, :3] = edge[:, -3:] = True
-    land |= ndimage.binary_dilation(land, iterations=3) & edge
+    n_ = CFG['land_to_edge']; n_ = 3 if n_ is True or n_ == 1 else n_   # a number > 1: cells it may run (Helm's Deep's Fords pass, 8)
+    land |= ndimage.binary_dilation(land, iterations=n_) & ndimage.binary_dilation(edge, iterations=max(0, n_ - 3)) if n_ > 3 else ndimage.binary_dilation(land, iterations=n_) & edge
 
 
 # ---- 8 px grids ---------------------------------------------------------------------------------------------------
@@ -146,11 +156,19 @@ for L in levels:
             for k in range(16): col_votes[c[0][k]][c[2][k]] += 1; src_count[c[0][k]] += 1
 col_of = {k: v.most_common(1)[0][0] for k, v in col_votes.items()}
 def tpx(k): return shore8.tile_px(k, pixels, rgb)
-def plain_cell(c, grass=False, earth=False):    # a cell of plain walkable ground: nothing on top, no water, walkable
+def plain_cell(c, grass=False, earth=False, water=False, dark=False):    # a cell of plain walkable ground: nothing on top, no water, walkable
+    if dark:                                      # (Helm's Deep) the Deep's dark ground: blocked, nothing on top, dark, no black holes
+        if any(t[0] != BLANK for t in c[1]): return False
+        im, tr = cell_img(c, pixels, rgb)
+        if tr.any(): return False
+        lum = im.mean(-1)
+        return lum.mean() < 50 and (lum < 12).mean() < 0.6 and (im.max(-1) < 110).mean() > 0.98 and not ((im[..., 2] > im[..., 0] + 30) & (im[..., 2] > 60)).any()   # no blue puddle bits
     if any(t[0] != BLANK for t in c[1]) or any((v & 7) in (1, 2) for v in c[2]): return False
     im, tr = cell_img(c, pixels, rgb)
     if tr.any(): return False
     lum = im.mean(-1); r, g, b_ = im[..., 0], im[..., 1], im[..., 2]
+    if water:                                     # (Helm's Deep) open stream water: blue all over (the Deeping Stream, wadeable)
+        return (b_ > g + 15).mean() > 0.97
     if grass:                                     # a tone of grass (Fangorn): green is the ground; no blue water, no dark holes
         return not ((b_ > g + 10).mean() > 0.01 or (lum < 40).mean() > 0.06)
     if earth:                                     # a tone of forest earth (Fangorn's deep wood): mostly not green, no water
@@ -161,7 +179,7 @@ def plain_cell(c, grass=False, earth=False):    # a cell of plain walkable groun
 tones = {}
 for name, t in CFG['tones'].items():
     cnt = collections.Counter(c for L in t['levels'] for row in grids[L] for c in row)
-    top = [c for c, n in cnt.most_common() if plain_cell(c, t.get('grass'), t.get('earth'))][:t.get('top', 12)]
+    top = [c for c, n in cnt.most_common() if plain_cell(c, t.get('grass'), t.get('earth'), t.get('water'), t.get('dark'))][:t.get('top', 12)]
     keys = {k for c in top for k in c[0]}
     cols = {tuple(int(u) for u in v) for k in keys for v in tpx(k)[0].reshape(-1, 3)}
     def gk_ok(k, cols=cols):
@@ -175,7 +193,7 @@ for name, t in CFG['tones'].items():
         im, tr = tpx(k)
         if tr.any() or (np.linalg.norm(im.reshape(-1, 3) - med, axis=1) > spread).sum() > 2: return False
         q = im.reshape(-1, 3).astype(np.float32); warm = (q[:, 0] + q[:, 1]) / 2 - q[:, 2]
-        if t.get('grass') or t.get('earth'): return True
+        if t.get('grass') or t.get('earth') or t.get('water') or t.get('dark'): return True
         if ((warm > 18) & (q[:, 0] > 110)).any(): return False          # road-brick beige
         medwarm = (med[0] + med[1]) / 2 - med[2]
         return ((-warm > 25).sum() <= 4) and warm.mean() > medwarm - 7   # blue blots (water rim pieces)
@@ -184,6 +202,8 @@ for name, t in CFG['tones'].items():
         def _g(k):
             im, tr = tpx(k); q = im[~tr].reshape(-1, 3); return len(q) and q[:, 1].mean() > q[:, 0].mean() * 1.08
         gkeys = [k for k in gkeys if _g(k)]
+    if t.get('lum'):                              # (Helm's Deep) tiles whose mean brightness is in [lo, hi]: light grass vs its dark patches
+        lo_, hi_ = t['lum']; gkeys = [k for k in gkeys if lo_ <= tpx(k)[0].mean() <= hi_]
     if t.get('earth') or t.get('one_palette'):    # forest earth (or any tone asking): only its own palette row (the groves' raised lip has another)
         prow = collections.Counter(k[1] >> 12 for c in top for k in c[0]).most_common(1)[0][0]
         gkeys = [k for k in gkeys if k[1] >> 12 == prow]
@@ -202,12 +222,12 @@ tone_names = list(tones)
 # blocks, with a wobbly (noise) outline
 tone_at = np.zeros((H, W), int)
 for ti, tn in enumerate(tone_names[1:], 1):
-    if 'outside' in CFG['tones'][tn]: continue
+    if SPECIAL(tn): continue
     d_ = np.min([dist_b[i] for i, b in enumerate(blocks) if b['tone'] == tn], axis=0)
     tone_at[d_ + noise * CFG.get('blend', 3) < CFG['tones'][tn].get('radius', 6)] = ti
 # a tone with "outside" (a polygon, layout px) covers the ground past that outline instead (Fangorn's deep wood floor,
 # 2026-12-04), only where the nearest block has the tone named in "with" (so each band keeps its own level's tiles)
-if any('outside' in t for t in CFG['tones'].values()):
+if any(SPECIAL(tn) for tn in CFG['tones']):
     from PIL import ImageDraw
     near = np.argmin(dist_b, axis=0)
     for ti, tn in enumerate(tone_names):
@@ -222,19 +242,50 @@ if any('outside' in t for t in CFG['tones'].values()):
         if t.get('patches') is not None:          # and groves of it inside the outline: wherever a finer noise is high
             n2 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 7).normal(0, 1, (H, W)), 4.5); n2 /= n2.std()
             tone_at[ins & mine & (n2 > t['patches'])] = ti
+    # 'inside': [polygon, ...] (layout px) the tone covers, its outline wobbled by the noise like a blend band; 'paths':
+    # [{pts: [[x, y], ...], w: px}, ...] a band of that width down each polyline (rivers), its banks wobbling 'wobble' px.
+    # Later tones in the list are laid over earlier ones.
+    for ti, tn in enumerate(tone_names):
+        t = CFG['tones'][tn]
+        if 'inside' in t:
+            m = Image.new('L', (W, H), 0)
+            for poly in t['inside']: ImageDraw.Draw(m).polygon([((x - RX) / 32 - bx0, (y - RY) / 32 - by0) for x, y in poly], fill=1)
+            ins = np.array(m) > 0
+            sd = ndimage.distance_transform_edt(~ins) - ndimage.distance_transform_edt(ins)
+            tone_at[sd + noise * CFG.get('blend', 3) * t.get('wob', 1.0) < 0] = ti
+        if 'blobs' in t:                          # rounded patches wherever a smooth noise is high ([sigma cells, threshold])
+            sg, th = t['blobs']
+            n4 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 29 + ti).normal(0, 1, (H, W)), sg); n4 /= n4.std()
+            tone_at[n4 > th] = ti
+        if 'paths' in t:
+            yy_, xx_ = np.mgrid[:H, :W]; cxx, cyy = xx_ + 0.5, yy_ + 0.5
+            for pth in t['paths']:
+                pts = [((x - RX) / 32 - bx0, (y - RY) / 32 - by0) for x, y in pth['pts']]
+                d = np.full((H, W), 1e9)
+                for (ax, ay), (bx_, by_) in zip(pts[:-1], pts[1:]):
+                    vx, vy = bx_ - ax, by_ - ay; L2 = vx * vx + vy * vy or 1
+                    tt = np.clip(((cxx - ax) * vx + (cyy - ay) * vy) / L2, 0, 1)
+                    d = np.minimum(d, np.hypot(cxx - (ax + tt * vx), cyy - (ay + tt * vy)))
+                n3 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 13 + ti).normal(0, 1, (H, W)), 3); n3 /= n3.std()
+                tone_at[d + n3 * pth.get('wobble', 24) / 32 < pth['w'] / 64] = ti
     # no specks: earth islands and grass holes of a few cells read as holes in the ground, so they join their surroundings
     if CFG.get('tone_clean'):
-        et = np.isin(tone_at, [tone_names.index(tn) for tn in tone_names if 'outside' in CFG['tones'][tn]])
+        et = np.isin(tone_at, [tone_names.index(tn) for tn in tone_names if SPECIAL(tn) and 'paths' not in CFG['tones'][tn]])   # rivers stay thin
         keep = ndimage.binary_closing(ndimage.binary_opening(et, iterations=CFG['tone_clean']), iterations=CFG['tone_clean']) | (et & ~ndimage.binary_dilation(~et, iterations=CFG['tone_clean'] + 1))
-        back0 = np.array([tone_names.index(CFG['tones'][tn]['with']) if 'outside' in CFG['tones'][tn] else ti_ for ti_, tn in enumerate(tone_names)])
+        back0 = np.array([tone_names.index(CFG['tones'][tn]['with']) if SPECIAL(tn) else ti_ for ti_, tn in enumerate(tone_names)])
         fwd0 = {ti_: [tone_names.index(tn) for tn in tone_names if CFG['tones'][tn].get('with') == tone_names[ti_]] for ti_ in range(len(tone_names))}
         for c in zip(*np.nonzero(et & ~keep)): tone_at[c] = back0[tone_at[c]]
+        t0 = tone_at.copy()
         for c in zip(*np.nonzero(~et & keep)):
             f = fwd0.get(tone_at[c], [])
+            f = [v for v in f if 'paths' not in CFG['tones'][tone_names[v]]]
+            if len(f) > 1:                        # several tones laid over this one (Helm's Deep): the one most round it
+                nb_ = t0[max(0, c[0] - 1):c[0] + 2, max(0, c[1] - 1):c[1] + 2].ravel().tolist()
+                f = sorted(f, key=lambda v: -nb_.count(v))
             if f: tone_at[c] = f[0]
     # glades kept as grass (Fangorn's named places: Derndingle's bowl, Wellinghall's lawn): [x, y, r] layout px; an
     # earth tone there goes back to the grass tone it was laid "with"
-    back = np.array([tone_names.index(CFG['tones'][tn]['with']) if 'outside' in CFG['tones'][tn] else ti_ for ti_, tn in enumerate(tone_names)])
+    back = np.array([tone_names.index(CFG['tones'][tn]['with']) if SPECIAL(tn) else ti_ for ti_, tn in enumerate(tone_names)])
     yy_, xx_ = np.mgrid[:H, :W]
     fwd = {ti_: [tone_names.index(tn) for tn in tone_names if CFG['tones'][tn].get('with') == tone_names[ti_]] for ti_ in range(len(tone_names))}
     for gx, gy, gr, *ring in CFG.get('grass_keep', []):
@@ -451,7 +502,7 @@ if band8.any():
     n8 = ndimage.gaussian_filter(np.random.default_rng(21).normal(0, 1, (H8, W8)), 2.5); n8 /= n8.std()
     sm = ndimage.gaussian_filter(np.kron(tone_at, np.ones((4, 4))).astype(np.float32), 3.0)
     fine = np.clip(np.round(sm + 0.35 * n8), 0, len(tone_names) - 1).astype(int)
-    if any('outside' in t for t in CFG['tones'].values()):
+    if any(SPECIAL(tn) for tn in CFG['tones']):
         # tones that are not neighbours in the list (Fangorn's floors): the mean of their numbers would be a third tone,
         # so each spot takes the one of its two strongest tones the same wobble picks
         t8 = np.kron(tone_at, np.ones((4, 4), int))
@@ -465,12 +516,38 @@ if band8.any():
         sp = [p for p in sp_all if fine[p] == ti]
         gravel8.synth(GA, GB, GC, sp, tones[tn]['keys'], tones[tn]['src'], col_of, VOID, seed=77 + ti)
         for y, x in sp: GC[y][x] = col_of[GA[y][x]]
+# ---- rivers redrawn at 8 px (Helm's Deep, 2026-12-04): a 'paths' tone laid by whole cells has stair-step banks, so its
+# water is drawn again from a curve at 8 px (the same polyline, its width wobbling slowly), and spots it leaves go back to
+# the tone it was laid 'with'; the fringe pass below then gives the banks the levels' own edge tiles
+for ti, tn in enumerate(tone_names):
+    t = CFG['tones'][tn]
+    if 'paths' not in t: continue
+    yy8, xx8 = np.mgrid[:H8, :W8]; cx8, cy8 = (xx8 + 0.5) * 8, (yy8 + 0.5) * 8
+    m8 = np.zeros((H8, W8), bool)
+    for k_, pth in enumerate(t['paths']):
+        pts = [((x - RX) - bx0 * 32, (y - RY) - by0 * 32) for x, y in pth['pts']]
+        d = np.full((H8, W8), 1e9)
+        for (ax, ay), (bx_, by_) in zip(pts[:-1], pts[1:]):
+            vx, vy = bx_ - ax, by_ - ay; L2 = vx * vx + vy * vy or 1
+            tt = np.clip(((cx8 - ax) * vx + (cy8 - ay) * vy) / L2, 0, 1)
+            d = np.minimum(d, np.hypot(cx8 - (ax + tt * vx), cy8 - (ay + tt * vy)))
+        n5 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 41 + k_).normal(0, 1, (H8, W8)), 10); n5 /= n5.std()
+        m8 |= d + n5 * pth.get('wobble', 24) < pth['w'] / 2
+    m8 &= open8 & ~fixed8
+    tk = set(tones[tn]['keys']); back_t = tone_names.index(t.get('with', tone_names[0]))
+    wet = [(int(y), int(x)) for y, x in zip(*np.nonzero(m8))]
+    dry = [(int(y), int(x)) for y, x in zip(*np.nonzero(open8 & ~fixed8 & ~m8)) if GA[y][x] in tk]
+    for y, x in wet + dry: GA[y][x] = VOID
+    gravel8.synth(GA, GB, GC, dry, tones[tone_names[back_t]]['keys'], tones[tone_names[back_t]]['src'], col_of, VOID, seed=131 + ti)
+    gravel8.synth(GA, GB, GC, wet, tones[tn]['keys'], tones[tn]['src'], col_of, VOID, seed=137 + ti)
+    for y, x in wet + dry: GC[y][x] = col_of[GA[y][x]]
+    print('river', tn, 'water spots', len(wet), 'dried', len(dry))
 # ---- earth meets grass (tones with "outside", Fangorn 2026-12-04): the strip where they touch is drawn again from both
 # tones' tiles and the in-between tiles the levels use where their earth meets their grass (tiles seen next to both), so
 # the forest floor ends in the game's own ragged fringe, not a hard 8 px line
-if any('outside' in t for t in CFG['tones'].values()):
-    ek = set().union(*[set(tones[tn]['keys']) for tn in tone_names if 'outside' in CFG['tones'][tn]])
-    gk_ = set().union(*[set(tones[tn]['keys']) for tn in tone_names if 'outside' not in CFG['tones'][tn]])
+if any(SPECIAL(tn) for tn in CFG['tones']):
+    ek = set().union(*[set(tones[tn]['keys']) for tn in tone_names if SPECIAL(tn)])
+    gk_ = set().union(*[set(tones[tn]['keys']) for tn in tone_names if not SPECIAL(tn)])
     srcs = [src8(L) for L in levels]; Hc, Vc = gravel8.pair_counts(srcs)
     nbr = collections.defaultdict(set)
     for (a, b_), n in list(Hc.items()) + list(Vc.items()):
@@ -481,7 +558,7 @@ if any('outside' in t for t in CFG['tones'].values()):
     def greenish(k):                              # a tile that reads as grass (mean colour green), else earth
         if k not in gcache:
             im, tr = tpx(k); q = im[~tr].reshape(-1, 3).astype(np.float32)
-            gcache[k] = None if not len(q) else bool(q[:, 1].mean() > q[:, 0].mean() * 1.08)
+            gcache[k] = None if not len(q) else bool(q[:, 1].mean() > q[:, 0].mean() * 1.08 and q[:, 2].mean() < q[:, 1].mean() + 12)   # (blue water is not grass)
         return gcache[k]
     cls = [[greenish(GA[y][x]) if isinstance(GA[y][x], tuple) and GA[y][x] != VOID and isinstance(GA[y][x][0], int) else None
             for x in range(W8)] for y in range(H8)]
@@ -494,22 +571,31 @@ if any('outside' in t for t in CFG['tones'].values()):
         im, tr = tpx(a); im = im.copy()
         if b_ is not None and b_[0] != BLANK:
             ib, tb = tpx(b_); im[~tb] = ib[~tb]
-        q = im.reshape(-1, 3); return bool(q[:, 1].mean() > q[:, 0].mean() * 1.08)
-    bank = collections.defaultdict(list); sAB = []
+        q = im.reshape(-1, 3); return bool(q[:, 1].mean() > q[:, 0].mean() * 1.08 and q[:, 2].mean() < q[:, 1].mean() + 12)
+    bank = collections.defaultdict(list); sAB = []; bank4 = collections.defaultdict(list)
+    BANK_OK = None
+    if CFG.get('bank_cols'):                      # (Helm's Deep) edge tiles only in the tones' own colours: no torch-light rings as banks
+        okc = set().union(*[tones[tn]['cols'] for tn in tone_names])
+        def BANK_OK(k):
+            im, tr = tpx(k); q = im[~tr].reshape(-1, 3).astype(int)
+            grey = (np.abs(q[:, 0] - q[:, 2]) < 10) & (np.abs(q[:, 1] - q[:, 2]) < 10) & (q.mean(1) > 70)   # rubble stone
+            return not grey.any() and all(tuple(int(u) for u in v) in okc for v in q)
     for L in levels:
         g = grids[L]; h8, w8 = len(g) * 4, len(g[0]) * 4
         A_ = [[None] * w8 for _ in range(h8)]; B_ = [[None] * w8 for _ in range(h8)]; C_ = [[0] * w8 for _ in range(h8)]
         for y, row in enumerate(g):
             for x, c in enumerate(row):
                 for k in range(16): A_[y * 4 + k // 4][x * 4 + k % 4] = c[0][k]; B_[y * 4 + k // 4][x * 4 + k % 4] = c[1][k]; C_[y * 4 + k // 4][x * 4 + k % 4] = c[2][k]
-        ok = [[(C_[y][x] & 7) == 0 and not tpx(A_[y][x])[1].any() and (B_[y][x][0] == BLANK or tpx(B_[y][x])[1].any())
+        ok = [[((C_[y][x] & 7) == 0 or (BANK_OK and (C_[y][x] & 7) not in (1, 2))) and not tpx(A_[y][x])[1].any() and (B_[y][x][0] == BLANK or tpx(B_[y][x])[1].any())
                for x in range(w8)] for y in range(h8)]
         lab = [[comp_green(A_[y][x], B_[y][x]) if ok[y][x] else None for x in range(w8)] for y in range(h8)]
         for y in range(1, h8 - 1):
             for x in range(1, w8 - 1):
                 m = tuple(lab[y + dy][x + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1))
                 if None in m or len(set(m)) == 1: continue
+                if BANK_OK and not (BANK_OK(A_[y][x]) and (B_[y][x][0] == BLANK or BANK_OK(B_[y][x]))): continue
                 bank[m].append((A_[y][x], B_[y][x]))
+                if BANK_OK: bank4[(m[1], m[3], m[4], m[5], m[7])].append((A_[y][x], B_[y][x]))
         sAB.append([[(A_[y][x], B_[y][x]) for x in range(w8)] for y in range(h8)])
     Hc2, Vc2 = gravel8.pair_counts(sAB)
     labR = np.where(isG, 1, np.where(isE, 0, -1))
@@ -519,6 +605,8 @@ if any('outside' in t for t in CFG['tones'].values()):
         m = labR[y - 1:y + 2, x - 1:x + 2]
         if (m < 0).any() or (m == m[1, 1]).all(): continue
         cand = bank.get(tuple(bool(v) for v in m.reshape(-1)))
+        if not cand and BANK_OK:                  # (Helm's Deep) no spot of that exact shape: one with the same four sides
+            f_ = [bool(v) for v in m.reshape(-1)]; cand = bank4.get((f_[1], f_[3], f_[4], f_[5], f_[7]))
         if not cand: continue
         cs = sorted(set(cand))
         sc = np.array([(Hc2[((GA[y][x - 1], GB[y][x - 1]), c)] + 1) * (Vc2[((GA[y - 1][x], GB[y - 1][x]), c)] + 1) * (cand.count(c) ** 0.5)
@@ -549,7 +637,7 @@ for k in skeys: col_of.setdefault(k, col_votes[k].most_common(1)[0][0])
 fixed_for_shore = ~open8
 # the shore's dark lip is any colour the plain ground does not use; where the forest earth is a tone of its own
 # (Fangorn), the levels' rocky brown lips share colours with it, so only the grass counts as plain ground there
-rim_base = set().union(*[tones[tn]['cols'] for tn in tone_names if 'outside' not in CFG['tones'][tn]]) if CFG.get('shore_green') else grav_col
+rim_base = set().union(*[tones[tn]['cols'] for tn in tone_names if not SPECIAL(tn)]) if CFG.get('shore_green') else grav_col
 n8 = shore8.synth(GA, GB, GC, DW, fixed_for_shore, pixels, rgb, skeys, col_of, rim_base, lip=CFG.get('lip', 1.5), shape=CFG.get('shape', 20.0))
 print('shore tiles', n8)
 
@@ -681,7 +769,7 @@ for x0, y0, x1, y1, *how in CFG.get('open', []):
 # ---- save + pictures ------------------------------------------------------------------------------------------------
 GB = [[(t if t != VOID else (BLANK, 0)) for t in row] for row in GB]
 info = dict(name=CFG['name'], W=int(W), H=int(H), origin_cell=[int(bx0), int(by0)], blocks=[dict(name=b['name'], x=int(b['x']), y=int(b['y']), w=int(b['w']), h=int(b['h'])) for b in blocks])
-extra = dict(tone_at=tone_at, tone_names=tone_names) if any('outside' in t for t in CFG['tones'].values()) else {}
+extra = dict(tone_at=tone_at, tone_names=tone_names) if any(SPECIAL(tn) for tn in CFG['tones']) else {}
 pickle.dump(dict(info, GA=GA, GB=GB, GC=GC, land=land, road=road8, **extra), open(os.path.join(out, 'region.pkl'), 'wb'))
 json.dump(info, open(os.path.join(out, 'region.json'), 'w'), indent=1)
 build.BLANK = BLANK

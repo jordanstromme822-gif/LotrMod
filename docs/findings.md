@@ -588,3 +588,40 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Online door test: walking two heroes into a door from outside is timing-sensitive (if one game's hero reaches it a
   frame apart, the seam gives up and the game opens its pause menu); put both heroes inside the box in both link games
   (probe writes via _rotk_link_iwram(0/1)) and take one step.
+
+## Helm's Deep, the third region (Phase 3, v298, 2026-12-04)
+
+- Levels 46 (Hornburg, the Fortress) and 47 (Hornburg Valley) as one block (`tools/region/hornburg.py`, the Siege map's
+  join: the Valley at tile (162, 60) from the Hornburg, its intact stair copied over the Hornburg's collapsed ones). The
+  block leaves open (GA None) the black void above the Deep, the sky bits between merlons, the Valley's dark forest strip,
+  the Deep's dark ground more than 14 spots above the wall's stone, plain grass well away from anything else (so neither
+  map's grass ends in a straight line) and crumbs under 120 spots. An opened spot must carry GC None too: region.py lays
+  a block spot's B tile and collision over the new ground whenever its C8 is not None, so GC 1 there blocked the Coomb.
+- Orientation (lore): the Deeping Wall faces down the screen. The Deep and its gorge run up into the White Mountains
+  behind it, the Coomb opens south into the Westfold, the Deeping Stream runs out under the wall's culvert down to the
+  Isen, which runs down the west edge. The Fords pass opens west from the Isen to the door onto Isengard's south road.
+- Storage: second half (0x1E80000), shared with Fangorn. They never border (in lore Fangorn and Helm's Deep don't meet),
+  so the only same-half swap is campfire travel between them, which happens during the travel fade. File 497,980 bytes.
+- Tile budget: the block alone uses 1,087 lower-layer (A) tiles, over the engine's 1,024, so the zones split it at cell
+  row 34 (zones [0, 34], [34, 171], margin 8): 1,003 and 968 A tiles, max_a 1020. Level 46 is not a water-mode level.
+- region.py tone options added: 'inside' (polygon, wobbled), 'blobs' [sigma, threshold] (rounded patches), 'paths' (a
+  river down a polyline: w, wobble), 'lum' [lo, hi] (tile brightness), plain cells 'water' and 'dark'; rivers are redrawn
+  at 8 px with the levels' own bank tiles (`bank_cols`: bank tiles only in the tones' colours). `land_to_edge` takes a
+  number of cells (the Fords pass runs 8 cells to the map edge). The 'dark' plain filter drops cells with blue puddle bits.
+- A land_poly feature narrower than ~400 px vanishes: region.py blurs the 100 px border grid (sigma 2 squares) before
+  sampling it. The Fords pass is 450 px wide for that reason.
+- mountains.py: `block_void` (a block's open spots take mountains too: the Hornburg's sky above the Deep), `open_wobble`
+  (an open rect's sides wavy, not a ruler line), `min_piece` (rock crumbs under N spots go). Key colour [13, 9] (64, 144,
+  128): row 13 is used by no Hornburg tile and that colour is unique in the palette. White Mountains recolour: cool grey
+  limestone, a touch of blue.
+- Page: the mountain layer module (025) now holds MTN_LAYERS, one entry per region, each drawn only while its level is
+  shown; `tools/page/mountains.py MODULE_DIR MTN_DIR LEVEL V --out SITE` sets a region's entry (Isengard's keeps its drop,
+  flood and sound; others have `ambience: false`). window.__mountainsDbgs[level] per layer; __mtnView carries the level.
+- pack.py: level entries take 'at' (the Valley's (0, 0) inside the Hornburg block), 'drop_off_land' drops records left on
+  void or key tiles, and records whose moved position would pass 0xFFFF (scripted sentinels) stay where they are.
+- Doors: Helm's Deep's Fords pass has four stacked touch boxes 296 px in from the map edge. **A door's touch box must be
+  under 128 px each way**: the game reads w and h as signed bytes, so a 200 px tall box never fires (the first build's
+  doors did nothing until split)
+  (the camera is not clamped, so the door keeps ~300 px from the edge) -> Isengard entry 4; Isengard's south road end
+  below the barricade (unblock [4224, 15944, 4344, 16000]) -> Helm's Deep entry 3 (420, 2280). Campfire: the Valley's
+  own fire (0x11 kind 1) at region (5124, 1657), travel id "helmsdeep".

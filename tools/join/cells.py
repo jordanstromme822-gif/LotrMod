@@ -7,7 +7,7 @@ BLANK = 0   # this tileset (Isengard 0x893b038): tile 0 is the empty tile on bot
 # Tilesets whose empty (see-through) tile is not tile 0 (Fangorn's Entwood 0x88d150c: tile 40 is empty, tile 0 is grass).
 # The region tools all take tile 0 as the empty tile, so for these tilesets load() swaps the two ids in the grids and
 # rom_tiles() swaps them back when the pixels are read from the cartridge.
-SWAP = {0x088D150C: 40}
+SWAP = {0x088D150C: 40, 0x08907F54: 47}   # + the Hornburg's (Helm's Deep, 2026-12-04): tile 47 is empty
 def swap_id(ts, t):
     k = SWAP.get(ts)
     return t if k is None else (k if t == 0 else (0 if t == k else t))
