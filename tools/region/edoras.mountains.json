@@ -20,7 +20,7 @@
  ],
  "band_out": 400,
  "band_in": 2,
- "edge_wobble": 4,
+ "edge_wobble": 10,
  "border": 40,
  "terrace": [
   12,
@@ -126,5 +126,33 @@
  ],
  "open_wobble": 5,
  "min_piece": 40,
- "why": "The White Mountains round the heartland, grey limestone as at Helm's Deep; a pass on the west edge for the road to the Westfold and Helm's Deep. Key colour palette 7 index 8 (168, 128, 32): no Rohan tile uses it and no other palette colour matches it (row 14, unused by tiles, is the sky bank the day cycle rewrites)."
+ "why": "The White Mountains round the heartland, grey limestone as at Helm's Deep; a pass on the west edge for the road to the Westfold and Helm's Deep. Key colour palette 7 index 8 (168, 128, 32): no Rohan tile uses it and no other palette colour matches it (row 14, unused by tiles, is the sky bank the day cycle rewrites).",
+ "water_tone": [
+  1.0,
+  0.7
+ ],
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    44,
+    62,
+    78
+   ],
+   [
+    118,
+    134,
+    144
+   ]
+  ],
+  "why": "Rivers (Snowbourne, Entwash): the game's own water ripples (Isengard's maps/x/M51w.png, from level 60) recoloured toward the slate blue of Rohan's puddles (level 110, about (99,115,123)), darker for depth; no extra page greying (water_tone)."
+ },
+ "under_tone": [
+  "earth"
+ ],
+ "why_under": "Rohan's straw grass showing between the ridges read as yellow holes in the rock; bare earth there reads as soil in the gaps.",
+ "border_wobble": 14
 }
