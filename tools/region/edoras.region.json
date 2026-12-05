@@ -188,7 +188,34 @@
     210
    ],
    "tone": "straw",
-   "clean": "nsew"
+   "clean": "nsew",
+   "clear": [
+    [
+     4,
+     4,
+     16,
+     11
+    ],
+    [
+     3,
+     11,
+     10,
+     12
+    ],
+    [
+     3,
+     12,
+     7,
+     13
+    ],
+    [
+     4,
+     19,
+     12,
+     25
+    ]
+   ],
+   "why_clear": "the cut wall stub and the burnt cart the map's top-left edge cut through"
   },
   {
    "name": "Gap",
@@ -1136,5 +1163,7 @@
    ]
   }
  ],
- "why_rivers": "the rivers the levels' water belongs to: the Snowbourne leaves the Trail and runs north to the Entwash, which bounds the heartland in the north (lore: the Snowbourne joins the Entwash below Edoras; Fangorn and the Wold lie beyond); a mountain stream feeds the Trail from the east, and the Plains' meres drain into the Entwash.. Drawn as the levels draw water: see-through spots over the water layer, not walkable, with the shore pass's banks"
+ "why_rivers": "the rivers the levels' water belongs to: the Snowbourne leaves the Trail and runs north to the Entwash, which bounds the heartland in the north (lore: the Snowbourne joins the Entwash below Edoras; Fangorn and the Wold lie beyond); a mountain stream feeds the Trail from the east, and the Plains' meres drain into the Entwash.. Drawn as the levels draw water: see-through spots over the water layer, not walkable, with the shore pass's banks",
+ "rim_erode": 4,
+ "why_rim_erode": "Levels whose bare earth runs to their edge ended in ruler lines against the new grass; a ragged 0-4 spot band of that earth is grown over again from the grass round it."
 }

@@ -375,8 +375,26 @@ for b, side, a0, a1, depth in water_notch:      # what stands against a water no
 for b in blocks:                                # 'keep': [x0, y0, x1, y1] block 8 px rects the edge cleanup leaves whole
     for x0_, y0_, x1_, y1_ in b.get('keep', []):
         cutobj = {p for p in cutobj if not (b['x'] * 4 + x0_ <= p[1] < b['x'] * 4 + x1_ and b['y'] * 4 + y0_ <= p[0] < b['y'] * 4 + y1_)}
+for b in blocks:                                # 'clear': [x0, y0, x1, y1] block 8 px rects cleared to new ground (a wall the
+    for x0_, y0_, x1_, y1_ in b.get('clear', []):   # map's edge cut through, too big for the cleanup above; Edoras 2026-12-05)
+        cutobj |= {(y, x) for y in range(b['y'] * 4 + y0_, b['y'] * 4 + y1_) for x in range(b['x'] * 4 + x0_, b['x'] * 4 + x1_)}
 print('cut edge pieces cleared', len(cutobj))
 for p in cutobj: fixed8[p] = False; open8[p] = True
+if CFG.get('rim_erode'):   # (Edoras) a level's bare earth that runs to its edge ends in a ruler line; its outer spots, a ragged
+    # 0-N deep, are cleared to new ground (grown from the tone round it), and the fringe pass gives the new edge its banks
+    RE = CFG['rim_erode']; ek_ = set().union(*[set(tones[tn]['keys']) for tn in tone_names if SPECIAL(tn)])
+    def earthy(k):
+        if not (isinstance(k, tuple) and isinstance(k[0], int)): return False
+        if k in ek_: return True
+        im, tr = tpx(k); q = im[~tr].reshape(-1, 3).astype(np.float32)
+        return len(q) > 0 and q.mean(0)[0] < 135 and q.mean(0)[2] > q.mean(0)[0] * 0.55 and abs(q.mean(0)[0] - q.mean(0)[1]) < 25   # brown-grey, not straw
+    eA = np.array([[earthy(GA[y][x]) and isinstance(GB[y][x], tuple) and GB[y][x][0] == BLANK and (GC[y][x] & 7) == 0 for x in range(W8)] for y in range(H8)])
+    rn_ = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 79).normal(0, 1, (H8, W8)), 1.8); rn_ /= rn_.std() or 1
+    er = fixed8 & eA & (ndimage.distance_transform_edt(~(open8 & ~fixed8)) + RE * 0.5 * rn_ < RE * 0.6)
+    # only whole runs of earth along the edge, not single spots next to an object
+    er &= ndimage.binary_opening(er | ~fixed8, iterations=1)
+    print('rim earth eroded', int(er.sum()))
+    for p in zip(*np.nonzero(er)): fixed8[p] = False; open8[p] = True
 
 # ---- water that runs off a block edge: closes in a shore (shore8), the rest of the new ground stays dry ----------
 DW = np.zeros((H8 * 8, W8 * 8), bool)
