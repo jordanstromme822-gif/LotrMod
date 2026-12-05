@@ -28,6 +28,9 @@ OPS = {
     52: [('gs', 7), ('gs', 9)], 62: [('var', 4), ('gs', 7), ('gs', 9)], 63: [('var', 4)], 68: [('gs', 4), ('gs', 6)],
 }
 SAFE_OPS = {0, 6, 7, 9, 15, 22, 25, 26, 45}       # no references (sounds, globals, HUD)
+# op 26 makes the level's screen effect object (0x0801CCE0(2), kept at 0x03003BB0); its pictures go into the tile
+# slots the region's ground uses (black squares on the ground at Edoras Fields), so a merged level's is left out
+MERGED_DROP = {26}
 # records: type -> [(kind, byte offset)]; 's' = a script number alone (its group is 0)
 RECS = {
     0x02: [('gs', 16), ('path', 11)], 0x03: [('s', 12)], 0x04: [('gs', 14), ('gs', 16), ('path', 8)], 0x05: [('gs', 13)],
@@ -93,7 +96,8 @@ def build_paths(paths):
 
 class Renumber:
     """one level's references -> the region's"""
-    def __init__(self, gmap, smap, pmap, vmap, dx, dy, walked, keep_none=True):
+    def __init__(self, gmap, smap, pmap, vmap, dx, dy, walked, drop=()):
+        self.drop = set(drop)
         self.gmap, self.smap, self.pmap, self.vmap, self.dx, self.dy, self.walked = gmap, smap, pmap, vmap, dx, dy, walked
 
     def gs(self, b, o):
@@ -127,6 +131,9 @@ class Renumber:
 
     def command(self, c):
         op = struct.unpack('<I', c[:4])[0]
+        if op in self.drop:
+            assert len(c) == len(NOOP), ('dropped op of another length', op)
+            c[:] = NOOP; return c
         if op in SAFE_OPS: return c
         assert op in OPS, ('script op with unknown references: %d' % op)
         for kind, o in OPS[op]:

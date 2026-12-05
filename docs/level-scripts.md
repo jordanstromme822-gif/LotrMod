@@ -55,5 +55,7 @@ Paths: u32 point count, then 8-byte points (x u16, y u16, byte, ff ff ff), level
   0x08031ED4) starts each merged level the first time either hero stands in its block: 0x0800C4AC twice. So a level's
   enemies and scripted fights appear as in the original game when you get there, and the 256-object pool is not
   filled at load (v300 Edoras had 230 live objects and no free ones).
+- Op 26 (a level's screen effect object, 0x0801CCE0(2) kept at 0x03003BB0) puts its pictures in the tile slots the
+  region's ground uses: Edoras Fields' gave black squares all over the ground. A merged level's op 26 becomes the no-op.
 - EWRAM 0x0203FF90 started bits, 0x0203FF94 the level's block (0 = none), 0x0203FF98 the game's buffer address.
 - New ROM code needs an engine regen (recomp/link/one/regen.sh runs `levelscripts.py --funcs`).

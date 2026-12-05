@@ -241,7 +241,7 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
             gmap = {g: 0 for g in range(256)}
             for j, g in enumerate(gkeep): gmap[g] = n0g + q0g + j
             assert max(gmap.values()) < 256 and max(smap.values()) < 256, ('region too big', L, len(gkeep), len(first))
-            rn = LS.Renumber(gmap, smap, pmap, {**ident, **vslots[L]}, dx, dy, walked)
+            rn = LS.Renumber(gmap, smap, pmap, {**ident, **vslots[L]}, dx, dy, walked, LS.MERGED_DROP)
             groups += [dict(b1=mg[g]['b1'], items=fix_records(mg[g]['items'], rn, dx, dy, L)) for g in gkeep]
             paths += move_paths(mp, dx, dy)
             done = set()
