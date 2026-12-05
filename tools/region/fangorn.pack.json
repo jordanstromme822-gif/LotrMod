@@ -55,6 +55,15 @@
    51,
    3,
    "the west gate, where the trail meets the trees: out to Isengard's east pass (entry 3)"
+  ],
+  [
+   7500,
+   3040,
+   48,
+   120,
+   108,
+   4,
+   "the east eaves, where the Entwash leaves the wood: out to Rohan (Edoras' Entwash pass, entry 4)"
   ]
  ],
  "arrivals": [
@@ -64,6 +73,13 @@
    1,
    1,
    "in from Isengard's east pass"
+  ],
+  [
+   7380,
+   3168,
+   3,
+   2,
+   "in from Rohan's Entwash pass, at the east eaves, facing west"
   ]
  ],
  "walk_mask": 7,

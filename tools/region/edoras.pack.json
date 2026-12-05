@@ -160,6 +160,33 @@
    46,
    4,
    "the same pass, box 4 of 4"
+  ],
+  [
+   304,
+   380,
+   32,
+   100,
+   37,
+   3,
+   "the Entwash pass, north-west corner: up the river into Fangorn (its east eaves, entry 3); 3 stacked touch boxes, each under 128 px tall"
+  ],
+  [
+   304,
+   480,
+   32,
+   100,
+   37,
+   3,
+   "the same pass, box 2 of 3"
+  ],
+  [
+   304,
+   580,
+   32,
+   60,
+   37,
+   3,
+   "the same pass, box 3 of 3"
   ]
  ],
  "arrivals": [
@@ -169,6 +196,13 @@
    3,
    1,
    "in from Helm's Deep's east pass, facing east"
+  ],
+  [
+   420,
+   500,
+   4,
+   1,
+   "in from Fangorn's east eaves, at the Entwash pass, facing east"
   ]
  ],
  "orc_bands": [],
