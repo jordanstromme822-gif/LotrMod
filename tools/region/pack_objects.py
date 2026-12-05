@@ -120,3 +120,173 @@ def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra,
     info = dict(level_px={str(L): list(o) for L, o in off.items()}, merged_records=counts, new_doors=len(P.get('doors', [])),
                 **({'dropped_off_land': {hex(k): v for k, v in dropped.items()}} if dtypes else {}))
     return newparts, ents, bytes(bsub[:0xC]), FX, FY, info
+
+
+def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extra, GA, GC):
+    """PACK.json 'scripts': true (Edoras, 2026-12-05): like merge_levels, but every merged level keeps its own groups,
+    scripts and paths (tools/region/level_scripts.py renumbers them into the base's), each hero gets the parts its own
+    levels give it, and a level starts when a hero first walks into its block (tools/levelscripts: the frame hook
+    runs its start, the load hook points the game's script table at the region's scripts in ROM). Records that must go (doors into walked levels, records off the land) are put
+    off the map instead, so no group's item numbers change."""
+    import level_scripts as LS
+    rom = R.rom
+    lv = P['levels']; walked = set(P.get('walked', []))
+    off = {e['level']: (blocks[e['block']]['x'] * 32 + e.get('at', [0, 0])[0], blocks[e['block']]['y'] * 32 + e.get('at', [0, 0])[1]) for e in lv}
+    dtypes = set(P.get('drop_off_land', []))
+    pos = lambda it: struct.unpack('<HH', it[4:8])
+    walk = lambda x, y: 0 <= y < len(GA) and 0 <= x < len(GA[0]) and GA[y][x][0] and not isinstance(GA[y][x][0], tuple) and not (GC[y][x] & 7) in (1, 2)
+
+    def on_land(it):
+        if it[0] not in dtypes: return True
+        x, y = pos(it); x //= 8; y //= 8
+        if not (0 <= y < len(GA) and 0 <= x < len(GA[0])): return False
+        t = GA[y][x][0]; return bool(t) and not isinstance(t, tuple)
+
+    data = {e['level']: obj_parts(e['level']) for e in lv}
+    B = lv[0]['level']; bx, by = off[B]
+
+    def sections(d):
+        op, osc, cnt, ot = struct.unpack('<HHHH', d[:8])
+        return split_part(d)[0], LS.parse_paths(d[op:osc]), LS.parse_scripts(rom, d[osc:ot]), d[ot:], cnt
+
+    # level variables (0-2, cleared at load): each level that uses them gets slots of its own
+    vslots, vnext = {}, 0
+    for e in lv:
+        L = e['level']; used = set()
+        for d in data[L][2]:
+            for s in sections(d)[2]:
+                for c in s:
+                    if struct.unpack('<I', c[:4])[0] in (62, 63): used.add(c[4])
+        vslots[L] = {}
+        for v in sorted(used): vslots[L][v] = vnext; vnext += 1
+    assert vnext <= 3, ('more level variables than the game clears', vslots)
+
+    def fix_records(items, rn, dx, dy, L):
+        gone_doors = [pos(it) for it in items if it[0] == 3 and it[0xB] in walked]
+        out = []
+        for it in items:
+            m_ = bytearray(move(it, dx, dy))
+            door = it[0] == 3 and it[0xB] in walked
+            mark = it[0] == 0x12 and any(abs(pos(it)[0] - x) <= 64 and abs(pos(it)[1] - y) <= 64 for x, y in gone_doors)
+            if door or mark or not on_land(m_):
+                struct.pack_into('<HH', m_, 4, *LS.OFF_MAP); dropped.append((L, it[0]))
+            out.append(bytes(rn.record(m_)))
+        return out
+
+    def move_paths(paths, dx, dy):
+        out = []
+        for p in paths:
+            q = []
+            for pt in p:
+                pt = bytearray(pt); x, y = struct.unpack('<HH', pt[:4]); struct.pack_into('<HH', pt, 0, x + dx, y + dy); q.append(pt)
+            out.append(q)
+        return out
+
+    ident = {i: i for i in range(256)}
+    dropped, pruned = [], []
+    # the base: part 0 and its hero parts, moved to its block (records, their coordinates, paths and script commands)
+    rnB = LS.Renumber(ident, ident, ident, {**ident, **vslots[B]}, bx, by, walked)
+    bsub, bents, bparts = data[B]
+    g0B, p0B, s0B, t0B, c0B = sections(bparts[0])
+    part0 = dict(groups=[dict(b1=g['b1'], items=fix_records(g['items'], rnB, bx, by, B)) for g in g0B],
+                 paths=move_paths(p0B, bx, by), scripts=[[rnB.command(c) for c in s] for s in s0B], tail=t0B, cnt=c0B)
+    # the loader takes part 0's first group and first script only (0x0800C16C, 0x0800C3AC) and all of its paths
+    assert len(part0['groups']) == 1 and len(part0['scripts']) >= 1, ('part 0 layout', len(part0['groups']), len(part0['scripts']))
+    n0g, n0s, n0p = 1, 1, len(part0['paths'])
+    rom_scripts = [None]
+
+    def build(pt):
+        p = bytearray(8) + build_groups(pt['groups'])
+        o_paths = len(p); p += LS.build_paths(pt['paths'])
+        o_scripts = len(p); p += LS.build_scripts(pt['scripts'])
+        o_tail = len(p); p += pt['tail']
+        struct.pack_into('<HHHH', p, 0, o_paths, o_scripts, pt['cnt'], o_tail)
+        return bytes(p)
+
+    # hero -> one part per combination of the levels' own hero parts (sub header byte 1 + hero)
+    combos, heromap = [], []
+    for h in range(8):
+        c = tuple(data[e['level']][0][1 + h] for e in lv)
+        if c not in combos: combos.append(c)
+        heromap.append(1 + combos.index(c))
+
+    info_levels = {}
+    newparts = [build(part0)]
+    for ci, combo in enumerate(combos):
+        kb = combo[0]
+        gB, pB, sB, tB, cB = sections(bparts[kb])
+        groups = [dict(b1=g['b1'], items=fix_records(g['items'], rnB, bx, by, B)) for g in gB]
+        paths = move_paths(pB, bx, by)
+        scripts = [[rnB.command(c) for c in s] for s in sB]
+        groups[0]['items'] += list(extra)
+        if ci == 0: print('base', B, 'records', sum(len(g['items']) for g in groups), 'runtime bytes', sum(len(it) + 10 for g in groups for it in g['items']), 'extra', len(extra), sum(len(it) + 10 for it in extra), 'by type', sorted(__import__('collections').Counter(it[0] for it in extra).items()))
+        starts = []                                  # (level, rect px, part-0 group, script, first group, start script)
+        for e, km in zip(lv[1:], combo[1:]):
+            L = e['level']; dx, dy = off[L]
+            msub, ments, mparts = data[L]
+            gA, pA, sA, _, _ = sections(mparts[0]); gP, pP, sP, _, _ = sections(mparts[km])
+            mg, mp, ms = gA[:1] + gP, pA + pP, sA[:1] + sP     # the level's runtime numbering (the loader takes part 0's
+            q0g, q0p, q0s = len(groups), len(paths), len(scripts)   # first group, first script and all its paths)
+            pmap = {p: n0p + q0p + p for p in range(len(mp))}
+            # only the scripts something can run (one copy of scripts with the same bytes), only the groups they or a
+            # record can name
+            recs = [it for g in mg for it in g['items']]
+            keep = LS.reachable(recs, ms, (0, 1))
+            smap, first = {s: 0 for s in range(256)}, {}
+            for s in keep:
+                k = b''.join(bytes(c) for c in ms[s])
+                if k not in first: first[k] = n0s + q0s + len(first)
+                smap[s] = first[k]
+            gkeep = sorted(g for g in LS.used_groups(recs, [ms[s] for s in keep]) if g < len(mg))
+            gmap = {g: 0 for g in range(256)}
+            for j, g in enumerate(gkeep): gmap[g] = n0g + q0g + j
+            assert max(gmap.values()) < 256 and max(smap.values()) < 256, ('region too big', L, len(gkeep), len(first))
+            rn = LS.Renumber(gmap, smap, pmap, {**ident, **vslots[L]}, dx, dy, walked)
+            groups += [dict(b1=mg[g]['b1'], items=fix_records(mg[g]['items'], rn, dx, dy, L)) for g in gkeep]
+            paths += move_paths(mp, dx, dy)
+            done = set()
+            for s in keep:
+                if smap[s] not in done: done.add(smap[s]); scripts.append([rn.command(bytearray(c)) for c in ms[s]])
+            pruned.append((L, len(ms), len(keep), len(first), len(mg), len(gkeep)))
+            if ci == 0:
+                kr = [it for g in gkeep for it in mg[g]['items']]
+                print('level', L, 'scripts', len(ms), '->', len(first), 'groups', len(mg), '->', len(gkeep), 'records', len(recs), '->', len(kr), 'runtime bytes', sum(len(it) + 10 for it in kr) + 4 * len(gkeep), 'paths', sum(4 + 8 * len(q) for q in mp) + 2 * len(mp))
+            # the level's own map (layer A map header: width, 0, height, 0 in 32 px cells), clipped to its block: two
+            # levels can share a block (Helm's Deep's Hornburg Valley)
+            b = blocks[e['block']]; mh = R.decomp(R.entry(L)[2])[:4]
+            rect = (max(dx, b['x'] * 32), max(dy, b['y'] * 32), min(dx + mh[0] * 32, (b['x'] + b['w']) * 32), min(dy + mh[2] * 32, (b['y'] + b['h']) * 32))
+            starts.append((L, rect, gmap[0], smap[0], gmap[1], smap[1]))
+            info_levels[str(L)] = dict(rect=list(rect), start=[gmap[0], smap[0], gmap[1], smap[1]])
+        assert n0g + len(groups) <= 256 and n0s + len(scripts) <= 256, ('region too big', len(groups), len(scripts))
+        # the scripts stay in ROM (tools/levelscripts): the part keeps none, and its sub table entry points at the whole
+        # runtime table (part 0's script, then these), which the load hook makes the game's script table
+        newparts.append(build(dict(groups=groups, paths=paths, scripts=[], tail=tB, cnt=cB)))
+        # ROM block for the load and frame hooks (tools/levelscripts/ls.s): +0 the runtime script table's address
+        # (filled in by pack.py), +4 count, then per merged level its rectangle (u16 x0, y0, x1, y1 px) and the
+        # (group, script) pairs of its start: part 0's, then its own first group and start script
+        assert len(starts) <= 32
+        blk = struct.pack('<II', 0, len(starts)) + b''.join(struct.pack('<4H4B', *r, *gs) for _, r, *gs in starts)
+        rom_scripts.append((blk, LS.build_scripts([part0['scripts'][0]] + scripts)))
+        rt = sum(2 + 2 * len(g['items']) + sum(len(it) + 8 for it in g['items']) for g in groups) + 2 + 2 * len(groups)
+        info_levels['part%d' % (ci + 1)] = dict(groups=n0g + len(groups), scripts=n0s + len(scripts), paths=n0p + len(paths), first_group_records=len(groups[0]['items']), runtime_group_bytes=rt)
+    sub = bytes([len(newparts)] + heromap + [0xFF] * 3)
+
+    def shift(e, dx, dy):
+        x, y = struct.unpack('<HH', e[:4]); return struct.pack('<HH', x + dx, y + dy) + e[4:]
+    ents = [shift(e, bx, by) for e in bents]
+    ents += arrivals(P, GA, GC)
+    FX = FY = None
+    if 'campfire_level' in P:
+        CL = P['campfire_level']; cx, cy = off[CL]
+        fires = [pos(it) for g in split_part(data[CL][2][1])[0] for it in g['items'] if it[0] == 0x11 and it[8] == 1]
+        assert fires, 'no campfire in level %d' % CL
+        FX, FY = fires[0][0] + cx, fires[0][1] + cy
+        wk = lambda x, y: walk(x // 8, y // 8)
+        for pl, (dx, dy) in enumerate([(-20, 55), (20, 58)]):
+            x, y = FX + dx, FY + dy
+            assert wk(x, y), ('campfire entry blocked', x, y)
+            ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
+    import collections as C_
+    info = dict(level_px={str(L): list(o) for L, o in off.items()}, scripts=info_levels, hero_parts=heromap,
+                level_vars={str(k): v for k, v in vslots.items() if v}, scripts_kept=[list(x) for x in pruned], _rom_scripts=rom_scripts, off_map={'%d/0x%X' % k: n for k, n in C_.Counter(dropped).items()})
+    return newparts, ents, sub, FX, FY, info

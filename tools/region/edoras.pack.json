@@ -177,5 +177,7 @@
  "table_room": 32,
  "why_base": "the first half of the region window (0x1C80000, up to 2 MB), shared with Isengard: the heartland borders Helm's Deep and Fangorn (both in the second half) and never Isengard, so walking to a neighbour never rewrites the map the game is reading; campfire travel Isengard <-> Edoras swaps the half during the fade",
  "max_a": 1020,
- "walk_shape": "blocked"
+ "walk_shape": "blocked",
+ "scripts": true,
+ "why_scripts": "v301: every merged level keeps its groups, scripts and paths (tools/region/level_scripts.py); each starts when a hero first walks onto it"
 }
