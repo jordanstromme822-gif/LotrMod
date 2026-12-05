@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put a region's mountain layer into the page (v298, Helm's Deep, 2026-12-04).
 
-    python3 tools/page/mountains.py MODULE_DIR MTN_DIR LEVEL V [--ambience] [--out SITE_DIR]
+    python3 tools/page/mountains.py MODULE_DIR MTN_DIR LEVEL V [--ambience] [--also L,L] [--out SITE_DIR]
 
 MTN_DIR is a tools/region/mountains.py output (mountains.json, mountains.bin, mountains-rock.png,
 mountains-ground.png). Sets the MTN_LAYERS entry for LEVEL (the region's slot) in the mountain layer module
@@ -19,6 +19,7 @@ info = json.load(open(os.path.join(mdir, 'mountains.json')))
 cfg = dict(bin='maps/x/M%ddata.wasm?v=%s' % (level, V), rock='maps/x/M%dr.png?v=%s' % (level, V), ground='maps/x/M%dg.png?v=%s' % (level, V),
            nRock=info['rock'], nGround=info['ground'], rows=info['ground_rows'], key=info['key'], shade=info['shade'], level=level)
 if '--ambience' not in sys.argv: cfg['ambience'] = False
+if '--also' in sys.argv: cfg['also'] = [int(v) for v in sys.argv[sys.argv.index('--also') + 1].split(',')]   # other slots that load the region (Edoras)
 if info.get('vents'): cfg['vents'] = info['vents']   # smoke / steam plumes (tools/region/stamps.py vents: Helm's Deep's burnt farms)
 line = '    ' + json.dumps(cfg, separators=(',', ':')) + ','
 a = src.index('  const MTN_LAYERS = [\n') + len('  const MTN_LAYERS = [\n'); b = src.index('  ];\n', a)

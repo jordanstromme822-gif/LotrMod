@@ -650,3 +650,22 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   streaks in two depths, above the HUD only.
 - Sound: 025's Helm's Deep block (rain hiss and patter scaled by __rotkLook.Rain, wind gusts, the two rivers by
   distance, thunder every 25-65 s, the Horn of Helm about every 3-4 min at half the chances), window.__helmsSound.
+
+## Edoras, the fourth region: the Rohan heartland (Phase 3, v300, 2026-12-05)
+
+- Scope: Rohan's seven levels (108 Edoras, 109 Edoras Fields, 110 the Gap, 111 Deeping Outskirts, 112 Hills, 113 Plains,
+  114 Snowbourne Trail; tileset 0x8a98d5c, palette 0x8aa7ec8) as one heartland 5184 x 10688 px. Dunharrow (30-34) and the
+  Dimholt (19-23) use other tilesets, so they become their own regions. No two Rohan levels fit one VRAM tile set (111
+  alone loads 966 A / 508 B tiles), so each level has its own zone band (7 zones, max_a 1020).
+- Storage: first half (0x1C80000) with Isengard, which Edoras never borders; table_room 32 holds 7 zones x 3 slots.
+  File 1,132,736 bytes. Campfire at Edoras (2960, 9722), travel id "rohan".
+- Story starts: Eowyn's first chapter starts at 109, Gandalf's second at 113 (path tables at 0x08283030). pack `aliases`
+  make 109 and 113 load the region at their own start spot and zone. They use 108's objects: with 109's own objects its
+  scripts turn on the BG3 water layer (level entry words 17-18 = 0x082a9374, 0x00010040, the river under the bridges),
+  which writes into VRAM A slots 159-222 and shows the ground as see-through. Lost: 109's and 113's own scripts (as with
+  Fangorn's merged levels). 108's door to Dunharrow (32) is kept for Eowyn-type heroes, to 128 for Gandalf-type.
+- Mountains: key colour [7, 8] (168, 128, 32). Row 14 failed: it is the sky bank the day cycle rewrites for 108, 110-114.
+- Doors: Edoras' west pass (x 304-336, four boxes) <-> Helm's Deep's east pass (x 5792, entry 4 at (5660, 4300)).
+  Helm's Deep's mountains open [5680, 4060, 6112, 4540] for it. The 2-player door walk needs ~14 s on the cloud machine.
+- First pass: the plains between levels are straw with earth patches; terraces, earth edges, level-edge seams and the
+  Entwash on the north edge (lore) are for the art pass.

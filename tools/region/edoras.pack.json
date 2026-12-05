@@ -1,0 +1,181 @@
+{
+ "slot": 108,
+ "tileset_level": 108,
+ "levels": [
+  {
+   "level": 108,
+   "block": "Edoras"
+  },
+  {
+   "level": 109,
+   "block": "Edoras Fields"
+  },
+  {
+   "level": 110,
+   "block": "Gap"
+  },
+  {
+   "level": 111,
+   "block": "Deeping Outskirts"
+  },
+  {
+   "level": 112,
+   "block": "Hills"
+  },
+  {
+   "level": 113,
+   "block": "Plains"
+  },
+  {
+   "level": 114,
+   "block": "Snowbourne Trail"
+  }
+ ],
+ "walked": [
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  108
+ ],
+ "aliases": [
+  {
+   "slot": 109,
+   "base": 108,
+   "start": [
+    3460,
+    7360,
+    1
+   ],
+   "first_zone": 4,
+   "why": "Eowyn's first chapter starts at Edoras Fields: the region with Edoras' own objects (her door out to Dunharrow), entry 0 at Edoras Fields' start"
+  },
+  {
+   "slot": 113,
+   "base": 108,
+   "start": [
+    1756,
+    1133,
+    2
+   ],
+   "first_zone": 0,
+   "why": "Gandalf's second chapter starts on the Plains: the region with Edoras' own objects (his door out to the Hidden Trail), entry 0 at the Plains' start"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "campfire_level": 108,
+ "zones": [
+  [
+   0,
+   59
+  ],
+  [
+   59,
+   107
+  ],
+  [
+   107,
+   156
+  ],
+  [
+   156,
+   201
+  ],
+  [
+   201,
+   241
+  ],
+  [
+   241,
+   280
+  ],
+  [
+   280,
+   334
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 6,
+ "interiors": {},
+ "doors": [
+  [
+   304,
+   4900,
+   32,
+   110,
+   46,
+   4,
+   "the Westfold pass, west edge of the heartland: out to Helm's Deep's east pass (its entry 4); 4 stacked touch boxes, each under 128 px tall (signed bytes); x 304-336 (v300: the 2-player hero stopped at x 320, the old box's edge)"
+  ],
+  [
+   304,
+   5010,
+   32,
+   100,
+   46,
+   4,
+   "the same pass, box 2 of 4"
+  ],
+  [
+   304,
+   5110,
+   32,
+   100,
+   46,
+   4,
+   "the same pass, box 3 of 4"
+  ],
+  [
+   304,
+   5210,
+   32,
+   100,
+   46,
+   4,
+   "the same pass, box 4 of 4"
+  ]
+ ],
+ "arrivals": [
+  [
+   420,
+   5110,
+   3,
+   1,
+   "in from Helm's Deep's east pass, facing east"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window (0x1C80000, up to 2 MB), shared with Isengard: the heartland borders Helm's Deep and Fangorn (both in the second half) and never Isengard, so walking to a neighbour never rewrites the map the game is reading; campfire travel Isengard <-> Edoras swaps the half during the fade",
+ "max_a": 1020,
+ "walk_shape": "blocked"
+}

@@ -16,6 +16,8 @@ PACK.json (pack.py's config) for such a region:
       targets of other regions' doors.
   "at": [x, y] px in a level entry: the level's (0, 0) inside its block (Helm's Deep: the Valley inside the Hornburg block).
   "drop_off_land": [types]: records of these types standing where the region has no ground left are dropped.
+  "part" in a level entry (not the base): which of its record parts to take (default 1; a level's parts are the heroes'
+      variants of it, e.g. Edoras' door out leads to Dunharrow in Eowyn's part and to the Hidden Trail in Gandalf's).
   "campfire_level": the level whose campfire (0x11 record of kind 1) is the region's fireside entry (id 2, as Isengard)
 Entries: the base level's own (ids as they are), then the arrivals, then the campfire's (id 2).
 """
@@ -68,7 +70,7 @@ def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra,
     for e in lv[1:]:
         L = e['level']; dx, dy = off[L]
         _, _, parts = obj_parts(L)
-        groups = split_part(parts[1])[0]
+        groups = split_part(parts[e.get('part', 1)])[0]   # 'part': which record part (heroes' variant) to take, default 1
         gone = doors_gone([it for g in groups for it in g['items']])
         n = 0
         for gi, g in enumerate(groups):

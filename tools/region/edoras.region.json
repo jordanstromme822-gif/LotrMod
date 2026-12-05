@@ -1,0 +1,270 @@
+{
+ "name": "Edoras",
+ "why": "Edoras and the Rohan heartland as one region (Phase 3 region 4, 2026-12-05). The seven Rohan levels share one tile set but no two fit in one VRAM set together (Deeping Outskirts alone uses 508 of the 512 upper-layer tiles), so each sits in its own band of rows, a stair from the wold in the north (Plains, toward the Entwash and Fangorn) down to Edoras at the foot of the White Mountains in the south (the Campsite level's golden hall and watch towers), where Harrowdale goes up to Dunharrow. The Deeping Outskirts stand on the west side, where the road from the Westfold and Helm's Deep comes in.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 5,
+ "origin_px": [
+  11700,
+  12600
+ ],
+ "land_poly": [
+  [
+   11700,
+   12600
+  ],
+  [
+   13068,
+   12818
+  ],
+  [
+   13968,
+   12600
+  ],
+  [
+   14968,
+   12600
+  ],
+  [
+   15568,
+   12898
+  ],
+  [
+   16700,
+   13068
+  ],
+  [
+   16618,
+   14468
+  ],
+  [
+   16418,
+   15868
+  ],
+  [
+   16068,
+   16868
+  ],
+  [
+   16168,
+   18068
+  ],
+  [
+   16368,
+   19068
+  ],
+  [
+   16168,
+   20168
+  ],
+  [
+   15618,
+   20868
+  ],
+  [
+   15268,
+   21568
+  ],
+  [
+   15068,
+   22068
+  ],
+  [
+   15018,
+   22568
+  ],
+  [
+   14668,
+   23160
+  ],
+  [
+   14218,
+   23160
+  ],
+  [
+   13868,
+   22818
+  ],
+  [
+   13468,
+   22368
+  ],
+  [
+   12468,
+   21718
+  ],
+  [
+   12118,
+   20868
+  ],
+  [
+   12318,
+   19768
+  ],
+  [
+   12118,
+   18768
+  ],
+  [
+   11868,
+   18068
+  ],
+  [
+   11700,
+   17918
+  ],
+  [
+   11700,
+   17368
+  ],
+  [
+   11968,
+   16918
+  ],
+  [
+   11918,
+   15968
+  ],
+  [
+   12168,
+   15068
+  ],
+  [
+   11968,
+   13968
+  ]
+ ],
+ "land_to_edge": 8,
+ "blocks": [
+  {
+   "name": "Plains",
+   "level": 113,
+   "cell": [
+    53,
+    25
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Snowbourne Trail",
+   "level": 114,
+   "cell": [
+    69,
+    68
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Deeping Outskirts",
+   "level": 111,
+   "cell": [
+    19,
+    116
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Hills",
+   "level": 112,
+   "cell": [
+    56,
+    165
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Edoras Fields",
+   "level": 109,
+   "cell": [
+    106,
+    210
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Gap",
+   "level": 110,
+   "cell": [
+    31,
+    250
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Edoras",
+   "level": 108,
+   "cell": [
+    81,
+    289
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  113,
+  114,
+  111,
+  112,
+  109,
+  110,
+  108
+ ],
+ "tones": {
+  "straw": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    60,
+    100
+   ],
+   "why": "Rohan's straw-gold grass, the levels' own"
+  },
+  "earth": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "blobs": [
+    3.5,
+    1.0
+   ],
+   "with": "straw",
+   "why": "the levels' grey earth, as rounded patches through the grass"
+  }
+ },
+ "blend": 3,
+ "pool": 40,
+ "seed": 3,
+ "why_poly": "the heartland's outline (region px + 11668, 12568): the wold wide in the north, narrowing between mountain spurs past the Hills and Edoras Fields to Edoras at the mountains' foot; it reaches the map's edge at the Westfold pass (west), the Entwash (north) and Harrowdale (south)"
+}
