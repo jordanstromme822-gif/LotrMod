@@ -67,10 +67,13 @@ print('; '.join(why)); sys.exit(1 if why else 0)
 E
 ); res save-load $? "$m"
 # doors: warp beside each covered door of the region and walk up into it (the four runs go side by side)
-DOORS=${DOORS:-"orthanc:5745,10450:57 tunnel:5505,10790:54"}
-for d in $DOORS; do IFS=: read n xy want <<< "$d"
+# name:warp:level(:walk ms): the tunnel mouth is ~40 px up, more than a 4 s walk covers when four browsers share the
+# cloud machine (it walked 15-28 px and failed; 9 s reaches it in both modes)
+DOORS=${DOORS:-"orthanc:5745,10450:57 tunnel:5505,10790:54:9000"}
+for d in $DOORS; do IFS=: read n xy want wms <<< "$d"
   for mode in 1p p2; do
     if [ $mode = 1p ]; then e="ONEP=1"; ms=4000; else e="P2=0,1 BOTH=1"; ms=6000; fi
+    [ -n "$wms" ] && ms=$wms
     ( env $e SHOT="$OUT/door-$n-$mode" WARPS="$xy" WALK=ArrowUp WMS=$ms WAIT=6000 DOORWAIT=10000 \
         timeout 600 node "$D/region-walk.js" "$SITE" 51 10 > "$OUT/door-$n-$mode.log" 2>&1 ) &
   done
@@ -80,7 +83,7 @@ import sys, json, os
 from PIL import Image, ImageStat
 out, why = sys.argv[1], []
 for d in sys.argv[2:]:
-    n, xy, want = d.split(':')
+    n, xy, want = d.split(':')[:3]
     for mode in ('1p', 'p2'):
         k = 'door-%s-%s' % (n, mode); L = open(os.path.join(out, k + '.log')).read().split('\n')
         lv = [json.loads(l.split(' ', 2)[2]) for l in L if l.startswith('level ')]

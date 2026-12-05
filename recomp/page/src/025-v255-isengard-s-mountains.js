@@ -3,8 +3,8 @@
 //@ from: v295 page lines 7608-7906
 //@ iwram: 0x3C00 0x4174 0x41B0 0x41F8
 //@ ewram: 0x48000
-//@ sets: __ambDbg __fangornSound __mountains __mountainsDbg __mtnView
-//@ reads: __mp __preAudio __wideM
+//@ sets: __ambDbg __fangornSound __helmsSound __mountains __mountainsDbg __mtnView
+//@ reads: __mp __preAudio __rotkLook __wideM
   // v255 Isengard's mountains (tools/region/mountains.py): ridges grown from the game's own mountain levels, drawn over
   // the game's picture wherever the map shows its 'key' tile (one colour no region tile uses). Heroes, enemies and
   // effects cover the key, so they stay in front of the rock. The map spot under each mountain spot is blocked.
@@ -13,7 +13,7 @@
   // sets a region's entry from tools/region/mountains.py's output). Isengard's layer keeps its drop, flood and sound.
   const MTN_LAYERS = [
     {"bin":"maps/x/M51data.wasm?v=293","rock":"maps/x/M51r.png?v=293","ground":"maps/x/M51g.png?v=293","nRock":4891,"nGround":385,"rows":[0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,7,7,7,7,7,7,7,12,7,7,7,7,7,7,7,7,7,12,12,7,7,7,7,7,7,12,12,7,7,7,7,7,7,7,7,7,7,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,9,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,8,12,12,12,12,12,12,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,7,7,15,9,9,8,9,9,9,9,9,9,9,9,9,8,9,9,9,9,9,9,9,9,15,9,9,9,15,15,9,9,12,15,8,9,9,9,9,9,9,9,9,9,9,9,9,9,7,9,9,9,9,7,12,7,12,15,15,15,15,15,15,15,15,15,15,15,9,12,9,7,7,7,9,9,7,9,7,9,7,7,9,7,7,9,9,7,7,9,9,9,9,7,12,12,12,12,12,12,12,12,12,12,12,12,9,9,9,12,12,8,9,9,9,15,15,15,15,15,15,15,15,15,15,15,7,12,15,15,15,15,12,12,9,9,12,12,12,12,15,12,7,7,7,15,15,15,15,15,12,15,12,12,12,12,12,12,12,12,9,12,12,12,12,9,15],"key":[8,1],"shade":0.35,"level":51,"plain":"maps/x/M51p.png?v=272","face":"maps/x/M51f.png?v=272","plainY":7400,"water":"maps/x/M51w.png?v=272","vents":[[6204,10732],[6116,10844],[5836,10788],[5620,10860],[4676,13188],[4476,13020],[4708,13340],[4692,13548],[4332,13036],[4612,13060],[3828,13052],[3524,13364],[3516,13220],[3508,13828],[3588,13068],[3492,13676],[3788,13364],[3580,13500],[4004,13412],[4372,13572],[4012,13732],[4012,13588],[4660,13812],[4444,13804],[3708,13828],[4864,9770,1],[4920,9794],[4984,9850],[5144,10082,1],[5055,10122],[5073,10138],[5168,10202],[4408,15770,1],[4620,7024,2]],"wolves":[[1804,3004],[1844,3020],[1764,3028],[1812,2964],[5604,2804],[5644,2820],[5564,2828],[5612,2764],[1604,7604],[1644,7620],[1564,7628],[1612,7564],[2604,10604],[2644,10620],[2564,10628],[2612,10564]]},
-    {"bin":"maps/x/M46data.wasm?v=298","rock":"maps/x/M46r.png?v=298","ground":"maps/x/M46g.png?v=298","nRock":1987,"nGround":187,"rows":[0,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,14,8,8,8,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,10,10,10,10,10,10,11,10,10,10,11,10,10,10,10,11,10,10,10,10,10,10,11,8,10,10,10,10,10,10,10,10,11,8,11,10,14,11,11,11,14,10,14,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11],"key":[13,9],"shade":0.35,"level":46,"ambience":false},
+    {"bin":"maps/x/M46data.wasm?v=299","rock":"maps/x/M46r.png?v=299","ground":"maps/x/M46g.png?v=299","nRock":3058,"nGround":191,"rows":[0,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,8,11,10,10,10,10,10,10,10,10,10,10,10,10,10,14,14,11,10,10,10,10,10,10,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,8,14,10,11,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11],"key":[13,9],"shade":0.35,"level":46,"ambience":false,"vents":[[4650,4090,1],[4600,4170,1],[1522,3386,1],[1602,3446,1],[3896,2558,1]]},
   ];
   const mtnDraws = [];
   window.__mountains = (u8, off, w, h) => { for (const d of mtnDraws) d(u8, off, w, h); };
@@ -310,6 +310,69 @@
         amb.wind = +wv.toFixed(3); amb.water = +wa.toFixed(2); amb.steam = +st.toFixed(2);
       } catch (e) { amb.err = String(e); } }, 250);
     })();
+  })();
+
+  // v299 Helm's Deep's sound (2026-12-04): the storm over the Westfold. Rain hisses and patters (harder when the light
+  // look rains harder, window.__rotkLook.Rain: at night), the wind gusts down from the White Mountains, thunder rolls far
+  // off now and then, the Deeping Stream and the Isen rush when you are near them and, rarely, the great Horn of Helm
+  // sounds from the Hornburg and echoes in the Deep. Same WebAudio pattern as Fangorn's (window.__helmsSound for tests).
+  (() => {
+    const RIVERS = [[[4871, 1626], [4816, 1936], [4706, 2286], [4426, 2786], [4156, 3186], [3556, 3736], [2656, 4136], [1756, 4336], [956, 4456]],
+      [[906, 1436], [946, 2436], [876, 3336], [966, 4236], [856, 5136]]];   // the Deeping Stream and the Isen, region px
+    const HORN = [3380, 600];   // the Hornburg's tower
+    let A = null, out = null, rain = null, patter = null, wind = null, water = null, nextThunder = 0, nextHorn = 0, gust = 0.4;
+    const dbg = { rain: 0, wind: 0, water: 0, thunders: 0, horns: 0 }; window.__helmsSound = dbg;
+    const noise = (ctx) => { const n = ctx.sampleRate * 4, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; return s; };
+    // patter: sparse clicks (single samples now and then) through a bright band, the drops on grass and stone
+    const drops = (ctx) => { const n = ctx.sampleRate * 3, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() < 0.004 ? (Math.random() * 2 - 1) : 0; const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; return s; };
+    const filt = (type, f, q) => { const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; };
+    const chain = (src, nodes) => { let n = src; for (const f of nodes) { n.connect(f); n = f; } const g = A.createGain(); g.gain.value = 0; n.connect(g); g.connect(out); src.start(); return g; };
+    const setup = () => {
+      const ctx = window.__preAudio; if (!ctx || ctx.state !== "running") return false;
+      A = ctx; out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+      rain = { g: chain(noise(ctx), [filt("highpass", 1800), filt("lowpass", 7500)]) };
+      patter = { g: chain(drops(ctx), [filt("bandpass", 3200, 0.8)]) };
+      const wf = filt("lowpass", 400); wind = { g: chain(noise(ctx), [filt("highpass", 90), wf]), f: wf };
+      water = { g: chain(noise(ctx), [filt("lowpass", 1100), filt("highpass", 140)]) };
+      return true;
+    };
+    // thunder far off: a low noise burst that swells and rolls away over a few seconds
+    const thunder = (t, vol) => { const s = noise(A), lp = filt("lowpass", 160 + Math.random() * 80), g = A.createGain(), len = 3 + Math.random() * 3;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.4 + Math.random() * 0.5);
+      g.gain.setTargetAtTime(vol * 0.5, t + 1.0, 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      s.connect(lp); lp.connect(g); g.connect(out); s.start(t); s.stop(t + len + 0.1); dbg.thunders++; };
+    // the Horn of Helm: one long deep brass call that swells, holds and dies, echoing back from the walls of the Deep
+    const horn = (t, vol) => { const lp = filt("lowpass", 900, 0.9), dl = A.createDelay(2), fb = A.createGain(), g = A.createGain(); dl.delayTime.value = 0.85; fb.gain.value = 0.42;
+      lp.connect(g); g.connect(out); g.connect(dl); dl.connect(fb); fb.connect(dl); const eg = A.createGain(); eg.gain.value = 0.6; dl.connect(eg); eg.connect(out);
+      const f = 98, len = 3.4, vib = A.createOscillator(), vg = A.createGain(); vib.frequency.value = 5; vg.gain.value = 0.8; vib.connect(vg);
+      for (const [m, a] of [[1, 1], [2.005, 0.45], [3.01, 0.2]]) { const o = A.createOscillator(), og = A.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(f * m * 0.94, t);
+        o.frequency.exponentialRampToValueAtTime(f * m, t + 0.35); vg.connect(o.frequency); og.gain.value = a; o.connect(og); og.connect(lp); o.start(t); o.stop(t + len + 0.1); }
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.6); g.gain.setValueAtTime(vol, t + len - 1.0); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      vib.start(t); vib.stop(t + len + 0.1); dbg.horns++; };
+    const segD = (x, y, pts) => { let d = 1e9; for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], vx = bx - ax, vy = by - ay, L2 = vx * vx + vy * vy || 1;
+      const u = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / L2)); d = Math.min(d, Math.hypot(x - ax - u * vx, y - ay - u * vy)); } return d; };
+    setInterval(() => { try {
+      if (!A && !setup()) return;
+      const M = window.__wideM; if (!M || !M._rotk_iwram) return;
+      const mp = window.__mp, onl = !!(mp && mp.online && mp.iwram), H = M.HEAPU8, iw = onl ? mp.iwram() : M._rotk_iwram();
+      const here = H[iw + 0x41B0] === 1 && H[iw + 0x41F8] === 46 && H[iw + 0x4174] === 46 && A.state === "running", t = A.currentTime;
+      out.gain.setTargetAtTime(here ? 1 : 0, t, here ? 0.8 : 0.12);
+      if (!here) return;
+      const r8 = (a) => H[iw + a], o = (r8(0x3c00) | r8(0x3c01) << 8 | r8(0x3c02) << 16 | r8(0x3c03) << 24) >>> 0;
+      let x = 0, y = 0; if (o >= 0x02000000 && o < 0x02040000) { const ew = onl && mp.ewram ? mp.ewram() : M._rotk_ewram(), e = ew + o - 0x02000000; x = H[e + 0xae] | H[e + 0xaf] << 8; y = H[e + 0xb2] | H[e + 0xb3] << 8; }
+      const rk = Math.max(0.3, Math.min(1, (window.__rotkLook && window.__rotkLook.Rain) || 0.55));
+      let wa = 0; for (const p of RIVERS) wa = Math.max(wa, 1 - Math.min(1, segD(x, y, p) / 500));
+      gust = Math.max(0.1, Math.min(1, gust + (Math.random() - 0.5) * 0.15));
+      const rv = 0.05 * rk * (0.85 + 0.15 * Math.random()), wv = 0.06 * (0.3 + 0.7 * gust);
+      rain.g.gain.setTargetAtTime(rv, t, 0.6); patter.g.gain.setTargetAtTime(0.09 * rk, t, 0.6);
+      wind.g.gain.setTargetAtTime(wv, t, 0.7); wind.f.frequency.setTargetAtTime(260 + 420 * gust, t, 0.8);
+      water.g.gain.setTargetAtTime(0.1 * wa * wa, t, 0.3);
+      if (t > nextThunder) { if (nextThunder) thunder(t + Math.random() * 0.3, 0.08 + 0.07 * rk * Math.random()); nextThunder = t + 25 + Math.random() * 40; }
+      if (t > nextHorn) { if (nextHorn && Math.random() < 0.5) horn(t + 0.2, 0.05 * Math.max(0.35, 1 - Math.hypot(x - HORN[0], y - HORN[1]) / 6000)); nextHorn = t + 150 + Math.random() * 120; }
+      dbg.rain = +rv.toFixed(3); dbg.wind = +wv.toFixed(3); dbg.water = +wa.toFixed(2);
+    } catch (e) { dbg.err = String(e); } }, 250);
   })();
 
   // v297 Fangorn's sound (plan step 8, "life", 2026-12-04): Tolkien's wood is quiet, close and old. The leaves

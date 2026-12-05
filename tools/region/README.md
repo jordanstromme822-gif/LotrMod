@@ -55,7 +55,8 @@ leaves open what the region's ground should cover, `region.py` lays the Coomb's 
 Deep's dark ground (`inside`), and the Isen and the Deeping Stream (`paths`), `mountains.py` grows the White Mountains
 (`block_void`, `open` with `open_wobble` for the Fords pass), `zonefit.py` and `pack.py` (`at` for a level placed inside a
 block, `drop_off_land`), and `w3d_preview.py` (the 3D World picture straight from the mountains preview).
-`python3 tools/page/mountains.py recomp/page/src WORK/mountains LEVEL V --out SITE` puts a region's mountain layer in the page.
+`python3 tools/page/mountains.py recomp/page/src WORK/mountains LEVEL V --out SITE` puts a region's mountain layer in the page. v299 adds a `stamps` step (`helmsdeep.stamps.json`: Helm's Dike, burnt farms, the Glittering Caves' mouth from
+the Rohan maps' own art), the road as a trodden-grass `track` tone and the Fords' eyot (`islands`).
 
 Regions next to each other must sit in different halves of the storage window (pack `base`: 0x1C80000 for the first
 half, up to 2 MB, `table_room` 32 there; 0x1E80000 for the second, up to 1.5 MB), so walking between them never rewrites

@@ -11,7 +11,7 @@
   const LIGHT_LOOKS = (() => {
     const base = { ShadowTint: [0.0, 0.0, 0.02], HiTint: [0.03, 0.02, 0.0], GlowTint: [1.0, 0.85, 0.65], FogCol: [0.1, 0.1, 0.12], Gain: [1.04, 1.03, 1.0],
       Sat: 1.15, GlowK: 1.0, Clarity: 0.7, Relief: 0.9, Vig: 0.22, Fog: 0.0, Lift: 0.0, Amount: 1.0, Sun: 0.10, Thr: 0.55, Water: 1.0, WaterCol: [0.16, 0.42, 0.62],
-      Night: 0.0, NightTint: [1.0, 1.0, 1.0], TorchK: 0.0, TorchCol: [1.0, 0.8, 0.6], LThr: 0.84, Mist: 0.0, MistCol: [0.55, 0.62, 0.72], AO: 0.0, Ash: 0.0, FireK: 1.0, TreeK: 1.0, ShadeK: 1.0, SunSh: 0.85, TorchSh: 1.0, SunDX: 0.2, SunDY: 0.3, Warm: 0.0, ShCol: [0.4, 0.45, 0.64], Clean: 0.9 };
+      Night: 0.0, NightTint: [1.0, 1.0, 1.0], TorchK: 0.0, TorchCol: [1.0, 0.8, 0.6], LThr: 0.84, Mist: 0.0, MistCol: [0.55, 0.62, 0.72], AO: 0.0, Ash: 0.0, Rain: 0.0, FireK: 1.0, TreeK: 1.0, ShadeK: 1.0, SunSh: 0.85, TorchSh: 1.0, SunDX: 0.2, SunDY: 0.3, Warm: 0.0, ShCol: [0.4, 0.45, 0.64], Clean: 0.9 };
     const L = (o) => Object.assign({}, base, o);
     const looks = {
       menu: L({ Clean: 0.0, SunSh: 0.0, TorchSh: 0.0, FireK: 0.0, TreeK: 0.0, ShadeK: 0.0, Water: 0.0, Relief: 0.5, Clarity: 0.5, Vig: 0.14, Sun: 0.06, GlowK: 0.8, Sat: 1.15, Gain: [1.05, 1.04, 1.02], HiTint: [0.04, 0.03, 0.0], ShadowTint: [0.0, 0.0, 0.03] }),
@@ -34,7 +34,11 @@
       Caves: L({ SunSh: 0.0, Night: 0.35, NightTint: [0.68, 0.72, 0.85], TorchK: 1.0, AO: 0.4, ShadowTint: [-0.01, 0.0, 0.05], HiTint: [0.06, 0.04, 0.0], Gain: [1.04, 1.02, 0.98], GlowK: 1.4, GlowTint: [1.0, 0.75, 0.45], Thr: 0.45, Vig: 0.45, Sun: 0.0, Fog: 0.06, FogCol: [0.02, 0.03, 0.06] }),
       Ruins: L({ ShadowTint: [0.0, 0.01, 0.04], HiTint: [0.04, 0.03, 0.0], Sat: 1.05, Clarity: 0.65, Vig: 0.3, Fog: 0.05, FogCol: [0.4, 0.42, 0.45] }),
       // Moods (Jordan, 2026-11-10): misty night at Helm's Deep, ash and red sky over Mordor, torch-lit halls and caves.
-      "Helm's Deep": L({ Night: 0.9, NightTint: [0.36, 0.42, 0.56], TorchK: 1.0, TorchCol: [1.0, 0.72, 0.45], Mist: 0.6, MistCol: [0.36, 0.42, 0.52], AO: 0.45, Vig: 0.42, Sun: 0.0, GlowK: 1.3, Sat: 1.1, ShadowTint: [-0.01, 0.0, 0.04], HiTint: [0.03, 0.02, 0.0], Gain: [1.02, 1.02, 1.03] }),
+      // v299 (Helm's Deep art pass, 2026-12-04): the storm of the night of the battle ("a great storm... rain beat down",
+      // The Two Towers). By day the Westfold lies under low grey cloud in a steady rain (no sun, soft shadows, cool and a
+      // little washed out); at night the rain comes harder over the misty night look.
+      "Helm's Deep day": L({ Rain: 0.55, Sun: 0.02, SunSh: 0.25, Gain: [0.9, 0.93, 0.98], Sat: 0.92, ShadowTint: [-0.01, 0.0, 0.04], HiTint: [0.0, 0.01, 0.02], Mist: 0.22, MistCol: [0.5, 0.55, 0.62], Vig: 0.32, AO: 0.2, Fog: 0.05, FogCol: [0.42, 0.46, 0.52], GlowK: 0.8, Clarity: 0.65 }),
+      "Helm's Deep": L({ Rain: 0.85, Night: 0.9, NightTint: [0.36, 0.42, 0.56], TorchK: 1.0, TorchCol: [1.0, 0.72, 0.45], Mist: 0.6, MistCol: [0.36, 0.42, 0.52], AO: 0.45, Vig: 0.42, Sun: 0.0, GlowK: 1.3, Sat: 1.1, ShadowTint: [-0.01, 0.0, 0.04], HiTint: [0.03, 0.02, 0.0], Gain: [1.02, 1.02, 1.03] }),
       Mordor: L({ SunSh: 0.3, Night: 0.55, NightTint: [0.78, 0.5, 0.45], TorchK: 0.9, TorchCol: [1.0, 0.7, 0.45], Ash: 0.8, Mist: 0.22, MistCol: [0.3, 0.12, 0.08], AO: 0.4, Vig: 0.4, Sun: 0.0, GlowK: 1.25, GlowTint: [1.0, 0.55, 0.25], ShadowTint: [0.04, 0.0, -0.01], HiTint: [0.04, 0.0, -0.01], Gain: [1.04, 0.97, 0.92] }),
       level: base,
     };
@@ -83,7 +87,7 @@
       return { SunDX: dx, SunDY: dy, Warm: day ? (1 - s) * (1 - s) * (1 - k) * 0.9 : 0 };
     };
     const cycled = (n) => {
-      const g = byLevel[n], day = g === "Helm's Deep" ? looks.Fortress : looks[g] || looks.level;
+      const g = byLevel[n], day = g === "Helm's Deep" ? looks["Helm's Deep day"] : looks[g] || looks.level;
       if (UNDER[n]) return Object.assign({}, looks[UNDER[n]], { SunDX: 0.25, SunDY: 0.32, Warm: 0 });
       const w = phaseW();
       if (FIXED[g]) {
