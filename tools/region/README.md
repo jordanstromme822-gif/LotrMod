@@ -76,3 +76,9 @@ files into the page modules (table entries, sizes), then tools/page/build.py bui
 Copy the recipe: its border map comes from the same `borders.py` (all regions in one map), its own joins and blocks
 replace the Isengard ones, and `isengard.region.json` shows the region config (blocks at their 3D World cells,
 `{step}` tokens for earlier steps' outputs).
+
+Dunharrow (`dunharrow.build.json`, v306) is the fifth: Harrowdale, the Stair of the Hold, the Firienfeld and the Dimholt
+(levels 32, 34, 30, 31), one zone each. Build it from the lore-palette ROM: `python3 tools/region/lore_rom.py ROM LORE.gba`,
+then `build.py tools/region/dunharrow.build.json LORE.gba WORK`. New options: region.py tone `gr` (mean g - r range) and
+block `void_sky` (a level's empty sky spots become the void, so mountains `block_void` covers them), cells.py SWAP for
+tile set 0x088AB7C4 (empty tile 4).

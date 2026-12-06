@@ -204,6 +204,11 @@ for name, t in CFG['tones'].items():
         gkeys = [k for k in gkeys if _g(k)]
     if t.get('lum'):                              # (Helm's Deep) tiles whose mean brightness is in [lo, hi]: light grass vs its dark patches
         lo_, hi_ = t['lum']; gkeys = [k for k in gkeys if lo_ <= tpx(k)[0].mean() <= hi_]
+    if t.get('gr'):                               # (Dunharrow) tiles whose mean greenness (g - r) is in [lo, hi]: the dale's green grass vs its straw
+        lo_, hi_ = t['gr']
+        def _gr(k):
+            q = tpx(k)[0].reshape(-1, 3).astype(np.float32); return lo_ <= (q[:, 1] - q[:, 0]).mean() <= hi_
+        gkeys = [k for k in gkeys if _gr(k)]
     if t.get('warm'):                             # (Edoras) tiles whose mean warmth ((r + g) / 2 - b) is in [lo, hi]: Rohan's straw vs its grey earth
         lo_, hi_ = t['warm']
         def _w(k):
@@ -378,6 +383,24 @@ for b in blocks:                                # 'keep': [x0, y0, x1, y1] block
 for b in blocks:                                # 'clear': [x0, y0, x1, y1] block 8 px rects cleared to new ground (a wall the
     for x0_, y0_, x1_, y1_ in b.get('clear', []):   # map's edge cut through, too big for the cleanup above; Edoras 2026-12-05)
         cutobj |= {(y, x) for y in range(b['y'] * 4 + y0_, b['y'] * 4 + y1_) for x in range(b['x'] * 4 + x0_, b['x'] * 4 + x1_)}
+sky8 = set()
+for b in blocks:                                # 'void_sky' (Dunharrow 2026-12-05): the level's own empty spots (the Plateau's
+    if not b.get('void_sky'): continue          # sky past its top edge, drawn with the sky bank's colour, which the water
+    x8, y8 = b['x'] * 4, b['y'] * 4              # test took for water) become the void past the map: blocked, and the
+    n_ = 0                                       # mountains step (block_void) raises the mountains there (not water: sky8)
+    for y in range(b['h'] * 4):
+        for x in range(b['w'] * 4):
+            if GA[y8 + y][x8 + x][0] == 0 and GB[y8 + y][x8 + x][0] == BLANK:
+                GA[y8 + y][x8 + x] = VOID; GB[y8 + y][x8 + x] = VOID; GC[y8 + y][x8 + x] = 1; n_ += 1; sky8.add((y8 + y, x8 + x))
+    print('sky made void', b['name'], n_)
+for b in blocks:                                # 'void_clear': N (Dunharrow 2026-12-05): the level's own empty spots (its sky,
+    if not b.get('void_clear'): continue        # the Plateau's top) and see-through spots within N of them are cleared to new
+    x8, y8 = b['x'] * 4, b['y'] * 4              # ground, so the land runs on where the level showed the backdrop
+    emp = np.array([[GA[y8 + y][x8 + x][0] == 0 for x in range(b['w'] * 4)] for y in range(b['h'] * 4)])
+    seethru = np.array([[GB[y8 + y][x8 + x][0] == BLANK and tpx(GA[y8 + y][x8 + x])[1].any() for x in range(b['w'] * 4)] for y in range(b['h'] * 4)])
+    vc = emp | (seethru & ndimage.binary_dilation(emp, iterations=b['void_clear']))
+    print('void cleared', b['name'], int(vc.sum()))
+    cutobj |= {(y8 + y, x8 + x) for y, x in zip(*np.nonzero(vc))}
 print('cut edge pieces cleared', len(cutobj))
 for p in cutobj: fixed8[p] = False; open8[p] = True
 if CFG.get('rim_erode'):   # (Edoras) a level's bare earth that runs to its edge ends in a ruler line; its outer spots, a ragged
@@ -400,7 +423,7 @@ if CFG.get('rim_erode'):   # (Edoras) a level's bare earth that runs to its edge
 DW = np.zeros((H8 * 8, W8 * 8), bool)
 for y in range(H8):
     for x in range(W8):
-        if fixed8[y, x] and GB[y][x][0] == BLANK: DW[y * 8:y * 8 + 8, x * 8:x * 8 + 8] = tpx(GA[y][x])[1]
+        if fixed8[y, x] and GB[y][x][0] == BLANK and (y, x) not in sky8: DW[y * 8:y * 8 + 8, x * 8:x * 8 + 8] = tpx(GA[y][x])[1]
 nrng = np.random.default_rng(5)
 def caps(line, edge_pos, outward, along0, horizontal):
     runs, i = [], 0

@@ -1,0 +1,42 @@
+{
+ "north pass": [
+  632,
+  430
+ ],
+ "Hills start": [
+  704,
+  1119
+ ],
+ "Hills old door to Plateau": [
+  2427,
+  706
+ ],
+ "Plateau start": [
+  2327,
+  2108
+ ],
+ "Plateau old door to Camps": [
+  3067,
+  2958
+ ],
+ "Camps start": [
+  3192,
+  4412
+ ],
+ "Camps old door to Campsite / River Crossing": [
+  3931,
+  3692
+ ],
+ "Campsite start": [
+  4480,
+  5165
+ ],
+ "Campsite fire": [
+  4818,
+  5517
+ ],
+ "Campsite door to Foothills / Road": [
+  4915,
+  5389
+ ]
+}

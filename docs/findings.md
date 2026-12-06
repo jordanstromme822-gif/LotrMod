@@ -669,3 +669,22 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   Helm's Deep's mountains open [5680, 4060, 6112, 4540] for it. The 2-player door walk needs ~14 s on the cloud machine.
 - First pass: the plains between levels are straw with earth patches; terraces, earth edges, level-edge seams and the
   Entwash on the north edge (lore) are for the art pass.
+
+## Dunharrow, the fifth region (Phase 3, v306, 2026-12-05)
+- Scope: the four Dunharrow levels on one tile set (0x088AB7C4, empty tile 4): 32 Hills (Harrowdale, base and slot),
+  34 Plateau (the Stair of the Hold, Pukel-men stones), 30 Camps (the Firienfeld muster), 31 Campsite (the Dimholt).
+  No two fit one VRAM set, so each has its own band of rows (zones), a stair south-east up into the White Mountains.
+  Aragorn's and Eowyn's second chapters walk 32, 34, 30, 31: the old doors between them are gone (walked).
+- Built from a ROM copy with the page's lore palettes (tools/region/lore_rom.py): with the ROM's purple palette no tile
+  passes the tone tests. Tones: green meadow (`gr`, mean g - r), trodden track (the old road between the levels).
+- Storage: second half (0x1E80000) with Fangorn and Helm's Deep; Dunharrow borders only Edoras (first half).
+  File 556,756 bytes. Slot 31 is an alias (the Hollow's doors lead to 31): it opens the region at the Campsite.
+- Plateau's sky past its top edge: block `void_sky` makes those spots the void and mountains `block_void` raises a crag
+  there (the sky tiles use the sky bank's colour, which the shore pass took for water: a lake).
+- Mountains key [11, 2] (88, 96, 56): row 11 is level 34's sky bank, unused by the four levels' tiles; slot 32 has no sky.
+- Doors: north pass (x 472-1272, y 362) -> 108 entry 0 (Edoras' start, beside its door to 32); Edoras' own door
+  (Edoras region (3088, 9614)) -> 32 entry 0 (the Hills' west end). Kept: Camps -> 35 River Crossing (scripted, story
+  variants 4-7), Campsite -> 125 Foothills / 23 Road. Campfire at the Campsite fire (4818, 5517), travel id "dunharrow".
+- Script ops added (level_scripts.py): 24 xy, 38 obj, 57 counter compare (gs [7]/[9]); 58, 59, 67 safe.
+- Art pass still to do: the levels' straw rims show as rectangular frames round each block, the Plateau crag has
+  meadow terrace lines through it, the level edges' cliffs end cut.

@@ -1,0 +1,157 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  30,
+  31,
+  32,
+  34
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   24,
+   28,
+   36
+  ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
+  "13": [
+   70,
+   72,
+   74
+  ],
+  "14": [
+   94,
+   96,
+   98
+  ],
+  "15": [
+   8,
+   8,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  11,
+  2
+ ],
+ "block_void": 1,
+ "open": [
+  [
+   400,
+   0,
+   1300,
+   430
+  ]
+ ],
+ "open_wobble": 5,
+ "min_piece": 40,
+ "why": "The White Mountains round Dunharrow, the same grey limestone as round Edoras and Helm's Deep; one pass at the north edge where the road and the Snowbourne go down Harrowdale to Edoras. Key colour palette 11 index 2 (88, 96, 56) in the live (lore) palette: row 11 is the Plateau's sky bank, which no tile of the four levels uses, and the region's slot (32) has no sky layer; no other palette colour matches it.",
+ "water_tone": [
+  1.0,
+  0.7
+ ],
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    48,
+    76,
+    88
+   ],
+   [
+    120,
+    140,
+    150
+   ]
+  ],
+  "why": "the Snowbourne: the game's own water ripples (Isengard's maps/x/M51w.png, from level 60) recoloured toward the Hills' own blue-grey river (about (80,112,120)), darker for depth"
+ },
+ "under_tone": [
+  "track"
+ ],
+ "why_under": "bare trodden earth in the gaps between the ridges (as round Edoras), not grass",
+ "border_wobble": 14,
+ "why_open": "[400,0,1300,430]: the north pass (Harrowdale, the road down to Edoras), with the Snowbourne running out through it",
+ "why_block_void": "the Plateau showed sky past its top edge: the mountains rise there instead (the Dwimorberg above the Stair)"
+}
