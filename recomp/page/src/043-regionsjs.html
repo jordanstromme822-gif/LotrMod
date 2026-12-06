@@ -33,6 +33,7 @@
     { level: 37, name: "Fangorn", file: "maps/x/R37data.wasm?v=305", at: 0x1E80000, size: 1502056 },
     { level: 46, name: "Helm's Deep", file: "maps/x/R46data.wasm?v=301", at: 0x1E80000, size: 538680 },
     { level: 108, levels: [108, 109, 113], name: "Edoras", file: "maps/x/R108data.wasm?v=305", at: 0x1C80000, size: 1235856 },   // v300: also loaded as Edoras Fields (Eowyn's start) and the Plains (Gandalf's)
+    { level: 32, levels: [32, 31], name: "Dunharrow", file: "maps/x/R32data.wasm?v=306", at: 0x1E80000, size: 556756 },   // v306: also loaded as the Campsite (the Hollow's doors lead there)
   ]).map((r) => Object.assign({ at: WIN.at, levels: [r.level] }, r));
   const TABLE_ROOM = 32;   // zone entries room at the window's start (tools/region/pack.py 'table_room' of the first half's regions)
   const NEXT = 0x030041F8, LEVEL = 0x03004174;

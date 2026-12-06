@@ -1,0 +1,162 @@
+{
+ "slot": 32,
+ "tileset_level": 32,
+ "levels": [
+  {
+   "level": 32,
+   "block": "Hills"
+  },
+  {
+   "level": 34,
+   "block": "Plateau"
+  },
+  {
+   "level": 30,
+   "block": "Camps"
+  },
+  {
+   "level": 31,
+   "block": "Campsite"
+  }
+ ],
+ "walked": [
+  34,
+  30,
+  31
+ ],
+ "aliases": [
+  {
+   "slot": 31,
+   "base": 32,
+   "start": [
+    4480,
+    5165,
+    2
+   ],
+   "first_zone": 3,
+   "why": "the Hollow's (33) doors lead into the Campsite (31): its number opens the region at the Campsite's own entry, with the Hills' objects (as Edoras' aliases)"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "campfire_level": 31,
+ "zones": [
+  [
+   0,
+   48
+  ],
+  [
+   48,
+   105
+  ],
+  [
+   105,
+   150
+  ],
+  [
+   150,
+   190
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   472,
+   362,
+   120,
+   40,
+   108,
+   0,
+   "the north pass: down Harrowdale to Edoras (its own start, beside its door to Dunharrow); 7 touch boxes side by side, each under 128 px wide (signed bytes)"
+  ],
+  [
+   592,
+   362,
+   120,
+   40,
+   108,
+   0,
+   "the same pass, box 2 of 7"
+  ],
+  [
+   712,
+   362,
+   120,
+   40,
+   108,
+   0,
+   "the same pass, box 3 of 7"
+  ],
+  [
+   832,
+   362,
+   120,
+   40,
+   108,
+   0,
+   "the same pass, box 4 of 7"
+  ],
+  [
+   952,
+   362,
+   120,
+   40,
+   108,
+   0,
+   "the same pass, box 5 of 7"
+  ],
+  [
+   1072,
+   362,
+   120,
+   40,
+   108,
+   0,
+   "the same pass, box 6 of 7"
+  ],
+  [
+   1192,
+   362,
+   120,
+   40,
+   108,
+   0,
+   "the same pass, box 7 of 7"
+  ]
+ ],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "why_base": "the second half of the region window (0x1E80000, up to 1.5 MB), shared with Fangorn and Helm's Deep: Dunharrow borders only Edoras (first half), so walking between neighbours never rewrites the map the game is reading; campfire travel to Fangorn or Helm's Deep swaps the half during the fade",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "scripts": true,
+ "why_scripts": "every merged level keeps its groups, scripts and paths (tools/region/level_scripts.py); each starts when a hero first walks onto it (Aragorn's and Eowyn's second chapters run 32, 34, 30, 31)"
+}

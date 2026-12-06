@@ -1,0 +1,523 @@
+{
+ "name": "Dunharrow",
+ "why": "Dunharrow as one region (Phase 3, 2026-12-05): Harrowdale (the Hills, 32) where the road from Edoras comes in beside the Snowbourne, the Stair of the Hold (the Plateau, 34, its Pukel-men standing stones), the Firienfeld camp of the Rohirrim (Camps, 30) and the Dimholt's dark stair (Campsite, 31). The four levels share one tile set but no two fit one VRAM set, so each sits in its own band of rows, a stair going south and east up into the White Mountains, joined by the old road.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 7,
+ "origin_px": [
+  13900,
+  24100
+ ],
+ "land_poly": [
+  [
+   14200,
+   24100
+  ],
+  [
+   16800,
+   24100
+  ],
+  [
+   17050,
+   24500
+  ],
+  [
+   17000,
+   25400
+  ],
+  [
+   17300,
+   25800
+  ],
+  [
+   17350,
+   26800
+  ],
+  [
+   17400,
+   27350
+  ],
+  [
+   18300,
+   27400
+  ],
+  [
+   18550,
+   27900
+  ],
+  [
+   18600,
+   28600
+  ],
+  [
+   19200,
+   28800
+  ],
+  [
+   19250,
+   30000
+  ],
+  [
+   17900,
+   30050
+  ],
+  [
+   17750,
+   29200
+  ],
+  [
+   17650,
+   28950
+  ],
+  [
+   16550,
+   28950
+  ],
+  [
+   16500,
+   27400
+  ],
+  [
+   15800,
+   27300
+  ],
+  [
+   15200,
+   26850
+  ],
+  [
+   15050,
+   26450
+  ],
+  [
+   15500,
+   25750
+  ],
+  [
+   15000,
+   25600
+  ],
+  [
+   14750,
+   25760
+  ],
+  [
+   14420,
+   25660
+  ],
+  [
+   14140,
+   25720
+  ],
+  [
+   13960,
+   25420
+  ],
+  [
+   13900,
+   25000
+  ],
+  [
+   13970,
+   24520
+  ],
+  [
+   14040,
+   24100
+  ]
+ ],
+ "why_poly": "the dale's outline (region px + origin): a valley winding south-east up the mountains from the north pass (Harrowdale, to Edoras) past each level in turn; mountains everywhere else",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 3,
+ "blocks": [
+  {
+   "name": "Hills",
+   "level": 32,
+   "cell": [
+    20,
+    18
+   ],
+   "tone": "meadow",
+   "clean": "nsew"
+  },
+  {
+   "name": "Plateau",
+   "level": 34,
+   "cell": [
+    70,
+    58
+   ],
+   "tone": "meadow",
+   "clean": "nsew",
+   "void_sky": 1,
+   "why_void": "the Plateau showed sky past its top edge: the mountains rise there instead (mountains block_void)"
+  },
+  {
+   "name": "Camps",
+   "level": 30,
+   "cell": [
+    98,
+    114
+   ],
+   "tone": "meadow",
+   "clean": "nsew"
+  },
+  {
+   "name": "Campsite",
+   "level": 31,
+   "cell": [
+    138,
+    158
+   ],
+   "tone": "meadow",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  32,
+  34,
+  30,
+  31
+ ],
+ "tones": {
+  "meadow": {
+   "levels": [
+    30,
+    31,
+    32,
+    34
+   ],
+   "top": 60,
+   "grass": 1,
+   "gr": [
+    -4,
+    20
+   ],
+   "why": "the dale's own green grass (the Hills' and the Plateau's)"
+  },
+  "track": {
+   "levels": [
+    30,
+    31,
+    32,
+    34
+   ],
+   "top": 60,
+   "grass": 1,
+   "gr": [
+    -30,
+    6
+   ],
+   "lum": [
+    88,
+    112
+   ],
+   "with": "meadow",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       14440,
+       24480
+      ],
+      [
+       14400,
+       24750
+      ],
+      [
+       14380,
+       25000
+      ],
+      [
+       14460,
+       25160
+      ],
+      [
+       14572,
+       25187
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the road up Harrowdale from the north pass (Edoras) to the Hills",
+     "raw": [
+      [
+       540,
+       380
+      ],
+      [
+       500,
+       650
+      ],
+      [
+       480,
+       900
+      ],
+      [
+       560,
+       1060
+      ],
+      [
+       672,
+       1087
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       16340,
+       24774
+      ],
+      [
+       16520,
+       24820
+      ],
+      [
+       16600,
+       25100
+      ],
+      [
+       16460,
+       25400
+      ],
+      [
+       16600,
+       25700
+      ],
+      [
+       16400,
+       25950
+      ],
+      [
+       16195,
+       26176
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Stair of the Hold: the road in turns from the Hills up to the Plateau",
+     "raw": [
+      [
+       2440,
+       674
+      ],
+      [
+       2620,
+       720
+      ],
+      [
+       2700,
+       1000
+      ],
+      [
+       2560,
+       1300
+      ],
+      [
+       2700,
+       1600
+      ],
+      [
+       2500,
+       1850
+      ],
+      [
+       2295,
+       2076
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       16960,
+       27026
+      ],
+      [
+       17050,
+       27300
+      ],
+      [
+       16920,
+       27600
+      ],
+      [
+       16980,
+       28000
+      ],
+      [
+       16900,
+       28350
+      ],
+      [
+       17060,
+       28480
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "from the Plateau's top down to the Firienfeld camp",
+     "raw": [
+      [
+       3060,
+       2926
+      ],
+      [
+       3150,
+       3200
+      ],
+      [
+       3020,
+       3500
+      ],
+      [
+       3080,
+       3900
+      ],
+      [
+       3000,
+       4250
+      ],
+      [
+       3160,
+       4380
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       17840,
+       27740
+      ],
+      [
+       18070,
+       27800
+      ],
+      [
+       18170,
+       28200
+      ],
+      [
+       18070,
+       28600
+      ],
+      [
+       18200,
+       28950
+      ],
+      [
+       18348,
+       29233
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the line of standing stones from the Firienfeld to the Dimholt (Campsite)",
+     "raw": [
+      [
+       3940,
+       3640
+      ],
+      [
+       4170,
+       3700
+      ],
+      [
+       4270,
+       4100
+      ],
+      [
+       4170,
+       4500
+      ],
+      [
+       4300,
+       4850
+      ],
+      [
+       4448,
+       5133
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "rivers": [
+  {
+   "pts": [
+    [
+     14729,
+     24700
+    ],
+    [
+     14700,
+     24450
+    ],
+    [
+     14680,
+     24100
+    ]
+   ],
+   "w": 180,
+   "wobble": 16,
+   "note": "the Snowbourne, out of the Hills' north-west corner, north toward Edoras",
+   "meander": [
+    40,
+    500
+   ]
+  },
+  {
+   "pts": [
+    [
+     16163,
+     25240
+    ],
+    [
+     16100,
+     25550
+    ],
+    [
+     15880,
+     25900
+    ],
+    [
+     15600,
+     26250
+    ],
+    [
+     15300,
+     26550
+    ],
+    [
+     15000,
+     26660
+    ]
+   ],
+   "w": 190,
+   "wobble": 18,
+   "note": "the Snowbourne above the Hills, down out of the mountains under the Stair",
+   "meander": [
+    50,
+    700
+   ]
+  }
+ ],
+ "why_rivers": "lore: the Snowbourne rises below the Dwimorberg, runs down past Dunharrow and through Harrowdale to Edoras; the Hills' own river leaves its south-east and north-west corners, so it comes down out of the mountains under the Stair and goes on north toward Edoras",
+ "rim_erode": 4
+}

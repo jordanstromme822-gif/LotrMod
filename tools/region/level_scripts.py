@@ -22,12 +22,13 @@ OPS = {
     1: [('obj', 4)], 2: [('obj', 4)], 3: [('obj', 4)], 4: [('obj', 4)], 5: [('gs', 6)], 12: [('gs', 6)],
     13: [('obj', 4)], 16: [('obj', 4)], 18: [('obj', 4), ('gs', 6)], 19: [('level', 4)], 21: [('gs', 8)],
     28: [('level', 4)], 30: [('obj', 4), ('obj', 6)], 31: [('obj', 4), ('gs', 6), ('path', 8)],
-    32: [('xy', 4), ('obj', 8)], 33: [('xy', 4), ('obj', 8), ('gs', 10)], 34: [('obj', 4), ('path', 10)],
-    35: [('obj', 4)], 36: [('obj', 4)], 37: [('obj', 4)], 39: [('obj', 4)], 41: [('obj', 4)], 42: [('obj', 4)], 43: [('obj', 4)],
+    24: [('xy', 4)], 32: [('xy', 4), ('obj', 8)], 33: [('xy', 4), ('obj', 8), ('gs', 10)], 34: [('obj', 4), ('path', 10)],
+    35: [('obj', 4)], 36: [('obj', 4)], 37: [('obj', 4)], 38: [('obj', 4)], 39: [('obj', 4)], 41: [('obj', 4)], 42: [('obj', 4)], 43: [('obj', 4)],
     48: [('group', 4)], 49: [('group', 4)], 50: [('group', 4)], 51: [('group', 4)],
-    52: [('gs', 7), ('gs', 9)], 55: [('xy', 4), ('obj', 8), ('gs', 10)], 62: [('var', 4), ('gs', 7), ('gs', 9)], 63: [('var', 4)], 68: [('gs', 4), ('gs', 6)],
+    52: [('gs', 7), ('gs', 9)], 57: [('gs', 7), ('gs', 9)], 55: [('xy', 4), ('obj', 8), ('gs', 10)], 62: [('var', 4), ('gs', 7), ('gs', 9)], 63: [('var', 4)], 68: [('gs', 4), ('gs', 6)],
 }
-SAFE_OPS = {0, 6, 7, 8, 9, 15, 22, 25, 26, 45, 46}   # no references (sounds, music, globals, HUD; 46 ends the chapter)
+SAFE_OPS = {0, 6, 7, 8, 9, 15, 22, 25, 26, 45, 46, 58, 59, 67}   # no references (sounds, music, globals, HUD; 46 ends the chapter;
+# Dunharrow 2026-12-05: 58 sets and 59 adds to a counter at 0x03003238 + [4], 67 plays a sound [4])
 # op 26 makes the level's screen effect object (0x0801CCE0(2), kept at 0x03003BB0); its pictures go into the tile
 # slots the region's ground uses (black squares on the ground at Edoras Fields), so a merged level's is left out
 MERGED_DROP = {26}

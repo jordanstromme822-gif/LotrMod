@@ -33,7 +33,9 @@ Script ops, offsets from the command start: obj = (group, item), gs = (group, sc
 30: obj [4], obj [6] · 31: obj [4], gs [6], path [8] · 32: xy [4], obj [8] · 33: xy [4], obj [8], gs [10] ·
 34: obj [4], path [10] · 48-51: group [4] (51 switches a group off) · 52: counter [4] (0 = the story variant 0x03003240),
 gs [7] if true, [9] if false · 62: variable [4], gs [7] / [9] · 63: variable [4] · 68: gs [4] in a 2-player game,
-else gs [6]. No references: 0, 6, 7, 9, 15, 22, 25, 26, 45.
+else gs [6] · 24: xy [4] (a hero walks to it) · 38: obj [4] · 57: counter [4] (0x03003238 + n) compared with [5] by [6], gs [7]
+if true, [9] if false. No references: 0, 6, 7, 9, 15, 22, 25, 26, 45, 58 / 59 (set / add to a counter), 67 (a sound).
+Op n's handler is entry n of the table at 0x08050838 (Dunharrow 2026-12-05: checked against ops 5, 62, 63).
 Records, (group, script) offsets by type: 02: 16, path 11 · 03 (door): script 12 · 04: 14 and 16, path 8 · 05
 (trigger zone): 13 · 06: 14 · 07: 10 · 0A (pickup): 9 · 0B (enemy): 11 · 0C: 12 · 0D: 9 · 0E: 14 · 0F: 16, xy 8 ·
 10: 14 · 12, 13: 8 · 14-17, 19, 1A, 1D, 21, 22: 10 · 25: 9. No references: 01, 08, 11, 26.

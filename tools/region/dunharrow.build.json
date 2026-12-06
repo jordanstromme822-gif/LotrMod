@@ -1,0 +1,94 @@
+{
+ "name": "Dunharrow",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square (picture 19); Dunharrow draws its own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the four Dunharrow levels in a stair of bands up the mountains, the dale's grass, earth patches and the old road between them, the Snowbourne",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/dunharrow.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "ridges",
+   "why": "ridges a level's edge cut through end in the game's own ridge tips (copied with their ground from the Rohan levels)",
+   "run": [
+    [
+     "tools/region/ridge_ends.py",
+     "{ROM}",
+     "{CFG:tools/region/dunharrow.region.json}",
+     "{ground}",
+     "{OUT}",
+     "--cost",
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": "mountains",
+   "why": "the White Mountains round the dale (grey limestone as round Edoras), the north pass to Edoras",
+   "run": [
+    [
+     "tools/region/mountains.py",
+     "{ROM}",
+     "{ridges}",
+     "{CFG:tools/region/dunharrow.mountains.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "tile sets fitted into VRAM per zone: one zone per Dunharrow level",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/dunharrow.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file: the four levels' objects and scripts in one, the north pass door to Edoras, the campfire at the Dimholt (Campsite)",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{zonefit}",
+     "{CFG:tools/region/dunharrow.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R32.webp)",
+   "run": [
+    [
+     "tools/region/w3d_preview.py",
+     "{mountains}",
+     "{OUT}/R32.webp"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}
