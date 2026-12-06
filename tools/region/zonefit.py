@@ -29,6 +29,16 @@ levels = [e['level'] for e in PK['levels']]
 _, _, rgb, grids, pixels = load(rom, levels)
 inblock = np.zeros((H8, W8), bool)
 for b in R['blocks']: inblock[b['y'] * 4:(b['y'] + b['h']) * 4, b['x'] * 4:(b['x'] + b['w']) * 4] = True
+if PK.get('rim_swappable'):   # (Dunharrow) a block's spots the region tool redrew (its rim's grass lips) are new ground too: only
+    lv_of = {e.get('block'): e['level'] for e in PK['levels']}   # spots still holding the level's own tile stay fixed
+    for b in R['blocks']:
+        g = grids.get(lv_of.get(b['name']))
+        if g is None: continue
+        for cy, row in enumerate(g):
+            for cx, c in enumerate(row):
+                for k in range(16):
+                    y, x = (b['y'] + cy) * 4 + k // 4, (b['x'] + cx) * 4 + k % 4
+                    if y < H8 and x < W8 and (GA[y][x][0] != c[0][k][0] or GB[y][x][0] != c[1][k][0]): inblock[y, x] = False
 M = PK.get('margin', 8); Z = PK['zones']
 rows = [(max(0, (a - M) * 4), min(H8, (b + M) * 4)) for a, b in Z]
 LIMIT = {'A': PK.get('max_a', 944) - 1, 'B': 512}     # one A slot kept for pack.py's zone marker tile

@@ -81,4 +81,6 @@ Dunharrow (`dunharrow.build.json`, v306) is the fifth: Harrowdale, the Stair of 
 (levels 32, 34, 30, 31), one zone each. Build it from the lore-palette ROM: `python3 tools/region/lore_rom.py ROM LORE.gba`,
 then `build.py tools/region/dunharrow.build.json LORE.gba WORK`. New options: region.py tone `gr` (mean g - r range) and
 block `void_sky` (a level's empty sky spots become the void, so mountains `block_void` covers them), cells.py SWAP for
-tile set 0x088AB7C4 (empty tile 4).
+tile set 0x088AB7C4 (empty tile 4). The v307 art pass added region.py `void_polys`/`land_polys`, blobs' rag and
+clearance, `near_follow`, `band_w`/`band_sm`, per-river `margin`; mountains.py `bite`, `clear_tones`, `terrace_max`,
+`edge_shift`, `fill_holes`, `no_lone_rock`, `bank_holes`, `block_void` as a list; zonefit.py `rim_swappable` (all opt-in).

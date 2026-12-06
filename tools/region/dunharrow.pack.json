@@ -158,5 +158,7 @@
  "max_a": 1020,
  "walk_shape": "blocked",
  "scripts": true,
- "why_scripts": "every merged level keeps its groups, scripts and paths (tools/region/level_scripts.py); each starts when a hero first walks onto it (Aragorn's and Eowyn's second chapters run 32, 34, 30, 31)"
+ "why_scripts": "every merged level keeps its groups, scripts and paths (tools/region/level_scripts.py); each starts when a hero first walks onto it (Aragorn's and Eowyn's second chapters run 32, 34, 30, 31)",
+ "rim_swappable": 1,
+ "why_rim_swappable": "the levels' rims redrawn with straw lips (region.py fringe) added upper tiles past the 512 a zone holds; those redrawn spots may take a close tile the zone already loads"
 }
