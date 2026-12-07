@@ -13,6 +13,22 @@
    ]
   },
   {
+   "id": "props",
+   "why": "the Dimholt levels' own trees and standing stones, each with its root shadow",
+   "env": {
+    "CMASK": "7",
+    "SHADOW": "1",
+    "LEVELS": "23,20,21,19,22"
+   },
+   "run": [
+    [
+     "tools/region/props_scan.py",
+     "{ROM}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
    "id": "ground",
    "why": "the five Dimholt levels in a stair of bands climbing north-west, the hills' grass and the old road between them, the streams",
    "run": [
@@ -66,13 +82,27 @@
    ]
   },
   {
+   "id": "forest",
+   "why": "the levels' trees in clumps on the dark grass, the black grove before the Dark Door, standing stones",
+   "run": [
+    [
+     "tools/region/forest.py",
+     "{props}/props.pkl",
+     "{zonefit}",
+     "{CFG:tools/region/dimholt.pack.json}",
+     "tools/region/dimholt.forest.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
    "id": "pack",
    "why": "the region file: the five levels' objects and scripts in one, the pass door to Dunharrow, the campfire at the Campsite",
    "run": [
     [
      "tools/region/pack.py",
      "{ROM}",
-     "{zonefit}",
+     "{forest}",
      "{CFG:tools/region/dimholt.pack.json}",
      "{OUT}"
     ]

@@ -31,7 +31,7 @@ def getp(i): return P[i] if isinstance(i, int) else BYNAME[i]      # a number, a
 
 def mask_poly(pts):
     m = Image.new('L', (W8, H8), 0); ImageDraw.Draw(m).polygon([(x / 8, y / 8) for x, y in pts], fill=1); return np.array(m) > 0
-walk = mask_poly(C['walk'])
+walk = mask_poly(C['walk']) if 'walk' in C else np.ones((H8, W8), bool)   # no "walk": all open ground (the Dimholt)
 inblock = np.zeros((H8, W8), bool)
 for b in R['blocks']: inblock[b['y'] * 4:(b['y'] + b['h']) * 4, b['x'] * 4:(b['x'] + b['w']) * 4] = True
 clear = np.zeros((H8, W8), bool)
@@ -103,6 +103,12 @@ def ids_for(kind, y0, default=None, h=16):
 # or a scanned prop) whole at region px (its top-left), and no tree stands on it or within "place_gap" spots of it.
 # "rings": [{"at": [x, y], "r": px, "step": px, "ids": [...], "seed": n, "arc": [deg, deg] (0 = east, 90 = south;
 # default the whole circle)}] stands trees round a glade, foot on the circle (Derndingle's hedge of trees round the Entmoot's bowl); the glade itself goes in "glades".
+# "regrass": [[x0, y0, x1, y1, dx], ...] region px: spots of a level's cut piece at its block edge (a tent cut in half)
+# take the ground of the spots dx px east (or west, dx < 0): plain, walkable (Dimholt 2026-12-07)
+for x0, y0, x1, y1, dx in C.get('regrass', []):
+    for y in range(y0 // 8, y1 // 8):
+        for x in range(x0 // 8, x1 // 8):
+            sx = x + dx // 8; GA[y][x] = GA[y][sx]; GB[y][x] = GB[y][sx]; GC[y][x] = GC[y][sx]
 levelblock = inblock.copy()
 placed = np.zeros((H8, W8), bool)
 for i, x, y, *_ in C.get('place', []):
@@ -150,6 +156,7 @@ def pack(passes, okA, okB, label):
         for y0 in range(-4, H8, dc.get('row', 1)):
             xs = list(range(-4, W8)); rnd.shuffle(xs)
             for x0 in xs:
+                if rnd.random() > dc.get('p', 1.0): continue     # "p" < 1: spots tried at random, so no rows show (Dimholt)
                 i = rnd.choice(ids_for(kind, y0, dc['ids'])); p = getp(i); h, w = len(p['A']), len(p['A'][0])
                 if y0 < 0 or x0 < 0 or y0 + h > H8 or x0 + w > W8: continue
                 mA, mB, mS = masks(i, p)
@@ -171,8 +178,22 @@ if C.get('groves'):
     gc_ = C['groves']; tn = [R['tone_names'].index(t) for t in gc_['tones']]
     on_tone = np.kron(np.isin(R['tone_at'], tn), np.ones((4, 4), bool))[:H8, :W8]
     on_tone = ndimage.binary_erosion(on_tone, iterations=gc_.get('inset', 1))
-    gok = walk & on_tone & ~clear & ~inblock & land & ~wet
-    pack(gc_['passes'], gok, gok & ~GBn, 'groves')
+    gok = walk & ~clear & ~inblock & land & ~wet
+    if gc_.get('walkable_only'):
+        # (Dimholt 2026-12-07) only plain walkable ground, never rock (mountains) or the tracks' tone
+        ok_ = np.array([[GB[y][x][0] == 0 and (GC[y][x] & 7) == 0 for x in range(W8)] for y in range(H8)])
+        if 'mountains' in R: ok_ &= ~np.asarray(R['mountains'], bool)[:H8, :W8]
+        gok &= ok_
+    for k, ps in enumerate(gc_['passes']):
+        # a pass may carry its own "tones" and "area" [x0, y0, x1, y1] (region px): a dark grove in one place
+        g = gok & on_tone
+        if ps.get('tones'):
+            t2 = np.kron(np.isin(R['tone_at'], [R['tone_names'].index(t) for t in ps['tones']]), np.ones((4, 4), bool))[:H8, :W8]
+            g = gok & ndimage.binary_erosion(t2, iterations=gc_.get('inset', 1))
+        if ps.get('area'):
+            x0_, y0_, x1_, y1_ = [v // 8 for v in ps['area']]; a_ = np.zeros((H8, W8), bool); a_[y0_:y1_, x0_:x1_] = True; g = g & a_
+        ps = dict(ps, seed=ps.get('seed', 1 + k))
+        pack([ps], g, g & ~GBn, 'groves %d' % k)
 # the deep wood is a wall: every spot there is blocked
 nb = 0
 for y, x in zip(*np.nonzero(deep & ~clear)):
@@ -180,7 +201,8 @@ for y, x in zip(*np.nonzero(deep & ~clear)):
     GC[y][x] = 1
 print('deep wood spots blocked', nb)
 # the new ground is all low ground, as the levels' own edges are (bit 3 = raised: the levels' plateaus and bridges)
-for y, x in zip(*np.nonzero(~levelblock)): GC[y][x] &= 7
+if not C.get('keep_heights'):
+    for y, x in zip(*np.nonzero(~levelblock)): GC[y][x] &= 7
 print('zone tiles A', [len(z[2]) for z in zsets], 'B', [len(z[3]) for z in zsets])
 R['walk'] = walk & ~deep | clear
 pickle.dump(R, open(os.path.join(out, 'region.pkl'), 'wb'))
