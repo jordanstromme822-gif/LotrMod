@@ -707,3 +707,30 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - zonefit `rim_swappable`: a block's spots the region tool redrew (straw lips on its rim) may be swapped like new ground
   (the redrawn rim pushed zone 0's upper layer past 512 tiles).
 - File 651,624 bytes (more tile variety than v306).
+
+## The Dimholt, the sixth region (Phase 3, v308, 2026-12-07)
+- Scope: the five Paths of the Dead levels on one tile set (0x08862070, empty tile 764, added to cells.py SWAP): 23 Road
+  (base and slot, the start), 20 Dwimerberg Base, 21 Dwimerberg Mountain, 19 Campsite, 22 Glen with the Dark Door (its
+  door to 88 kept). They climb north-west from the Dunharrow road up under the Dwimorberg, one zone each.
+- Built from the plain ROM (its own palettes are already the Dimholt's dark greens and greys).
+- Storage: first half (0x1C80000, `table_room` 32) with Isengard and Edoras; its only neighbour Dunharrow is in the
+  second half. File 721,016 bytes, 5600 x 8096 px.
+- Doors: a west pass by the Road (4 boxes at x 3616 from y 6666) -> Dunharrow entry 3 (5150, 5720), and Dunharrow's
+  east road (4 boxes at x 5300, y 5560-5940) -> Dimholt entry 3 (3796, 6831). In lore the Dimholt opens off the
+  Firienfeld's east side; the old door 31 -> 23 stays as well. Campfire at the Campsite's fire, travel id "dimholt".
+- pack_objects merge_scripted: the Campsite keeps its fire in part 0's first group (loaded by every hero), so the fire
+  search looks there too.
+- Mountains key [4, 1] (32, 48, 16): palette row 4 is used by none of the five levels' tiles.
+- Black squares in the rock were void tile-0 spots that no rock covered: mountains `void_rock` turns every void spot that
+  is not water or an open rect into rock. Lime specks under the rock came from bright grass tiles: `under_dark` keeps
+  only the darkest share of the plain tiles as ground under the rock.
+- ridge_ends `ridge_brown`: the Dimholt's cliff faces are warm earth and pale stone, so a tip counts as rock when its
+  face is earthy (no leaves, no water); 8 of 16 tips placed.
+- Streams: the levels' own streams run off their edges, so three margin-0 rivers carry them on (into the Campsite's
+  east edge, out of its south edge, out of the Base's south-west corner); the river water ramp is the levels' teal.
+  Block `keep` rects keep the water reaches at the level edges from the edge cleanup (not the bridge ends: that broke
+  the walk path).
+- Tests 2026-12-07: walks move at all five levels in 1P and 2P; doors both ways in 1P and 2P; Dunharrow's north pass
+  still reaches Edoras; online pair at 23.
+- Open for an art pass: the Dimholt's black trees (bare open grass now), some cut cliffs at level edges (a fir at the
+  Glen's east edge), the blocky track, the straight rock edge beside the Dark Door.

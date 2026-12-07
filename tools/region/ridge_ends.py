@@ -58,8 +58,18 @@ def leafy(t):                                    # leaves: green pixels (a tree,
         q = c[m] if m.any() else np.zeros((1, 3))
         leaf_c[t] = bool(((q[:, 1] > q[:, 0] + 8) & (q[:, 1] > q[:, 2] + 20)).mean() > 0.25)
     return leaf_c[t]
+earth_c = {}
+def earthy(t):                                   # a cliff face: warm earth or pale stone, no leaves, no water
+    if t is None or t[0] == BLANK or t[0] not in pixels: return False
+    if t not in earth_c:
+        p = pix(pixels[t[0]]); c = rgb[(t[1] >> 12) * 16 + p].astype(np.float32); m = p != 0
+        q = c[m] if m.any() else np.zeros((1, 3))
+        earth_c[t] = bool(m.mean() > 0.5 and ((q[:, 0] >= q[:, 2] + 12) & (q[:, 1] <= q[:, 0] + 12)).mean() > 0.6)
+    return earth_c[t]
+BROWN = CFG.get('ridge_brown')                   # (Dimholt 2026-12-07) the levels' ridges are brown earth cliffs, not grey stone
 def is_rock(a, b, c):
     if (c & 7) == 0: return False
+    if BROWN and (earthy(b) if b is not None and b[0] != BLANK else earthy(a)): return True
     g = [v for v in (greyish(a), greyish(b)) if v is not None]
     return bool(g) and max(g) > 0.55
 def is_plain(a, b, c):

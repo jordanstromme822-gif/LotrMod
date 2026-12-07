@@ -148,9 +148,53 @@
    108,
    0,
    "the same pass, box 7 of 7"
+  ],
+  [
+   5300,
+   5560,
+   40,
+   95,
+   23,
+   3,
+   "the east road out of the Dimholt's stair: into the Dimholt (its pass west of the Road, entry 3); 4 touch boxes stacked, each under 128 px (signed bytes)"
+  ],
+  [
+   5300,
+   5655,
+   40,
+   95,
+   23,
+   3,
+   "the same road, box 2 of 4"
+  ],
+  [
+   5300,
+   5750,
+   40,
+   95,
+   23,
+   3,
+   "the same road, box 3 of 4"
+  ],
+  [
+   5300,
+   5845,
+   40,
+   95,
+   23,
+   3,
+   "the same road, box 4 of 4"
   ]
  ],
- "arrivals": [],
+ "arrivals": [
+  [
+   5150,
+   5720,
+   3,
+   2,
+   "from the Dimholt's pass: on the east road beside the Campsite, facing west"
+  ]
+ ],
  "orc_bands": [],
  "walk_mask": 7,
  "base": "0x1E80000",
@@ -160,5 +204,6 @@
  "scripts": true,
  "why_scripts": "every merged level keeps its groups, scripts and paths (tools/region/level_scripts.py); each starts when a hero first walks onto it (Aragorn's and Eowyn's second chapters run 32, 34, 30, 31)",
  "rim_swappable": 1,
- "why_rim_swappable": "the levels' rims redrawn with straw lips (region.py fringe) added upper tiles past the 512 a zone holds; those redrawn spots may take a close tile the zone already loads"
+ "why_rim_swappable": "the levels' rims redrawn with straw lips (region.py fringe) added upper tiles past the 512 a zone holds; those redrawn spots may take a close tile the zone already loads",
+ "why_arrivals": "arrival 3 is the Dimholt region's pass door's target (tools/region/dimholt.pack.json)"
 }

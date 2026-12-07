@@ -1,0 +1,94 @@
+{
+ "name": "Dimholt",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square (picture 19); the Dimholt draws its own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the five Dimholt levels in a stair of bands climbing north-west, the hills' grass and the old road between them, the streams",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/dimholt.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "ridges",
+   "why": "ridges a level's edge cut through end in the game's own ridge tips (copied with their ground from the Dimholt levels)",
+   "run": [
+    [
+     "tools/region/ridge_ends.py",
+     "{ROM}",
+     "{CFG:tools/region/dimholt.region.json}",
+     "{ground}",
+     "{OUT}",
+     "--cost",
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": "mountains",
+   "why": "the Dwimorberg and the White Mountains round the glens, the pass back to Dunharrow",
+   "run": [
+    [
+     "tools/region/mountains.py",
+     "{ROM}",
+     "{ridges}",
+     "{CFG:tools/region/dimholt.mountains.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "tile sets fitted into VRAM per zone: one zone per Dimholt level",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/dimholt.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file: the five levels' objects and scripts in one, the pass door to Dunharrow, the campfire at the Campsite",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{zonefit}",
+     "{CFG:tools/region/dimholt.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R23.webp)",
+   "run": [
+    [
+     "tools/region/w3d_preview.py",
+     "{mountains}",
+     "{OUT}/R23.webp"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}

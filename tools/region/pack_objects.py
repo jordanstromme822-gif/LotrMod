@@ -303,7 +303,8 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
     FX = FY = None
     if 'campfire_level' in P:
         CL = P['campfire_level']; cx, cy = off[CL]
-        fires = [pos(it) for g in split_part(data[CL][2][1])[0] for it in g['items'] if it[0] == 0x11 and it[8] == 1]
+        fires = [pos(it) for k in (1, 0) for g in split_part(data[CL][2][k])[0][:1 if k == 0 else None] for it in g['items'] if it[0] == 0x11 and it[8] == 1]
+        # (Dimholt 2026-12-07) the Campsite (19) keeps its fire in part 0's first group, which every hero loads
         assert fires, 'no campfire in level %d' % CL
         FX, FY = fires[0][0] + cx, fires[0][1] + cy
         wk = lambda x, y: walk(x // 8, y // 8)
