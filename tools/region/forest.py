@@ -103,6 +103,12 @@ def ids_for(kind, y0, default=None, h=16):
 # or a scanned prop) whole at region px (its top-left), and no tree stands on it or within "place_gap" spots of it.
 # "rings": [{"at": [x, y], "r": px, "step": px, "ids": [...], "seed": n, "arc": [deg, deg] (0 = east, 90 = south;
 # default the whole circle)}] stands trees round a glade, foot on the circle (Derndingle's hedge of trees round the Entmoot's bowl); the glade itself goes in "glades".
+# "regrass": [[x0, y0, x1, y1, dx], ...] region px: spots of a level's cut piece at its block edge (a tent cut in half)
+# take the ground of the spots dx px east (or west, dx < 0): plain, walkable (Dimholt 2026-12-07)
+for x0, y0, x1, y1, dx in C.get('regrass', []):
+    for y in range(y0 // 8, y1 // 8):
+        for x in range(x0 // 8, x1 // 8):
+            sx = x + dx // 8; GA[y][x] = GA[y][sx]; GB[y][x] = GB[y][sx]; GC[y][x] = GC[y][sx]
 levelblock = inblock.copy()
 placed = np.zeros((H8, W8), bool)
 for i, x, y, *_ in C.get('place', []):

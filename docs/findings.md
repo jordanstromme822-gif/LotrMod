@@ -741,4 +741,4 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   512 upper tiles), the black firs before the Dark Door (area round the Glen), clumps on the dark grass, lone trees.
   The dark grass (`shade` blobs threshold -0.15) now covers about half the open ground. `place` stands a fir in front
   of 7 cliff ends that a level's edge cuts where ridge_ends found no tip (a looser tip cost gave blocky columns).
-  File 760,032 bytes.
+  File 760,000 bytes.

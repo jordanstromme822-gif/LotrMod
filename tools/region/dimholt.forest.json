@@ -272,5 +272,15 @@
    "Base west cut cliff"
   ]
  ],
- "why_place": "where a level's edge cuts a cliff and no ridge tip matched (ridge_ends), a tree from the levels stands in front of the cut end, as the levels themselves hide their cliff ends behind trees"
+ "why_place": "where a level's edge cuts a cliff and no ridge tip matched (ridge_ends), a tree from the levels stands in front of the cut end, as the levels themselves hide their cliff ends behind trees",
+ "regrass": [
+  [
+   2504,
+   1864,
+   2544,
+   1896,
+   80
+  ]
+ ],
+ "why_regrass": "the Campsite's east edge cuts a tent: its straw and pole spots take the grass beside them, and the fir placed there covers the cliff end"
 }
