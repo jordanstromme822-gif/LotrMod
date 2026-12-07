@@ -90,3 +90,5 @@ The Dimholt (`dimholt.build.json`, v308) is the sixth: the Road, Dwimerberg Base
 darkest share of the plain tiles goes under the rock) and `void_rock` (every void spot not water or open becomes rock,
 so no tile-0 squares show), ridge_ends.py `ridge_brown` (earthy cliff faces count as rock), pack_objects.py finds a
 campfire in part 0's first group, cells.py SWAP for tile set 0x08862070 (empty tile 764).
+The Dimholt's art pass (v309) uses `forest.py` for open country: no `walk` (all ground open, no deep wood), groves
+`walkable_only`, per-pass `tones`/`area`/`p`, `keep_heights`, and `place` for trees in front of cut cliff ends.

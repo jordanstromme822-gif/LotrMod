@@ -1,0 +1,276 @@
+{
+ "why": "the Dimholt as the levels show it and Tolkien tells it: the hills' own trees in clumps on the darker grass, a dark grove of firs before the Dark Door, the levels' skull-marked standing stones here and there; every tree stands on open walkable grass off the tracks, entries and doors",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   3736,
+   6831,
+   110
+  ],
+  [
+   4517,
+   6714,
+   110
+  ],
+  [
+   4510,
+   7759,
+   110
+  ],
+  [
+   4423,
+   5927,
+   110
+  ],
+  [
+   3678,
+   4968,
+   110
+  ],
+  [
+   3688,
+   4242,
+   110
+  ],
+  [
+   2526,
+   2896,
+   110
+  ],
+  [
+   2488,
+   2129,
+   110
+  ],
+  [
+   2104,
+   1744,
+   110
+  ],
+  [
+   1889,
+   415,
+   110
+  ],
+  [
+   638,
+   960,
+   110
+  ],
+  [
+   3636,
+   6700,
+   90
+  ],
+  [
+   3636,
+   6800,
+   90
+  ],
+  [
+   3636,
+   6900,
+   90
+  ],
+  [
+   3636,
+   7000,
+   90
+  ],
+  [
+   2443,
+   1790,
+   120
+  ]
+ ],
+ "groves": {
+  "tones": [
+   "shade"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "standing stones",
+    "ids": [
+     26,
+     43,
+     85,
+     196,
+     61,
+     62,
+     70,
+     74,
+     86,
+     135
+    ],
+    "tones": [
+     "grass",
+     "shade"
+    ],
+    "gap": [
+     56,
+     90
+    ],
+    "seed": 14,
+    "p": 0.2
+   },
+   {
+    "kind": "grove",
+    "why": "the black trees before the Dark Door",
+    "ids": [
+     107,
+     107,
+     183,
+     186,
+     187,
+     194,
+     197,
+     222,
+     212,
+     20,
+     160
+    ],
+    "tones": [
+     "shade",
+     "grass"
+    ],
+    "area": [
+     200,
+     100,
+     2400,
+     1700
+    ],
+    "gap": [
+     8,
+     15
+    ],
+    "flat": 0.8,
+    "seed": 11,
+    "p": 0.04
+   },
+   {
+    "kind": "grove",
+    "why": "clumps on the dark patches",
+    "ids": [
+     5,
+     35,
+     153,
+     177,
+     182,
+     183,
+     186,
+     187,
+     194,
+     197,
+     212,
+     220,
+     222,
+     0,
+     6,
+     69,
+     150,
+     161,
+     210,
+     121,
+     20,
+     33,
+     160,
+     65,
+     107
+    ],
+    "gap": [
+     10,
+     18
+    ],
+    "flat": 0.8,
+    "seed": 12,
+    "p": 0.05
+   },
+   {
+    "kind": "grove",
+    "why": "lone trees on the open grass",
+    "ids": [
+     5,
+     35,
+     153,
+     177,
+     182,
+     183,
+     186,
+     187,
+     194,
+     197,
+     212,
+     220,
+     222,
+     0,
+     6,
+     69,
+     150,
+     161,
+     210,
+     121,
+     107
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     24,
+     40
+    ],
+    "flat": 0.8,
+    "seed": 13,
+    "p": 0.2
+   }
+  ]
+ },
+ "place": [
+  [
+   107,
+   2488,
+   1754,
+   "Campsite east: a fir in front of the cliff the level's edge cuts"
+  ],
+  [
+   107,
+   4040,
+   5874,
+   "Base east cut cliff"
+  ],
+  [
+   107,
+   4376,
+   5754,
+   "Base east cut cliff"
+  ],
+  [
+   107,
+   5112,
+   6618,
+   "Road east cut cliff"
+  ],
+  [
+   107,
+   1848,
+   730,
+   "Glen east cut cliff"
+  ],
+  [
+   107,
+   1848,
+   900,
+   "Glen east cut cliff"
+  ],
+  [
+   107,
+   3632,
+   5554,
+   "Base west cut cliff"
+  ]
+ ],
+ "why_place": "where a level's edge cuts a cliff and no ridge tip matched (ridge_ends), a tree from the levels stands in front of the cut end, as the levels themselves hide their cliff ends behind trees"
+}

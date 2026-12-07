@@ -734,3 +734,11 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   still reaches Edoras; online pair at 23.
 - Open for an art pass: the Dimholt's black trees (bare open grass now), some cut cliffs at level edges (a fir at the
   Glen's east edge), the blocky track, the straight rock edge beside the Dark Door.
+- Art pass v309 (2026-12-07): a `props` step (the five levels' own trees, firs and skull-marked stones) and a `forest`
+  step with no deep wood: `forest.py` without `walk` treats all ground as open, groves `walkable_only` (plain walkable
+  ground, never rock), per-pass `tones` and `area`, pass `p` (spots tried at random, so trees stand in no rows), and
+  `keep_heights`. Passes in order: standing stones (first: they need upper-layer tiles, and the trees fill each zone's
+  512 upper tiles), the black firs before the Dark Door (area round the Glen), clumps on the dark grass, lone trees.
+  The dark grass (`shade` blobs threshold -0.15) now covers about half the open ground. `place` stands a fir in front
+  of 7 cliff ends that a level's edge cuts where ridge_ends found no tip (a looser tip cost gave blocky columns).
+  File 760,032 bytes.
