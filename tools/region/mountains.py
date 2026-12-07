@@ -94,6 +94,12 @@ print('source symbols', len(syms), 'contexts', len(idx))
 void = np.array([[a[0] == 0 for a in row] for row in GA])
 blank0 = void.copy()
 if R.get('water8') is not None:               # (Edoras' rivers, 2026-12-05) water is not the void past the map's edge: no
+    if CFG.get('bank_holes'):                 # (Dunharrow) single void spots the river's 8 px banks left beside the water: each
+        lab_, n_ = ndimage.label(void & ~R['water8'])   # seeded a lump of rock on the bank; they are the river's water too
+        outer_ = set(np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1]]).tolist()))
+        sz_ = ndimage.sum(void & ~R['water8'], lab_, range(1, n_ + 1)); wnear = ndimage.binary_dilation(R['water8'], iterations=2)
+        small = np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if v <= CFG['bank_holes'] and i + 1 not in outer_]) & wnear
+        R['water8'] = R['water8'] | small; print('bank holes made river', int(small.sum()))
     void &= ~R['water8']                      # mountains or drop there; the game's water layer shows through it
 land = ~void
 excl = np.zeros_like(void)
@@ -116,10 +122,19 @@ if road is not None:
         passes |= (t > -2) & (t < CFG.get('band_out', 64) + 4) & (o <= rg + 1)
         print('pass at px', int(ex * 8), int(ey * 8), 'heading', round(dx, 2), round(dy, 2))
     excl |= passes
+if CFG.get('clear_tones') and R.get('tone_at') is not None:   # (Dunharrow) tracks laid as a tone, not a road: kept clear of rock
+    tc = np.isin(R['tone_at'], [R['tone_names'].index(t) for t in CFG['clear_tones']])
+    tc8 = np.kron(tc, np.ones((4, 4), bool))[:void.shape[0], :void.shape[1]]
+    trackgap = ndimage.binary_dilation(tc8, iterations=CFG.get('road_gap', 5))
+    for b in R['blocks']:                     # a block's own void (the Plateau's crag) still takes rock where a track ends by it
+        trackgap[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] &= ~void[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4]
+    excl |= trackgap
+else: trackgap = np.zeros_like(void)
 for b in R['blocks']:
     m = CFG.get('block_gap', 2)
     ys_, xs_ = slice(max(0, b['y'] * 4 - m), b['y'] * 4 + b['h'] * 4 + m), slice(max(0, b['x'] * 4 - m), b['x'] * 4 + b['w'] * 4 + m)
-    if CFG.get('block_void'):   # the block's own open spots take mountains too (the Hornburg's sky above the Deep, Helm's Deep 2026-12-04)
+    bv = CFG.get('block_void')   # a list of block names (Dunharrow): only those blocks (the Hills' river is see-through water, not sky)
+    if bv and (not isinstance(bv, list) or b.get('name') in bv):   # the block's own open spots take mountains too (the Hornburg's sky above the Deep, Helm's Deep 2026-12-04)
         bm = np.zeros_like(void); bm[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
         excl |= bm & ~void
     else: excl[ys_, xs_] = True
@@ -137,9 +152,33 @@ yb, xb = np.mgrid[0:H8, 0:W8]
 d_border = np.minimum(np.minimum(yb, H8 - 1 - yb), np.minimum(xb, W8 - 1 - xb)).astype(np.float64)
 nz = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5)).standard_normal((H8, W8)), 10)
 # the land's own edge wobbles too (long straight stretches of rock read as a ruler line): up to edge_wobble spots more
+# ('edge_shift' spots added before the clip at 0 (Dunharrow): the wobble is seldom clipped, so the edge rarely runs on the outline)
 nz2 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 1).standard_normal((H8, W8)), 6)
 d_border += nz / nz.std() * CFG.get('border_wobble', 5)      # a wavy line, not a ruler's
-M = ((void & (d_land <= CFG.get('band_out', 64))) | (land & (d_void <= CFG.get('band_in', 2) + np.clip(nz2 / nz2.std() * CFG.get('edge_wobble', 4), 0, None))) | (d_border < CFG.get('border', 40))) & ~excl
+M = ((void & (d_land <= CFG.get('band_out', 64))) | (land & (d_void <= CFG.get('band_in', 2) + np.clip(nz2 / nz2.std() * CFG.get('edge_wobble', 4) + CFG.get('edge_shift', 0), 0, None))) | (d_border < CFG.get('border', 40))) & ~excl
+for bn, (b0, b1) in CFG.get('bite', {}).items():   # (Dunharrow's Plateau, 2026-12-06) {block name or level: [min, max] spots}: where the land's
+    # edge is that block's own edge, the rock bites into the block's outer spots (a wobbly min-max), so the level's cliffs that its
+    # map edge cut run on into the mountain side instead of stopping in a straight line
+    for b in R['blocks']:
+        if str(b.get('level')) != str(bn) and b.get('name') != bn: continue
+        bm = np.zeros_like(void); bm[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
+        nzb = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 9).standard_normal((H8, W8)), 3); nzb /= nzb.std()
+        bite = bm & land & (d_void <= b0 + (b1 - b0) * np.clip(0.5 + 0.35 * nzb, 0, 1))
+        if road is not None: bite &= ~ndimage.binary_dilation(road, iterations=CFG.get('road_gap', 5))
+        bite &= ~trackgap
+        M |= bite; print('bite', bn, int(bite.sum()), 'spots')
+if CFG.get('fill_holes'):       # (Dunharrow) small pits of ground left inside the rock (the wobbly sides of an 'open' rect, the edge
+    inb_ = np.zeros_like(M)      # wobble meeting itself): rock too, unless a level, a track or water is in them
+    for b in R['blocks']: inb_[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
+    keep_ = inb_ | trackgap | (R['water8'] if R.get('water8') is not None else np.zeros_like(M))
+    lab_, n_ = ndimage.label(~M); sz_ = ndimage.sum(~M, lab_, range(1, n_ + 1)); kp_ = ndimage.maximum(keep_.astype(np.uint8), lab_, range(1, n_ + 1))
+    edge_ = set(np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1]])).tolist())
+    holes = np.isin(lab_, [i + 1 for i in range(n_) if sz_[i] <= CFG['fill_holes'] and not kp_[i] and i + 1 not in edge_])
+    M |= holes; print('holes in the rock filled', int(holes.sum()))
+if CFG.get('no_lone_rock'):     # (Dunharrow) a piece of rock standing on the land alone (the edge wobble crept round an 'open'
+    lab_, n_ = ndimage.label(M)  # rect's corner) is a lump in the field: every piece must hold some void (it rises from beyond the land)
+    has_v = ndimage.maximum(void.astype(np.uint8), lab_, range(1, n_ + 1))
+    lone = np.isin(lab_, [i + 1 for i, v in enumerate(has_v) if not v]); M &= ~lone; print('lone rock spots dropped', int(lone.sum()))
 if CFG.get('min_piece'):        # crumbs of rock left by the open rects' wavy sides go
     lab_, n_ = ndimage.label(M); sz_ = ndimage.sum(M, lab_, range(1, n_ + 1))
     M &= ~np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if v < CFG['min_piece']])
@@ -147,7 +186,7 @@ dM = ndimage.distance_transform_edt(M)                 # how deep into the mount
 per, first = CFG.get('terrace', [12, 7])
 yy, xx = np.mgrid[0:H8, 0:W8]
 wob = 2.0 * np.sin(xx / 6.1 + yy / 5.3) + 1.5 * np.sin(xx / 3.7 - yy / 4.1)
-ter = M & (np.mod(dM + wob, per) < 1.0) & (dM > first)
+ter = M & (np.mod(dM + wob, per) < 1.0) & (dM > first) & (dM < CFG.get('terrace_max', 1e9))   # (Dunharrow) tiers only near the valley
 target = np.where(M & ~ter, 1, 0)
 print('mountain spots', int(M.sum()), 'terrace', int(ter.sum()))
 

@@ -143,8 +143,9 @@
     20,
     18
    ],
-   "tone": "meadow",
-   "clean": "nsew"
+   "tone": "straw",
+   "clean": "ew",
+   "why_clean": "no cleanup along the north and south edges: the level's river runs along them, and the cleanup cut it into strips"
   },
   {
    "name": "Plateau",
@@ -153,7 +154,7 @@
     70,
     58
    ],
-   "tone": "meadow",
+   "tone": "straw",
    "clean": "nsew",
    "void_sky": 1,
    "why_void": "the Plateau showed sky past its top edge: the mountains rise there instead (mountains block_void)"
@@ -165,8 +166,17 @@
     98,
     114
    ],
-   "tone": "meadow",
-   "clean": "nsew"
+   "tone": "straw",
+   "clean": "nsew",
+   "clear": [
+    [
+     4,
+     3,
+     18,
+     12
+    ]
+   ],
+   "why_clear": "a tree's roots and two scraps of its crown, the rest of it cut off by the map's top edge"
   },
   {
    "name": "Campsite",
@@ -175,7 +185,7 @@
     138,
     158
    ],
-   "tone": "meadow",
+   "tone": "straw",
    "clean": "nsew"
   }
  ],
@@ -186,6 +196,25 @@
   31
  ],
  "tones": {
+  "straw": {
+   "levels": [
+    30,
+    31,
+    32,
+    34
+   ],
+   "top": 60,
+   "grass": 1,
+   "gr": [
+    -14,
+    -5
+   ],
+   "lum": [
+    110,
+    150
+   ],
+   "why": "the levels' own straw-gold grass, the ground round every level (most of their plain ground): the dale's main ground, so a level's straw runs on into it instead of ending in a frame"
+  },
   "meadow": {
    "levels": [
     30,
@@ -199,7 +228,18 @@
     -4,
     20
    ],
-   "why": "the dale's own green grass (the Hills' and the Plateau's)"
+   "why": "green meadow in broad ragged patches over the straw (Harrowdale's grass; the Firienfeld's 'wide upland field'), kept 5 cells off the levels so their own straw edge runs on into straw",
+   "blobs": [
+    8,
+    0.2,
+    0.45,
+    5
+   ],
+   "with": "straw",
+   "lum": [
+    70,
+    124
+   ]
   },
   "track": {
    "levels": [
@@ -218,7 +258,7 @@
     88,
     112
    ],
-   "with": "meadow",
+   "with": "straw",
    "redraw": true,
    "paths": [
     {
@@ -289,21 +329,25 @@
        25400
       ],
       [
-       16600,
+       16460,
        25700
       ],
       [
-       16400,
-       25950
+       16230,
+       25900
       ],
       [
-       16195,
-       26176
+       16100,
+       26090
+      ],
+      [
+       16200,
+       26190
       ]
      ],
      "w": 48,
      "wobble": 16,
-     "note": "the Stair of the Hold: the road in turns from the Hills up to the Plateau",
+     "note": "the Stair of the Hold: the road in turns from the Hills up to the Plateau, round the crag's west end into its top-left",
      "raw": [
       [
        2440,
@@ -322,16 +366,20 @@
        1300
       ],
       [
-       2700,
+       2560,
        1600
       ],
       [
-       2500,
-       1850
+       2330,
+       1800
       ],
       [
-       2295,
-       2076
+       2200,
+       1990
+      ],
+      [
+       2300,
+       2090
       ]
      ]
     },
@@ -516,8 +564,147 @@
     50,
     700
    ]
+  },
+  {
+   "pts": [
+    [
+     14508,
+     24653
+    ],
+    [
+     14768,
+     24640
+    ],
+    [
+     14960,
+     24650
+    ]
+   ],
+   "w": 110,
+   "wobble": 10,
+   "note": "the Snowbourne along the Hills' top edge, where the level's own river runs along it (it was capped into strips): open water above the whole reach; no margin, so it meets the level's water with no bank between",
+   "margin": 0
+  },
+  {
+   "pts": [
+    [
+     16070,
+     25260
+    ],
+    [
+     16190,
+     25268
+    ],
+    [
+     16280,
+     25290
+    ],
+    [
+     16300,
+     25330
+    ]
+   ],
+   "w": 80,
+   "wobble": 8,
+   "margin": 0,
+   "note": "the Hills' river where it runs along the level's bottom edge to its south-east corner: open water below that whole reach, no bank between"
   }
  ],
  "why_rivers": "lore: the Snowbourne rises below the Dwimorberg, runs down past Dunharrow and through Harrowdale to Edoras; the Hills' own river leaves its south-east and north-west corners, so it comes down out of the mountains under the Stair and goes on north toward Edoras",
- "rim_erode": 4
+ "rim_erode": 4,
+ "tone_clean": 2,
+ "void_polys": [
+  [
+   [
+    16944,
+    25900
+   ],
+   [
+    17400,
+    25900
+   ],
+   [
+    17400,
+    26880
+   ],
+   [
+    17100,
+    26900
+   ],
+   [
+    16944,
+    26860
+   ]
+  ],
+  [
+   [
+    16136,
+    26330
+   ],
+   [
+    16136,
+    26960
+   ],
+   [
+    16060,
+    27010
+   ],
+   [
+    15950,
+    27000
+   ],
+   [
+    15880,
+    26850
+   ],
+   [
+    15900,
+    26700
+   ],
+   [
+    15870,
+    26600
+   ],
+   [
+    15960,
+    26480
+   ],
+   [
+    16040,
+    26340
+   ]
+  ]
+ ],
+ "why_void_polys": "The Plateau (the Stair of the Hold) is set into the mountainside: no land beside its west and east sides (layout px, cell exact), so the rock comes up to them, joins the crag above it, and its terraces' cliffs run into the mountain. The west spur ends above the Plateau's foot, so the way round it (the river meadow, then south under the spur) stays open: the level's own terraces don't join its top to its bottom",
+ "land_polys": [
+  [
+   [
+    16150,
+    27120
+   ],
+   [
+    16500,
+    27120
+   ],
+   [
+    16500,
+    27450
+   ],
+   [
+    16150,
+    27450
+   ]
+  ]
+ ],
+ "why_land_polys": "a dent of the smoothed outline below the Plateau left a lone crumb of rock in the field",
+ "band_w": 8,
+ "band_sm": 6.0,
+ "why_band": "the meadow patches' edges ran along the 32 px cells (stair steps): the 8 px band between tones is 8 spots wide and its line smoothed over 6 spots, so it curves",
+ "near_follow": {
+  "meadow": [
+   -1,
+   30
+  ]
+ },
+ "why_near_follow": "where a level's edge is green grass (the Hills' east side, the camp's lawn), the ground grown beside it is green too, so the level doesn't end in a straight green/straw line"
 }

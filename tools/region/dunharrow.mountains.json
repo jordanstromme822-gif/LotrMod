@@ -20,8 +20,8 @@
  "edge_wobble": 10,
  "border": 40,
  "terrace": [
-  12,
-  7
+  26,
+  10
  ],
  "shade": [
   8,
@@ -112,7 +112,9 @@
   11,
   2
  ],
- "block_void": 1,
+ "block_void": [
+  "Plateau"
+ ],
  "open": [
   [
    400,
@@ -121,7 +123,7 @@
    430
   ]
  ],
- "open_wobble": 5,
+ "open_wobble": 14,
  "min_piece": 40,
  "why": "The White Mountains round Dunharrow, the same grey limestone as round Edoras and Helm's Deep; one pass at the north edge where the road and the Snowbourne go down Harrowdale to Edoras. Key colour palette 11 index 2 (88, 96, 56) in the live (lore) palette: row 11 is the Plateau's sky bank, which no tile of the four levels uses, and the region's slot (32) has no sky layer; no other palette colour matches it.",
  "water_tone": [
@@ -153,5 +155,25 @@
  "why_under": "bare trodden earth in the gaps between the ridges (as round Edoras), not grass",
  "border_wobble": 14,
  "why_open": "[400,0,1300,430]: the north pass (Harrowdale, the road down to Edoras), with the Snowbourne running out through it",
- "why_block_void": "the Plateau showed sky past its top edge: the mountains rise there instead (the Dwimorberg above the Stair)"
+ "why_block_void": "the Plateau showed sky past its top edge: the mountains rise there instead (the Dwimorberg above the Stair)",
+ "bite": {
+  "Plateau": [
+   1,
+   10
+  ]
+ },
+ "why_bite": "the Plateau's terrace cliffs ran off its map's west and east edges and stopped in a straight cut; the rock now bites 1-5 spots into those edges, so the cliffs go into the mountain side",
+ "why_terrace": "ground lines between the ridges every 26 spots (Edoras: 12), and only within 60 spots of the valley (terrace_max): the gaps show the dale's straw track, bright against the grey limestone; close lines all over read as stripes, the high mountains are solid rock",
+ "clear_tones": [
+  "track"
+ ],
+ "why_clear_tones": "the dale's tracks (the road up the Stair, the stones' line) stay clear of rock (road_gap spots either side)",
+ "terrace_max": 60,
+ "bank_holes": 8,
+ "why_bank_holes": "single void spots the Snowbourne's banks left beside the water seeded lumps of rock on the banks; void holes up to 8 spots next to the river become its water",
+ "no_lone_rock": 1,
+ "edge_shift": 8,
+ "why_edge_shift": "the rock's edge ran dead straight where the dale's outline does (the west side by the camp): the wobble into the land is shifted 8 spots, so it is seldom clipped flat at the outline",
+ "fill_holes": 600,
+ "why_fill_holes": "pits of straw left inside the rock by the north pass's wobbly sides (up to 600 spots, none holding a level, track or water) are rock too"
 }

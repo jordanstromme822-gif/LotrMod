@@ -89,6 +89,16 @@ if any(b.get('void_open') for b in blocks):     # (Helm's Deep) a block's cells 
         for cy_ in range(b['h']):
             for cx_ in range(b['w']):
                 if all(b['A8'][cy_ * 4 + k // 4][cx_ * 4 + k % 4] is None for k in range(16)): inblock[b['y'] + cy_, b['x'] + cx_] = -1
+for poly in CFG.get('void_polys', []):        # (Dunharrow) [[x, y], ...] layout px: cells whose centre is inside are not land (blocks
+    from PIL import ImageDraw                 # stay): a notch sharper than the smoothed outline allows (the rock right up to a level's side)
+    m = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(m).polygon([((x - RX) / 32 - bx0 - 0.5, (y - RY) / 32 - by0 - 0.5) for x, y in poly], fill=1)
+    land &= ~(np.array(m) > 0)
+for poly in CFG.get('land_polys', []):        # (Dunharrow) and cells inside these are land: a dent the smoothed outline left
+    from PIL import ImageDraw
+    m = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(m).polygon([((x - RX) / 32 - bx0 - 0.5, (y - RY) / 32 - by0 - 0.5) for x, y in poly], fill=1)
+    land |= np.array(m) > 0
 land |= inblock >= 0
 if CFG.get('land_to_edge'):                    # land that reaches the map's border runs on to it (the camera stops at the
     edge = np.zeros_like(land)                 # border, so a strip of nothing there would be seen: Fangorn's west gate)
@@ -264,8 +274,13 @@ if any(SPECIAL(tn) for tn in CFG['tones']):
             sd = ndimage.distance_transform_edt(~ins) - ndimage.distance_transform_edt(ins)
             tone_at[sd + noise * CFG.get('blend', 3) * t.get('wob', 1.0) < 0] = ti
         if 'blobs' in t:                          # rounded patches wherever a smooth noise is high ([sigma cells, threshold])
-            sg, th = t['blobs']
+            sg, th = t['blobs'][:2]
             n4 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 29 + ti).normal(0, 1, (H, W)), sg); n4 /= n4.std()
+            if len(t['blobs']) > 2:               # [.., rag] (Dunharrow): a finer noise added, so a big patch's outline is ragged,
+                n4b = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 31 + ti).normal(0, 1, (H, W)), max(1.0, sg / 4))
+                n4 = n4 + t['blobs'][2] * n4b / n4b.std()   # not a smooth curve with long straight stretches
+            if len(t['blobs']) > 3:               # [.., .., clear] cells: no patch within that of a level, so the level's own edge
+                n4 = np.where(dist_b.min(0) + noise * CFG.get('blend', 3) < t['blobs'][3], -9, n4)   # (straw) runs on into the same straw, no straight line at its side (the limit wobbles)
             tone_at[n4 > th] = ti
         if 'paths' in t:
             yy_, xx_ = np.mgrid[:H, :W]; cxx, cyy = xx_ + 0.5, yy_ + 0.5
@@ -474,7 +489,7 @@ for b, side, a0, a1, depth in water_notch:
 # rivers (Edoras, 2026-12-05): 'rivers': [{pts: [[x, y], ...] layout px, w: px, wobble: px}, ...] open water down each line,
 # the way a level's water runs off its edge (the levels' water is the see-through spots over the water layer); its banks
 # come from the shore pass below
-RV = np.zeros_like(DW)
+RV = np.zeros_like(DW); RVm = {}
 for k_, rv in enumerate(CFG.get('rivers', [])):
     pts = [((x - RX) - bx0 * 32, (y - RY) - by0 * 32) for x, y in rv['pts']]
     if rv.get('meander'):   # 'meander': [amp, wavelength] px: bends along the line, so no reach runs straight
@@ -497,7 +512,9 @@ for k_, rv in enumerate(CFG.get('rivers', [])):
     nz = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 71 + k_).normal(0, 1, ((Y1_ - Y0_) // 8 + 2, (X1_ - X0_) // 8 + 2)), 6)
     nz /= nz.std() or 1
     nz = np.kron(nz, np.ones((8, 8)))[:Y1_ - Y0_, :X1_ - X0_]
-    RV[Y0_:Y1_, X0_:X1_] |= d + nz * rv.get('wobble', 20) < rv['w'] / 2
+    if 'margin' in rv:                        # (Dunharrow) this river's own margin off the levels' dry ground (0: right up to it)
+        RVm.setdefault(rv['margin'], np.zeros_like(DW))[Y0_:Y1_, X0_:X1_] |= d + nz * rv.get('wobble', 20) < rv['w'] / 2
+    else: RV[Y0_:Y1_, X0_:X1_] |= d + nz * rv.get('wobble', 20) < rv['w'] / 2
     print('river', rv.get('note', k_)[:40], 'px', int((d + nz * rv.get('wobble', 20) < rv['w'] / 2).sum()))
 if CFG.get('rivers'):   # a river keeps off a level's dry ground by a ragged margin of new grass (it met it in a straight cut
     # along the level's edge); it still joins the levels' own water where that runs off their edge
@@ -506,6 +523,9 @@ if CFG.get('rivers'):   # a river keeps off a level's dry ground by a ragged mar
     rn = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 73).normal(0, 1, (H8, W8)), 2); rn /= rn.std() or 1
     ok8 = (open8 & ~fixed8 & (ndimage.distance_transform_edt(~dry) + 1.2 * rn > CFG.get('river_margin', 3))) | lw8
     DW |= RV & np.kron(ok8, np.ones((8, 8), bool))
+    for mg, rvm in RVm.items():
+        ok8 = (open8 & ~fixed8 & (ndimage.distance_transform_edt(~dry) + (1.2 * rn if mg else 0) > mg)) | lw8
+        DW |= rvm & np.kron(ok8, np.ones((8, 8), bool))
 DW &= np.kron(open8 | fixed8, np.ones((8, 8), bool))
 
 # ---- ground next to the blocks: 8 px tiles one by one ---------------------------------------------------------------
@@ -516,9 +536,23 @@ if CFG.get('fringe') == 'tone':               # (Edoras) a ragged limit, not a s
 tb = np.zeros((H, W), bool)
 tb[:, 1:] |= tone_at[:, 1:] != tone_at[:, :-1]; tb[:, :-1] |= tone_at[:, 1:] != tone_at[:, :-1]
 tb[1:, :] |= tone_at[1:, :] != tone_at[:-1, :]; tb[:-1, :] |= tone_at[1:, :] != tone_at[:-1, :]
-band8 = ndimage.binary_dilation(np.kron(tb, np.ones((4, 4), bool)), iterations=3) & open8 & ~near
+band8 = ndimage.binary_dilation(np.kron(tb, np.ones((4, 4), bool)), iterations=CFG.get('band_w', 3)) & open8 & ~near   # 'band_w' spots (Dunharrow 8: room for a smooth curve)
 near |= ndimage.binary_dilation(np.kron(ndimage.binary_dilation(land, iterations=1) & ~land, np.ones((4, 4), bool)), iterations=1) & False
 tone8 = np.kron(tone_at, np.ones((4, 4), int))
+if CFG.get('near_follow'):                    # (Dunharrow) {tone: [lo, hi]}: the ground grown next to a level takes that tone where the
+    _, (iy_, ix_) = ndimage.distance_transform_edt(~fixed8, return_indices=True)   # level's nearest edge spot is that colour (its
+    gr_c = {}                                 # mean g - r in [lo, hi]): a level's green edge runs on green, not into a straight straw line
+    def _grv(k):
+        if k not in gr_c:
+            q = tpx(k)[0].reshape(-1, 3).astype(np.float32) if isinstance(k, tuple) and isinstance(k[0], int) and k[0] in pixels else None
+            gr_c[k] = None if q is None else float((q[:, 1] - q[:, 0]).mean())
+        return gr_c[k]
+    for tn_, (lo_, hi_) in CFG['near_follow'].items():
+        ti_ = tone_names.index(tn_); n_ = 0
+        for y, x in zip(*np.nonzero(near)):
+            v = _grv(GA[iy_[y, x]][ix_[y, x]])
+            if v is not None and lo_ <= v <= hi_: tone8[y, x] = ti_; n_ += 1
+        print('near ground following the levels as', tn_, n_)
 for ti, tn in enumerate(tone_names):
     t = tones[tn]
     for k in t['keys']: col_of.setdefault(k, col_votes[k].most_common(1)[0][0] if col_votes[k] else 0)
@@ -594,7 +628,7 @@ if band8.any():
         # tones that are not neighbours in the list (Fangorn's floors): the mean of their numbers would be a third tone,
         # so each spot takes the one of its two strongest tones the same wobble picks
         t8 = np.kron(tone_at, np.ones((4, 4), int))
-        ind = np.stack([ndimage.gaussian_filter((t8 == ti).astype(np.float32), 3.0) for ti in range(len(tone_names))])
+        ind = np.stack([ndimage.gaussian_filter((t8 == ti).astype(np.float32), CFG.get('band_sm', 3.0)) for ti in range(len(tone_names))])
         o = np.argsort(-ind, axis=0); t1, t2 = o[0], o[1]
         i1 = np.take_along_axis(ind, t1[None], 0)[0]; i2 = np.take_along_axis(ind, t2[None], 0)[0]
         fine = np.where(i2 - i1 + 0.7 * n8 * np.sign(t2 - t1) > 0, t2, t1)

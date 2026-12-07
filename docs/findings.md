@@ -686,5 +686,24 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   (Edoras region (3088, 9614)) -> 32 entry 0 (the Hills' west end). Kept: Camps -> 35 River Crossing (scripted, story
   variants 4-7), Campsite -> 125 Foothills / 23 Road. Campfire at the Campsite fire (4818, 5517), travel id "dunharrow".
 - Script ops added (level_scripts.py): 24 xy, 38 obj, 57 counter compare (gs [7]/[9]); 58, 59, 67 safe.
-- Art pass still to do: the levels' straw rims show as rectangular frames round each block, the Plateau crag has
-  meadow terrace lines through it, the level edges' cliffs end cut.
+- Art pass v307 (2026-12-06): the region's main ground is now the levels' own straw (tone `straw`, gr [-14, -5], lum
+  [110, 150]), so a level's straw edge runs on into straw instead of ending in a pale frame; green meadow comes in broad
+  ragged patches (`blobs` [8, 0.2, 0.45, 5]: sigma, threshold, finer noise for a ragged outline, cells kept off the
+  levels) and next to a level whose edge is green (`near_follow`). The tone band is 8 spots wide, smoothed over 6
+  (`band_w`, `band_sm`), so the patches' edges curve instead of following the 32 px cells.
+- The Plateau sits in the mountainside: `void_polys` (cell-exact, past the smoothed outline) cut the land beside its
+  west and east sides, mountains `bite` lets the rock into its outer 1-10 spots (wobbly), so its terrace cliffs run into
+  the rock; the crag above it joins the east mountains. The west spur stops above the Plateau's foot: the level's own
+  terraces don't join its top to its bottom, so the way round it (river meadow, then south) must stay open (walkcheck).
+  The road up the Stair goes round the crag's west end; mountains `clear_tones` ["track"] keeps rock off the tracks.
+- Mountains: `terrace` [26, 10] + `terrace_max` 60 (tiers only near the valley; the gaps show the straw track, bright
+  stripes on grey); `edge_shift` 8 (the edge wobble seldom clips flat on the outline: no ruler lines); `open_wobble`
+  14; `fill_holes` 600 (pits in the rock); `no_lone_rock` (a rock piece holding no void is a lump in the field);
+  `bank_holes` 8 (single void spots the river banks left seeded rock lumps: they become river); `block_void` takes a
+  list of block names (the Hills' see-through river is not sky).
+- The Hills' own river runs along its north edge and out along its south edge: the edge cleanup ('clean') cut it into
+  strips, so the Hills clean only 'ew', and two short rivers with `margin` 0 lie along those reaches outside the level,
+  so the level's water meets the Snowbourne with no bank between.
+- zonefit `rim_swappable`: a block's spots the region tool redrew (straw lips on its rim) may be swapped like new ground
+  (the redrawn rim pushed zone 0's upper layer past 512 tiles).
+- File 651,624 bytes (more tile variety than v306).
