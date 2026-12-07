@@ -1,0 +1,169 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  23,
+  20,
+  21,
+  19,
+  22
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 40,
+ "terrace": [
+  26,
+  10
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   24,
+   28,
+   36
+  ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
+  "13": [
+   70,
+   72,
+   74
+  ],
+  "14": [
+   94,
+   96,
+   98
+  ],
+  "15": [
+   8,
+   8,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  4,
+  1
+ ],
+ "open_wobble": 14,
+ "min_piece": 40,
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    0,
+    112,
+    124
+   ],
+   [
+    88,
+    188,
+    166
+   ]
+  ],
+  "why": "the mountain streams: the game's own water ripples recoloured along the levels' own teal water (about (0,136,144) to (80,184,160))"
+ },
+ "under_tone": [
+  "shade",
+  "track"
+ ],
+ "border_wobble": 14,
+ "clear_tones": [
+  "track"
+ ],
+ "terrace_max": 1,
+ "bank_holes": 8,
+ "no_lone_rock": 1,
+ "edge_shift": 8,
+ "fill_holes": 600,
+ "block_void": [
+  "Glen",
+  "Mountain"
+ ],
+ "void_rock": 1,
+ "why_void_rock": "void spots the rock left mid-map (beside a stream, by the pass) showed as black squares: they are rock too",
+ "why": "The Dwimorberg and the White Mountains round the Dimholt, the same grey limestone as round Dunharrow; one pass west of the Road where the old road goes back to Dunharrow. Key colour palette 4 index 1 (32, 48, 16): no tile of the five levels uses palette row 4, and no other palette colour matches it.",
+ "why_pass": "the pass west of the Road (the old road back to Dunharrow) is the track's own gap through the rock (clear_tones), a narrow defile; no open rect, whose straight sides showed",
+ "why_block_void": "the Glen and the Mountain show sky past their top edges: the mountains rise there instead",
+ "under_dark": 0.25,
+ "why_under": "the ground in the rock's gaps is the darkest of the hills' shaded grass and earth, so the gaps read as shadow, not bright grass specks",
+ "bite": {
+  "Glen": [
+   1,
+   3
+  ]
+ },
+ "why_bite": "the rock bites a little into the Glen's west edge, so the cliff its cave (the Dark Door) opens in runs on into the mountain side",
+ "why_terrace": "no ground lines in the rock: the Dwimorberg's sides are sheer and dark (lore), and green lines through grey rock read as stripes"
+}

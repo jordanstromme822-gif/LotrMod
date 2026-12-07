@@ -182,6 +182,11 @@ if CFG.get('no_lone_rock'):     # (Dunharrow) a piece of rock standing on the la
 if CFG.get('min_piece'):        # crumbs of rock left by the open rects' wavy sides go
     lab_, n_ = ndimage.label(M); sz_ = ndimage.sum(M, lab_, range(1, n_ + 1))
     M &= ~np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if v < CFG['min_piece']])
+if CFG.get('void_rock'):        # (Dimholt) every void spot the rock left (beside a stream's bank, a track's gap) is rock too: an empty
+    _w8 = R['water8'] if R.get('water8') is not None else np.zeros_like(M)   # spot shows the backdrop (a black square) mid-map
+    _o = np.zeros_like(void)
+    for x0, y0, x1, y1 in CFG.get('open', []): _o[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
+    vr = void & ~M & ~_w8 & ~_o; M |= vr; print('void spots made rock', int(vr.sum()))
 dM = ndimage.distance_transform_edt(M)                 # how deep into the mountains
 per, first = CFG.get('terrace', [12, 7])
 yy, xx = np.mgrid[0:H8, 0:W8]
@@ -246,9 +251,15 @@ plain_u = plain                               # 'under_tone' [names]: the ground
 if CFG.get('under_tone') and R.get('tone_at') is not None:   # only (Edoras: bare earth; straw grass there read as holes)
     plain_u = [c for c in plain if R['tone_names'][R['tone_at'][c]] in CFG['under_tone']] or plain
     print('under-rock cells from', CFG['under_tone'], len(plain_u))
+if CFG.get('under_dark'):                     # (Dimholt) only the darkest share of those cells (and for rock over land too): the gaps read as shadow,
+    _, _, drgb, _, dpx = load(rom, CFG.get('region_levels', [50, 51, 55]))   # not as bright grass specks
+    def _lum(c):
+        cy, cx = c; return float(np.mean([drgb[(GA[cy * 4 + k // 4][cx * 4 + k % 4][1] >> 12) * 16 + pix(dpx[GA[cy * 4 + k // 4][cx * 4 + k % 4][0]])].mean() for k in range(16)]))
+    plain_u = sorted(plain_u, key=_lum)[:max(1, int(len(plain_u) * CFG['under_dark']))]
+    print('under-rock cells, darkest', len(plain_u))
 deepM = ndimage.distance_transform_edt(M) > 1 if plain_u is not plain else np.zeros_like(M)   # land deep under the rock too
 for y, x in zip(*np.nonzero(M)):
-    if land[y, x] and not deepM[y, x]: under[(y, x)] = GA[y][x]; continue
+    if land[y, x] and not deepM[y, x] and not CFG.get('under_dark'): under[(y, x)] = GA[y][x]; continue
     c = (y // 4, x // 4)
     if c not in cellpick: cellpick[c] = plain_u[rnd.randrange(len(plain_u))]
     sy, sx = cellpick[c]; under[(y, x)] = GA[sy * 4 + y % 4][sx * 4 + x % 4]

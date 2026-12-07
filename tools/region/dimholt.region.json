@@ -1,0 +1,848 @@
+{
+ "name": "Dimholt",
+ "why": "The Dimholt as one region (Phase 3, 2026-12-07): the road from Dunharrow through the Dimholt to the Dark Door under the Dwimorberg. Aragorn's chapter runs the Road (23), the Dwimorberg's Base (20) and Mountain (21), the Campsite (19) and the Glen (22), whose cave is the Dark Door into the Paths of the Dead. The five levels share one tile set but no two fit one VRAM set, so each sits in its own band of rows: a stair climbing north-west, each level's way out (its left side) leading on to the next one's way in (its right side), as in the game.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 6,
+ "origin_px": [
+  19400,
+  22300
+ ],
+ "land_poly": [
+  [
+   19560,
+   22692
+  ],
+  [
+   21220,
+   22692
+  ],
+  [
+   21620,
+   22852
+  ],
+  [
+   21770,
+   23192
+  ],
+  [
+   21820,
+   23792
+  ],
+  [
+   21870,
+   24012
+  ],
+  [
+   22320,
+   24072
+  ],
+  [
+   22470,
+   24492
+  ],
+  [
+   22470,
+   24942
+  ],
+  [
+   23420,
+   25042
+  ],
+  [
+   23540,
+   26092
+  ],
+  [
+   23540,
+   26992
+  ],
+  [
+   23480,
+   27252
+  ],
+  [
+   24170,
+   27292
+  ],
+  [
+   24240,
+   27992
+  ],
+  [
+   24320,
+   28492
+  ],
+  [
+   24870,
+   28642
+  ],
+  [
+   24970,
+   29242
+  ],
+  [
+   24970,
+   29992
+  ],
+  [
+   24970,
+   30572
+  ],
+  [
+   23820,
+   30592
+  ],
+  [
+   23570,
+   30292
+  ],
+  [
+   23520,
+   29642
+  ],
+  [
+   22970,
+   29612
+  ],
+  [
+   22970,
+   29192
+  ],
+  [
+   23420,
+   29142
+  ],
+  [
+   23320,
+   28972
+  ],
+  [
+   22770,
+   28942
+  ],
+  [
+   22670,
+   28692
+  ],
+  [
+   22720,
+   27492
+  ],
+  [
+   22620,
+   27212
+  ],
+  [
+   21670,
+   27112
+  ],
+  [
+   21600,
+   25692
+  ],
+  [
+   21540,
+   25392
+  ],
+  [
+   21220,
+   25272
+  ],
+  [
+   21120,
+   24892
+  ],
+  [
+   21170,
+   24492
+  ],
+  [
+   21200,
+   23952
+  ],
+  [
+   20020,
+   23952
+  ],
+  [
+   20040,
+   23742
+  ],
+  [
+   19560,
+   23742
+  ]
+ ],
+ "why_poly": "the valley's outline (region px + origin): a stair of glens climbing north-west from the Road to the Glen under the Dwimorberg; mountains everywhere else",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 5,
+ "blocks": [
+  {
+   "name": "Glen",
+   "level": 22,
+   "cell": [
+    20,
+    18
+   ],
+   "tone": "grass",
+   "clean": "nsew",
+   "void_sky": 1,
+   "why_void": "the Glen shows sky past its top edge: the Dwimorberg rises there instead"
+  },
+  {
+   "name": "Campsite",
+   "level": 19,
+   "cell": [
+    67,
+    61
+   ],
+   "tone": "grass",
+   "clean": "nsew",
+   "keep": [
+    [
+     52,
+     40,
+     60,
+     55
+    ],
+    [
+     24,
+     52,
+     46,
+     60
+    ]
+   ],
+   "why_keep": "the edge cleanup leaves the stream's stretches of the east and south edges whole (it runs under the bridge and out through both); the bridge's end at the corner is cleaned like the rest, so its edge walls open onto the road"
+  },
+  {
+   "name": "Mountain",
+   "level": 21,
+   "cell": [
+    80,
+    94
+   ],
+   "tone": "grass",
+   "clean": "nsew",
+   "void_sky": 1,
+   "why_void": "the Mountain shows sky past its top edge: the mountains rise there instead"
+  },
+  {
+   "name": "Base",
+   "level": 20,
+   "cell": [
+    116,
+    161
+   ],
+   "tone": "grass",
+   "clean": "nsew",
+   "keep": [
+    [
+     0,
+     118,
+     12,
+     136
+    ],
+    [
+     0,
+     124,
+     54,
+     136
+    ]
+   ],
+   "why_keep": "the edge cleanup leaves the stream's stretch of the west and south edges whole: it runs out of the level there"
+  },
+  {
+   "name": "Road",
+   "level": 23,
+   "cell": [
+    142,
+    213
+   ],
+   "tone": "grass",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  23,
+  20,
+  21,
+  19,
+  22
+ ],
+ "tones": {
+  "grass": {
+   "levels": [
+    23,
+    20,
+    21,
+    19,
+    22
+   ],
+   "top": 60,
+   "grass": 1,
+   "gr": [
+    15,
+    40
+   ],
+   "lum": [
+    106,
+    150
+   ],
+   "why": "the levels' own green hill grass, the ground round every level"
+  },
+  "shade": {
+   "levels": [
+    23,
+    20,
+    21,
+    19,
+    22
+   ],
+   "top": 60,
+   "grass": 1,
+   "gr": [
+    8,
+    40
+   ],
+   "lum": [
+    70,
+    114
+   ],
+   "blobs": [
+    8,
+    0.2,
+    0.45,
+    5
+   ],
+   "with": "grass",
+   "why": "the hills' darker grass (as under the levels' trees and along their slopes) in ragged patches over the green, kept off the levels so their own edges run on into the same green"
+  },
+  "track": {
+   "levels": [
+    23,
+    20,
+    21,
+    19,
+    22
+   ],
+   "top": 60,
+   "grass": 1,
+   "gr": [
+    -8,
+    8
+   ],
+   "with": "grass",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       23140,
+       29392
+      ],
+      [
+       23420,
+       29382
+      ],
+      [
+       23670,
+       29342
+      ],
+      [
+       23840,
+       29282
+      ],
+      [
+       23964,
+       29270
+      ]
+     ],
+     "w": 64,
+     "wobble": 16,
+     "note": "the old road in from Dunharrow, through the pass west of the Road",
+     "raw": [
+      [
+       3420,
+       6900
+      ],
+      [
+       3700,
+       6890
+      ],
+      [
+       3950,
+       6850
+      ],
+      [
+       4120,
+       6790
+      ],
+      [
+       4244,
+       6778
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       23944,
+       30315
+      ],
+      [
+       23840,
+       30282
+      ],
+      [
+       23800,
+       29892
+      ],
+      [
+       23840,
+       29442
+      ],
+      [
+       23860,
+       28992
+      ],
+      [
+       23870,
+       28692
+      ],
+      [
+       23887,
+       28552
+      ]
+     ],
+     "w": 64,
+     "wobble": 16,
+     "note": "the Road, down its west side and on up to the Dwimorberg's foot (Base)",
+     "raw": [
+      [
+       4224,
+       7823
+      ],
+      [
+       4120,
+       7790
+      ],
+      [
+       4080,
+       7400
+      ],
+      [
+       4120,
+       6950
+      ],
+      [
+       4140,
+       6500
+      ],
+      [
+       4150,
+       6200
+      ],
+      [
+       4167,
+       6060
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       23112,
+       27524
+      ],
+      [
+       23040,
+       27492
+      ],
+      [
+       23020,
+       27242
+      ],
+      [
+       23100,
+       27012
+      ],
+      [
+       23152,
+       26892
+      ]
+     ],
+     "w": 64,
+     "wobble": 16,
+     "note": "from the Base's top up the slope to the Mountain's foot",
+     "raw": [
+      [
+       3392,
+       5032
+      ],
+      [
+       3320,
+       5000
+      ],
+      [
+       3300,
+       4750
+      ],
+      [
+       3380,
+       4520
+      ],
+      [
+       3432,
+       4400
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       21960,
+       25452
+      ],
+      [
+       21890,
+       25422
+      ],
+      [
+       21880,
+       25252
+      ],
+      [
+       22010,
+       25052
+      ],
+      [
+       22120,
+       24872
+      ],
+      [
+       22050,
+       24692
+      ]
+     ],
+     "w": 64,
+     "wobble": 16,
+     "note": "from the Mountain's upper path round to the Campsite's bridge",
+     "raw": [
+      [
+       2240,
+       2960
+      ],
+      [
+       2170,
+       2930
+      ],
+      [
+       2160,
+       2760
+      ],
+      [
+       2290,
+       2560
+      ],
+      [
+       2400,
+       2380
+      ],
+      [
+       2330,
+       2200
+      ]
+     ]
+    },
+    {
+     "pts": [
+      [
+       21544,
+       24292
+      ],
+      [
+       21490,
+       24232
+      ],
+      [
+       21470,
+       23792
+      ],
+      [
+       21450,
+       23342
+      ],
+      [
+       21420,
+       23052
+      ],
+      [
+       21384,
+       22972
+      ]
+     ],
+     "w": 64,
+     "wobble": 16,
+     "note": "from the Campsite up the Glen's east side to its head",
+     "raw": [
+      [
+       1824,
+       1800
+      ],
+      [
+       1770,
+       1740
+      ],
+      [
+       1750,
+       1300
+      ],
+      [
+       1730,
+       850
+      ],
+      [
+       1700,
+       560
+      ],
+      [
+       1664,
+       480
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "rivers": [
+  {
+   "pts": [
+    [
+     22520,
+     24422
+    ],
+    [
+     22340,
+     24502
+    ],
+    [
+     22190,
+     24602
+    ],
+    [
+     22100,
+     24642
+    ],
+    [
+     22010,
+     24640
+    ]
+   ],
+   "w": 90,
+   "wobble": 12,
+   "margin": 0,
+   "note": "the stream down out of the mountains east of the Campsite, under its bridge (its east edge)",
+   "meander": [
+    20,
+    300
+   ]
+  },
+  {
+   "pts": [
+    [
+     21828,
+     24717
+    ],
+    [
+     21800,
+     24872
+    ],
+    [
+     21650,
+     25022
+    ],
+    [
+     21450,
+     25122
+    ],
+    [
+     21240,
+     25192
+    ]
+   ],
+   "w": 120,
+   "wobble": 12,
+   "margin": 0,
+   "note": "the same stream out of the Campsite's south edge, down into the mountains",
+   "meander": [
+    30,
+    400
+   ]
+  },
+  {
+   "pts": [
+    [
+     23320,
+     28522
+    ],
+    [
+     23150,
+     28552
+    ],
+    [
+     22990,
+     28642
+    ],
+    [
+     22840,
+     28742
+    ],
+    [
+     22700,
+     28832
+    ]
+   ],
+   "w": 200,
+   "wobble": 14,
+   "margin": 0,
+   "note": "the Base's stream, out of its south and west edges into the mountains",
+   "meander": [
+    30,
+    400
+   ]
+  }
+ ],
+ "why_rivers": "the streams the Campsite and the Base already have (under their bridges) run on out of the levels' corners into the mountains",
+ "ridge_brown": 1,
+ "why_ridge_brown": "the levels' ridges are brown earth cliffs: tools/region/ridge_ends.py ends the cut ones with the levels' own cliff ends",
+ "rim_erode": 4,
+ "tone_clean": 2,
+ "band_w": 8,
+ "band_sm": 6.0,
+ "void_polys": [
+  [
+   [
+    19320,
+    22092
+   ],
+   [
+    21420,
+    22092
+   ],
+   [
+    21450,
+    22292
+   ],
+   [
+    21410,
+    22512
+   ],
+   [
+    21460,
+    22692
+   ],
+   [
+    21420,
+    22822
+   ],
+   [
+    21384,
+    22876
+   ],
+   [
+    19320,
+    22876
+   ]
+  ],
+  [
+   [
+    19320,
+    22876
+   ],
+   [
+    20040,
+    22876
+   ],
+   [
+    20040,
+    23676
+   ],
+   [
+    20010,
+    23722
+   ],
+   [
+    20050,
+    23792
+   ],
+   [
+    19320,
+    23792
+   ]
+  ],
+  [
+   [
+    22420,
+    24642
+   ],
+   [
+    23720,
+    24642
+   ],
+   [
+    23720,
+    25352
+   ],
+   [
+    23600,
+    25392
+   ],
+   [
+    23440,
+    25342
+   ],
+   [
+    23280,
+    25372
+   ],
+   [
+    23176,
+    25308
+   ],
+   [
+    22460,
+    25308
+   ],
+   [
+    22420,
+    25212
+   ],
+   [
+    22480,
+    25092
+   ],
+   [
+    22410,
+    24952
+   ],
+   [
+    22470,
+    24822
+   ]
+  ]
+ ],
+ "why_void_polys": "the Glen and the Mountain are set into the Dwimorberg: no land beside the Glen's west side (its cave, the Dark Door, opens in the cliff) or above the two levels' tops (their sky), so the rock comes right up to them; a way past the Mountain's top-left corner stays open"
+}

@@ -84,3 +84,9 @@ block `void_sky` (a level's empty sky spots become the void, so mountains `block
 tile set 0x088AB7C4 (empty tile 4). The v307 art pass added region.py `void_polys`/`land_polys`, blobs' rag and
 clearance, `near_follow`, `band_w`/`band_sm`, per-river `margin`; mountains.py `bite`, `clear_tones`, `terrace_max`,
 `edge_shift`, `fill_holes`, `no_lone_rock`, `bank_holes`, `block_void` as a list; zonefit.py `rim_swappable` (all opt-in).
+
+The Dimholt (`dimholt.build.json`, v308) is the sixth: the Road, Dwimerberg Base and Mountain, the Campsite and the Glen
+(levels 23, 20, 21, 19, 22), one zone each, built from the plain ROM. New options: mountains.py `under_dark` (only the
+darkest share of the plain tiles goes under the rock) and `void_rock` (every void spot not water or open becomes rock,
+so no tile-0 squares show), ridge_ends.py `ridge_brown` (earthy cliff faces count as rock), pack_objects.py finds a
+campfire in part 0's first group, cells.py SWAP for tile set 0x08862070 (empty tile 764).

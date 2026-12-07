@@ -1,0 +1,46 @@
+{
+ "pass to Dunharrow": [
+  3736,
+  6831
+ ],
+ "Road start": [
+  4517,
+  6714
+ ],
+ "Road old door to Base": [
+  4510,
+  7759
+ ],
+ "Base start": [
+  4423,
+  5927
+ ],
+ "Base old door to Mountain": [
+  3678,
+  4968
+ ],
+ "Mountain start": [
+  3688,
+  4242
+ ],
+ "Mountain old door to Campsite": [
+  2526,
+  2896
+ ],
+ "Campsite start": [
+  2488,
+  2129
+ ],
+ "Campsite old door to Glen": [
+  2104,
+  1744
+ ],
+ "Glen start": [
+  1889,
+  415
+ ],
+ "Glen Dark Door": [
+  638,
+  960
+ ]
+}
