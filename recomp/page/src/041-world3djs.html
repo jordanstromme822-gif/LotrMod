@@ -210,18 +210,21 @@
   })().catch(() => {});
   // v248 regions (tools/region): screens the game now joins into one level. `of` = each screen's top-left in the region
   // (px); the region is placed from screen `at` and drawn from its own picture.
-  const W3R = [{ at: 51, src: "maps/x/R51.webp?v=292", w: 7392, h: 16000, of: { 50: [4032, 4480], 51: [3520, 13056], 55: [5376, 10208] } },
+  const W3R = [{ at: 51, src: "maps/x/R51.webp?v=292", w: 7392, h: 16000, of: { 50: [4032, 4480], 51: [3520, 13056], 55: [5376, 10208] }, doors: [[6360, 6210, 37], [4286, 15976, 46]] },
     // v296 Fangorn: the four Entwood screens as a stair through one wood (tools/region/fangorn.region.json)
-    { at: 37, src: "maps/x/R37.webp?v=297", w: 8096, h: 7776, of: { 37: [832, 5632], 38: [2816, 3520], 39: [4832, 1376], 36: [6816, 384] } },
+    { at: 37, src: "maps/x/R37.webp?v=297", w: 8096, h: 7776, of: { 37: [832, 5632], 38: [2816, 3520], 39: [4832, 1376], 36: [6816, 384] }, doors: [[296, 7155, 51], [7524, 3100, 114]] },
     // v298 Helm's Deep: the Hornburg and the Valley as the Deeping Wall, the Coomb and the Westfold below it (tools/region/helmsdeep.region.json)
-    { at: 46, src: "maps/x/R46.webp?v=300", w: 6112, h: 5472, of: { 46: [3168, 512], 47: [4464, 992] } },
+    { at: 46, src: "maps/x/R46.webp?v=300", w: 6112, h: 5472, of: { 46: [3168, 512], 47: [4464, 992] }, doors: [[308, 2234, 51], [5804, 4230, 114]] },
     // v300 Edoras: the seven Rohan screens as a stair from the wold down to Edoras under the White Mountains (tools/region/edoras.region.json)
-    { at: 114, src: "maps/x/R108.webp?v=310", w: 5184, h: 10688, of: { 113: [1728, 832], 114: [2240, 2208], 111: [640, 3744], 112: [1824, 5312], 109: [3424, 6752], 110: [1024, 8032], 108: [2624, 9280] } },
+    { at: 114, src: "maps/x/R108.webp?v=311", w: 5184, h: 10688, of: { 113: [1728, 832], 114: [2240, 2208], 111: [640, 3744], 112: [1824, 5312], 109: [3424, 6752], 110: [1024, 8032], 108: [2624, 9280] }, doors: [[320, 5060, 46], [320, 480, 37], [2864, 9760, 32], [4896, 6440, 90]] },
     // v306 Dunharrow: Harrowdale, the Stair of the Hold, the Firienfeld camp and the Dimholt as a stair up into the White Mountains (tools/region/dunharrow.region.json)
-    { at: 32, src: "maps/x/R32.webp?v=307", w: 5472, h: 6080, of: { 32: [672, 608], 34: [2272, 1888], 30: [3168, 3680], 31: [4448, 5088] } },
+    { at: 32, src: "maps/x/R32.webp?v=307", w: 5472, h: 6080, of: { 32: [672, 608], 34: [2272, 1888], 30: [3168, 3680], 31: [4448, 5088] }, doors: [[872, 382, 114], [5320, 5750, 23]] },
     // v308 the Dimholt: the Road, the Dwimorberg's Base and Mountain, the Campsite and the Glen as a stair climbing north-west to the Dark Door (tools/region/dimholt.region.json)
-    { at: 23, src: "maps/x/R23.webp?v=309", w: 5600, h: 8096, of: { 23: [4480, 6560], 20: [3648, 4896], 21: [2496, 2752], 19: [2080, 1696], 22: [576, 320] } },
-    { at: 90, src: "maps/x/R90.webp?v=310", w: 5088, h: 2816, of: { 90: [1376, 0], 91: [2656, 0] } }];
+    { at: 23, src: "maps/x/R23.webp?v=309", w: 5600, h: 8096, of: { 23: [4480, 6560], 20: [3648, 4896], 21: [2496, 2752], 19: [2080, 1696], 22: [576, 320] }, doors: [[3636, 6816, 32]] },
+    // v311 Anorien: the West and East Beacon on the plains, the Great West Road below them (tools/region/anorien.region.json)
+    { at: 90, src: "maps/x/R90.webp?v=311", w: 5088, h: 2816, of: { 90: [1376, 0], 91: [2656, 0] }, doors: [[320, 1700, 114]] }];
+  // v310 the regions' own doors (tools/region/*.pack.json): door lines and hero paths between regions go door to door;
+  // the old screen-to-screen links of two region screens are walked ground now and are not drawn.
   const regOf = (l) => W3R.find((r) => r.of[l]);
   const offOf = (L0, l) => {   // the move of screen l, with region screens kept where they are in their region
     const r = regOf(l); if (!r || !L0.T[r.at] || !L0.T[l]) return OFF[l];
@@ -311,7 +314,7 @@
       tiles[t.l] = { t, m, mat, edges, cx: t.x / U + w / 2, cz: t.y / U + d / 2, y: hgt - 0.6, w, d, full: false };
     });
     // v248 regions: one slab with the region's own picture over the screens it is made of (placed from screen `at`). The screens' own slabs are hidden but still pick taps.
-    const sameRegion = (a, b) => !!regOf(a) && regOf(a) === regOf(b);
+    const sameRegion = (a, b) => !!regOf(a) && regOf(a) === regOf(b), bothRegions = (a, b) => !!regOf(a) && !!regOf(b);
     const regionMeshes = [];
     W3R.forEach((r) => {
       const a = tiles[r.at]; if (!a) return;
@@ -322,7 +325,7 @@
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xc79a3e, transparent: true, opacity: 0.85 }));
       edges.position.copy(m.position); scene.add(edges);
       Object.keys(r.of).forEach((l) => { const k = tiles[l]; if (k) { k.m.visible = false; k.edges.visible = false; k.regionOf = r; } });
-      regionMeshes.push({ r, m, mat, edges });
+      regionMeshes.push({ r, m, mat, edges, x, y, top: hgt - 0.6 });
       loader.load(r.src, (tx) => { if (view.dead) { tx.dispose(); return; } tx.anisotropy = maxAniso; mat.map = tx; mat.color.set(0xffffff); mat.needsUpdate = true; dirty(); }, undefined, () => {});
     });
     let loaded = 0;
@@ -351,7 +354,7 @@
     const bridges = [], bridged = {};
     const pairKey = (a, b) => Math.min(a, b) + "-" + Math.max(a, b);
     links.forEach((k) => {
-      if (!k.real) return; const key = pairKey(k.a, k.b); if (bridged[key] || sameRegion(k.a, k.b)) return;
+      if (!k.real) return; const key = pairKey(k.a, k.b); if (bridged[key] || bothRegions(k.a, k.b)) return;
       const A = T[k.a], Bt = T[k.b]; if (!A || !Bt) return;
       let side = null, g = 0;
       const ovY = Math.min(A.y + A.h, Bt.y + Bt.h) - Math.max(A.y, Bt.y), ovX = Math.min(A.x + A.w, Bt.x + Bt.w) - Math.max(A.x, Bt.x);
@@ -432,7 +435,23 @@
       return new THREE.QuadraticBezierCurve3(a, m, b);
     }
     const doneRoad = {};
+    const regMesh = (r) => regionMeshes.find((q) => q.r === r);
+    const yOf = (l) => { const r = regOf(l), q = r && regMesh(r); return q ? q.top : tiles[l].y; };
+    // Door pairs between regions: [region A, point in A, region B, point in B] (world px).
+    const rdoors = [];
+    regionMeshes.forEach((qa) => (qa.r.doors || []).forEach(([x, y, to]) => {
+      const qb = regionMeshes.find((q) => q.r.at === to); if (!qb) return;
+      const back = (qb.r.doors || []).find((d) => d[2] === qa.r.at); if (!back) return;
+      if (rdoors.some((d) => d[0] === qb && d[2] === qa)) return;
+      rdoors.push([qa, [qa.x + x, qa.y + y], qb, [qb.x + back[0], qb.y + back[1]]]);
+    }));
+    rdoors.forEach(([qa, pa, qb, pb]) => {
+      const c = arc(pa, pb, qa.top, qb.top, 0.6), o = new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.22, 6, false), roadMat);
+      scene.add(o); roads.push(o);
+      [[pa, qa], [pb, qb]].forEach(([p, q]) => { const g = new THREE.Mesh(new THREE.OctahedronGeometry(0.45), new THREE.MeshBasicMaterial({ color: 0xffe08a })); g.position.set(p[0] / U, q.top + 0.5, p[1] / U); scene.add(g); roads.push(g); });
+    });
     links.forEach((k) => {
+      if (bothRegions(k.a, k.b)) return;
       const key = Math.min(k.a, k.b) + "-" + Math.max(k.a, k.b) + (k.real ? "r" : "j"); if (doneRoad[key]) return; doneRoad[key] = 1;
       const c = arc(k.pa, k.pb, tiles[k.a].y, tiles[k.b].y, 0.6);
       let o;
@@ -451,16 +470,24 @@
     function drawPath(seq, col) {
       const mat = new THREE.MeshBasicMaterial({ color: col });
       for (let i = 1; i < seq.length; i++) {
-        const a = seq[i - 1], b = seq[i], k = linkOf(a, b); if (!k) continue;
-        const fwd = k.a === a, pa = fwd ? k.pa : k.pb, pb = fwd ? k.pb : k.pa;
+        const a = seq[i - 1], b = seq[i], ta = tiles[a], tb = tiles[b]; if (!ta || !tb) continue;
+        if (sameRegion(a, b)) {   // walked ground: straight across the region
+          const ya = yOf(a) + 0.9, c = new THREE.LineCurve3(new THREE.Vector3(ta.cx, ya, ta.cz), new THREE.Vector3(tb.cx, ya, tb.cz));
+          const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 8, 0.32, 6, false), mat); scene.add(tube); pathObjs.push(tube); continue;
+        }
+        let k = bothRegions(a, b) ? null : linkOf(a, b), pa, pb;
+        if (k) { const fwd = k.a === a; pa = fwd ? k.pa : k.pb; pb = fwd ? k.pb : k.pa; }
+        else if (bothRegions(a, b)) {
+          const ra = regOf(a), rb = regOf(b), d = rdoors.find((d) => d[0].r === ra && d[2].r === rb) || rdoors.find((d) => d[0].r === rb && d[2].r === ra);
+          if (!d) continue; pa = d[0].r === ra ? d[1] : d[3]; pb = d[0].r === ra ? d[3] : d[1];
+        } else continue;
         // From the middle of a to its exit, over to b's way in, then to b's middle.
-        const ta = tiles[a], tb = tiles[b];
         const pts = [];
         const seg = (c) => c.getPoints(16).forEach((p) => pts.push(p));
-        seg(new THREE.LineCurve3(new THREE.Vector3(ta.cx, ta.y + 0.9, ta.cz), new THREE.Vector3(pa[0] / U, ta.y + 0.9, pa[1] / U)));
-        if (bridged[pairKey(a, b)]) seg(new THREE.LineCurve3(new THREE.Vector3(pa[0] / U, ta.y + 0.9, pa[1] / U), new THREE.Vector3(pb[0] / U, tb.y + 0.9, pb[1] / U)));
-        else seg(arc(pa, pb, ta.y + 0.75, tb.y + 0.75, 1.2));
-        seg(new THREE.LineCurve3(new THREE.Vector3(pb[0] / U, tb.y + 0.9, pb[1] / U), new THREE.Vector3(tb.cx, tb.y + 0.9, tb.cz)));
+        seg(new THREE.LineCurve3(new THREE.Vector3(ta.cx, yOf(a) + 0.9, ta.cz), new THREE.Vector3(pa[0] / U, yOf(a) + 0.9, pa[1] / U)));
+        if (bridged[pairKey(a, b)]) seg(new THREE.LineCurve3(new THREE.Vector3(pa[0] / U, yOf(a) + 0.9, pa[1] / U), new THREE.Vector3(pb[0] / U, yOf(b) + 0.9, pb[1] / U)));
+        else seg(arc(pa, pb, yOf(a) + 0.75, yOf(b) + 0.75, 1.2));
+        seg(new THREE.LineCurve3(new THREE.Vector3(pb[0] / U, yOf(b) + 0.9, pb[1] / U), new THREE.Vector3(tb.cx, yOf(b) + 0.9, tb.cz)));
         const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.32, 6, false), mat);
         scene.add(tube); pathObjs.push(tube);
       }

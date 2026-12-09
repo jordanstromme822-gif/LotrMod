@@ -743,7 +743,7 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   of 7 cliff ends that a level's edge cuts where ridge_ends found no tip (a looser tip cost gave blocky columns).
   File 760,000 bytes.
 
-## Anórien, the seventh region (Phase 3, v310, 2026-12-09)
+## Anórien, the seventh region (Phase 3, v311, 2026-12-09)
 - Scope (lore): the West and East Beacon (levels 90 and 91, tile set 0x08A367F8; 92 Minas Entrance shares the tile set
   but stays with the Pelennor) on the plains of Anórien under the White Mountains' northern spurs, the Great West Road
   running below them from Rohan toward the Pelennor. One zone (A 710 / B 121 tiles). Story: Gandalf's fourth chapter
