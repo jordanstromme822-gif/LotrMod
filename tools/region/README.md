@@ -101,5 +101,6 @@ region-to-region door pair and hero paths go door to door; links between two reg
 placed from its `at` screen's move in Jordan's 3D World arrangement (db doc `world3d-arrange`, field `moves`).
 `world3d-moves-v310.json` is the v310 arrangement: the Rohan regions laid out side by side by lore and door (Isengard,
 Fangorn to its east, Helm's Deep below Isengard's south road, Edoras east of Helm's Deep, Dunharrow below Edoras,
-the Dimholt east of Dunharrow, the Paths of the Dead screens beside the Dark Door). A new region needs its `doors` and
+the Dimholt east of Dunharrow, the Paths of the Dead screens beside the Dark Door; v311: Anórien east of Edoras on the Great West Road, the Paths
+screens moved east to clear it; saved as world3d-arrange v45). A new region needs its `doors` and
 a move for its `at` screen (and its other screens) that puts it next to its neighbours without overlapping them.
