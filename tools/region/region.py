@@ -925,6 +925,18 @@ for x0, y0, x1, y1, *how in CFG.get('open', []):
 # ---- (Anorien 2026-12-07) "ground_walkable": the new ground is plain walkable ground everywhere (no upper tile, not a
 # cliff piece): the beacon levels use their straw and earth tiles on blocked cliff tops too, so the tiles' voted walk kind
 # made the plain a maze of blocked specks
+if CFG.get('pale_clean'):                         # (Anorien) flat pale stone tiles (the stairs' wall tops) dropped on the new ground by the
+    nP = 0; rng_p = np.random.default_rng(83)     # edge passes: each takes a tile of the tone there instead
+    for y in range(H8):
+        for x in range(W8):
+            k = GA[y][x]
+            if fixed8[y, x] or not isinstance(k, tuple) or k == VOID or not isinstance(k[0], int): continue
+            if not (GB[y][x] == VOID or GB[y][x][0] == BLANK): continue
+            if (tpx(k)[0].mean(-1) > 150).sum() < CFG['pale_clean']: continue
+            keys = tones[tone_names[tone8[y, x]]]['keys']
+            if not keys: continue
+            nk = keys[rng_p.integers(len(keys))]; GA[y][x] = nk; col_of.setdefault(nk, col_votes[nk].most_common(1)[0][0]); GC[y][x] = col_of[nk]; nP += 1
+    print('pale_clean', nP)
 if CFG.get('ground_walkable'):
     nw = 0
     for y in range(H8):

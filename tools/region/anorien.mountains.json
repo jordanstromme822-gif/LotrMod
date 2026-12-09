@@ -130,6 +130,15 @@
   "East"
  ],
  "void_rock": 1,
+ "open": [
+  [
+   0,
+   1520,
+   330,
+   1880
+  ]
+ ],
+ "why_open": "[0,1520,330,1880]: the Great West Road runs out west to Rohan (the door to Edoras' east road)",
  "why": "the northern spurs of the White Mountains behind the beacon hills, the same grey stone as the levels' own rock; key colour palette 7 index 3 (64, 64, 72): no tile of the two levels uses row 7 and no other colour matches it",
  "why_block_void": "the hills' own backdrop round them (empty tiles) becomes the mountain side"
 }

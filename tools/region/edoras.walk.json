@@ -62,5 +62,13 @@
  "Entwash pass to Fangorn": [
   440,
   500
+ ],
+ "East road door to Anorien": [
+  4840,
+  6480
+ ],
+ "East road arrival": [
+  4760,
+  6450
  ]
 }

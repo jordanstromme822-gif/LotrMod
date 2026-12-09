@@ -62,8 +62,53 @@
  "margin": 8,
  "first_zone": 0,
  "interiors": {},
- "doors": [],
- "arrivals": [],
+ "doors": [
+  [
+   304,
+   1530,
+   32,
+   100,
+   108,
+   5,
+   "the Great West Road, west edge: out to Rohan (Edoras' east road, its entry 5); 4 stacked touch boxes, each under 128 px tall"
+  ],
+  [
+   304,
+   1630,
+   32,
+   100,
+   108,
+   5,
+   "the same road, box 2 of 4"
+  ],
+  [
+   304,
+   1730,
+   32,
+   100,
+   108,
+   5,
+   "the same road, box 3 of 4"
+  ],
+  [
+   304,
+   1830,
+   32,
+   40,
+   108,
+   5,
+   "the same road, box 4 of 4"
+  ]
+ ],
+ "arrivals": [
+  [
+   420,
+   1692,
+   3,
+   1,
+   "in from Rohan along the Great West Road, facing east"
+  ]
+ ],
  "orc_bands": [],
  "walk_mask": 7,
  "base": "0x1E80000",

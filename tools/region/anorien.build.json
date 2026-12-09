@@ -13,6 +13,22 @@
    ]
   },
   {
+   "id": "props",
+   "why": "the beacon levels' own loose stones, each with its root shadow",
+   "env": {
+    "CMASK": "7",
+    "SHADOW": "1",
+    "LEVELS": "90,91"
+   },
+   "run": [
+    [
+     "tools/region/props_scan.py",
+     "{ROM}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
    "id": "ground",
    "why": "the two beacon hills side by side above the plain, the straw and earth between them, the Great West Road",
    "run": [
@@ -51,13 +67,27 @@
    ]
   },
   {
+   "id": "forest",
+   "why": "a few of the hills' loose stones on the plain, off the road",
+   "run": [
+    [
+     "tools/region/forest.py",
+     "{props}/props.pkl",
+     "{zonefit}",
+     "{CFG:tools/region/anorien.pack.json}",
+     "tools/region/anorien.forest.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
    "id": "pack",
    "why": "the region file: both levels' objects and scripts in one; their doors to the Fork and the North Fields kept",
    "run": [
     [
      "tools/region/pack.py",
      "{ROM}",
-     "{zonefit}",
+     "{forest}",
      "{CFG:tools/region/anorien.pack.json}",
      "{OUT}"
     ]

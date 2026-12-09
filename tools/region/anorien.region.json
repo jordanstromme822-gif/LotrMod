@@ -313,12 +313,13 @@
   }
  },
  "fringe": "tone",
- "bank_cols": 1,
+ "bank_cols": true,
  "band_noise": [
   1.2,
   0.5
  ],
  "ground_walkable": 1,
+ "pale_clean": 40,
  "rim_erode": 4,
  "tone_clean": 2,
  "band_w": 8,

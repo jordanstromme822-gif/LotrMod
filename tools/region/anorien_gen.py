@@ -37,7 +37,7 @@ region = {
                       [dict(pts=L(p), w=56, wobble=12, note="the path up to the beacon hill") for p in spurs]),
  },
  "fringe": "tone", "bank_cols": True, "band_noise": [1.2, 0.5],
- "ground_walkable": 1, "bank_cols": 1, "rim_erode": 4, "tone_clean": 2, "band_w": 8, "band_sm": 6.0,
+ "ground_walkable": 1, "pale_clean": 40, "rim_erode": 4, "tone_clean": 2, "band_w": 8, "band_sm": 6.0,
  "void_polys": [L([(1824, -200), (2304, -200), (2304, 1000), (1824, 1000)])],
  "why_void_polys": "the spur between the two beacon hills is rock down to the plain",
 }
@@ -48,6 +48,8 @@ for k in [k for k in m if k.startswith('why')]: del m[k]
 for k in ('bite', 'block_void', 'open', 'water_tone', 'river_water'): m.pop(k, None)
 m.update({
  "region_levels": LV, "key": [7, 3], "block_void": ["West", "East"], "void_rock": 1,
+ "open": [[0, 1520, 330, 1880]],
+ "why_open": "[0,1520,330,1880]: the Great West Road runs out west to Rohan (the door to Edoras' east road)",
  "under_tone": ["earth", "track"], "clear_tones": ["track"], "terrace_max": 1,
  "why": "the northern spurs of the White Mountains behind the beacon hills, the same grey stone as the levels' own rock; key colour palette 7 index 3 (64, 64, 72): no tile of the two levels uses row 7 and no other colour matches it",
  "why_block_void": "the hills' own backdrop round them (empty tiles) becomes the mountain side",
@@ -56,15 +58,19 @@ open(T + 'anorien.mountains.json', 'w').write(json.dumps(m, indent=1))
 
 b = json.load(open(T + 'dimholt.build.json'))
 b['name'] = 'Anorien'
-b['steps'] = [s for s in b['steps'] if s['id'] in ('borders', 'ground', 'mountains', 'zonefit', 'pack', 'picture')]
+b['steps'] = [s for s in b['steps'] if s['id'] in ('borders', 'props', 'ground', 'mountains', 'zonefit', 'forest', 'pack', 'picture')]
 for s in b['steps']:
-    s['run'] = [[a.replace('dimholt', 'anorien').replace('R23', 'R90').replace('{ridges}', '{ground}').replace('{forest}', '{zonefit}') for a in r] for r in s['run']]
+    s['run'] = [[a.replace('dimholt', 'anorien').replace('R23', 'R90').replace('{ridges}', '{ground}').replace('23,20,21,19,22', '90,91') for a in r] for r in s['run']]
     s['why'] = {"borders": "which region owns each 100 px square; Anorien draws its own outline (land_poly)",
                 "ground": "the two beacon hills side by side above the plain, the straw and earth between them, the Great West Road",
                 "mountains": "the White Mountains' northern spurs round the hills",
                 "zonefit": "tile sets fitted into VRAM: both beacon levels in one zone",
+                "props": "the beacon levels' own loose stones, each with its root shadow",
+                "forest": "a few of the hills' loose stones on the plain, off the road",
                 "pack": "the region file: both levels' objects and scripts in one; their doors to the Fork and the North Fields kept",
                 "picture": "the 3D World picture (maps/x/R90.webp)"}[s['id']]
+for s_ in b['steps']:
+    if s_['id'] == 'props': s_['env']['LEVELS'] = '90,91'
 open(T + 'anorien.build.json', 'w').write(json.dumps(b, indent=1))
 
 o = lambda k, x, y: [bx(k) + x + SX, by(k) + y + SY]
@@ -78,7 +84,9 @@ pack = {
  "keep_types": [11, 22, 29, 34, 17, 8, 12],
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[0, HH]], "margin": 8, "first_zone": 0, "interiors": {},
- "doors": [], "arrivals": [], "orc_bands": [], "walk_mask": 7,
+ "doors": [[304, 1530, 32, 100, 108, 5, "the Great West Road, west edge: out to Rohan (Edoras' east road, its entry 5); 4 stacked touch boxes, each under 128 px tall"],
+           [304, 1630, 32, 100, 108, 5, "the same road, box 2 of 4"], [304, 1730, 32, 100, 108, 5, "the same road, box 3 of 4"], [304, 1830, 32, 40, 108, 5, "the same road, box 4 of 4"]],
+ "arrivals": [[420, 1692, 3, 1, "in from Rohan along the Great West Road, facing east"]], "orc_bands": [], "walk_mask": 7,
  "base": "0x1E80000",
  "why_base": "the second half of the region window (0x1E80000, up to 1.5 MB) with Fangorn, Helm's Deep and Dunharrow: Anorien will border Edoras (first half) along the Great West Road",
  "max_a": 1020, "walk_shape": "blocked",
@@ -91,3 +99,10 @@ W = {"West start": o(90, 406, 900), "West beacon top": o(90, 606, 130), "East st
      "road west": [-150 + SX, 1820 + SY], "road east": [4450 + SX, 1760 + SY], "plain south": [2000 + SX, 2500 + SY]}
 open(T + 'anorien.walk.json', 'w').write(json.dumps(W, indent=1))
 print('ok OC', OC)
+
+F = {"why": "the plains of Anorien as the beacon hills show them: dry straw grass with a few of the hills' own loose stones, none on the road, the entries or the doors",
+     "keep_heights": 1, "deep": [],
+     "keep_clear": [[1782, 934, 110], [3039, 903, 110], [1737, 920, 90], [1637, 835, 90], [3188, 844, 90]],
+     "groves": {"tones": ["straw"], "inset": 1, "walkable_only": 1, "passes": [
+        {"kind": "grove", "why": "loose stones", "ids": [2, 4, 13, 22, 20, 6, 10], "tones": ["straw", "earth"], "gap": [48, 110], "seed": 21, "p": 0.12}]}}
+open(T + 'anorien.forest.json', 'w').write(json.dumps(F, indent=1))
