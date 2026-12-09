@@ -1,0 +1,30 @@
+{
+ "West start": [
+  1782,
+  900
+ ],
+ "West beacon top": [
+  1982,
+  130
+ ],
+ "East start": [
+  3039,
+  880
+ ],
+ "East beacon top": [
+  2850,
+  130
+ ],
+ "road west": [
+  202,
+  1692
+ ],
+ "road east": [
+  4802,
+  1632
+ ],
+ "plain south": [
+  2352,
+  2372
+ ]
+}

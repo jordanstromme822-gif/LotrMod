@@ -1,0 +1,76 @@
+{
+ "slot": 90,
+ "tileset_level": 90,
+ "levels": [
+  {
+   "level": 90,
+   "block": "West"
+  },
+  {
+   "level": 91,
+   "block": "East"
+  }
+ ],
+ "walked": [
+  91
+ ],
+ "aliases": [
+  {
+   "slot": 91,
+   "base": 90,
+   "start": [
+    3039,
+    903,
+    0
+   ],
+   "first_zone": 0,
+   "why": "the Fork's door into the East Beacon (91 entry 0) opens the region at the East Beacon's own entry"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   88
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "why_base": "the second half of the region window (0x1E80000, up to 1.5 MB) with Fangorn, Helm's Deep and Dunharrow: Anorien will border Edoras (first half) along the Great West Road",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "scripts": true,
+ "why_scripts": "both beacon levels keep their groups, scripts and paths; the East Beacon's start when Gandalf first walks onto it",
+ "rim_swappable": 1
+}

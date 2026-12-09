@@ -1,0 +1,79 @@
+{
+ "name": "Anorien",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square; Anorien draws its own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the two beacon hills side by side above the plain, the straw and earth between them, the Great West Road",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/anorien.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "mountains",
+   "why": "the White Mountains' northern spurs round the hills",
+   "run": [
+    [
+     "tools/region/mountains.py",
+     "{ROM}",
+     "{ground}",
+     "{CFG:tools/region/anorien.mountains.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "tile sets fitted into VRAM: both beacon levels in one zone",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/anorien.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file: both levels' objects and scripts in one; their doors to the Fork and the North Fields kept",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{zonefit}",
+     "{CFG:tools/region/anorien.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R90.webp)",
+   "run": [
+    [
+     "tools/region/w3d_preview.py",
+     "{mountains}",
+     "{OUT}/R90.webp"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}
