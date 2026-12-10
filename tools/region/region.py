@@ -228,11 +228,15 @@ for name, t in CFG['tones'].items():
         sp = t['specks']
         def _sp(k):
             q = tpx(k)[0].reshape(-1, 3).astype(np.float32); warm = (q[:, 0] + q[:, 1]) / 2 - q[:, 2]
-            return ((warm < sp['warm_lo']) | (q.mean(1) > sp['lum_hi'])).sum() <= sp['n']
+            return ((warm < sp['warm_lo']) | (q.mean(1) > sp['lum_hi']) | (q.mean(1) < sp.get('lum_lo', -1)) | (q[:, 0] - q[:, 1] > sp.get('red_hi', 999)) | (q[:, 2] - q[:, 1] > sp.get('blue_hi', 999))).sum() <= sp['n']   # (Mindolluin) lum_lo: dark specks; red_hi: reddish (r - g) specks; blue_hi: pale pinkish ones
         gkeys = [k for k in gkeys if _sp(k)]
     if t.get('earth') or t.get('one_palette'):    # forest earth (or any tone asking): only its own palette row (the groves' raised lip has another)
         prow = collections.Counter(k[1] >> 12 for c in top for k in c[0]).most_common(1)[0][0]
         gkeys = [k for k in gkeys if k[1] >> 12 == prow]
+    if os.environ.get('TONE_DUMP'):              # debug: each tone's tiles as one picture (TONE_DUMP=dir)
+        _a = np.zeros((8 * ((len(gkeys) + 15) // 16 or 1), 128, 3), np.uint8)
+        for i_, k in enumerate(gkeys): _a[(i_ // 16) * 8:(i_ // 16) * 8 + 8, (i_ % 16) * 8:(i_ % 16) * 8 + 8] = tpx(k)[0]
+        Image.fromarray(_a).resize((512, _a.shape[0] * 4), Image.NEAREST).save(os.path.join(os.environ['TONE_DUMP'], 'tone-%s.png' % name))
     tones[name] = dict(keys=gkeys, src=[src8(L) for L in t['levels']], cols=cols, levels=t['levels'])
     print('tone', name, 'plain cells', len(top), 'gravel tiles', len(gkeys))
 

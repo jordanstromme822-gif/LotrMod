@@ -1,0 +1,369 @@
+{
+ "name": "Mindolluin",
+ "why": "the slopes of Mindolluin as one region (Phase 3, 2026-12-10): the Pelennor's north-west under the mountain, where the Great West Road comes down from Anorien. The five levels of the game's second Pelennor tile set that are not battlefields: the Campsite and the Fork near the road, Mt. Mindolluin's climb, the Outpost and the Footpath down towards Minas Tirith. One VRAM zone per level (each uses 540-870 of the 1020 A tiles), so they stand in a stair of row bands; the Fork and Mindolluin share one band.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 12,
+ "origin_px": [
+  39000,
+  12700
+ ],
+ "land_poly": [
+  [
+   38850,
+   16000
+  ],
+  [
+   39300,
+   15850
+  ],
+  [
+   40000,
+   14100
+  ],
+  [
+   41200,
+   13500
+  ],
+  [
+   42300,
+   13000
+  ],
+  [
+   42900,
+   12500
+  ],
+  [
+   44500,
+   12500
+  ],
+  [
+   44600,
+   13700
+  ],
+  [
+   44500,
+   15100
+  ],
+  [
+   44300,
+   16300
+  ],
+  [
+   43600,
+   17400
+  ],
+  [
+   42600,
+   18300
+  ],
+  [
+   42000,
+   19300
+  ],
+  [
+   41200,
+   19400
+  ],
+  [
+   40200,
+   19300
+  ],
+  [
+   39300,
+   19200
+  ],
+  [
+   38850,
+   18300
+  ],
+  [
+   38800,
+   17000
+  ]
+ ],
+ "why_poly": "the mountain's lower slopes from the north edge (Anorien) down to the south (towards Minas Tirith); Mindolluin's rock round the west",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 8,
+ "blocks": [
+  {
+   "name": "Fork",
+   "level": 103,
+   "cell": [
+    113,
+    34
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Campsite",
+   "level": 100,
+   "cell": [
+    144,
+    4
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Mindolluin",
+   "level": 105,
+   "cell": [
+    44,
+    49
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Outpost",
+   "level": 107,
+   "cell": [
+    8,
+    113
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Footpath",
+   "level": 102,
+   "cell": [
+    48,
+    164
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  103,
+  100,
+  105,
+  107,
+  102
+ ],
+ "tones": {
+  "straw": {
+   "levels": [
+    103,
+    100,
+    105,
+    107,
+    102
+   ],
+   "top": 20,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 185,
+    "red_hi": 44,
+    "n": 1
+   },
+   "gr": [
+    -48,
+    -22
+   ],
+   "lum": [
+    108,
+    160
+   ],
+   "why": "the levels' own dry straw grass"
+  },
+  "earth": {
+   "levels": [
+    103,
+    100,
+    105,
+    107,
+    102
+   ],
+   "top": 20,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 185,
+    "red_hi": 44,
+    "n": 1
+   },
+   "gr": [
+    -26,
+    -8
+   ],
+   "lum": [
+    70,
+    108
+   ],
+   "warm": [
+    0,
+    50
+   ],
+   "blobs": [
+    10,
+    0.7,
+    0.45,
+    5
+   ],
+   "with": "straw",
+   "why": "the levels' brown earth in ragged patches (warm <= 50: not the one golden straw-edge tile, which striped the road)"
+  },
+  "track": {
+   "levels": [
+    103,
+    100,
+    105,
+    107,
+    102
+   ],
+   "top": 40,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 0,
+    "lum_hi": 200,
+    "n": 6
+   },
+   "gr": [
+    -26,
+    -8
+   ],
+   "lum": [
+    70,
+    108
+   ],
+   "warm": [
+    0,
+    50
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       43250,
+       12550
+      ],
+      [
+       43250,
+       12950
+      ],
+      [
+       43400,
+       13080
+      ],
+      [
+       43632,
+       13086
+      ]
+     ],
+     "w": 72,
+     "wobble": 14,
+     "note": "the Great West Road down from Anorien (the north edge) to the Campsite"
+    },
+    {
+     "pts": [
+      [
+       43632,
+       13086
+      ],
+      [
+       43200,
+       13260
+      ],
+      [
+       43000,
+       13520
+      ],
+      [
+       43215,
+       14048
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "from the Campsite west and down to the Fork"
+    },
+    {
+     "pts": [
+      [
+       40448,
+       15748
+      ],
+      [
+       40250,
+       16000
+      ],
+      [
+       39900,
+       16200
+      ],
+      [
+       39316,
+       16376
+      ]
+     ],
+     "w": 56,
+     "wobble": 14,
+     "note": "from the foot of Mindolluin down to the Outpost"
+    },
+    {
+     "pts": [
+      [
+       40345,
+       17416
+      ],
+      [
+       40450,
+       17600
+      ],
+      [
+       40594,
+       18008
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "from the Outpost down to the Footpath"
+    },
+    {
+     "pts": [
+      [
+       41326,
+       19058
+      ],
+      [
+       41500,
+       19250
+      ],
+      [
+       42100,
+       19420
+      ]
+     ],
+     "w": 56,
+     "wobble": 14,
+     "note": "the Footpath on towards Minas Tirith (south-east)"
+    }
+   ]
+  }
+ },
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "ground_walkable": 1,
+ "pale_clean": 40,
+ "rim_erode": 4,
+ "tone_clean": 2,
+ "band_w": 8,
+ "band_sm": 6.0
+}

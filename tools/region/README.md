@@ -97,6 +97,10 @@ side on the plain, the Great West Road below them, one zone. Recipe JSONs come f
 editing it). New region.py options: `ground_walkable` (new open ground takes no wall bits from its tiles' voted
 collisions), tone `specks` (no tiles with grey pebbles or pale bars), `pale_clean` (pale stone tiles the edge passes drop
 on the new ground take a tile of the tone there). Region doors along the road to Edoras' new east pass.
+Mindolluin (`mindolluin.build.json`, v312) is the eighth: the five non-battle levels of Pelennor B (100, 103, 105,
+107, 102) in a stair of row bands down the mountain, one zone each, from `mindolluin_gen.py`. New: mountains.py
+`rock_fill` (deep rock gaps take a shadow colour, not the ground under them), tone `warm` for any tone, `specks`
+`lum_lo`/`red_hi`/`blue_hi`, pack `campfire_entry`, region.py `TONE_DUMP`.
 
 ## The 3D World (Story map) and regions
 
@@ -107,5 +111,5 @@ placed from its `at` screen's move in Jordan's 3D World arrangement (db doc `wor
 `world3d-moves-v310.json` is the v310 arrangement: the Rohan regions laid out side by side by lore and door (Isengard,
 Fangorn to its east, Helm's Deep below Isengard's south road, Edoras east of Helm's Deep, Dunharrow below Edoras,
 the Dimholt east of Dunharrow, the Paths of the Dead screens beside the Dark Door; v311: Anórien east of Edoras on the Great West Road, the Paths
-screens moved east to clear it; saved as world3d-arrange v45). A new region needs its `doors` and
+screens moved east to clear it; saved as world3d-arrange v45; v312: Mindolluin east of Anórien, Minas Tirith's screens to its north-east; world3d-arrange v46). A new region needs its `doors` and
 a move for its `at` screen (and its other screens) that puts it next to its neighbours without overlapping them.

@@ -98,6 +98,42 @@
    108,
    5,
    "the same road, box 4 of 4"
+  ],
+  [
+   4752,
+   1480,
+   32,
+   100,
+   103,
+   3,
+   "the Great West Road, east edge: on to the Pelennor (the Mindolluin region's north road, its entry 3)"
+  ],
+  [
+   4752,
+   1580,
+   32,
+   100,
+   103,
+   3,
+   "the same road, box 2 of 4"
+  ],
+  [
+   4752,
+   1680,
+   32,
+   100,
+   103,
+   3,
+   "the same road, box 3 of 4"
+  ],
+  [
+   4752,
+   1780,
+   32,
+   40,
+   103,
+   3,
+   "the same road, box 4 of 4"
   ]
  ],
  "arrivals": [
@@ -107,6 +143,13 @@
    3,
    1,
    "in from Rohan along the Great West Road, facing east"
+  ],
+  [
+   4640,
+   1640,
+   4,
+   2,
+   "in from the Pelennor (Mindolluin's north road) along the Great West Road, facing west"
   ]
  ],
  "orc_bands": [],

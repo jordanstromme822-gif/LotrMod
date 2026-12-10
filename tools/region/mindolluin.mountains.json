@@ -1,0 +1,157 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  103,
+  100,
+  105,
+  107,
+  102
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 40,
+ "terrace": [
+  26,
+  10
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   24,
+   28,
+   36
+  ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
+  "13": [
+   70,
+   72,
+   74
+  ],
+  "14": [
+   94,
+   96,
+   98
+  ],
+  "15": [
+   8,
+   8,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  7,
+  3
+ ],
+ "open_wobble": 14,
+ "min_piece": 40,
+ "under_tone": [
+  "earth",
+  "track"
+ ],
+ "border_wobble": 14,
+ "clear_tones": [
+  "track"
+ ],
+ "terrace_max": 1,
+ "bank_holes": 8,
+ "no_lone_rock": 1,
+ "edge_shift": 8,
+ "fill_holes": 600,
+ "block_void": [
+  "Fork",
+  "Campsite",
+  "Mindolluin",
+  "Outpost",
+  "Footpath"
+ ],
+ "void_rock": 1,
+ "open": [
+  [
+   4426,
+   0,
+   4606,
+   300
+  ]
+ ],
+ "why_open": "the Great West Road comes in at the north edge from Anorien",
+ "why": "Mindolluin's grey stone round the slopes; key colour palette 7 index 3: row 7 is used by none of the five levels' tiles",
+ "why_block_void": "each level's own backdrop round it (empty tiles) becomes the mountain side",
+ "rock_fill": [
+  14,
+  14,
+  20,
+  3
+ ],
+ "why_rock_fill": "the stone's gaps deeper than 3 spots from its edge are filled with its own shadow colour: the golden earth under the rock showed through as yellow specks"
+}
