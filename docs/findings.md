@@ -742,3 +742,29 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   The dark grass (`shade` blobs threshold -0.15) now covers about half the open ground. `place` stands a fir in front
   of 7 cliff ends that a level's edge cuts where ridge_ends found no tip (a looser tip cost gave blocky columns).
   File 760,000 bytes.
+
+## Anórien, the seventh region (Phase 3, v311, 2026-12-09)
+- Scope (lore): the West and East Beacon (levels 90 and 91, tile set 0x08A367F8; 92 Minas Entrance shares the tile set
+  but stays with the Pelennor) on the plains of Anórien under the White Mountains' northern spurs, the Great West Road
+  running below them from Rohan toward the Pelennor. One zone (A 710 / B 121 tiles). Story: Gandalf's fourth chapter
+  (97 West Fields > 105 > 103 Fork > 90 > 91 > 95 North Fields). Slot 90; alias 91 (the Fork's door into the East
+  Beacon opens the region at its own entry).
+- Storage: second half (0x1E80000) with Fangorn, Helm's Deep and Dunharrow; its neighbour Edoras is in the first half.
+  File 300,916 bytes, 5088 x 2816 px.
+- Doors: Anorien's west road end (4 boxes at x 304, y 1530-1870) -> Edoras entry 5; Edoras' new east pass (4 boxes at
+  x 4880, y 6260-6620) -> Anorien entry 3 (420, 1692). Edoras gets `land_polys` (a tongue of land to its east edge:
+  unlike land_poly it keeps the region's size, so the cells above stay the same; the ground rows below are re-rolled
+  with the same look), a track from the Hills road east, and mountains `open` [4950,6340,5184,6620]. The beacon levels'
+  own doors (90 -> 103 / 95, 91 -> 103 / 95) are kept; they sit in scripted groups (90: group 1 and 13), so they open
+  when the story says, as in the game.
+- level_scripts: record types 0x1C and 0x20 (the beacons' 12-byte records) have (group, script) at byte 10.
+- Pack "wall shapes 2755": the new ground's tiles took their voted collisions, mostly blocked specks: region.py
+  `ground_walkable` clears the wall bits of plain new ground (152 shapes after).
+- Ground look: the plain straw (`gr` [-30,-12], `lum` [112,160], top 20 cells) without the grid of grey pebbles and
+  pale bars (`specks` warm_lo 15, lum_hi 185, n 2); the road is the hills' cobbled earth (top 40, `lum` [62,105]);
+  `pale_clean` 40 swaps 496 flat stone tiles (the stairs' wall tops) that the edge passes put along the road.
+  A `props` + `forest` step scatters 44 of the hills' own loose stones on the straw, off the road, entries and doors.
+- Mountains: key [7, 3] (rows 7 and 8 are unused by the two levels), `block_void` round both hills, `void_rock`.
+- Tests 2026-12-09: walks move at both hills and along the road in 1P and 2P; road doors both ways in 1P and 2P;
+  slot 91 opens the region at the East Beacon; online pair at 90 in sync; walkcheck ALL OK for both regions.
+- Open: the levels' bottom edges are cut flat where the stone ramps meet the plain.

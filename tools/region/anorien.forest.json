@@ -1,0 +1,64 @@
+{
+ "why": "the plains of Anorien as the beacon hills show them: dry straw grass with a few of the hills' own loose stones, none on the road, the entries or the doors",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   1782,
+   934,
+   110
+  ],
+  [
+   3039,
+   903,
+   110
+  ],
+  [
+   1737,
+   920,
+   90
+  ],
+  [
+   1637,
+   835,
+   90
+  ],
+  [
+   3188,
+   844,
+   90
+  ]
+ ],
+ "groves": {
+  "tones": [
+   "straw"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "loose stones",
+    "ids": [
+     2,
+     4,
+     13,
+     22,
+     20,
+     6,
+     10
+    ],
+    "tones": [
+     "straw",
+     "earth"
+    ],
+    "gap": [
+     48,
+     110
+    ],
+    "seed": 21,
+    "p": 0.12
+   }
+  ]
+ }
+}

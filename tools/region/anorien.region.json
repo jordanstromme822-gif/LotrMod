@@ -1,0 +1,348 @@
+{
+ "name": "Anorien",
+ "why": "Anorien as one region (Phase 3, 2026-12-07): the Great West Road across the plain of Anorien under the northern spurs of the White Mountains, and two of the beacon hills (the game's West and East Beacon, Gandalf's fourth chapter) on those spurs. Both levels share one tile set and are mirror images, so they stand side by side in one band of rows; the road runs west towards Rohan and east towards the Pelennor.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 13,
+ "origin_px": [
+  39800,
+  11400
+ ],
+ "land_poly": [
+  [
+   39600,
+   12460
+  ],
+  [
+   40100,
+   12420
+  ],
+  [
+   40500,
+   12480
+  ],
+  [
+   40800,
+   12510
+  ],
+  [
+   40840,
+   12400
+  ],
+  [
+   41624,
+   12400
+  ],
+  [
+   41680,
+   12490
+  ],
+  [
+   41920,
+   12440
+  ],
+  [
+   42080,
+   12500
+  ],
+  [
+   42104,
+   12400
+  ],
+  [
+   42904,
+   12400
+  ],
+  [
+   42950,
+   12500
+  ],
+  [
+   43300,
+   12460
+  ],
+  [
+   43700,
+   12400
+  ],
+  [
+   44300,
+   12440
+  ],
+  [
+   44300,
+   12800
+  ],
+  [
+   44400,
+   13400
+  ],
+  [
+   44300,
+   14100
+  ],
+  [
+   43600,
+   14180
+  ],
+  [
+   42800,
+   14100
+  ],
+  [
+   42100,
+   14200
+  ],
+  [
+   41300,
+   14120
+  ],
+  [
+   40600,
+   14200
+  ],
+  [
+   39900,
+   14100
+  ],
+  [
+   39600,
+   14050
+  ],
+  [
+   39500,
+   13400
+  ],
+  [
+   39600,
+   12800
+  ]
+ ],
+ "why_poly": "the plain below the beacon hills (region px + origin); the White Mountains' spurs along the north, round both hills",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 7,
+ "blocks": [
+  {
+   "name": "West",
+   "level": 90,
+   "cell": [
+    32,
+    4
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "East",
+   "level": 91,
+   "cell": [
+    72,
+    4
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  90,
+  91
+ ],
+ "tones": {
+  "straw": {
+   "levels": [
+    90,
+    91
+   ],
+   "top": 20,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 185,
+    "n": 2
+   },
+   "gr": [
+    -30,
+    -12
+   ],
+   "lum": [
+    112,
+    160
+   ],
+   "why": "the hills' own dry straw grass, the plain of Anorien round the beacon hills"
+  },
+  "earth": {
+   "levels": [
+    90,
+    91
+   ],
+   "top": 20,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 185,
+    "n": 2
+   },
+   "gr": [
+    -45,
+    -20
+   ],
+   "lum": [
+    55,
+    95
+   ],
+   "blobs": [
+    10,
+    0.7,
+    0.45,
+    5
+   ],
+   "with": "straw",
+   "why": "the hills' brown earth in ragged patches over the straw"
+  },
+  "track": {
+   "levels": [
+    90,
+    91
+   ],
+   "top": 40,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 0,
+    "lum_hi": 200,
+    "n": 6
+   },
+   "gr": [
+    -40,
+    -15
+   ],
+   "lum": [
+    62,
+    105
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       39550,
+       13220
+      ],
+      [
+       40200,
+       13200
+      ],
+      [
+       40800,
+       13160
+      ],
+      [
+       41300,
+       13120
+      ],
+      [
+       41800,
+       13140
+      ],
+      [
+       42400,
+       13120
+      ],
+      [
+       43000,
+       13100
+      ],
+      [
+       43600,
+       13140
+      ],
+      [
+       44350,
+       13160
+      ]
+     ],
+     "w": 96,
+     "wobble": 16,
+     "note": "the Great West Road, from Rohan (west) to the Pelennor (east)"
+    },
+    {
+     "pts": [
+      [
+       41264,
+       12550
+      ],
+      [
+       41284,
+       12800
+      ],
+      [
+       41344,
+       13140
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "the path up to the beacon hill"
+    },
+    {
+     "pts": [
+      [
+       42524,
+       12550
+      ],
+      [
+       42504,
+       12800
+      ],
+      [
+       42464,
+       13110
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "the path up to the beacon hill"
+    }
+   ]
+  }
+ },
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "ground_walkable": 1,
+ "pale_clean": 40,
+ "rim_erode": 4,
+ "tone_clean": 2,
+ "band_w": 8,
+ "band_sm": 6.0,
+ "void_polys": [
+  [
+   [
+    41624,
+    11200
+   ],
+   [
+    42104,
+    11200
+   ],
+   [
+    42104,
+    12400
+   ],
+   [
+    41624,
+    12400
+   ]
+  ]
+ ],
+ "why_void_polys": "the spur between the two beacon hills is rock down to the plain"
+}

@@ -996,6 +996,55 @@
        250
       ]
      ]
+    },
+    {
+     "pts": [
+      [
+       14838,
+       18968
+      ],
+      [
+       15268,
+       19008
+      ],
+      [
+       15768,
+       18968
+      ],
+      [
+       16268,
+       19028
+      ],
+      [
+       16848,
+       19018
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "the Great West Road east out of Rohan, from the Hills road toward Anorien (v311)",
+     "raw": [
+      [
+       3170,
+       6400
+      ],
+      [
+       3600,
+       6440
+      ],
+      [
+       4100,
+       6400
+      ],
+      [
+       4600,
+       6460
+      ],
+      [
+       5180,
+       6450
+      ]
+     ]
     }
    ],
    "why": "the tracks the Rohirrim ride between their places: the Great West Road in from the Westfold pass, south past the Gap to the gates of Edoras, north to the Snowbourne and the Plains toward the Entwash; each meets a level where the level's own way out was",
@@ -1165,5 +1214,26 @@
  ],
  "why_rivers": "the rivers the levels' water belongs to: the Snowbourne leaves the Trail and runs north to the Entwash, which bounds the heartland in the north (lore: the Snowbourne joins the Entwash below Edoras; Fangorn and the Wold lie beyond); a mountain stream feeds the Trail from the east, and the Plains' meres drain into the Entwash.. Drawn as the levels draw water: see-through spots over the water layer, not walkable, with the shore pass's banks",
  "rim_erode": 4,
- "why_rim_erode": "Levels whose bare earth runs to their edge ended in ruler lines against the new grass; a ragged 0-4 spot band of that earth is grown over again from the grass round it."
+ "why_rim_erode": "Levels whose bare earth runs to their edge ended in ruler lines against the new grass; a ragged 0-4 spot band of that earth is grown over again from the grass round it.",
+ "land_polys": [
+  [
+   [
+    16250,
+    18880
+   ],
+   [
+    16900,
+    18880
+   ],
+   [
+    16900,
+    19220
+   ],
+   [
+    16250,
+    19220
+   ]
+  ]
+ ],
+ "why_land_polys": "(v311) a tongue of land out to the east edge for the Great West Road to Anorien (land_polys keeps the region's size, so the rest of the ground is unchanged)"
 }

@@ -216,11 +216,13 @@
     // v298 Helm's Deep: the Hornburg and the Valley as the Deeping Wall, the Coomb and the Westfold below it (tools/region/helmsdeep.region.json)
     { at: 46, src: "maps/x/R46.webp?v=300", w: 6112, h: 5472, of: { 46: [3168, 512], 47: [4464, 992] }, doors: [[308, 2234, 51], [5804, 4230, 114]] },
     // v300 Edoras: the seven Rohan screens as a stair from the wold down to Edoras under the White Mountains (tools/region/edoras.region.json)
-    { at: 114, src: "maps/x/R108.webp?v=305", w: 5184, h: 10688, of: { 113: [1728, 832], 114: [2240, 2208], 111: [640, 3744], 112: [1824, 5312], 109: [3424, 6752], 110: [1024, 8032], 108: [2624, 9280] }, doors: [[320, 5060, 46], [320, 480, 37], [2864, 9760, 32]] },
+    { at: 114, src: "maps/x/R108.webp?v=311", w: 5184, h: 10688, of: { 113: [1728, 832], 114: [2240, 2208], 111: [640, 3744], 112: [1824, 5312], 109: [3424, 6752], 110: [1024, 8032], 108: [2624, 9280] }, doors: [[320, 5060, 46], [320, 480, 37], [2864, 9760, 32], [4896, 6440, 90]] },
     // v306 Dunharrow: Harrowdale, the Stair of the Hold, the Firienfeld camp and the Dimholt as a stair up into the White Mountains (tools/region/dunharrow.region.json)
     { at: 32, src: "maps/x/R32.webp?v=307", w: 5472, h: 6080, of: { 32: [672, 608], 34: [2272, 1888], 30: [3168, 3680], 31: [4448, 5088] }, doors: [[872, 382, 114], [5320, 5750, 23]] },
     // v308 the Dimholt: the Road, the Dwimorberg's Base and Mountain, the Campsite and the Glen as a stair climbing north-west to the Dark Door (tools/region/dimholt.region.json)
-    { at: 23, src: "maps/x/R23.webp?v=309", w: 5600, h: 8096, of: { 23: [4480, 6560], 20: [3648, 4896], 21: [2496, 2752], 19: [2080, 1696], 22: [576, 320] }, doors: [[3636, 6816, 32]] }];
+    { at: 23, src: "maps/x/R23.webp?v=309", w: 5600, h: 8096, of: { 23: [4480, 6560], 20: [3648, 4896], 21: [2496, 2752], 19: [2080, 1696], 22: [576, 320] }, doors: [[3636, 6816, 32]] },
+    // v311 Anorien: the West and East Beacon on the plains, the Great West Road below them (tools/region/anorien.region.json)
+    { at: 90, src: "maps/x/R90.webp?v=311", w: 5088, h: 2816, of: { 90: [1376, 0], 91: [2656, 0] }, doors: [[320, 1700, 114]] }];
   // v310 the regions' own doors (tools/region/*.pack.json): door lines and hero paths between regions go door to door;
   // the old screen-to-screen links of two region screens are walked ground now and are not drawn.
   const regOf = (l) => W3R.find((r) => r.of[l]);

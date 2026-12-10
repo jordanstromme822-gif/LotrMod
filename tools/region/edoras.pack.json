@@ -187,6 +187,42 @@
    37,
    3,
    "the same pass, box 3 of 3"
+  ],
+  [
+   4880,
+   6260,
+   32,
+   100,
+   90,
+   3,
+   "the Great West Road, east edge: out to Anorien (its west road end, entry 3); 4 stacked touch boxes, each under 128 px tall"
+  ],
+  [
+   4880,
+   6360,
+   32,
+   100,
+   90,
+   3,
+   "the same road, box 2 of 4"
+  ],
+  [
+   4880,
+   6460,
+   32,
+   100,
+   90,
+   3,
+   "the same road, box 3 of 4"
+  ],
+  [
+   4880,
+   6560,
+   32,
+   60,
+   90,
+   3,
+   "the same road, box 4 of 4"
   ]
  ],
  "arrivals": [
@@ -203,6 +239,13 @@
    4,
    1,
    "in from Fangorn's east eaves, at the Entwash pass, facing east"
+  ],
+  [
+   4760,
+   6450,
+   5,
+   2,
+   "in from Anorien along the Great West Road, facing west"
   ]
  ],
  "orc_bands": [],

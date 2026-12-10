@@ -38,7 +38,8 @@ RECS = {
     0x06: [('gs', 14)], 0x07: [('gs', 10)], 0x0A: [('gs', 9)], 0x0B: [('gs', 11)], 0x0C: [('gs', 12)], 0x0D: [('gs', 9)],
     0x0E: [('gs', 14)], 0x0F: [('gs', 16), ('xy', 8)], 0x10: [('gs', 14)], 0x12: [('gs', 8)], 0x13: [('gs', 8)],
     0x14: [('gs', 10)], 0x15: [('gs', 10)], 0x16: [('gs', 10)], 0x17: [('gs', 10)], 0x19: [('gs', 10)],
-    0x1A: [('gs', 10)], 0x1D: [('gs', 10)], 0x21: [('gs', 10)], 0x22: [('gs', 10)], 0x25: [('gs', 9)],
+    0x1A: [('gs', 10)], 0x1D: [('gs', 10)], 0x21: [('gs', 10)],
+    0x1C: [('gs', 10)], 0x20: [('gs', 10)],   # (Anorien 2026-12-07) the beacons' 12-byte records: x, y, two params, then (group, script) like 0x1D/0x21 (0x20's script 29 in West Beacon) 0x22: [('gs', 10)], 0x25: [('gs', 9)],
 }
 SAFE_RECS = {0x01, 0x08, 0x11, 0x26}
 NOOP = struct.pack('<I4B', 68, 0, 0, 0, 0)       # op 68 with (0, 0) both ways: runs nothing (same length as 19 / 28)

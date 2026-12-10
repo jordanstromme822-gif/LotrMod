@@ -224,6 +224,12 @@ for name, t in CFG['tones'].items():
         def _w(k):
             q = tpx(k)[0].reshape(-1, 3).astype(np.float32); return lo_ <= ((q[:, 0] + q[:, 1]) / 2 - q[:, 2]).mean() <= hi_
         gkeys = [k for k in gkeys if _w(k)]
+    if t.get('specks'):                           # (Anorien) no grey pebbles or pale bars: at most n pixels colder than warm_lo or brighter than lum_hi
+        sp = t['specks']
+        def _sp(k):
+            q = tpx(k)[0].reshape(-1, 3).astype(np.float32); warm = (q[:, 0] + q[:, 1]) / 2 - q[:, 2]
+            return ((warm < sp['warm_lo']) | (q.mean(1) > sp['lum_hi'])).sum() <= sp['n']
+        gkeys = [k for k in gkeys if _sp(k)]
     if t.get('earth') or t.get('one_palette'):    # forest earth (or any tone asking): only its own palette row (the groves' raised lip has another)
         prow = collections.Counter(k[1] >> 12 for c in top for k in c[0]).most_common(1)[0][0]
         gkeys = [k for k in gkeys if k[1] >> 12 == prow]
@@ -915,6 +921,29 @@ for x0, y0, x1, y1, *how in CFG.get('open', []):
             k = (y1 - y0) // 8 * (-1 if how == ['up'] else 0 if how == ['right'] else 1); j = (x1 - x0) // 8 if how == ['right'] else 0
             sy, sx = min(H8 - 1, max(0, y + k)), min(W8 - 1, x + j)
             GA[y][x] = GA[sy][sx]; GB[y][x] = VOID; GC[y][x] = GC[sy][sx] & ~7
+
+# ---- (Anorien 2026-12-07) "ground_walkable": the new ground is plain walkable ground everywhere (no upper tile, not a
+# cliff piece): the beacon levels use their straw and earth tiles on blocked cliff tops too, so the tiles' voted walk kind
+# made the plain a maze of blocked specks
+if CFG.get('pale_clean'):                         # (Anorien) flat pale stone tiles (the stairs' wall tops) dropped on the new ground by the
+    nP = 0; rng_p = np.random.default_rng(83)     # edge passes: each takes a tile of the tone there instead
+    for y in range(H8):
+        for x in range(W8):
+            k = GA[y][x]
+            if fixed8[y, x] or not isinstance(k, tuple) or k == VOID or not isinstance(k[0], int): continue
+            if not (GB[y][x] == VOID or GB[y][x][0] == BLANK): continue
+            if (tpx(k)[0].mean(-1) > 150).sum() < CFG['pale_clean']: continue
+            keys = tones[tone_names[tone8[y, x]]]['keys']
+            if not keys: continue
+            nk = keys[rng_p.integers(len(keys))]; GA[y][x] = nk; col_of.setdefault(nk, col_votes[nk].most_common(1)[0][0]); GC[y][x] = col_of[nk]; nP += 1
+    print('pale_clean', nP)
+if CFG.get('ground_walkable'):
+    nw = 0
+    for y in range(H8):
+        for x in range(W8):
+            if not fixed8[y, x] and GA[y][x] != VOID and (GB[y][x] == VOID or GB[y][x][0] == BLANK) and not cliff8[y, x] and GC[y][x] & 7:
+                GC[y][x] &= ~7; nw += 1
+    print('ground_walkable', nw)
 
 # ---- save + pictures ------------------------------------------------------------------------------------------------
 GB = [[(t if t != VOID else (BLANK, 0)) for t in row] for row in GB]
