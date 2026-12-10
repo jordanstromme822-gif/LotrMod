@@ -92,3 +92,15 @@ so no tile-0 squares show), ridge_ends.py `ridge_brown` (earthy cliff faces coun
 campfire in part 0's first group, cells.py SWAP for tile set 0x08862070 (empty tile 764).
 The Dimholt's art pass (v309) uses `forest.py` for open country: no `walk` (all ground open, no deep wood), groves
 `walkable_only`, per-pass `tones`/`area`/`p`, `keep_heights`, and `place` for trees in front of cut cliff ends.
+
+## The 3D World (Story map) and regions
+
+Each region's picture and screen offsets sit in `W3R` (module 041-world3djs). Since v310 each entry also lists its
+`doors` (region px, from the pack config's doors, with the other region's `at`): the 3D World draws one gold arc per
+region-to-region door pair and hero paths go door to door; links between two region screens are not drawn. A region is
+placed from its `at` screen's move in Jordan's 3D World arrangement (db doc `world3d-arrange`, field `moves`).
+`world3d-moves-v310.json` is the v310 arrangement: the Rohan regions laid out side by side by lore and door (Isengard,
+Fangorn to its east, Helm's Deep below Isengard's south road, Edoras east of Helm's Deep, Dunharrow below Edoras,
+the Dimholt east of Dunharrow, the Paths of the Dead screens beside the Dark Door; v311: Anórien east of Edoras on the Great West Road, the Paths
+screens moved east to clear it; saved as world3d-arrange v45). A new region needs its `doors` and
+a move for its `at` screen (and its other screens) that puts it next to its neighbours without overlapping them.
