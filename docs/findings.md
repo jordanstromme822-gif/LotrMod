@@ -794,3 +794,30 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   25 land at their entries, online pair at 103 in sync, update suite all 6 PASS, walkcheck ALL OK.
 - Open: the rock's edge against the plain is stepped at the 8 px tile grid (same as earlier regions); the middle of the
   slopes is wide open straw (room for camps and enemies later).
+
+## The Pelennor Fields, the ninth region (Phase 3, v313, 2026-12-10)
+- Scope: the six battle-field levels of the first Pelennor tile set (0x08A49360, empty tile 143 in cells.py SWAP):
+  97 West Fields (slot), 95 North Fields, 94 Fall of the Rohirrim, 93 Edge, 98 Witch King, 96 Hidden Plains. The four
+  camp levels of the second set (99 Mumakil Attack, 101 Theoden's Charge, 104 Haradrim Camp, 106 Mumakil Camp) come
+  next as their own region: cells.load reads one tile set and one palette per region, so a region can't mix sets.
+- Layout by lore round the field's tracks: North Fields north-east, West Fields west under the city, Fall of the
+  Rohirrim mid-field, the Edge south-west, the Witch King's field and the Hidden Plains south. No two levels fit one
+  zone (each 640-956 A tiles), so six row bands; a band gap must be at least 17 cells (zones keep 8 rows of margin each
+  side, or a zone counts its neighbours' tiles: West Fields came to 1134). `pelennor_gen.py` stretches the gaps (Y()).
+- Storage second half (0x1E80000). File 994,880 bytes, 6816 x 7712 px. Aliases 93, 95, 94, 96, 98 open the region
+  at each level's entry 0 (96 a little below it: its entry sits on the top edge). `walked` leaves out 98, so the Fall
+  of the Rohirrim's door into the Witch King's field and his field's exit after the boss stay as in the game.
+- Doors: the west road (3 boxes x 456, y 2374-2674) -> Mindolluin entry 4; Mindolluin's Footpath road end (2 boxes at
+  x 3346, y 6886-7086) -> Pelennor entry 3 (676, 2524). Kept story doors: 97 -> 105, 95 -> 100, 93 -> 104, 96 -> 106.
+  The battle levels' exits are shut until the fight is won, so their story doors into the fields can't be walked in
+  the headless tests; each alias slot loads the region at its own field instead.
+- level_scripts: record 0x2F safe (bytes 9-10 always 0), 0x28 (only the Witch King: group 5, script 13 at byte 9),
+  script op 53 (group, item) at 4 (19 uses, mostly boss levels), op 54 has no arguments.
+- Art: ground is the levels' trampled battlefield earth (`field`, 27 tiles), smaller straw patches, darker trodden
+  earth as track cells (`redraw` false: the redrawn edges scattered straw and pebble bits). New tone option
+  `max_tiles` (the N tiles the levels use most). Forest: 68 grey boulders and 8 pieces of battle litter; the West Fields'
+  and the Edge's zones are full (1019 A tiles), so fallen mumakil and trees found no room.
+- Tests 2026-12-10: road doors both ways 1P and 2P, 2P walks at every field, each alias loads its field, online pair at
+  97 in sync, update suite, walkcheck ALL OK.
+- Open: the field ground is the game's own brick-like earth, so wide stretches look regular; the middle is open field
+  (room for enemies later); fallen mumakil need tile room in the full zones.

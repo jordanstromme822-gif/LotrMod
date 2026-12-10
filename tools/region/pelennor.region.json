@@ -1,0 +1,443 @@
+{
+ "name": "Pelennor",
+ "why": "the Pelennor Fields as one region (Phase 3, 2026-12-10): the six battle-field levels of the first Pelennor tile set, in a stair of row bands (one VRAM zone each) laid out by lore round the field's tracks.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 13,
+ "origin_px": [
+  37500,
+  13300
+ ],
+ "land_poly": [
+  [
+   37300,
+   14874
+  ],
+  [
+   37800,
+   14350
+  ],
+  [
+   38700,
+   14250
+  ],
+  [
+   40100,
+   14100
+  ],
+  [
+   41300,
+   13500
+  ],
+  [
+   41900,
+   13100
+  ],
+  [
+   43800,
+   13100
+  ],
+  [
+   43900,
+   14200
+  ],
+  [
+   43600,
+   15588
+  ],
+  [
+   42800,
+   17252
+  ],
+  [
+   42200,
+   18478
+  ],
+  [
+   41900,
+   20040
+  ],
+  [
+   41800,
+   20640
+  ],
+  [
+   40800,
+   20640
+  ],
+  [
+   39700,
+   20340
+  ],
+  [
+   38900,
+   19452
+  ],
+  [
+   38100,
+   18902
+  ],
+  [
+   37400,
+   18478
+  ],
+  [
+   37300,
+   16876
+  ]
+ ],
+ "why_poly": "the Pelennor inside the Rammas: open field from the city's west side round to the North Fields and down to the southern plains",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 9,
+ "blocks": [
+  {
+   "name": "West Fields",
+   "level": 97,
+   "cell": [
+    20,
+    50
+   ],
+   "tone": "field",
+   "clean": "nsew"
+  },
+  {
+   "name": "North Fields",
+   "level": 95,
+   "cell": [
+    144,
+    0
+   ],
+   "tone": "field",
+   "clean": "nsew"
+  },
+  {
+   "name": "Fall of Rohirrim",
+   "level": 94,
+   "cell": [
+    120,
+    97
+   ],
+   "tone": "field",
+   "clean": "nsew"
+  },
+  {
+   "name": "Edge",
+   "level": 93,
+   "cell": [
+    4,
+    136
+   ],
+   "tone": "field",
+   "clean": "nsew"
+  },
+  {
+   "name": "Witch King",
+   "level": 98,
+   "cell": [
+    70,
+    178
+   ],
+   "tone": "field",
+   "clean": "nsew"
+  },
+  {
+   "name": "Hidden Plains",
+   "level": 96,
+   "cell": [
+    100,
+    210
+   ],
+   "tone": "field",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  97,
+  95,
+  94,
+  93,
+  98,
+  96
+ ],
+ "tones": {
+  "field": {
+   "levels": [
+    97,
+    95,
+    94,
+    93,
+    98,
+    96
+   ],
+   "top": 40,
+   "earth": 1,
+   "max_tiles": 40,
+   "gr": [
+    -16,
+    2
+   ],
+   "lum": [
+    80,
+    130
+   ],
+   "specks": {
+    "warm_lo": -5,
+    "lum_hi": 190,
+    "red_hi": 40,
+    "n": 3
+   },
+   "why": "the trampled battlefield earth the levels stand on"
+  },
+  "straw": {
+   "levels": [
+    97,
+    95,
+    94,
+    93,
+    98,
+    96
+   ],
+   "top": 400,
+   "grass": 1,
+   "max_tiles": 24,
+   "gr": [
+    -48,
+    -22
+   ],
+   "lum": [
+    108,
+    170
+   ],
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 190,
+    "red_hi": 44,
+    "n": 2
+   },
+   "blobs": [
+    7,
+    1.1,
+    0.45,
+    5
+   ],
+   "with": "field",
+   "why": "the levels' unburnt straw in ragged patches"
+  },
+  "track": {
+   "levels": [
+    97,
+    95,
+    94,
+    93,
+    98,
+    96
+   ],
+   "top": 40,
+   "earth": 1,
+   "max_tiles": 16,
+   "gr": [
+    -20,
+    0
+   ],
+   "lum": [
+    55,
+    88
+   ],
+   "specks": {
+    "warm_lo": -5,
+    "lum_hi": 200,
+    "red_hi": 40,
+    "lum_lo": 30,
+    "n": 4
+   },
+   "with": "field",
+   "redraw": false,
+   "why": "the field's darker trodden earth along the tracks, as cells only: the redrawn track edges scattered straw and pebble bits along both sides",
+   "paths": [
+    {
+     "pts": [
+      [
+       37300,
+       15538
+      ],
+      [
+       37800,
+       15568
+      ],
+      [
+       38183,
+       15734
+      ]
+     ],
+     "w": 64,
+     "wobble": 14,
+     "note": "the road in from the west, from Mindolluin's footpath, to the West Fields"
+    },
+    {
+     "pts": [
+      [
+       38183,
+       15734
+      ],
+      [
+       38400,
+       16238
+      ],
+      [
+       39900,
+       16302
+      ],
+      [
+       41000,
+       16436
+      ],
+      [
+       41365,
+       16470
+      ]
+     ],
+     "w": 56,
+     "wobble": 14,
+     "note": "from the West Fields east across the field to the Fall of the Rohirrim"
+    },
+    {
+     "pts": [
+      [
+       41365,
+       16470
+      ],
+      [
+       41200,
+       15920
+      ],
+      [
+       41700,
+       14874
+      ],
+      [
+       41950,
+       13900
+      ],
+      [
+       42155,
+       13373
+      ]
+     ],
+     "w": 56,
+     "wobble": 14,
+     "note": "north to the North Fields (the Rohirrim's road)"
+    },
+    {
+     "pts": [
+      [
+       38183,
+       15734
+      ],
+      [
+       38000,
+       16576
+      ],
+      [
+       37800,
+       17252
+      ],
+      [
+       37746,
+       18151
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "south to the Edge"
+    },
+    {
+     "pts": [
+      [
+       37746,
+       18151
+      ],
+      [
+       38400,
+       18478
+      ],
+      [
+       39200,
+       19102
+      ],
+      [
+       39770,
+       19265
+      ]
+     ],
+     "w": 56,
+     "wobble": 14,
+     "note": "from the Edge east to the Witch King's field"
+    },
+    {
+     "pts": [
+      [
+       39770,
+       19265
+      ],
+      [
+       39800,
+       19452
+      ],
+      [
+       40400,
+       19956
+      ],
+      [
+       40974,
+       20033
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "south to the Hidden Plains"
+    },
+    {
+     "pts": [
+      [
+       41365,
+       16470
+      ],
+      [
+       41000,
+       17252
+      ],
+      [
+       40400,
+       18264
+      ],
+      [
+       39770,
+       19265
+      ]
+     ],
+     "w": 48,
+     "wobble": 16,
+     "note": "a track from the Fall of the Rohirrim down to the Witch King's field"
+    }
+   ]
+  }
+ },
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "ground_walkable": 1,
+ "pale_clean": 40,
+ "rim_erode": 4,
+ "tone_clean": 2,
+ "band_w": 8,
+ "band_sm": 6.0
+}

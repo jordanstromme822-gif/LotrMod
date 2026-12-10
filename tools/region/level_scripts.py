@@ -25,10 +25,11 @@ OPS = {
     24: [('xy', 4)], 32: [('xy', 4), ('obj', 8)], 33: [('xy', 4), ('obj', 8), ('gs', 10)], 34: [('obj', 4), ('path', 10)],
     35: [('obj', 4)], 36: [('obj', 4)], 37: [('obj', 4)], 38: [('obj', 4)], 39: [('obj', 4)], 41: [('obj', 4)], 42: [('obj', 4)], 43: [('obj', 4)],
     48: [('group', 4)], 49: [('group', 4)], 50: [('group', 4)], 51: [('group', 4)],
+    53: [('obj', 4)],   # (Pelennor 2026-12-10) 19 uses, mostly boss levels (98 Witch King, 53, 49, 58): bytes 4-5 (group, item), 6-7 ff ff; in 98 it names the 0x23 and 0x28 (boss) records
     52: [('gs', 7), ('gs', 9)], 57: [('gs', 7), ('gs', 9)], 55: [('xy', 4), ('obj', 8), ('gs', 10)], 62: [('var', 4), ('gs', 7), ('gs', 9)], 63: [('var', 4)], 68: [('gs', 4), ('gs', 6)],
 }
-SAFE_OPS = {0, 6, 7, 8, 9, 15, 22, 25, 26, 45, 46, 58, 59, 67}   # no references (sounds, music, globals, HUD; 46 ends the chapter;
-# Dunharrow 2026-12-05: 58 sets and 59 adds to a counter at 0x03003238 + [4], 67 plays a sound [4])
+SAFE_OPS = {0, 6, 7, 8, 9, 15, 22, 25, 26, 45, 46, 54, 58, 59, 67}   # no references (sounds, music, globals, HUD; 46 ends the chapter;
+# Pelennor 2026-12-10: 54 has no arguments (4 bytes; the Witch King's fight); Dunharrow 2026-12-05: 58 sets and 59 adds to a counter at 0x03003238 + [4], 67 plays a sound [4])
 # op 26 makes the level's screen effect object (0x0801CCE0(2), kept at 0x03003BB0); its pictures go into the tile
 # slots the region's ground uses (black squares on the ground at Edoras Fields), so a merged level's is left out
 MERGED_DROP = {26}
@@ -41,9 +42,10 @@ RECS = {
     0x1A: [('gs', 10)], 0x1D: [('gs', 10)], 0x21: [('gs', 10)], 0x22: [('gs', 10)], 0x25: [('gs', 9)],
     0x1C: [('gs', 10)], 0x20: [('gs', 10)],   # (Anorien 2026-12-07) the beacons' 12-byte records: x, y, two params, then (group, script) like 0x1D/0x21 (0x20's script 29 in West Beacon)
     0x18: [('gs', 9)],  # (Mindolluin 2026-12-10) in 58, 121, 99, 105: bytes 8-11 00, g?, s?, ff (byte 10 0x37/0x36/0x0B/0x06/0); read as (group, script) at 9, a guess; 105's is all zero
+    0x28: [('gs', 9)],  # (Pelennor 2026-12-10) only in 98 Witch King (the boss): bytes 8-11 04 05 0d ff = kind 4, group 5 (the exit door's group), script 13 (the level's last), so (group, script) at 9
     0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }
-SAFE_RECS = {0x01, 0x08, 0x11, 0x26}
+SAFE_RECS = {0x01, 0x08, 0x11, 0x26, 0x2F}   # 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references
 NOOP = struct.pack('<I4B', 68, 0, 0, 0, 0)       # op 68 with (0, 0) both ways: runs nothing (same length as 19 / 28)
 OFF_MAP = (8, 8)                                  # where a record that must go (a door into a walked level) is put
 

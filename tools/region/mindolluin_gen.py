@@ -98,8 +98,11 @@ pack = {
  "why_campfire_entry": "the Fork (base) has its own entries 0-2 (2: the East Beacon's door) and 3 is the road from Anorien",
  "zones": [[0, z1], [z1, z2], [z2, z3], [z3, HH]], "margin": 8, "first_zone": 1, "interiors": {},
  "doors": [[4140 + SX + 100 * i, 280 + SY, 100 if i < 2 else 80, 32, 90, 4,
-            "the Great West Road, north edge: up to Anorien (its east road end, entry 4)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)],
- "arrivals": [[4260 + SX, 420 + SY, 3, 3, "in from Anorien along the Great West Road, facing south"]],
+            "the Great West Road, north edge: up to Anorien (its east road end, entry 4)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)] + [
+           [3090 + SX, 6630 + SY + 100 * i, 40, 100, 97, 3,
+            "the Footpath's road end: down to the Pelennor (its west road, entry 3)" if i == 0 else "the same road end, box 2 of 2"] for i in range(2)],
+ "arrivals": [[4260 + SX, 420 + SY, 3, 3, "in from Anorien along the Great West Road, facing south"],
+              [2990 + SX, 6690 + SY, 4, 2, "in from the Pelennor at the Footpath's road end, facing west (up the slope)"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1C80000", "table_room": 32,
  "why_base": "the first half of the region window (0x1C80000) with Isengard, Edoras and the Dimholt: its neighbour Anorien is in the second half",
@@ -111,7 +114,8 @@ pack = {
 open(T + 'mindolluin.pack.json', 'w').write(json.dumps(pack, indent=1))
 W = {"Campsite": o(100, 60, 258), "Fork": o(103, 599, 300), "Fork south-west": o(103, 160, 640), "Mindolluin foot": o(105, 60, 1450),
      "Mindolluin top": o(105, 1950, 250), "Outpost": o(107, 80, 80), "Outpost door": o(107, 1060, 1060), "Footpath": o(102, 80, 80),
-     "Footpath door": o(102, 760, 1080), "road north": [4260 + SX, 420 + SY]}
+     "Footpath door": o(102, 760, 1080), "road north": [4260 + SX, 420 + SY],
+     "road south-east end": [2990 + SX, 6690 + SY]}
 open(T + 'mindolluin.walk.json', 'w').write(json.dumps(W, indent=1))
 print('origin cell', OC, 'H', HH, 'zones', pack['zones'])
 
@@ -120,7 +124,7 @@ STONES = [34, 40, 41, 43, 61, 67, 112, 113, 119, 120, 190, 195, 197, 198]
 keep = [o(100, 24, 258), o(103, 109, 651), o(103, 599, 244), o(103, 914, 248), o(105, 27, 1481), o(107, 33, 37), o(100, 200, 200)]
 F = {"why": "the slopes of Mindolluin as the levels show them: dry straw with the levels' own golden trees in clumps and alone, and their grey boulders; none on the tracks, the entries or the doors",
      "keep_heights": 1, "deep": [],
-     "keep_clear": [[x, y, 110] for x, y in keep] + [[4260 + SX, 420 + SY, 140]],
+     "keep_clear": [[x, y, 110] for x, y in keep] + [[4260 + SX, 420 + SY, 140], [2990 + SX, 6690 + SY, 140]],
      "trails": [dict(pts=[[x + SX, y + SY] for x, y in r['pts']], w=r['w'] + 48) for r in roads],
      "groves": {"tones": ["straw"], "inset": 1, "walkable_only": 1, "passes": [
         {"kind": "grove", "why": "boulders", "ids": STONES, "tones": ["straw", "earth"], "gap": [60, 140], "seed": 31, "p": 0.1},
