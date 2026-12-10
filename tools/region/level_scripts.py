@@ -38,8 +38,10 @@ RECS = {
     0x06: [('gs', 14)], 0x07: [('gs', 10)], 0x0A: [('gs', 9)], 0x0B: [('gs', 11)], 0x0C: [('gs', 12)], 0x0D: [('gs', 9)],
     0x0E: [('gs', 14)], 0x0F: [('gs', 16), ('xy', 8)], 0x10: [('gs', 14)], 0x12: [('gs', 8)], 0x13: [('gs', 8)],
     0x14: [('gs', 10)], 0x15: [('gs', 10)], 0x16: [('gs', 10)], 0x17: [('gs', 10)], 0x19: [('gs', 10)],
-    0x1A: [('gs', 10)], 0x1D: [('gs', 10)], 0x21: [('gs', 10)],
-    0x1C: [('gs', 10)], 0x20: [('gs', 10)],   # (Anorien 2026-12-07) the beacons' 12-byte records: x, y, two params, then (group, script) like 0x1D/0x21 (0x20's script 29 in West Beacon) 0x22: [('gs', 10)], 0x25: [('gs', 9)],
+    0x1A: [('gs', 10)], 0x1D: [('gs', 10)], 0x21: [('gs', 10)], 0x22: [('gs', 10)], 0x25: [('gs', 9)],
+    0x1C: [('gs', 10)], 0x20: [('gs', 10)],   # (Anorien 2026-12-07) the beacons' 12-byte records: x, y, two params, then (group, script) like 0x1D/0x21 (0x20's script 29 in West Beacon)
+    0x18: [('gs', 9)],  # (Mindolluin 2026-12-10) in 58, 121, 99, 105: bytes 8-11 00, g?, s?, ff (byte 10 0x37/0x36/0x0B/0x06/0); read as (group, script) at 9, a guess; 105's is all zero
+    0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }
 SAFE_RECS = {0x01, 0x08, 0x11, 0x26}
 NOOP = struct.pack('<I4B', 68, 0, 0, 0, 0)       # op 68 with (0, 0) both ways: runs nothing (same length as 19 / 28)

@@ -222,7 +222,9 @@
     // v308 the Dimholt: the Road, the Dwimorberg's Base and Mountain, the Campsite and the Glen as a stair climbing north-west to the Dark Door (tools/region/dimholt.region.json)
     { at: 23, src: "maps/x/R23.webp?v=309", w: 5600, h: 8096, of: { 23: [4480, 6560], 20: [3648, 4896], 21: [2496, 2752], 19: [2080, 1696], 22: [576, 320] }, doors: [[3636, 6816, 32]] },
     // v311 Anorien: the West and East Beacon on the plains, the Great West Road below them (tools/region/anorien.region.json)
-    { at: 90, src: "maps/x/R90.webp?v=311", w: 5088, h: 2816, of: { 90: [1376, 0], 91: [2656, 0] }, doors: [[320, 1700, 114]] }];
+    { at: 90, src: "maps/x/R90.webp?v=312", w: 5088, h: 2816, of: { 90: [1376, 0], 91: [2656, 0] }, doors: [[320, 1700, 114], [4768, 1640, 103]] },
+    // v312 Mindolluin: the Campsite, the Fork, Mt. Mindolluin, the Outpost and the Footpath in a stair down the mountain's slopes (tools/region/mindolluin.region.json)
+    { at: 103, src: "maps/x/R103.webp?v=312", w: 6016, h: 7104, of: { 103: [3872, 1344], 100: [4864, 384], 105: [1664, 1824], 107: [512, 3872], 102: [1792, 5504] }, doors: [[4496, 536, 90]] }];
   // v310 the regions' own doors (tools/region/*.pack.json): door lines and hero paths between regions go door to door;
   // the old screen-to-screen links of two region screens are walked ground now and are not drawn.
   const regOf = (l) => W3R.find((r) => r.of[l]);

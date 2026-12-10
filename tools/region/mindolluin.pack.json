@@ -1,0 +1,166 @@
+{
+ "slot": 103,
+ "tileset_level": 103,
+ "levels": [
+  {
+   "level": 103,
+   "block": "Fork"
+  },
+  {
+   "level": 100,
+   "block": "Campsite"
+  },
+  {
+   "level": 105,
+   "block": "Mindolluin"
+  },
+  {
+   "level": 107,
+   "block": "Outpost"
+  },
+  {
+   "level": 102,
+   "block": "Footpath"
+  }
+ ],
+ "walked": [
+  100,
+  105,
+  107,
+  102,
+  103
+ ],
+ "aliases": [
+  {
+   "slot": 105,
+   "base": 103,
+   "start": [
+    1691,
+    3305,
+    0
+   ],
+   "first_zone": 1,
+   "why": "Gandalf's door from the West Fields (97) into Mt. Mindolluin (entry 0) opens the region at the mountain's foot"
+  },
+  {
+   "slot": 100,
+   "base": 103,
+   "start": [
+    4888,
+    642,
+    0
+   ],
+   "first_zone": 0,
+   "why": "the North Fields' (95, Gandalf) and the Mumakil Camp's (106, Eowyn) doors into the Campsite"
+  },
+  {
+   "slot": 107,
+   "base": 103,
+   "start": [
+    545,
+    3909,
+    0
+   ],
+   "first_zone": 2,
+   "why": "Aragorn's door from the Minas Tirith Docks (25) into the Outpost"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "campfire_level": 100,
+ "campfire_entry": 5,
+ "why_campfire_entry": "the Fork (base) has its own entries 0-2 (2: the East Beacon's door) and 3 is the road from Anorien",
+ "zones": [
+  [
+   0,
+   34
+  ],
+  [
+   34,
+   113
+  ],
+  [
+   113,
+   164
+  ],
+  [
+   164,
+   222
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 1,
+ "interiors": {},
+ "doors": [
+  [
+   4396,
+   536,
+   100,
+   32,
+   90,
+   4,
+   "the Great West Road, north edge: up to Anorien (its east road end, entry 4)"
+  ],
+  [
+   4496,
+   536,
+   100,
+   32,
+   90,
+   4,
+   "the same road, box 2 of 3"
+  ],
+  [
+   4596,
+   536,
+   80,
+   32,
+   90,
+   4,
+   "the same road, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   4516,
+   676,
+   3,
+   3,
+   "in from Anorien along the Great West Road, facing south"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window (0x1C80000) with Isengard, Edoras and the Dimholt: its neighbour Anorien is in the second half",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Gandalf's fourth chapter, Aragorn's road to Minas Tirith, Eowyn's Campsite)",
+ "rim_swappable": 1
+}

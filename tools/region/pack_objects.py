@@ -25,6 +25,7 @@ With "scripts": true (merge_scripted) also:
       own campfire; the region has one, the Campsite's).
   "entries_from": [[55, 1]]: a merged level's own entry of that id, moved to its block, after the base's (Isengard:
       Tower Base's north entry, where Orthanc's door puts you back out).
+  "campfire_entry": the fireside entry's id when the base level already has an entry 2 (Mindolluin: the Fork's, 2026-12-10).
   "campfire_first": entries in the order base, entries_from, campfire, arrivals (Isengard's, as before v302).
   "borrow_doors": [[55, 1, 57], ...]: every hero whose part of level 55 has no door into 57 gets part 1's (and the 0x12
       marker beside it): Isengard's tower and tunnel doors stay open to every hero, as they were before v302.
@@ -124,7 +125,7 @@ def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra,
         for pl, (dx, dy) in enumerate([(-20, 55), (20, 58)]):
             x, y = FX + dx, FY + dy
             assert walkable(x, y), ('campfire entry blocked', x, y)
-            ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
+            ents.append(struct.pack('<HHBBBB', x, y, P.get('campfire_entry', 2), pl, 2, 0xff))
     info = dict(level_px={str(L): list(o) for L, o in off.items()}, merged_records=counts, new_doors=len(P.get('doors', [])),
                 **({'dropped_off_land': {hex(k): v for k, v in dropped.items()}} if dtypes else {}))
     return newparts, ents, bytes(bsub[:0xC]), FX, FY, info
@@ -311,7 +312,7 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
         for pl, (dx, dy) in enumerate([(-20, 55), (20, 58)]):
             x, y = FX + dx, FY + dy
             assert wk(x, y), ('campfire entry blocked', x, y)
-            ents.append(struct.pack('<HHBBBB', x, y, 2, pl, 2, 0xff))
+            ents.append(struct.pack('<HHBBBB', x, y, P.get('campfire_entry', 2), pl, 2, 0xff))
     if P.get('campfire_first'): ents += arrivals(P, GA, GC)
     import collections as C_
     info = dict(level_px={str(L): list(o) for L, o in off.items()}, scripts=info_levels, hero_parts=heromap,

@@ -768,3 +768,29 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests 2026-12-09: walks move at both hills and along the road in 1P and 2P; road doors both ways in 1P and 2P;
   slot 91 opens the region at the East Beacon; online pair at 90 in sync; walkcheck ALL OK for both regions.
 - Open: the levels' bottom edges are cut flat where the stone ramps meet the plain.
+
+## Mindolluin, the eighth region: the first of Minas Tirith and the Pelennor (Phase 3, v312, 2026-12-10)
+- Plan row 6 split by tile set, one region per set (like Rohan's three): the city (69 Gates, 71 Streets, 72 Tier Four,
+  73 Tier Three; 63 Court, 67 Tomb, 68 Denethor have their own sets), Pelennor A (93-98, 0x08A49360: the battle fields
+  and the Witch King) and Pelennor B (99-107, 0x08A688FC). 92 Minas Entrance shares the beacons' set.
+- This region (lore): the slopes of Mindolluin north-west of the city, where the Great West Road comes down from
+  Anórien: 100 Campsite (campfire) and 103 Fork by the road, 105 Mt. Mindolluin's climb, 107 Outpost and 102 Footpath
+  down toward the city. Pelennor B's battle levels (99, 101, 104, 106) come later. One VRAM zone per level, the Fork and
+  Mindolluin sharing a band. Slot 103; aliases 105, 100, 107 (their story doors open the region at their entries).
+- Storage: first half (0x1C80000, table_room 32); its neighbour Anórien is second half. File 985,584 bytes,
+  6016 x 7104 px. Recipe JSONs from `mindolluin_gen.py` (gen, build, gen again if the origin cell or H moved).
+- Doors: 3 boxes at the north edge (x ~4500, y 280) -> Anórien entry 4; Anórien's new east road end (4 boxes at
+  x 4752, y 1480-1880) -> Mindolluin entry 3 (4260+, 420+ facing south). Story doors in, kept: 97 -> 105,
+  95 -> 100, 25 Docks -> 107.
+- Fixes on the way: cells.py SWAP for 0x08A688FC (empty tile 994); level_scripts.py 0x22 and 0x25 were commented out
+  (Anórien never hit them), 0x18 and 0x23 added (byte guesses: 105's records are all zero there);
+  pack_objects.py `campfire_entry` (the Campsite's entry 2 is a real door: the fire takes entry 5).
+- Art: straw tone `specks` now also drop dark (`lum_lo`), reddish (`red_hi`) and pale pink (`blue_hi`) tiles; earth
+  and track tones `warm` [0, 50] (the set's one golden straw-edge tile striped the road). mountains.py `rock_fill`
+  [r, g, b, depth]: rock gaps deeper than depth spots from its edge take the stone's shadow colour, since the golden
+  earth under the rock showed through as yellow dots. region.py `TONE_DUMP=dir` saves each tone's tiles as a picture.
+  Forest: the levels' golden trees in clumps and their boulders on the open slopes, off the tracks.
+- Tests 2026-12-10: 1P/2P walks, Anórien <-> Mindolluin road doors both ways 1P and 2P, story doors from 97, 95 and
+  25 land at their entries, online pair at 103 in sync, update suite all 6 PASS, walkcheck ALL OK.
+- Open: the rock's edge against the plain is stepped at the 8 px tile grid (same as earlier regions); the middle of the
+  slopes is wide open straw (room for camps and enemies later).

@@ -293,8 +293,16 @@ def gtile(t):
     return ground_ids[t]
 s0, s1, smax = CFG.get('shade', [8, 40, 0.35])
 RK = np.zeros((H8, W8), np.uint16); GR = np.zeros((H8, W8), np.uint16); SH = np.zeros((H8, W8), np.uint8)
+fillc = CFG.get('rock_fill')   # (Mindolluin) [r, g, b, depth]: rock more than depth spots from its edge has its gaps filled with that
+fill_ids = {}                 # colour (the stone's shadow), so the ground under it (golden earth there) shows only at the rock's edge
+def fill_id(i):
+    if i not in fill_ids:
+        t = rock_tiles[i].copy(); m = t[..., 3] == 0; t[m, :3] = fillc[:3]; t[m, 3] = 255
+        fill_ids[i] = len(rock_tiles); rock_tiles.append(t)
+    return fill_ids[i]
 for y, x in zip(*np.nonzero(M)):
     RK[y, x] = rock_ids[int(rock[y, x])]; GR[y, x] = gtile(under[(y, x)])
+    if fillc and dM[y, x] > fillc[3] and RK[y, x]: RK[y, x] = fill_id(int(RK[y, x]))
     SH[y, x] = int(round(15 * min(1.0, max(0.0, (dM[y, x] - s0) / s1))))
 # the drop (CONFIG 'drop', tools/region/drop.py): every void spot left (past the mountains, the open south) shows the far
 # valley below; ground 0xFFFF marks it, shade = how many drop spots lie above it in its column (0 = right under the edge,
