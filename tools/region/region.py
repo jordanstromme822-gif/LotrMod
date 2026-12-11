@@ -233,6 +233,8 @@ for name, t in CFG['tones'].items():
     if t.get('earth') or t.get('one_palette'):    # forest earth (or any tone asking): only its own palette row (the groves' raised lip has another)
         prow = collections.Counter(k[1] >> 12 for c in top for k in c[0]).most_common(1)[0][0]
         gkeys = [k for k in gkeys if k[1] >> 12 == prow]
+    if t.get('max_tiles'):                        # (Pelennor) only the N tiles the levels use most: a wide region's ground has to fit beside
+        gkeys = sorted(gkeys, key=lambda k: -src_count[k])[:t['max_tiles']]   # a level that alone fills most of its VRAM zone
     if os.environ.get('TONE_DUMP'):              # debug: each tone's tiles as one picture (TONE_DUMP=dir)
         _a = np.zeros((8 * ((len(gkeys) + 15) // 16 or 1), 128, 3), np.uint8)
         for i_, k in enumerate(gkeys): _a[(i_ // 16) * 8:(i_ // 16) * 8 + 8, (i_ % 16) * 8:(i_ % 16) * 8 + 8] = tpx(k)[0]

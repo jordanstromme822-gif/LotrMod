@@ -142,6 +142,24 @@
    90,
    4,
    "the same road, box 3 of 3"
+  ],
+  [
+   3346,
+   6886,
+   40,
+   100,
+   97,
+   3,
+   "the Footpath's road end: down to the Pelennor (its west road, entry 3)"
+  ],
+  [
+   3346,
+   6986,
+   40,
+   100,
+   97,
+   3,
+   "the same road end, box 2 of 2"
   ]
  ],
  "arrivals": [
@@ -151,6 +169,13 @@
    3,
    3,
    "in from Anorien along the Great West Road, facing south"
+  ],
+  [
+   3246,
+   6946,
+   4,
+   2,
+   "in from the Pelennor at the Footpath's road end, facing west (up the slope)"
   ]
  ],
  "orc_bands": [],

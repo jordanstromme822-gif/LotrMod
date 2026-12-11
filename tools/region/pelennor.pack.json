@@ -1,0 +1,198 @@
+{
+ "slot": 97,
+ "tileset_level": 97,
+ "levels": [
+  {
+   "level": 97,
+   "block": "West Fields"
+  },
+  {
+   "level": 95,
+   "block": "North Fields"
+  },
+  {
+   "level": 94,
+   "block": "Fall of Rohirrim"
+  },
+  {
+   "level": 93,
+   "block": "Edge"
+  },
+  {
+   "level": 98,
+   "block": "Witch King"
+  },
+  {
+   "level": 96,
+   "block": "Hidden Plains"
+  }
+ ],
+ "walked": [
+  95,
+  94,
+  93,
+  96,
+  97
+ ],
+ "why_walked": "98 is left out: the Witch King's field keeps the Fall of the Rohirrim's door into it and its own exit door after the boss (the chapter's end), as in the game",
+ "aliases": [
+  {
+   "slot": 93,
+   "base": 97,
+   "start": [
+    502,
+    5107,
+    0
+   ],
+   "first_zone": 3,
+   "why": "Eowyn's chapter starts at the Edge"
+  },
+  {
+   "slot": 95,
+   "base": 97,
+   "start": [
+    4911,
+    329,
+    0
+   ],
+   "first_zone": 0,
+   "why": "Gandalf's door from the East Beacon (91) into the North Fields"
+  },
+  {
+   "slot": 94,
+   "base": 97,
+   "start": [
+    4121,
+    3426,
+    0
+   ],
+   "first_zone": 2,
+   "why": "Eowyn's door from the Mumakil Attack (99) into the Fall of the Rohirrim"
+  },
+  {
+   "slot": 96,
+   "base": 97,
+   "start": [
+    3736,
+    7024,
+    0
+   ],
+   "first_zone": 5,
+   "why": "Eowyn's door from the Haradrim Camp (104) into the Hidden Plains"
+  },
+  {
+   "slot": 98,
+   "base": 97,
+   "start": [
+    2526,
+    6221,
+    0
+   ],
+   "first_zone": 4,
+   "why": "the Witch King's field, entered from the Fall of the Rohirrim's door"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   49
+  ],
+  [
+   49,
+   96
+  ],
+  [
+   96,
+   135
+  ],
+  [
+   135,
+   177
+  ],
+  [
+   177,
+   209
+  ],
+  [
+   209,
+   241
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 1,
+ "interiors": {},
+ "doors": [
+  [
+   456,
+   2374,
+   32,
+   100,
+   103,
+   4,
+   "the west road: up to Mindolluin (its Footpath road end, entry 4)"
+  ],
+  [
+   456,
+   2474,
+   32,
+   100,
+   103,
+   4,
+   "the same road, box 2 of 3"
+  ],
+  [
+   456,
+   2574,
+   32,
+   100,
+   103,
+   4,
+   "the same road, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   676,
+   2524,
+   3,
+   1,
+   "in from Mindolluin along the west road, facing east"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "table_room": 32,
+ "why_base": "the second half of the region window (0x1E80000): its neighbour Mindolluin is in the first half",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Gandalf's West and North Fields, Eowyn's Edge, Hidden Plains, Fall of the Rohirrim and the Witch King)",
+ "rim_swappable": 1
+}
