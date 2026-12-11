@@ -799,6 +799,7 @@ def key_ok(k):
     im, tr = tpx(k)
     landpx = im[~tr]
     if not CFG.get('shore_green') and any(int(v[1]) > int(v[0]) + 6 for v in landpx): return False   # (Fangorn: the levels' own grassy lips)
+    if CFG.get('shore_lum_hi') and len(landpx) and (landpx.mean(1) > CFG['shore_lum_hi']).any(): return False   # (Anduin) no bits of the levels' white boulders in a bank
     return all(tuple(int(u) for u in v) in OK_COL for v in landpx)
 skeys = [k for k in src_count if key_ok(k)]
 for k in skeys: col_of.setdefault(k, col_votes[k].most_common(1)[0][0])

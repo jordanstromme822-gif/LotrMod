@@ -19,7 +19,9 @@
 (() => {
   // [id, level the fire is in, fire x, fire y, level to travel to, its entry]  (fires from the levels' 0x11 records)
   const CAMPS = [
-    ["anduin", 1, 149, 377, 1, 0],
+    ["anduin", 2, 1237, 1177, 2, 2],           // v317: the Anduin region's fire, at the Campsite on the north bank (region px; slots 3 and 1 load the same region)
+    ["anduin", 3, 1237, 1177, 2, 2],
+    ["anduin", 1, 1237, 1177, 2, 2],
     ["cirith", 7, 236, 507, 7, 0],
     ["dimholt", 23, 2443, 1750, 23, 2],       // v308: the Dimholt region's fire, at the Campsite (region px; the fire is in the Campsite's part 0)
     ["dimholt", 19, 363, 54, 23, 2],           // the old Campsite map, if a door still leads there

@@ -26,6 +26,7 @@ OPS = {
     35: [('obj', 4)], 36: [('obj', 4)], 37: [('obj', 4)], 38: [('obj', 4)], 39: [('obj', 4)], 41: [('obj', 4)], 42: [('obj', 4)], 43: [('obj', 4)],
     48: [('group', 4)], 49: [('group', 4)], 50: [('group', 4)], 51: [('group', 4)],
     53: [('obj', 4)],   # (Pelennor 2026-12-10) 19 uses, mostly boss levels (98 Witch King, 53, 49, 58): bytes 4-5 (group, item), 6-7 ff ff; in 98 it names the 0x23 and 0x28 (boss) records
+    27: [('obj', 4)],   # (Anduin 2026-12-11) 2 uses (0 part 2 script 5, 2 part 1 script 16): 8 bytes 00 ff nn ff: (group 0, item ff) = the players, then a value (100 / 1)
     60: [('obj', 4)],   # (Minas Tirith 2026-12-11) 6 uses, all in 69 Gates (scripts 10, 11, 14 of parts 1 and 2): 8 bytes, 4-5 = 00 01, 6-7 ff ff, the same shape as 53: (group, item)
     52: [('gs', 7), ('gs', 9)], 57: [('gs', 7), ('gs', 9)], 55: [('xy', 4), ('obj', 8), ('gs', 10)], 62: [('var', 4), ('gs', 7), ('gs', 9)], 63: [('var', 4)], 68: [('gs', 4), ('gs', 6)],
 }
@@ -45,6 +46,7 @@ RECS = {
     0x18: [('gs', 9)],  # (Mindolluin 2026-12-10) in 58, 121, 99, 105: bytes 8-11 00, g?, s?, ff (byte 10 0x37/0x36/0x0B/0x06/0); read as (group, script) at 9, a guess; 105's is all zero
     0x2A: [('xy', 8), ('gs', 16)],   # (Pelennor camps 2026-12-11) 20-byte records in 99 (3) and 106 (7): x, y, a second point at 8 (its target), a kind at 12, then (group, script) at 16 (99: scripts 10, 12, 11 of its 14; 106: 0)
     0x28: [('gs', 9)],  # (Pelennor 2026-12-10) only in 98 Witch King (the boss): bytes 8-11 04 05 0d ff = kind 4, group 5 (the exit door's group), script 13 (the level's last), so (group, script) at 9
+    0x1E: [('gs', 10)],  # (Anduin 2026-12-11) 12-byte records, 77 in the game (0, 2, 3, 14, 24, ...): x, y, then bytes 8-11; bytes 10-11 are 0 or a (group, script) in range (0: 6/29 of 56, 2: 0/9 of 23, 14: 3/3 and 0/3 of 4), as in 0x1D
     0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }
 SAFE_RECS = {0x01, 0x08, 0x11, 0x26, 0x2F}   # 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references

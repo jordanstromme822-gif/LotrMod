@@ -1,0 +1,150 @@
+{
+ "slot": 2,
+ "tileset_level": 2,
+ "levels": [
+  {
+   "level": 2,
+   "block": "Corsair Camp"
+  },
+  {
+   "level": 3,
+   "block": "Corsair Chase"
+  },
+  {
+   "level": 0,
+   "block": "Anduin Banks"
+  },
+  {
+   "level": 1,
+   "block": "Campsite"
+  }
+ ],
+ "walked": [
+  0
+ ],
+ "why_walked": "the Banks (level 0) are walked into along the south bank's road (the Chase's door into them goes): the game also writes level 0 for its story screens, so the page could not tell a door into slot 0 from one to the story screens. The other story doors (2 -> 3, 0 -> 1, 1 -> the Anduin Docks) stay as in the game",
+ "aliases": [
+  {
+   "slot": 3,
+   "base": 2,
+   "start": [
+    4591,
+    4830,
+    0
+   ],
+   "first_zone": 2,
+   "why": "the Corsair Camp's door into the Chase"
+  },
+  {
+   "slot": 1,
+   "base": 2,
+   "start": [
+    1552,
+    1204,
+    0
+   ],
+   "first_zone": 0,
+   "why": "the Banks' door into the Campsite"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   49
+  ],
+  [
+   49,
+   121
+  ],
+  [
+   121,
+   161
+  ],
+  [
+   161,
+   210
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 3,
+ "interiors": {},
+ "doors": [
+  [
+   1746,
+   226,
+   100,
+   32,
+   97,
+   6,
+   "the north road: up to the Pelennor (its south road end, entry 6)"
+  ],
+  [
+   1846,
+   226,
+   100,
+   32,
+   97,
+   6,
+   "the same road, box 2 of 3"
+  ],
+  [
+   1946,
+   226,
+   100,
+   32,
+   97,
+   6,
+   "the same road, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   1896,
+   366,
+   3,
+   3,
+   "down from the Pelennor along the north road, facing south"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window: its neighbour the Pelennor Fields is in the second half",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1000,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Aragorn's Corsair Camp, Chase, Banks and Campsite)",
+ "rim_swappable": 1,
+ "campfire_level": 1,
+ "why_campfire_level": "the Campsite's fire is the region's fireside entry (id 2: the Corsair Camp has entries 0 and 1)"
+}

@@ -112,6 +112,10 @@ Four and 71 Streets from `city_gen.py`, walled levels joined by paved streets th
 `void_b` (a spot is void only when layer B is empty too) and `rock_under` (rock under an edge piece's see-through
 pixels), tone `not_ids`, cells SWAP for the city set (empty tile 26), walkcheck counts layer B, forest works with one
 plain tone, level_scripts op 60.
+The Anduin (`anduin.build.json`, v317) is the twelfth: the Corsair levels 2 Camp (slot), 3 Chase, 0 Banks and 1 Campsite
+from `anduin_gen.py`, on two banks of a page-drawn river. New: region `shore_lum_hi` (no bright boulder bits in the
+shore lip), mountains `quiet_block_void` (a level's own see-through spots seed no rock outside it), level_scripts record
+0x1E and op 27. Level 0 is walked, not aliased (the game also uses 0 for the story screens).
 
 ## The 3D World (Story map) and regions
 
@@ -122,5 +126,5 @@ placed from its `at` screen's move in Jordan's 3D World arrangement (db doc `wor
 `world3d-moves-v310.json` is the v310 arrangement: the Rohan regions laid out side by side by lore and door (Isengard,
 Fangorn to its east, Helm's Deep below Isengard's south road, Edoras east of Helm's Deep, Dunharrow below Edoras,
 the Dimholt east of Dunharrow, the Paths of the Dead screens beside the Dark Door; v311: Anórien east of Edoras on the Great West Road, the Paths
-screens moved east to clear it; saved as world3d-arrange v45; v312: Mindolluin east of Anórien, Minas Tirith's screens to its north-east; world3d-arrange v46; v313: the Pelennor Fields below Mindolluin, v47). A new region needs its `doors` and
+screens moved east to clear it; saved as world3d-arrange v45; v312: Mindolluin east of Anórien, Minas Tirith's screens to its north-east; world3d-arrange v46; v313: the Pelennor Fields below Mindolluin, v47; v317: the Anduin south of the Pelennor). A new region needs its `doors` and
 a move for its `at` screen (and its other screens) that puts it next to its neighbours without overlapping them.

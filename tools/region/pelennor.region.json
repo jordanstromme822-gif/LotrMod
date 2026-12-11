@@ -102,6 +102,22 @@
    20640
   ],
   [
+   40650,
+   20640
+  ],
+  [
+   40650,
+   20820
+  ],
+  [
+   40350,
+   20820
+  ],
+  [
+   40350,
+   20500
+  ],
+  [
    39700,
    20340
   ],
@@ -502,6 +518,29 @@
      "w": 64,
      "wobble": 14,
      "note": "(v316) the road north off the west road, up to the Great Gate of Minas Tirith"
+    },
+    {
+     "pts": [
+      [
+       40400,
+       19956
+      ],
+      [
+       40430,
+       20300
+      ],
+      [
+       40490,
+       20540
+      ],
+      [
+       40500,
+       20740
+      ]
+     ],
+     "w": 64,
+     "wobble": 14,
+     "note": "(v317) the road south off the Hidden Plains road, out of the Rammas down to the Anduin"
     }
    ]
   }

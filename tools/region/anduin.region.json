@@ -1,0 +1,552 @@
+{
+ "name": "Anduin",
+ "why": "the Anduin at the Corsair camps as one region (Phase 3, 2026-12-11): the four levels of the Anduin tile set in four row bands (one VRAM zone each), on the river's two banks.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 16,
+ "origin_px": [
+  34000,
+  22000
+ ],
+ "land_poly": [
+  [
+   33800,
+   21800
+  ],
+  [
+   39000,
+   21800
+  ],
+  [
+   39000,
+   28300
+  ],
+  [
+   33800,
+   28300
+  ]
+ ],
+ "why_poly": "the river land round the four levels; mountains close it",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 12,
+ "blocks": [
+  {
+   "name": "Corsair Camp",
+   "level": 2,
+   "cell": [
+    89,
+    162
+   ],
+   "tone": "grass",
+   "clean": "nsew",
+   "clear": [
+    [
+     62,
+     0,
+     63,
+     20
+    ],
+    [
+     63,
+     0,
+     64,
+     20
+    ],
+    [
+     64,
+     0,
+     65,
+     19
+    ],
+    [
+     65,
+     0,
+     66,
+     20
+    ],
+    [
+     66,
+     0,
+     67,
+     20
+    ],
+    [
+     67,
+     0,
+     68,
+     19
+    ],
+    [
+     68,
+     0,
+     69,
+     17
+    ],
+    [
+     69,
+     0,
+     70,
+     16
+    ],
+    [
+     70,
+     0,
+     71,
+     16
+    ],
+    [
+     71,
+     0,
+     72,
+     15
+    ],
+    [
+     72,
+     0,
+     73,
+     14
+    ],
+    [
+     73,
+     0,
+     74,
+     15
+    ],
+    [
+     74,
+     0,
+     75,
+     16
+    ],
+    [
+     75,
+     0,
+     76,
+     17
+    ],
+    [
+     76,
+     0,
+     77,
+     17
+    ],
+    [
+     77,
+     0,
+     78,
+     16
+    ],
+    [
+     78,
+     0,
+     79,
+     15
+    ],
+    [
+     79,
+     0,
+     80,
+     16
+    ],
+    [
+     80,
+     0,
+     81,
+     16
+    ],
+    [
+     81,
+     0,
+     82,
+     15
+    ],
+    [
+     82,
+     0,
+     83,
+     14
+    ],
+    [
+     83,
+     0,
+     84,
+     13
+    ],
+    [
+     84,
+     0,
+     85,
+     13
+    ],
+    [
+     85,
+     0,
+     86,
+     12
+    ],
+    [
+     86,
+     0,
+     87,
+     13
+    ],
+    [
+     87,
+     0,
+     88,
+     14
+    ],
+    [
+     88,
+     0,
+     89,
+     13
+    ],
+    [
+     89,
+     0,
+     90,
+     14
+    ],
+    [
+     90,
+     0,
+     91,
+     15
+    ],
+    [
+     91,
+     0,
+     92,
+     15
+    ],
+    [
+     92,
+     0,
+     93,
+     17
+    ],
+    [
+     93,
+     0,
+     94,
+     19
+    ],
+    [
+     94,
+     0,
+     95,
+     23
+    ],
+    [
+     95,
+     0,
+     96,
+     23
+    ],
+    [
+     96,
+     0,
+     97,
+     23
+    ],
+    [
+     97,
+     0,
+     98,
+     22
+    ],
+    [
+     98,
+     0,
+     99,
+     23
+    ],
+    [
+     99,
+     0,
+     100,
+     23
+    ],
+    [
+     100,
+     0,
+     101,
+     22
+    ],
+    [
+     101,
+     0,
+     102,
+     19
+    ],
+    [
+     102,
+     0,
+     103,
+     16
+    ],
+    [
+     103,
+     0,
+     104,
+     14
+    ]
+   ]
+  },
+  {
+   "name": "Corsair Chase",
+   "level": 3,
+   "cell": [
+    81,
+    122
+   ],
+   "tone": "grass",
+   "clean": "nsew"
+  },
+  {
+   "name": "Anduin Banks",
+   "level": 0,
+   "cell": [
+    38,
+    50
+   ],
+   "tone": "grass",
+   "clean": "nsew"
+  },
+  {
+   "name": "Campsite",
+   "level": 1,
+   "cell": [
+    26,
+    17
+   ],
+   "tone": "grass",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "tones": {
+  "grass": {
+   "levels": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "top": 200,
+   "grass": 1,
+   "gr": [
+    8,
+    60
+   ],
+   "max_tiles": 48,
+   "why": "the levels' own green grass (the 48 tiles they use most: no odd darker squares)"
+  },
+  "dark": {
+   "levels": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "top": 200,
+   "grass": 1,
+   "gr": [
+    8,
+    60
+   ],
+   "lum": [
+    40,
+    95
+   ],
+   "max_tiles": 40,
+   "blobs": [
+    6,
+    1.1,
+    0.4,
+    4
+   ],
+   "with": "grass",
+   "why": "the levels' darker grass in ragged patches"
+  },
+  "track": {
+   "levels": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "top": 400,
+   "grass": 0,
+   "earth": 1,
+   "gr": [
+    -12,
+    8
+   ],
+   "with": "grass",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       35372,
+       22940
+      ],
+      [
+       35482,
+       22970
+      ],
+      [
+       35360,
+       23090
+      ],
+      [
+       35440,
+       23370
+      ],
+      [
+       35420,
+       23540
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "the north bank: from the Campsite's bridge east and down to the Banks' north-west landing"
+    },
+    {
+     "pts": [
+      [
+       36906,
+       25390
+      ],
+      [
+       36876,
+       25530
+      ],
+      [
+       36796,
+       25617
+      ],
+      [
+       36830,
+       25714
+      ],
+      [
+       36800,
+       25844
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "the south bank: from the Banks' south-east landing down to the Corsair Chase"
+    },
+    {
+     "pts": [
+      [
+       38304,
+       26668
+      ],
+      [
+       38354,
+       26828
+      ],
+      [
+       38328,
+       26974
+      ],
+      [
+       38288,
+       27124
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "from the Chase's south-east down to the Corsair Camp's north-east"
+    },
+    {
+     "pts": [
+      [
+       35482,
+       22970
+      ],
+      [
+       35560,
+       22600
+      ],
+      [
+       35620,
+       22150
+      ],
+      [
+       35640,
+       21850
+      ]
+     ],
+     "w": 64,
+     "wobble": 14,
+     "note": "(v317) the road north off the Campsite's road, up out of the river land to the Pelennor"
+    }
+   ],
+   "why": "the levels' own cobbled path, along the banks between the levels' landings"
+  }
+ },
+ "rivers": [
+  {
+   "pts": [
+    [
+     33600,
+     24604
+    ],
+    [
+     34516,
+     24514
+    ],
+    [
+     35296,
+     24464
+    ]
+   ],
+   "w": 1560,
+   "wobble": 30,
+   "note": "the Anduin, west of the Banks: in from the region's west edge to the islands"
+  },
+  {
+   "pts": [
+    [
+     37056,
+     24464
+    ],
+    [
+     37816,
+     24404
+    ],
+    [
+     39400,
+     24284
+    ]
+   ],
+   "w": 1560,
+   "wobble": 30,
+   "note": "the Anduin, east of the Banks: on from the islands to the region's east edge"
+  }
+ ],
+ "why_rivers": "the Anduin through the Banks (its islands and covered bridges stand in it), see-through water drawn by the page",
+ "fringe": "tone",
+ "bank_cols": true,
+ "ground_walkable": 1,
+ "tone_clean": 2,
+ "shore_lum_hi": 215,
+ "why_shore_lum_hi": "the banks' lip pieces without bits of the levels' white boulders"
+}

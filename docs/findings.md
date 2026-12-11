@@ -885,3 +885,36 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   there -> 69 entry 3 (the gate road's south end); the city's gate road door -> 97 entry 5 (906, 1156), facing south.
   File 1,024,424 bytes, level offsets unchanged.
 - Small leftover: a few backdrop pixels where a roof corner and a tower overlap in both layers (71's top edge).
+
+## The Anduin, the twelfth region (Phase 3, v317, 2026-12-11)
+
+- The game has no Osgiliath levels: its river levels are the Corsair ones on the Anduin near Pelargir, which share one
+  tile set (0x087F5A50, empty tile 0): 2 Corsair Camp (slot, where Aragorn's chapter after the Paths of the Dead
+  starts), 3 Corsair Chase, 0 Anduin Banks (islands and covered bridges across the river) and 1 the Campsite. The Docks
+  (24, 25) and the Corsair flagship (14, 15) have tile sets of their own and stay story doors (the Campsite's door to
+  24). Levels 64, 65, 66 and 70 also use the city set: Minas Tirith variants that no chapter loads.
+- Layout by lore, built by `anduin_gen.py`: the Anduin runs west to east through the Banks (river pieces either side,
+  1,560 px wide, page-drawn water); the Campsite stands on the north bank, the Chase and the Camp on the south bank
+  (Pelargir's side). Paths of the levels' own cobbles join the landings. Each level is its own VRAM zone (A 762, 510,
+  752, 715 tiles; any pair but 1+2 and 1+3 is over 512 B tiles). Storage first half. File 703,700 bytes, 5,408 x 6,720 px.
+- The Banks (level 0) are walked into on the south bank's road, not through the Chase's story door: the game writes
+  level 0 to its next-level byte for the story screens too, so the page cannot tell a door into slot 0 from a door to
+  the story screens (and at start-up both level bytes are 0). No alias 0; the region is loaded as 2, 3 and 1 only. A
+  save made in the standalone level 0 still loads the game's own Banks map (slot 0 is not in the region table).
+- Ground: the levels' own green grass (the 48 tiles they use most), darker grass patches holding stands of the levels'
+  tall autumn trees and orange shrubs, lone trees and shrubs on the open grass. Shore lips skip tiles brighter than
+  `shore_lum_hi` 215 (bits of the white boulders). Mountains option `quiet_block_void`: a level's own see-through
+  spots (its channels) seed no rock on the grass outside it (a lump of rock had grown on the grass by the Camp's top
+  pond, 16 spots from a one-spot hole inside the level). The Camp's top edge cut its wood of tall trunks (their crowns
+  were above the level's screen): the trunks and stumps are cleared to new grass (block `clear`, one column rect each
+  for a ragged edge) and two of the levels' own tall trees (forest `place`) stand there.
+- New script records/ops after a scan of the whole game: record 0x1E (group, script at bytes 10-11; 77 in the game)
+  and op 27 (4 bytes, 2 uses: 00 ff nn ff, the players).
+- River water: Isengard's ripples (maps/x/M51w.png) recoloured along the Banks' own turquoise (story-map picture of
+  level 0: dark (24, 99, 123), light (115, 198, 189)), `water_tone` [1, 1] (no page greying). The game's own river is
+  a 64 x 192 px repeat, too big for the page's 32 px water tile, so only its colours are used.
+- Doors: the Anduin's north road (boxes x 1746-2046, y 226) -> 97 entry 6; the Pelennor's new south road (off the
+  Hidden Plains road, out through a tongue in the Rammas outline; boxes x 3106-3406, y 7544) -> 2 entry 3 (1896, 366)
+  facing south; Pelennor arrival 6 at (3246, 7436) facing north. The Pelennor grew to 7,104 x 7,904 px (1,042,008
+  bytes); `pelennor_gen.py` reads its height from `PKH` (the work dir's ground pkl). Campfire: the Campsite's fire is
+  the region's fireside entry 2 (1237, 1177).
