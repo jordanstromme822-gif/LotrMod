@@ -1,0 +1,278 @@
+{
+ "why": "the camps' ground as the levels show it; none on the tracks, the entries or the doors",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   2849,
+   3233,
+   120
+  ],
+  [
+   1418,
+   1567,
+   120
+  ],
+  [
+   2500,
+   4482,
+   120
+  ],
+  [
+   1345,
+   6814,
+   120
+  ],
+  [
+   692,
+   2996,
+   120
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     102,
+     2986
+    ],
+    [
+     852,
+     3016
+    ],
+    [
+     1602,
+     3156
+    ],
+    [
+     2849,
+     3233
+    ]
+   ],
+   "w": 112
+  },
+  {
+   "pts": [
+    [
+     2849,
+     3233
+    ],
+    [
+     2952,
+     2006
+    ],
+    [
+     1852,
+     1776
+    ],
+    [
+     1418,
+     1567
+    ]
+   ],
+   "w": 104
+  },
+  {
+   "pts": [
+    [
+     2849,
+     3233
+    ],
+    [
+     3302,
+     3706
+    ],
+    [
+     2802,
+     4256
+    ],
+    [
+     2500,
+     4482
+    ]
+   ],
+   "w": 104
+  },
+  {
+   "pts": [
+    [
+     2500,
+     4482
+    ],
+    [
+     2752,
+     4956
+    ],
+    [
+     1152,
+     5256
+    ],
+    [
+     852,
+     6506
+    ],
+    [
+     1345,
+     6814
+    ]
+   ],
+   "w": 104
+  }
+ ],
+ "groves": {
+  "tones": [
+   "straw"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the charge's dead first, far apart (gap in 8 px spots: 70-120 = 560-960 px), on the worn earth (their own ground): the fallen mumak and the heaps of fallen Southrons and horses",
+    "ids": [
+     27,
+     8,
+     25,
+     48,
+     59,
+     63
+    ],
+    "tones": [
+     "earth"
+    ],
+    "gap": [
+     70,
+     120
+    ],
+    "seed": 53,
+    "p": 0.3
+   },
+   {
+    "kind": "grove",
+    "why": "the Haradrim's burnt fire rings, near the camps' trodden earth",
+    "ids": [
+     220,
+     224,
+     277
+    ],
+    "tones": [
+     "earth"
+    ],
+    "gap": [
+     70,
+     120
+    ],
+    "seed": 57,
+    "p": 0.15
+   },
+   {
+    "kind": "grove",
+    "why": "a few golden trees",
+    "ids": [
+     53,
+     60,
+     67,
+     91,
+     103,
+     107,
+     177,
+     197,
+     209,
+     225,
+     227,
+     240,
+     241,
+     243,
+     253,
+     254,
+     256
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     40,
+     80
+    ],
+    "flat": 0.8,
+    "seed": 54,
+    "p": 0.08
+   },
+   {
+    "kind": "grove",
+    "why": "grey boulders in the straw (pieces whose own ground is straw)",
+    "ids": [
+     11,
+     21,
+     84,
+     108,
+     113,
+     114,
+     123,
+     216,
+     231,
+     232,
+     263
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     26,
+     50
+    ],
+    "seed": 51,
+    "p": 0.08
+   },
+   {
+    "kind": "grove",
+    "why": "grey boulders on the worn earth (pieces whose own ground is earth: in the straw they showed a dark square)",
+    "ids": [
+     4,
+     6,
+     12,
+     13,
+     16,
+     46,
+     68,
+     86,
+     99,
+     141,
+     160,
+     166,
+     276,
+     289
+    ],
+    "tones": [
+     "earth"
+    ],
+    "gap": [
+     22,
+     44
+    ],
+    "seed": 55,
+    "p": 0.08
+   },
+   {
+    "kind": "grove",
+    "why": "the battle's litter: broken shields and spears",
+    "ids": [
+     30,
+     94,
+     95,
+     98
+    ],
+    "tones": [
+     "earth",
+     "track"
+    ],
+    "gap": [
+     18,
+     36
+    ],
+    "seed": 52,
+    "p": 0.08
+   }
+  ]
+ }
+}

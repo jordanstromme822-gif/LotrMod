@@ -174,6 +174,33 @@
    103,
    4,
    "the same road, box 3 of 3"
+  ],
+  [
+   6896,
+   2424,
+   32,
+   100,
+   99,
+   3,
+   "(v315) the east road: to the Pelennor camps (the Mumakil Attack's west road end, entry 3)"
+  ],
+  [
+   6896,
+   2524,
+   32,
+   100,
+   99,
+   3,
+   "the same road, box 2 of 3"
+  ],
+  [
+   6896,
+   2624,
+   32,
+   100,
+   99,
+   3,
+   "the same road, box 3 of 3"
   ]
  ],
  "arrivals": [
@@ -183,6 +210,13 @@
    3,
    1,
    "in from Mindolluin along the west road, facing east"
+  ],
+  [
+   6676,
+   2574,
+   4,
+   2,
+   "(v315) in from the Pelennor camps along the east road, facing west"
   ]
  ],
  "orc_bands": [],

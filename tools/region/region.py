@@ -557,13 +557,16 @@ if CFG.get('near_follow'):                    # (Dunharrow) {tone: [lo, hi]}: th
     def _grv(k):
         if k not in gr_c:
             q = tpx(k)[0].reshape(-1, 3).astype(np.float32) if isinstance(k, tuple) and isinstance(k[0], int) and k[0] in pixels else None
-            gr_c[k] = None if q is None else float((q[:, 1] - q[:, 0]).mean())
+            gr_c[k] = None if q is None else (float((q[:, 1] - q[:, 0]).mean()), float(((q[:, 0] + q[:, 1]) / 2 - q[:, 2]).mean()))
         return gr_c[k]
-    for tn_, (lo_, hi_) in CFG['near_follow'].items():
-        ti_ = tone_names.index(tn_); n_ = 0
+    for tn_, rng_ in CFG['near_follow'].items():  # [lo, hi] of g - r, or (Pelennor Camps) [lo, hi, warm_lo, warm_hi]: also the
+        lo_, hi_ = rng_[:2]; wl_, wh_ = (rng_[2:4] if len(rng_) > 3 else (-999, 999))   # warmth, so a bank's dark foot is not earth
+        ti_ = tone_names.index(tn_); mf_ = np.zeros_like(near)
         for y, x in zip(*np.nonzero(near)):
             v = _grv(GA[iy_[y, x]][ix_[y, x]])
-            if v is not None and lo_ <= v <= hi_: tone8[y, x] = ti_; n_ += 1
+            if v is not None and lo_ <= v[0] <= hi_ and wl_ <= v[1] <= wh_: mf_[y, x] = True
+        if len(rng_) > 3: mf_ = ndimage.binary_opening(mf_, iterations=1)   # no one-tile streaks off lone edge tiles
+        tone8[mf_] = ti_; n_ = int(mf_.sum())
         print('near ground following the levels as', tn_, n_)
 for ti, tn in enumerate(tone_names):
     t = tones[tn]

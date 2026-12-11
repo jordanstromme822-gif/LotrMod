@@ -41,7 +41,8 @@ if PK.get('rim_swappable'):   # (Dunharrow) a block's spots the region tool redr
                     if y < H8 and x < W8 and (GA[y][x][0] != c[0][k][0] or GB[y][x][0] != c[1][k][0]): inblock[y, x] = False
 M = PK.get('margin', 8); Z = PK['zones']
 rows = [(max(0, (a - M) * 4), min(H8, (b + M) * 4)) for a, b in Z]
-LIMIT = {'A': PK.get('max_a', 944) - 1, 'B': 512}     # one A slot kept for pack.py's zone marker tile
+LIMIT = {'A': PK.get('fit_max_a', PK.get('max_a', 944)) - 1, 'B': 512}     # one A slot kept for pack.py's zone marker tile;
+# fit_max_a (Pelennor Camps 2026-12-11): fit full zones that share many tiles below max_a, so pack.py's slots have room
 log = []
 for name, G in (('A', GA), ('B', GB)):
     def zsets():

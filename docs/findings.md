@@ -829,3 +829,34 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   `slot_order: "search"`: most-shared tiles first, ties in a seeded shuffle, first order that fits (seed 0 here), and
   forest option `forest_max_a` (970) keeps the props from filling a zone to the last slot. The GBA's own limit (1024
   tile numbers per layer per zone) stays. File 1,008,176 bytes.
+
+## The Pelennor camps, the tenth region (Phase 3, v315, 2026-12-11)
+
+- Levels of the second Pelennor tile set (0x08A688FC) that Mindolluin left: 101 Théoden's Charge (north), 99 the
+  Mumakil Attack (slot), 106 the Mumakil Camp, 104 the Haradrim Camp (south), one row band and VRAM zone each, laid out
+  by `camps_gen.py` east of the Pelennor Fields. Storage first half (0x1C80000, table_room 32): its only neighbour, the
+  Pelennor Fields, is in the second half. `walked` [104, 106, 101]: 99 is left out, so Théoden's Charge keeps its
+  chapter-end door into the Mumakil Attack. Doors kept as in the game: 99 -> 94, 104 -> 96, 106 -> 100. Aliases 101,
+  104 and 106 open the region at each level's start. File 793,444 bytes.
+- Roads: the west road (the Pelennor's new east road, entry 3 here, entry 4 there) to the Mumakil Attack, then north to
+  Théoden's Charge and south past the Mumakil Camp to the Haradrim Camp. The Pelennor Fields were rebuilt with the east
+  road (a branch off the Rohirrim's road, poly widened east to 7,104 px, mountains open there); its level offsets are
+  unchanged. Script record 0x2A: second xy at byte 8, (group, script) at 16.
+- Memory: Théoden's Charge and the Haradrim Camp alone use 1,018 A tiles each, and they share some 250 tiles that the
+  Mumakil Camp between them lacks. One slot per tile across all zones then needs 1,041 slots (the least any order
+  gives, checked by hand: the tiles shown in zones 0, 1 and 2 and those in 0, 1 and 3 can't share). New pack option
+  `split_far`: a tile shown in zones that aren't neighbours gets one copy per run of neighbouring zones (same pixels,
+  key ('dup', tile, zone)); every tile's zones are then one run, and the zone-order greedy colouring needs no more
+  slots than the fullest zone (1,019). New zonefit option `fit_max_a` (unused in the end).
+- Ground: straw from the levels with patches of the trodden grey-brown earth (the Mumakil Attack's own worn band, the
+  track's tiles). The track's redraw dried every spot holding a track tile back to straw, which wiped the patches: the
+  track has `dry_own` now. Region option `near_follow` takes [lo, hi, warm_lo, warm_hi] and drops one-tile streaks, so
+  a level's earth that runs to its edge runs on as earth, but a bank's dark foot does not. The rock gaps take the track
+  earth only (`under_tone`).
+- Props from the levels' own sheet: the fallen mumak and heaps of fallen Southrons and horses on the earth (their own
+  ground is earth), boulders split by their own ground (straw ones in the straw, earth ones on the earth: in the straw
+  the earth ones showed a dark square), golden trees, litter. 10 dead, 41 trees, 62 boulders, 29 litter; the south two
+  zones are full (1,011 and 1,019), so the props are in the north half. forest_max_a 1012.
+- The 3D World picture is made from the mountains step, before the props; tools/region/render_pkl.py draws a
+  region.pkl with its props.
+- Open: the levels' pale orange straw ends in a straight line at some block edges (the region straw is the yellow one).
