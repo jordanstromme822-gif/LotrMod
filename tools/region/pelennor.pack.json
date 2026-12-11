@@ -201,6 +201,33 @@
    99,
    3,
    "the same road, box 3 of 3"
+  ],
+  [
+   776,
+   1016,
+   100,
+   32,
+   69,
+   3,
+   "(v316) the gate road: up to Minas Tirith (the Great Gate road's south end, entry 3)"
+  ],
+  [
+   876,
+   1016,
+   100,
+   32,
+   69,
+   3,
+   "the same road, box 2 of 3"
+  ],
+  [
+   976,
+   1016,
+   100,
+   32,
+   69,
+   3,
+   "the same road, box 3 of 3"
   ]
  ],
  "arrivals": [
@@ -217,6 +244,13 @@
    4,
    2,
    "(v315) in from the Pelennor camps along the east road, facing west"
+  ],
+  [
+   906,
+   1156,
+   5,
+   3,
+   "(v316) down from Minas Tirith along the gate road, facing south"
   ]
  ],
  "orc_bands": [],

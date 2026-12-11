@@ -235,10 +235,13 @@ for name, t in CFG['tones'].items():
         gkeys = [k for k in gkeys if k[1] >> 12 == prow]
     if t.get('max_tiles'):                        # (Pelennor) only the N tiles the levels use most: a wide region's ground has to fit beside
         gkeys = sorted(gkeys, key=lambda k: -src_count[k])[:t['max_tiles']]   # a level that alone fills most of its VRAM zone
-    if os.environ.get('TONE_DUMP'):              # debug: each tone's tiles as one picture (TONE_DUMP=dir)
+    if os.environ.get('TONE_DUMP'):              # debug: each tone's tiles as one picture (TONE_DUMP=dir; ids in tone-NAME.txt, row by row)
+        open(os.path.join(os.environ['TONE_DUMP'], 'tone-%s.txt' % name), 'w').write(' '.join(str(k[0]) for k in gkeys))
         _a = np.zeros((8 * ((len(gkeys) + 15) // 16 or 1), 128, 3), np.uint8)
         for i_, k in enumerate(gkeys): _a[(i_ // 16) * 8:(i_ // 16) * 8 + 8, (i_ % 16) * 8:(i_ % 16) * 8 + 8] = tpx(k)[0]
         Image.fromarray(_a).resize((512, _a.shape[0] * 4), Image.NEAREST).save(os.path.join(os.environ['TONE_DUMP'], 'tone-%s.png' % name))
+    if t.get('not_ids'):                          # (Minas Tirith) tile ids left out by hand: the city's stair steps are plain walkable ground too
+        gkeys = [k for k in gkeys if k[0] not in set(t['not_ids'])]
     tones[name] = dict(keys=gkeys, src=[src8(L) for L in t['levels']], cols=cols, levels=t['levels'])
     print('tone', name, 'plain cells', len(top), 'gravel tiles', len(gkeys))
 

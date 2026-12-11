@@ -29,7 +29,7 @@ bx = lambda k: BL[k][1][0] * 32; by = lambda k: BL[k][1][1] * 32
 o = lambda k, x, y: [bx(k) + x + SX, by(k) + y + SY]
 d = lambda k, x, y: (bx(k) + x, by(k) + y)
 LV = [97, 95, 94, 93, 98, 96]
-poly = [(-200, 1300), (300, 1050), (1200, 950), (2600, 800), (3800, 200), (4400, -200), (6300, -200), (6400, 900),
+poly = [(-200, 1300), (300, 1050), (480, 1020), (500, 620), (800, 620), (820, 990), (1200, 950), (2600, 800), (3800, 200), (4400, -200), (6300, -200), (6400, 900),
         (6450, 1700), (6700, 1750), (6700, 2300), (6250, 2350), (6100, 2600), (5300, 3300), (4700, 4300), (4400, 5300), (4300, 5900), (3300, 5900), (2200, 5600), (1400, 5000),
         (600, 4500), (-100, 4300), (-200, 3000)]
 poly = [(x, Y(y)) for x, y in poly]
@@ -43,6 +43,7 @@ roads = [
  dict(pts=[E[98], (2300, 5000), (2900, 5250), E[96]], w=56, wobble=12, note="south to the Hidden Plains"),
  dict(pts=[(3700, 2300), (4700, 2200), (5700, 2080), (6800, 2030)], w=64, wobble=14, note="(v315) the road east to the Pelennor camps, off the Rohirrim's road"),
  dict(pts=[E[94], (3500, 3300), (2900, 4100), E[98]], w=48, wobble=16, note="a track from the Fall of the Rohirrim down to the Witch King's field"),
+ dict(pts=[(300, 1980), (420, 1500), (600, 1050), (650, 640)], w=64, wobble=14, note="(v316) the road north off the west road, up to the Great Gate of Minas Tirith"),
 ]
 for r in roads: r['pts'] = [p_ if p_ in E.values() else (p_[0], Y(p_[1])) for p_ in r['pts']]
 base = {"levels": LV, "top": 20}
@@ -71,8 +72,8 @@ m = json.load(open(T + 'mindolluin.mountains.json'))
 for k in [k for k in m if k.startswith('why')]: del m[k]
 m.update({
  "region_levels": LV, "key": [8, 1], "block_void": [BL[k][0] for k in LV], "void_rock": 1,
- "open": [[0, Y(1800) + SY, 300, Y(2150) + SY], [6450 + SX, Y(1820) + SY, 7200 + SX, Y(2250) + SY]],
- "why_open": "the road in from Mindolluin at the west edge; (v315) the road east to the Pelennor camps",
+ "open": [[0, Y(1800) + SY, 300, Y(2150) + SY], [6450 + SX, Y(1820) + SY, 7200 + SX, Y(2250) + SY], [590 + SX, 744 + SY, 730 + SX, 1060 + SY]],
+ "why_open": "the road in from Mindolluin at the west edge; (v315) the road east to the Pelennor camps; (v316) the road north to the Great Gate",
  "why": "the White Mountains' grey stone as the frame round the fields (the page needs an edge); key colour palette 8 index 1: row 8 is used by none of the six levels' tiles",
  "why_block_void": "each level's own backdrop round it (empty tiles) becomes stone",
  "why_rock_fill": "deep rock gaps take the stone's shadow colour (no earth specks through the stone)",
@@ -114,9 +115,12 @@ pack = {
  "doors": [[200 + SX, Y(1830) + SY + 100 * i, 32, 100, 103, 4,
             "the west road: up to Mindolluin (its Footpath road end, entry 4)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
           + [[6640 + SX, Y(1880) + SY + 100 * i, 32, 100, 99, 3,
-            "(v315) the east road: to the Pelennor camps (the Mumakil Attack's west road end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)],
+            "(v315) the east road: to the Pelennor camps (the Mumakil Attack's west road end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
+          + [[520 + 100 * i + SX, 760 + SY, 100, 32, 69, 3,
+            "(v316) the gate road: up to Minas Tirith (the Great Gate road's south end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)],
  "arrivals": [[420 + SX, Y(1980) + SY, 3, 1, "in from Mindolluin along the west road, facing east"],
-              [6420 + SX, Y(2030) + SY, 4, 2, "(v315) in from the Pelennor camps along the east road, facing west"]],
+              [6420 + SX, Y(2030) + SY, 4, 2, "(v315) in from the Pelennor camps along the east road, facing west"],
+              [650 + SX, 900 + SY, 5, 3, "(v316) down from Minas Tirith along the gate road, facing south"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1E80000", "table_room": 32,
  "why_base": "the second half of the region window (0x1E80000): its neighbour Mindolluin is in the first half",
@@ -129,6 +133,7 @@ open(T + 'pelennor.pack.json', 'w').write(json.dumps(pack, indent=1))
 W = {BL[k][0]: [E[k][0] + SX, E[k][1] + SY] for k in LV}
 W["road west"] = [420 + SX, Y(1980) + SY]
 W["road east"] = [6420 + SX, Y(2030) + SY]
+W["road to the city"] = [650 + SX, 900 + SY]
 open(T + 'pelennor.walk.json', 'w').write(json.dumps(W, indent=1))
 print('origin cell', OC, 'H', HH, 'zones', pack['zones'])
 
@@ -136,7 +141,7 @@ STONES = [9, 32, 33, 51, 54, 100, 105, 112, 127, 136, 160, 178, 190, 211, 213, 2
 LITTER = [72, 77, 83, 87, 91, 94, 104, 107, 116, 126, 153, 154, 233, 234, 236, 241, 243, 244]
 MUMAK = [3, 41, 49, 80, 106, 111, 114]
 TREES = [78, 138, 251, 252, 257, 259, 262]
-keep = [E[k] for k in LV] + [(420, Y(1980)), (6420, Y(2030))]
+keep = [E[k] for k in LV] + [(420, Y(1980)), (6420, Y(2030)), (650, 900)]
 F = {"why": "the Pelennor as the levels show it: trampled earth with the levels' own stones and wreckage; none on the tracks, the entries or the doors",
      "keep_heights": 1, "deep": [],
      "keep_clear": [[x + SX, y + SY, 120] for x, y in keep],

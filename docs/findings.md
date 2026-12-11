@@ -860,3 +860,28 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - The 3D World picture is made from the mountains step, before the props; tools/region/render_pkl.py draws a
   region.pkl with its props.
 - Open: the levels' pale orange straw ends in a straight line at some block edges (the region straw is the yellow one).
+
+## Minas Tirith, the eleventh region (Phase 3, v316, 2026-12-11)
+
+- Levels of the city tile set (0x089AD5BC, empty tile 26): 69 the Gates (slot, the Great Gate's courtyard), 73 Tier
+  Three, 72 Tier Four and 71 the Streets, Gandalf's chapter in order (69 > 73 > 72 > 71 > 63). 63, 67 and 68 have tile
+  sets of their own and stay as they are. One row band and VRAM zone each, laid out by `city_gen.py` as a stair climbing
+  north. Storage first half (0x1C80000): its only neighbour, the Pelennor Fields, is in the second. File 462,676 bytes,
+  3,488 x 7,392 px.
+- The levels are walled: each tier is open only at its gates and a few side openings (survey: 69 E and S, 73 W and E,
+  72 W and E, 71 W). Paved streets run from opening to opening through the hill (`land_polys` rectangles round each
+  street inside a `void_polys` box), so the tiers join on foot; every level's own gate door is kept (`walked` empty), so
+  the story still goes gate to gate. Aliases 73, 72, 71 open the region at each tier's start. Script op 60 (8 bytes,
+  only in 69) added after a scan of the whole game.
+- Ground: one tone, the city's own pale flagstones (grass=1 with lum 140-235). The stair steps were plain walkable
+  ground too and showed up in the streets: tone option `not_ids` leaves tiles out by id.
+- Stone between the tiers: the mountains layer recoloured to Mindolluin's pale stone in the city's wall colours, a
+  step darker than the paving. Roofs and towers are drawn in layer B over empty layer A spots, so `void_b` (void only
+  when B is empty too) keeps the rock off them. The walls' stepped tops have see-through pixels that showed the game's
+  blue backdrop against the rock: `rock_under` puts a key tile in layer A under such an edge piece (moving it up to B
+  when B is free), so the rock runs on under it (72 pieces). walkcheck now counts a spot with only layer B as walkable.
+- Props from the levels' own sheet: fallen orcs and a few weeds along the streets (the siege's aftermath).
+- The Pelennor Fields were rebuilt (v316) with a road north off the west road to the region's top edge: door boxes
+  there -> 69 entry 3 (the gate road's south end); the city's gate road door -> 97 entry 5 (906, 1156), facing south.
+  File 1,024,424 bytes, level offsets unchanged.
+- Small leftover: a few backdrop pixels where a roof corner and a tower overlap in both layers (71's top edge).

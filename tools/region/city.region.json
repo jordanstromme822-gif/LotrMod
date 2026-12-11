@@ -1,0 +1,323 @@
+{
+ "name": "Minas Tirith",
+ "why": "Minas Tirith's lower city as one region (Phase 3, 2026-12-11): the four city levels of the Minas Tirith tile set in four row bands (one VRAM zone each), joined by the streets that climb the hill between them.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 15,
+ "origin_px": [
+  30000,
+  6000
+ ],
+ "land_poly": [
+  [
+   29700,
+   5700
+  ],
+  [
+   33000,
+   5700
+  ],
+  [
+   33000,
+   12950
+  ],
+  [
+   29700,
+   12950
+  ]
+ ],
+ "void_polys": [
+  [
+   [
+    29700,
+    5700
+   ],
+   [
+    33000,
+    5700
+   ],
+   [
+    33000,
+    12950
+   ],
+   [
+    29700,
+    12950
+   ]
+  ]
+ ],
+ "land_polys": [
+  [
+   [
+    30070,
+    12066
+   ],
+   [
+    30370,
+    12066
+   ],
+   [
+    30370,
+    13120
+   ],
+   [
+    30070,
+    13120
+   ]
+  ],
+  [
+   [
+    30690,
+    11426
+   ],
+   [
+    31160,
+    11426
+   ],
+   [
+    31160,
+    11726
+   ],
+   [
+    30690,
+    11726
+   ]
+  ],
+  [
+   [
+    30860,
+    9758
+   ],
+   [
+    31160,
+    9758
+   ],
+   [
+    31160,
+    11726
+   ],
+   [
+    30860,
+    11726
+   ]
+  ],
+  [
+   [
+    30860,
+    9758
+   ],
+   [
+    31262,
+    9758
+   ],
+   [
+    31262,
+    10058
+   ],
+   [
+    30860,
+    10058
+   ]
+  ],
+  [
+   [
+    32162,
+    9290
+   ],
+   [
+    32770,
+    9290
+   ],
+   [
+    32770,
+    9590
+   ],
+   [
+    32162,
+    9590
+   ]
+  ],
+  [
+   [
+    32470,
+    7542
+   ],
+   [
+    32770,
+    7542
+   ],
+   [
+    32770,
+    9590
+   ],
+   [
+    32470,
+    9590
+   ]
+  ],
+  [
+   [
+    32258,
+    7542
+   ],
+   [
+    32770,
+    7542
+   ],
+   [
+    32770,
+    7842
+   ],
+   [
+    32258,
+    7842
+   ]
+  ],
+  [
+   [
+    30860,
+    7734
+   ],
+   [
+    31518,
+    7734
+   ],
+   [
+    31518,
+    8034
+   ],
+   [
+    30860,
+    8034
+   ]
+  ],
+  [
+   [
+    30860,
+    6598
+   ],
+   [
+    31160,
+    6598
+   ],
+   [
+    31160,
+    8034
+   ],
+   [
+    30860,
+    8034
+   ]
+  ],
+  [
+   [
+    30860,
+    6598
+   ],
+   [
+    31198,
+    6598
+   ],
+   [
+    31198,
+    6898
+   ],
+   [
+    30860,
+    6898
+   ]
+  ]
+ ],
+ "why_poly": "the land is only the streets between the tiers (land_polys); the rest of the hill is rock",
+ "land_to_edge": 3,
+ "blend": 3,
+ "pool": 40,
+ "seed": 11,
+ "blocks": [
+  {
+   "name": "Gates",
+   "level": 69,
+   "cell": [
+    0,
+    143
+   ],
+   "tone": "pave",
+   "clean": "nsew"
+  },
+  {
+   "name": "Tier Three",
+   "level": 73,
+   "cell": [
+    36,
+    90
+   ],
+   "tone": "pave",
+   "clean": "nsew"
+  },
+  {
+   "name": "Tier Four",
+   "level": 72,
+   "cell": [
+    44,
+    43
+   ],
+   "tone": "pave",
+   "clean": "nsew"
+  },
+  {
+   "name": "Streets",
+   "level": 71,
+   "cell": [
+    34,
+    0
+   ],
+   "tone": "pave",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  69,
+  73,
+  72,
+  71
+ ],
+ "tones": {
+  "pave": {
+   "levels": [
+    69,
+    73,
+    72,
+    71
+   ],
+   "top": 200,
+   "grass": 1,
+   "lum": [
+    140,
+    235
+   ],
+   "not_ids": [
+    1141,
+    1624,
+    1655,
+    1691,
+    1753
+   ],
+   "specks": {
+    "warm_lo": -40,
+    "lum_hi": 235,
+    "n": 4
+   },
+   "why": "the city's own pale flagstones"
+  }
+ },
+ "fringe": "tone",
+ "bank_cols": true,
+ "ground_walkable": 1,
+ "tone_clean": 2,
+ "band_w": 4,
+ "band_sm": 3.0
+}

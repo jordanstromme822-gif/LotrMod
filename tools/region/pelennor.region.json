@@ -22,6 +22,22 @@
    14350
   ],
   [
+   37980,
+   14320
+  ],
+  [
+   38000,
+   13920
+  ],
+  [
+   38300,
+   13920
+  ],
+  [
+   38320,
+   14290
+  ],
+  [
    38700,
    14250
   ],
@@ -463,6 +479,29 @@
      "w": 48,
      "wobble": 16,
      "note": "a track from the Fall of the Rohirrim down to the Witch King's field"
+    },
+    {
+     "pts": [
+      [
+       37800,
+       15568
+      ],
+      [
+       37920,
+       15088
+      ],
+      [
+       38100,
+       14350
+      ],
+      [
+       38150,
+       13940
+      ]
+     ],
+     "w": 64,
+     "wobble": 14,
+     "note": "(v316) the road north off the west road, up to the Great Gate of Minas Tirith"
     }
    ]
   }

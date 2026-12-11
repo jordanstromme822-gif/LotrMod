@@ -107,6 +107,11 @@ bands from `pelennor_gen.py`; band gaps of at least 17 cells (zone margins). New
 The Pelennor camps (`camps.build.json`, v315) are the tenth: 101, 99, 106, 104 of Pelennor B from `camps_gen.py`. New:
 pack `split_far` (a tile in zones that aren't neighbours gets a copy per run of zones, so full zones fit), zonefit
 `fit_max_a`, region `near_follow` with warmth limits, and tone `dry_own` for a track whose tiles a patch tone shares.
+Minas Tirith (`city.build.json`, v316) is the eleventh: the city tile set's 69 Gates (slot), 73 Tier Three, 72 Tier
+Four and 71 Streets from `city_gen.py`, walled levels joined by paved streets through the hill. New: mountains
+`void_b` (a spot is void only when layer B is empty too) and `rock_under` (rock under an edge piece's see-through
+pixels), tone `not_ids`, cells SWAP for the city set (empty tile 26), walkcheck counts layer B, forest works with one
+plain tone, level_scripts op 60.
 
 ## The 3D World (Story map) and regions
 

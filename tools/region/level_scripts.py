@@ -26,6 +26,7 @@ OPS = {
     35: [('obj', 4)], 36: [('obj', 4)], 37: [('obj', 4)], 38: [('obj', 4)], 39: [('obj', 4)], 41: [('obj', 4)], 42: [('obj', 4)], 43: [('obj', 4)],
     48: [('group', 4)], 49: [('group', 4)], 50: [('group', 4)], 51: [('group', 4)],
     53: [('obj', 4)],   # (Pelennor 2026-12-10) 19 uses, mostly boss levels (98 Witch King, 53, 49, 58): bytes 4-5 (group, item), 6-7 ff ff; in 98 it names the 0x23 and 0x28 (boss) records
+    60: [('obj', 4)],   # (Minas Tirith 2026-12-11) 6 uses, all in 69 Gates (scripts 10, 11, 14 of parts 1 and 2): 8 bytes, 4-5 = 00 01, 6-7 ff ff, the same shape as 53: (group, item)
     52: [('gs', 7), ('gs', 9)], 57: [('gs', 7), ('gs', 9)], 55: [('xy', 4), ('obj', 8), ('gs', 10)], 62: [('var', 4), ('gs', 7), ('gs', 9)], 63: [('var', 4)], 68: [('gs', 4), ('gs', 6)],
 }
 SAFE_OPS = {0, 6, 7, 8, 9, 15, 22, 25, 26, 45, 46, 54, 58, 59, 67}   # no references (sounds, music, globals, HUD; 46 ends the chapter;

@@ -15,7 +15,9 @@ from scipy import ndimage
 
 R = pickle.load(open(sys.argv[1], 'rb')); P = json.load(open(sys.argv[2]))
 GA, GC = R['GA'], R['GC']; H8, W8 = len(GA), len(GA[0])
-walk = np.array([[c is not None and (c & 7) == 0 and a is not None and a[0] != 0 for a, c in zip(ra, rc)] for ra, rc in zip(GA, GC)])
+GB = R.get('GB') or [[None] * W8 for _ in range(H8)]   # (Minas Tirith) a spot drawn only in the upper layer (empty A under a wall's
+walk = np.array([[c is not None and (c & 7) == 0 and ((a is not None and a[0] != 0) or (b is not None and b[0] != 0))   # top) is ground too
+                  for a, b, c in zip(ra, rb, rc)] for ra, rb, rc in zip(GA, GB, GC)])
 w = int(os.environ.get('WIDTH', 2))
 fit = ndimage.binary_erosion(walk, structure=np.ones((w, w), bool), origin=0, border_value=0)
 lab, n = ndimage.label(fit)
