@@ -116,7 +116,7 @@ pack = {
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1E80000", "table_room": 32,
  "why_base": "the second half of the region window (0x1E80000): its neighbour Mindolluin is in the first half",
- "max_a": 1020, "walk_shape": "blocked",
+ "max_a": 1020, "walk_shape": "blocked", "slot_order": "search", "forest_max_a": 970,
  "scripts": True,
  "why_scripts": "every level keeps its groups, scripts and paths (Gandalf's West and North Fields, Eowyn's Edge, Hidden Plains, Fall of the Rohirrim and the Witch King)",
  "rim_swappable": 1,
@@ -137,8 +137,8 @@ F = {"why": "the Pelennor as the levels show it: trampled earth with the levels'
      "keep_clear": [[x + SX, y + SY, 120] for x, y in keep],
      "trails": [dict(pts=[[x + SX, y + SY] for x, y in r['pts']], w=r['w'] + 48) for r in roads],
      "groves": {"tones": ["field"], "inset": 1, "walkable_only": 1, "passes": [
-        {"kind": "grove", "why": "grey boulders", "ids": STONES, "tones": ["field", "straw"], "gap": [80, 180], "seed": 41, "p": 0.08},
-        {"kind": "grove", "why": "the battle's litter: broken spears, shields, rubble", "ids": LITTER, "tones": ["field"], "gap": [60, 140], "seed": 42, "p": 0.07},
-        {"kind": "grove", "why": "fallen mumakil, far apart", "ids": MUMAK, "tones": ["field", "straw", "track"], "gap": [500, 900], "seed": 43, "p": 1.0},
-        {"kind": "grove", "why": "a few golden trees on the unburnt straw", "ids": TREES, "tones": ["straw", "field"], "gap": [90, 200], "flat": 0.8, "seed": 44, "p": 0.3}]}}
+        {"kind": "grove", "why": "fallen mumakil first, far apart (gap in 8 px spots: 120-170 = 960-1360 px)", "ids": MUMAK, "tones": ["field", "straw", "track"], "gap": [120, 170], "seed": 43, "p": 0.3},
+        {"kind": "grove", "why": "a few golden trees", "ids": TREES, "tones": ["straw", "field"], "gap": [40, 80], "flat": 0.8, "seed": 44, "p": 0.08},
+        {"kind": "grove", "why": "grey boulders", "ids": STONES, "tones": ["field", "straw"], "gap": [22, 44], "seed": 41, "p": 0.08},
+        {"kind": "grove", "why": "the battle's litter: broken spears, shields, rubble", "ids": LITTER, "tones": ["field", "track"], "gap": [16, 34], "seed": 42, "p": 0.08}]}}
 open(T + 'pelennor.forest.json', 'w').write(json.dumps(F, indent=1))

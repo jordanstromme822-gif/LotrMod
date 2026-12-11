@@ -192,6 +192,8 @@
  "why_base": "the second half of the region window (0x1E80000): its neighbour Mindolluin is in the first half",
  "max_a": 1020,
  "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 970,
  "scripts": true,
  "why_scripts": "every level keeps its groups, scripts and paths (Gandalf's West and North Fields, Eowyn's Edge, Hidden Plains, Fall of the Rohirrim and the Witch King)",
  "rim_swappable": 1

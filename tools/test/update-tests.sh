@@ -47,7 +47,9 @@ if not s: print('never got in sync'); sys.exit(1)
 dec = json.JSONDecoder(); t = s[0][len('sync after '):]; A, i = dec.raw_decode(t); B, _ = dec.raw_decode(t[i:].lstrip())
 why = []
 if not A or not B or not A.get('hs') or not B.get('hs'): why.append('no hashes')
-elif A['hs'] != B['hs']: why.append('hashes differ %s / %s' % (A['hs'], B['hs']))
+else:   # (2026-12-11) compare the frames both pages sampled: one page's last two samples can sit one step ahead of the other's
+    a_, b_ = dict(map(tuple, A['hs'])), dict(map(tuple, B['hs'])); both = sorted(set(a_) & set(b_))
+    if not both or any(a_[f] != b_[f] for f in both): why.append('hashes differ %s / %s' % (A['hs'], B['hs']))
 if (A or {}).get('banner') or (B or {}).get('banner'): why.append('banner: %s %s' % ((A or {}).get('banner'), (B or {}).get('banner')))
 if any(l.startswith('pageerror') for l in L): why.append('page errors')
 print('; '.join(why)); sys.exit(1 if why else 0)

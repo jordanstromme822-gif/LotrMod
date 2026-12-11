@@ -66,14 +66,32 @@ def colour(sets, first=None):
         for t in ts: member[t].add(s)
     used = [dict() for _ in sets]            # set -> {slot: tile}
     slot = {}
-    order = sorted(member, key=lambda t: (t != first, min(member[t]), -len(member[t]), (0, t, '') if isinstance(t, int) else (1, 0, str(t))))
+    tk = lambda t: (0, t, '') if isinstance(t, int) else (1, 0, str(t))
+    if P.get('slot_order') == 'search' and P.get('_seed', -1) >= 0 and first is None:
+        rr = _r.Random(P['_seed']); key_ = {t: rr.random() for t in member}
+        order = sorted(member, key=lambda t: (-len(member[t]), key_[t]))
+    elif P.get('slot_order') == 'shared_first':   # (Pelennor 2026-12-11) tiles in the most zones take their slots first: the props a
+        order = sorted(member, key=lambda t: (t != first, -len(member[t]), min(member[t]), tk(t)))   # region scatters across
+    else:                                       # many bands (fallen mumakil) left gaps the zone order couldn't fill
+        order = sorted(member, key=lambda t: (t != first, min(member[t]), -len(member[t]), tk(t)))
     for t in order:
         k = 0
         while any(k in used[s] for s in member[t]): k += 1
         slot[t] = k
         for s in member[t]: used[s][k] = t
     return slot, used
-slotA, usedA = colour(setsA)
+if P.get('slot_order') == 'search':          # (Pelennor 2026-12-11) full zones sharing tiles: try the zone order, then shuffled
+    import random as _r                        # orders (fixed seeds), most-shared first within each, and keep the first that fits
+    best = None
+    for seed_ in range(-1, 200):
+        if seed_ >= 0: P['_seed'] = seed_
+        sA, uA = colour(setsA)
+        m_ = max(max(u) + 1 for u in uA)
+        if best is None or m_ < best[0]: best = (m_, sA, uA, seed_)
+        if m_ <= P.get('max_a', 944): break
+    slotA, usedA = best[1], best[2]; print('slot search: seed', best[3], 'max', best[0])
+else:
+    slotA, usedA = colour(setsA)
 slotB, usedB = colour(setsB, BLANK)
 assert slotB[BLANK] == 0
 nA = [max(u) + 1 for u in usedA]; nB = [max(u) + 1 for u in usedB]
