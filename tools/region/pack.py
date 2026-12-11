@@ -56,6 +56,33 @@ assert ZONES[0][0] == 0 and ZONES[-1][1] == H and all(a[1] == b[0] for a, b in z
 def rows_tiles(G, y0, y1):
     y0, y1 = max(0, y0), min(H, y1)
     return {t for r in G[y0 * 4:y1 * 4] for t, f in r}
+if P.get('split_far'):   # (Pelennor Camps 2026-12-11) a tile shown in zones that aren't next to each other (Theoden's Charge and
+    # the Haradrim Camp share 250 tiles the Mumakil Camp between them lacks) takes one slot per run of neighbouring zones: its
+    # spots in a later run point at a copy ('dup', tile, first zone of the run) with the same pixels. With every tile's zones
+    # in one run, greedy colouring in zone order needs no more slots than the fullest zone.
+    zr = [(max(0, (a - M) * 4), min(H * 4, (b + M) * 4)) for a, b in ZONES]
+    zin = collections.defaultdict(set)
+    for z, (y0, y1) in enumerate(zr):
+        for y in range(y0, y1):
+            for t, f in GA[y]: zin[t].add(z)
+    runs = {}
+    for t, zs in zin.items():
+        zs = sorted(zs); rr = [[zs[0]]]
+        for z in zs[1:]:
+            if z == rr[-1][-1] + 1: rr[-1].append(z)
+            else: rr.append([z])
+        if len(rr) > 1: runs[t] = rr
+    if runs:
+        GA = [list(r) for r in GA]; nsplit = 0
+        for y in range(len(GA)):
+            zy = [z for z, (y0, y1) in enumerate(zr) if y0 <= y < y1]
+            if not zy: continue
+            for x, (t, f) in enumerate(GA[y]):
+                rr = runs.get(t)
+                if rr is None: continue
+                k = next(i for i, r in enumerate(rr) if zy[0] in r)
+                if k: GA[y][x] = (('dup', t, rr[k][0]), f); nsplit += 1
+        print('split_far: %d tiles copied for far zones, %d spots' % (sum(len(r) - 1 for r in runs.values()), nsplit))
 setsA = [rows_tiles(GA, a - M, b + M) for a, b in ZONES]
 setsB = [rows_tiles(GB, a - M, b + M) | {BLANK} for a, b in ZONES]
 
@@ -115,7 +142,7 @@ if not all(natural_check(s) for s in range(NZ)):
     nA = [MARK + 1] * NZ
     print('zone markers at A slot', MARK)
 # custom tileset: A tiles by slot, then B tiles by slot, so every set's list ascends
-skey = lambda t: (0, t, 0) if isinstance(t, int) else (1, t[1], 0)
+skey = lambda t: (0, t, 0) if isinstance(t, int) else (2, str(t), 0) if t[0] == 'dup' else (1, t[1], 0)
 ordA = sorted(slotA, key=lambda t: (slotA[t], skey(t))); ordB = sorted(slotB, key=lambda t: (slotB[t], t))
 idxA = {t: i for i, t in enumerate(ordA)}; idxB = {t: len(ordA) + i for i, t in enumerate(ordB)}
 firstA = {}; firstB = {}
@@ -130,6 +157,8 @@ pix_of = dict(zip(uniq, rom_tiles(R, R.entry(FF)[14], uniq)))   # (the Entwood t
 for s_ in range(NZ): pix_of[('mark', s_)] = bytes([((s_ + 1) & 15) * 0x11]) * 32
 for t in ordA:                                # tools/region/mountains.py's key tile: every pixel one colour index
     if isinstance(t, tuple) and t[0] == 'key': pix_of[t] = bytes([(t[1] & 15) * 0x11]) * 32
+for t in ordA:                                # split_far copies draw as their tile
+    if isinstance(t, tuple) and t[0] == 'dup': pix_of[t] = pix_of[t[1]]
 order = ordA + ordB
 pixels = [pix_of[t] for t in order]
 

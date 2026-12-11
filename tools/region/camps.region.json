@@ -1,0 +1,357 @@
+{
+ "name": "Pelennor Camps",
+ "why": "the Pelennor's camps and the charge as one region (Phase 3, 2026-12-11): the four battle levels of the second Pelennor tile set, north to south in four row bands (one VRAM zone each).",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 14,
+ "origin_px": [
+  45500,
+  14500
+ ],
+ "land_poly": [
+  [
+   45300,
+   16800
+  ],
+  [
+   45700,
+   16200
+  ],
+  [
+   46000,
+   14800
+  ],
+  [
+   46400,
+   14300
+  ],
+  [
+   47200,
+   14300
+  ],
+  [
+   47800,
+   15100
+  ],
+  [
+   48600,
+   16000
+  ],
+  [
+   48800,
+   17100
+  ],
+  [
+   48700,
+   18100
+  ],
+  [
+   48300,
+   19000
+  ],
+  [
+   48400,
+   19700
+  ],
+  [
+   48400,
+   20900
+  ],
+  [
+   48000,
+   21450
+  ],
+  [
+   46900,
+   21500
+  ],
+  [
+   46000,
+   21300
+  ],
+  [
+   45350,
+   20700
+  ],
+  [
+   45300,
+   19500
+  ],
+  [
+   45350,
+   18300
+  ],
+  [
+   45250,
+   17500
+  ]
+ ],
+ "why_poly": "the eastern Pelennor from the north wall (the Rohirrim's charge) down to the Southron camps by the river road",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 10,
+ "blocks": [
+  {
+   "name": "Mumakil Attack",
+   "level": 99,
+   "cell": [
+    40,
+    59
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Theoden's Charge",
+   "level": 101,
+   "cell": [
+    24,
+    0
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Mumakil Camp",
+   "level": 106,
+   "cell": [
+    8,
+    118
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  },
+  {
+   "name": "Haradrim Camp",
+   "level": 104,
+   "cell": [
+    30,
+    161
+   ],
+   "tone": "straw",
+   "clean": "nsew"
+  }
+ ],
+ "source_levels": [
+  99,
+  101,
+  106,
+  104
+ ],
+ "tones": {
+  "straw": {
+   "levels": [
+    99,
+    101,
+    106,
+    104
+   ],
+   "top": 20,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 185,
+    "red_hi": 44,
+    "n": 1
+   },
+   "gr": [
+    -48,
+    -22
+   ],
+   "lum": [
+    108,
+    160
+   ],
+   "why": "the levels' own dry straw grass"
+  },
+  "earth": {
+   "levels": [
+    99,
+    101,
+    106,
+    104
+   ],
+   "top": 40,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 0,
+    "lum_hi": 200,
+    "n": 6
+   },
+   "gr": [
+    -26,
+    -8
+   ],
+   "lum": [
+    70,
+    108
+   ],
+   "warm": [
+    0,
+    50
+   ],
+   "blobs": [
+    14,
+    0.5,
+    0.45,
+    5
+   ],
+   "with": "straw",
+   "why": "the trampled grey-brown earth of the camps and the charge (the Mumakil Attack's own worn band) in ragged patches: the track's tiles, so the zones keep their room"
+  },
+  "track": {
+   "levels": [
+    99,
+    101,
+    106,
+    104
+   ],
+   "top": 40,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 0,
+    "lum_hi": 200,
+    "n": 6
+   },
+   "dry_own": 1,
+   "gr": [
+    -26,
+    -8
+   ],
+   "lum": [
+    70,
+    108
+   ],
+   "warm": [
+    0,
+    50
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       45250,
+       17230
+      ],
+      [
+       46000,
+       17260
+      ],
+      [
+       46750,
+       17400
+      ],
+      [
+       47997,
+       17477
+      ]
+     ],
+     "w": 64,
+     "wobble": 14,
+     "note": "the road in from the Pelennor Fields (west) to the Mumakil Attack"
+    },
+    {
+     "pts": [
+      [
+       47997,
+       17477
+      ],
+      [
+       48100,
+       16250
+      ],
+      [
+       47000,
+       16020
+      ],
+      [
+       46566,
+       15811
+      ]
+     ],
+     "w": 56,
+     "wobble": 14,
+     "note": "north to Theoden's Charge"
+    },
+    {
+     "pts": [
+      [
+       47997,
+       17477
+      ],
+      [
+       48450,
+       17950
+      ],
+      [
+       47950,
+       18500
+      ],
+      [
+       47648,
+       18726
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "south to the Mumakil Camp"
+    },
+    {
+     "pts": [
+      [
+       47648,
+       18726
+      ],
+      [
+       47900,
+       19200
+      ],
+      [
+       46300,
+       19500
+      ],
+      [
+       46000,
+       20750
+      ],
+      [
+       46493,
+       21058
+      ]
+     ],
+     "w": 56,
+     "wobble": 14,
+     "note": "on south to the Haradrim Camp"
+    }
+   ]
+  }
+ },
+ "near_follow": {
+  "earth": [
+   -22,
+   0,
+   0,
+   37
+  ]
+ },
+ "why_near_follow": "a level's worn earth that runs to its edge (the Mumakil Attack's band) runs on as earth, not into a straight straw line",
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "ground_walkable": 1,
+ "pale_clean": 40,
+ "rim_erode": 4,
+ "tone_clean": 2,
+ "band_w": 8,
+ "band_sm": 6.0
+}

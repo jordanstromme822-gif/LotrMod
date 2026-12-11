@@ -104,6 +104,9 @@ Mindolluin (`mindolluin.build.json`, v312) is the eighth: the five non-battle le
 The Pelennor (`pelennor.build.json`, v313) is the ninth: the six battle fields of the first Pelennor tile set in six row
 bands from `pelennor_gen.py`; band gaps of at least 17 cells (zone margins). New: tone `max_tiles`; v314 pack
 `slot_order: "search"` and forest `forest_max_a` (props across many zones); forest `gap` is in 8 px spots.
+The Pelennor camps (`camps.build.json`, v315) are the tenth: 101, 99, 106, 104 of Pelennor B from `camps_gen.py`. New:
+pack `split_far` (a tile in zones that aren't neighbours gets a copy per run of zones, so full zones fit), zonefit
+`fit_max_a`, region `near_follow` with warmth limits, and tone `dry_own` for a track whose tiles a patch tone shares.
 
 ## The 3D World (Story map) and regions
 

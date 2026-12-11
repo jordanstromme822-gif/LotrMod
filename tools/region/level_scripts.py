@@ -42,6 +42,7 @@ RECS = {
     0x1A: [('gs', 10)], 0x1D: [('gs', 10)], 0x21: [('gs', 10)], 0x22: [('gs', 10)], 0x25: [('gs', 9)],
     0x1C: [('gs', 10)], 0x20: [('gs', 10)],   # (Anorien 2026-12-07) the beacons' 12-byte records: x, y, two params, then (group, script) like 0x1D/0x21 (0x20's script 29 in West Beacon)
     0x18: [('gs', 9)],  # (Mindolluin 2026-12-10) in 58, 121, 99, 105: bytes 8-11 00, g?, s?, ff (byte 10 0x37/0x36/0x0B/0x06/0); read as (group, script) at 9, a guess; 105's is all zero
+    0x2A: [('xy', 8), ('gs', 16)],   # (Pelennor camps 2026-12-11) 20-byte records in 99 (3) and 106 (7): x, y, a second point at 8 (its target), a kind at 12, then (group, script) at 16 (99: scripts 10, 12, 11 of its 14; 106: 0)
     0x28: [('gs', 9)],  # (Pelennor 2026-12-10) only in 98 Witch King (the boss): bytes 8-11 04 05 0d ff = kind 4, group 5 (the exit door's group), script 13 (the level's last), so (group, script) at 9
     0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }

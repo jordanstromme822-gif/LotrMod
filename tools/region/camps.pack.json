@@ -1,0 +1,161 @@
+{
+ "slot": 99,
+ "tileset_level": 99,
+ "levels": [
+  {
+   "level": 99,
+   "block": "Mumakil Attack"
+  },
+  {
+   "level": 101,
+   "block": "Theoden's Charge"
+  },
+  {
+   "level": 106,
+   "block": "Mumakil Camp"
+  },
+  {
+   "level": 104,
+   "block": "Haradrim Camp"
+  }
+ ],
+ "walked": [
+  104,
+  106,
+  101
+ ],
+ "why_walked": "99 is left out: Theoden's Charge's door into the Mumakil Attack ends Eowyn's chapter, so it stays as in the game",
+ "aliases": [
+  {
+   "slot": 101,
+   "base": 99,
+   "start": [
+    1418,
+    1567,
+    0
+   ],
+   "first_zone": 0,
+   "why": "the Campsite's (100) door into Theoden's Charge"
+  },
+  {
+   "slot": 104,
+   "base": 99,
+   "start": [
+    1345,
+    6814,
+    0
+   ],
+   "first_zone": 3,
+   "why": "the Edge's (93) door into the Haradrim Camp"
+  },
+  {
+   "slot": 106,
+   "base": 99,
+   "start": [
+    2500,
+    4482,
+    0
+   ],
+   "first_zone": 2,
+   "why": "the Hidden Plains' (96) door into the Mumakil Camp"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   58
+  ],
+  [
+   58,
+   117
+  ],
+  [
+   117,
+   160
+  ],
+  [
+   160,
+   231
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 1,
+ "interiors": {},
+ "doors": [
+  [
+   452,
+   2836,
+   32,
+   100,
+   97,
+   4,
+   "the west road: to the Pelennor Fields (its east road end, entry 4)"
+  ],
+  [
+   452,
+   2936,
+   32,
+   100,
+   97,
+   4,
+   "the same road, box 2 of 3"
+  ],
+  [
+   452,
+   3036,
+   32,
+   100,
+   97,
+   4,
+   "the same road, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   692,
+   2996,
+   3,
+   1,
+   "in from the Pelennor Fields along the west road, facing east"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window: its neighbour the Pelennor Fields is in the second half",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1012,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Eowyn's Haradrim Camp, Mumakil Camp, Theoden's Charge and the Mumakil Attack)",
+ "rim_swappable": 1
+}
