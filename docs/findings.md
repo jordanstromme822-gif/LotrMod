@@ -820,4 +820,12 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests 2026-12-10: road doors both ways 1P and 2P, 2P walks at every field, each alias loads its field, online pair at
   97 in sync, update suite, walkcheck ALL OK.
 - Open: the field ground is the game's own brick-like earth, so wide stretches look regular; the middle is open field
-  (room for enemies later); fallen mumakil need tile room in the full zones.
+  (room for enemies later).
+- v314 (2026-12-11, Jordan "Add more memory"): the fallen mumakil were not short of memory: forest.py's `gap` is in
+  8 px spots, and v313's px-sized gaps (80-1100 "px" = 640-8800 px) kept nearly every spot too close to an earlier
+  foot. With spot gaps (mumakil first, 120-170; trees 40-80; boulders 22-44; litter 16-34): 17 fallen mumakil, 46
+  trees, 120 boulders, 70 pieces of litter. Their tiles span many zones, and pack.py's greedy slot colouring then left
+  gaps (a tile has one slot in every zone it shows in; slots 1036 > 1020 with sets of 1019). New pack option
+  `slot_order: "search"`: most-shared tiles first, ties in a seeded shuffle, first order that fits (seed 0 here), and
+  forest option `forest_max_a` (970) keeps the props from filling a zone to the last slot. The GBA's own limit (1024
+  tile numbers per layer per zone) stays. File 1,008,176 bytes.

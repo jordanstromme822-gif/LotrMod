@@ -102,7 +102,8 @@ Mindolluin (`mindolluin.build.json`, v312) is the eighth: the five non-battle le
 `rock_fill` (deep rock gaps take a shadow colour, not the ground under them), tone `warm` for any tone, `specks`
 `lum_lo`/`red_hi`/`blue_hi`, pack `campfire_entry`, region.py `TONE_DUMP`.
 The Pelennor (`pelennor.build.json`, v313) is the ninth: the six battle fields of the first Pelennor tile set in six row
-bands from `pelennor_gen.py`; band gaps of at least 17 cells (zone margins). New: tone `max_tiles`.
+bands from `pelennor_gen.py`; band gaps of at least 17 cells (zone margins). New: tone `max_tiles`; v314 pack
+`slot_order: "search"` and forest `forest_max_a` (props across many zones); forest `gap` is in 8 px spots.
 
 ## The 3D World (Story map) and regions
 

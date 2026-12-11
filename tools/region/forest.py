@@ -50,7 +50,7 @@ deep = ~walk & ~inblock
 _land0 = np.kron(np.asarray(R['land'], bool), np.ones((4, 4), bool))[:H8, :W8]     # the region's land (water included)
 wet = ndimage.binary_dilation(np.array([[(c & 7) != 0 for c in r] for r in GC]) & _land0 & ~inblock, iterations=C.get('wet_gap', 2))
 takenA = np.zeros((H8, W8), bool); takenB = np.zeros((H8, W8), bool)    # a real lower tile / an upper tile placed
-ZM = PK.get('margin', 8); LIM = (PK.get('max_a', 944) - 1, 512); zsets = []
+ZM = PK.get('margin', 8); LIM = (PK.get('forest_max_a', PK.get('max_a', 944)) - 1, 512); zsets = []   # forest_max_a (Pelennor): leave the pack's slot colouring room when props span many zones
 for a_, b_ in PK['zones']:
     rows = range(max(0, (a_ - ZM) * 4), min(H8, (b_ + ZM) * 4))
     zsets.append((a_ - ZM, b_ + ZM, {GA[y][x][0] for y in rows for x in range(W8)}, {GB[y][x][0] for y in rows for x in range(W8)}))

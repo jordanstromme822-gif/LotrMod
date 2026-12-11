@@ -201,6 +201,54 @@
   "passes": [
    {
     "kind": "grove",
+    "why": "fallen mumakil first, far apart (gap in 8 px spots: 120-170 = 960-1360 px)",
+    "ids": [
+     3,
+     41,
+     49,
+     80,
+     106,
+     111,
+     114
+    ],
+    "tones": [
+     "field",
+     "straw",
+     "track"
+    ],
+    "gap": [
+     120,
+     170
+    ],
+    "seed": 43,
+    "p": 0.3
+   },
+   {
+    "kind": "grove",
+    "why": "a few golden trees",
+    "ids": [
+     78,
+     138,
+     251,
+     252,
+     257,
+     259,
+     262
+    ],
+    "tones": [
+     "straw",
+     "field"
+    ],
+    "gap": [
+     40,
+     80
+    ],
+    "flat": 0.8,
+    "seed": 44,
+    "p": 0.08
+   },
+   {
+    "kind": "grove",
     "why": "grey boulders",
     "ids": [
      9,
@@ -228,8 +276,8 @@
      "straw"
     ],
     "gap": [
-     80,
-     180
+     22,
+     44
     ],
     "seed": 41,
     "p": 0.08
@@ -258,62 +306,15 @@
      244
     ],
     "tones": [
-     "field"
-    ],
-    "gap": [
-     60,
-     140
-    ],
-    "seed": 42,
-    "p": 0.07
-   },
-   {
-    "kind": "grove",
-    "why": "fallen mumakil, far apart",
-    "ids": [
-     3,
-     41,
-     49,
-     80,
-     106,
-     111,
-     114
-    ],
-    "tones": [
      "field",
-     "straw",
      "track"
     ],
     "gap": [
-     500,
-     900
+     16,
+     34
     ],
-    "seed": 43,
-    "p": 1.0
-   },
-   {
-    "kind": "grove",
-    "why": "a few golden trees on the unburnt straw",
-    "ids": [
-     78,
-     138,
-     251,
-     252,
-     257,
-     259,
-     262
-    ],
-    "tones": [
-     "straw",
-     "field"
-    ],
-    "gap": [
-     90,
-     200
-    ],
-    "flat": 0.8,
-    "seed": 44,
-    "p": 0.3
+    "seed": 42,
+    "p": 0.08
    }
   ]
  }
