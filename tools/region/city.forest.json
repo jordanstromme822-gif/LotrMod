@@ -1,0 +1,188 @@
+{
+ "why": "the city's streets as the levels show them; nothing on the roads, the entries or the doors",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   408,
+   6444,
+   120
+  ],
+  [
+   1550,
+   4225,
+   120
+  ],
+  [
+   1904,
+   2555,
+   120
+  ],
+  [
+   1527,
+   1055,
+   120
+  ],
+  [
+   572,
+   6742,
+   120
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     572,
+     7322
+    ],
+    [
+     572,
+     6568
+    ]
+   ],
+   "w": 198
+  },
+  {
+   "pts": [
+    [
+     1192,
+     5928
+    ],
+    [
+     1362,
+     5928
+    ],
+    [
+     1362,
+     4260
+    ],
+    [
+     1464,
+     4260
+    ]
+   ],
+   "w": 168
+  },
+  {
+   "pts": [
+    [
+     2664,
+     3792
+    ],
+    [
+     2972,
+     3792
+    ],
+    [
+     2972,
+     2044
+    ],
+    [
+     2760,
+     2044
+    ]
+   ],
+   "w": 168
+  },
+  {
+   "pts": [
+    [
+     1720,
+     2236
+    ],
+    [
+     1362,
+     2236
+    ],
+    [
+     1362,
+     1100
+    ],
+    [
+     1400,
+     1100
+    ]
+   ],
+   "w": 168
+  }
+ ],
+ "groves": {
+  "tones": [
+   "pave"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the siege's fallen orcs on the streets, as the Gates show them (gap in 8 px spots)",
+    "ids": [
+     0,
+     1,
+     3,
+     5,
+     7,
+     10,
+     20,
+     25,
+     28,
+     31,
+     32,
+     58,
+     60,
+     62
+    ],
+    "tones": [
+     "pave"
+    ],
+    "gap": [
+     24,
+     48
+    ],
+    "seed": 61,
+    "p": 0.1
+   },
+   {
+    "kind": "grove",
+    "why": "a few of the city's trees by the street walls",
+    "ids": [
+     8,
+     19,
+     39
+    ],
+    "tones": [
+     "pave"
+    ],
+    "gap": [
+     50,
+     90
+    ],
+    "flat": 0.8,
+    "seed": 62,
+    "p": 0.06
+   },
+   {
+    "kind": "grove",
+    "why": "weeds in the cracks of the flagstones",
+    "ids": [
+     14,
+     16,
+     52,
+     54,
+     55,
+     56
+    ],
+    "tones": [
+     "pave"
+    ],
+    "gap": [
+     14,
+     30
+    ],
+    "seed": 63,
+    "p": 0.08
+   }
+  ]
+ }
+}

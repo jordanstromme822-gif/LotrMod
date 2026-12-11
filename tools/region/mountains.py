@@ -92,6 +92,8 @@ print('source symbols', len(syms), 'contexts', len(idx))
 
 # ---- where: the band along the land's outline ---------------------------------------------------------------------
 void = np.array([[a[0] == 0 for a in row] for row in GA])
+if CFG.get('void_b'):           # (Minas Tirith) a spot is void only when its upper layer is empty too: the city's roofs and towers are
+    void &= np.array([[b_[0] == 0 for b_ in row] for row in GB])   # drawn in layer B over empty layer A spots
 blank0 = void.copy()
 if R.get('water8') is not None:               # (Edoras' rivers, 2026-12-05) water is not the void past the map's edge: no
     if CFG.get('bank_holes'):                 # (Dunharrow) single void spots the river's 8 px banks left beside the water: each
@@ -187,6 +189,21 @@ if CFG.get('void_rock'):        # (Dimholt) every void spot the rock left (besid
     _o = np.zeros_like(void)
     for x0, y0, x1, y1 in CFG.get('open', []): _o[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
     vr = void & ~M & ~_w8 & ~_o; M |= vr; print('void spots made rock', int(vr.sum()))
+UNDER = []
+if CFG.get('rock_under'):       # (Minas Tirith) a level's edge piece with see-through pixels (the wall's stepped top) beside the rock
+    _, _, _urgb, _, _upx = load(rom, CFG.get('region_levels', [50, 51, 55]))   # showed the game's backdrop colour through them: the
+    near_ = ndimage.binary_dilation(M, iterations=1, structure=np.ones((3, 3), bool)) & ~M   # piece moves up to layer B and the rock runs
+    for y, x in zip(*np.nonzero(near_)):        # on under it (a key tile in layer A, its rock grown with the rest)
+        a_, b_ = GA[y][x], GB[y][x]
+        if not isinstance(a_[0], int) or not isinstance(b_[0], int): continue
+        if a_[0] == 0 and b_[0] != 0:            # a roof or wall top drawn in layer B over an empty spot: rock goes under it as it is
+            if (pix(_upx[b_[0]]) == 0).sum() >= 2: UNDER.append((int(y), int(x), b_, GC[y][x]))
+            continue
+        if a_[0] == 0 or b_[0] != 0: continue
+        if (pix(_upx[a_[0]]) == 0).sum() < 2: continue
+        UNDER.append((int(y), int(x), a_, GC[y][x]))
+    for y, x, _a, _c in UNDER: M[y, x] = True
+    print('edge pieces with rock under them', len(UNDER))
 dM = ndimage.distance_transform_edt(M)                 # how deep into the mountains
 per, first = CFG.get('terrace', [12, 7])
 yy, xx = np.mgrid[0:H8, 0:W8]
@@ -374,6 +391,7 @@ json.dump(info, open(os.path.join(out, 'mountains.json'), 'w'))
 KEY = (('key', KI), KR << 12)
 for y, x in zip(*np.nonzero(M | P | Wt)):
     GA[y][x] = KEY; GB[y][x] = (0, 0); GC[y][x] = 1
+for y, x, a_, c_ in UNDER: GB[y][x] = a_; GC[y][x] = c_   # the piece over its rock, as walkable as it was
 R['GA'], R['GB'], R['GC'] = GA, GB, GC; R['mountains'] = M
 pickle.dump(R, open(os.path.join(out, 'region.pkl'), 'wb'))
 for f in ('region.json',):
@@ -389,6 +407,11 @@ for y, x in zip(*np.nonzero(M)):
     c *= 1 - smax * SH[y, x] / 15.0
     im[y * 8:y * 8 + 8, x * 8:x * 8 + 8] = c.clip(0, 255).astype(np.uint8)
 im[np.kron(P, np.ones((8, 8), bool))] = CFG.get('drop', {}).get('haze', [128, 128, 124])
+for y, x, a_, c_ in UNDER:
+    p = pix(rpixels[a_[0]])
+    if a_[1] & 0x400: p = p[:, ::-1]
+    if a_[1] & 0x800: p = p[::-1]
+    tl = im[y * 8:y * 8 + 8, x * 8:x * 8 + 8]; tl[p != 0] = rrgb[(a_[1] >> 12) * 16 + p][p != 0]
 im[np.kron(Wt, np.ones((8, 8), bool))] = (60, 96, 100)
 for y, x in zip(*np.nonzero(passes & void)):
     t = GA[y][x]; p = pix(rpixels[t[0]])

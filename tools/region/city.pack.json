@@ -1,0 +1,157 @@
+{
+ "slot": 69,
+ "tileset_level": 69,
+ "levels": [
+  {
+   "level": 69,
+   "block": "Gates"
+  },
+  {
+   "level": 73,
+   "block": "Tier Three"
+  },
+  {
+   "level": 72,
+   "block": "Tier Four"
+  },
+  {
+   "level": 71,
+   "block": "Streets"
+  }
+ ],
+ "walked": [],
+ "why_walked": "none: the levels' gate doors (69 -> 73, 73 -> 72, 72 -> 71) stay as in the game, so Gandalf's chapter runs gate by gate; the streets between the tiers are a second way up",
+ "aliases": [
+  {
+   "slot": 73,
+   "base": 69,
+   "start": [
+    1550,
+    4225,
+    0
+   ],
+   "first_zone": 2,
+   "why": "the Gates' gate doors into Tier Three"
+  },
+  {
+   "slot": 72,
+   "base": 69,
+   "start": [
+    1904,
+    2555,
+    0
+   ],
+   "first_zone": 1,
+   "why": "Tier Three's gate door into Tier Four"
+  },
+  {
+   "slot": 71,
+   "base": 69,
+   "start": [
+    1527,
+    1055,
+    0
+   ],
+   "first_zone": 0,
+   "why": "Tier Four's gate door into the Streets"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   45
+  ],
+  [
+   45,
+   92
+  ],
+  [
+   92,
+   145
+  ],
+  [
+   145,
+   231
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 3,
+ "interiors": {},
+ "doors": [
+  [
+   422,
+   6952,
+   100,
+   32,
+   97,
+   5,
+   "the Great Gate's road: down to the Pelennor Fields (their north-west road end, entry 5)"
+  ],
+  [
+   522,
+   6952,
+   100,
+   32,
+   97,
+   5,
+   "the same road, box 2 of 3"
+  ],
+  [
+   622,
+   6952,
+   100,
+   32,
+   97,
+   5,
+   "the same road, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   572,
+   6742,
+   3,
+   0,
+   "in from the Pelennor Fields along the gate road, facing north"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window: its neighbour the Pelennor Fields is in the second half",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1000,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Gandalf's Gates, Tier Three, Tier Four and the Streets)",
+ "rim_swappable": 1
+}

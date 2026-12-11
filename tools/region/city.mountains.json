@@ -1,0 +1,154 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  69,
+  73,
+  72,
+  71
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 4,
+ "border": 40,
+ "terrace": [
+  26,
+  10
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   34,
+   33,
+   30
+  ],
+  "2": [
+   56,
+   54,
+   50
+  ],
+  "3": [
+   78,
+   76,
+   70
+  ],
+  "4": [
+   100,
+   97,
+   90
+  ],
+  "5": [
+   122,
+   118,
+   108
+  ],
+  "6": [
+   142,
+   138,
+   126
+  ],
+  "7": [
+   160,
+   155,
+   142
+  ],
+  "8": [
+   178,
+   173,
+   158
+  ],
+  "9": [
+   196,
+   191,
+   174
+  ],
+  "10": [
+   14,
+   14,
+   12
+  ],
+  "11": [
+   38,
+   37,
+   33
+  ],
+  "12": [
+   60,
+   58,
+   53
+  ],
+  "13": [
+   94,
+   91,
+   84
+  ],
+  "14": [
+   124,
+   120,
+   110
+  ],
+  "15": [
+   14,
+   14,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  6,
+  2
+ ],
+ "open_wobble": 14,
+ "min_piece": 40,
+ "under_tone": [
+  "pave"
+ ],
+ "border_wobble": 4,
+ "clear_tones": [],
+ "terrace_max": 1,
+ "bank_holes": 8,
+ "no_lone_rock": 1,
+ "edge_shift": 8,
+ "fill_holes": 0,
+ "block_void": [
+  "Gates",
+  "Tier Three",
+  "Tier Four",
+  "Streets"
+ ],
+ "void_rock": 1,
+ "open": [
+  [
+   452,
+   6702,
+   692,
+   7362
+  ]
+ ],
+ "rock_fill": [
+  14,
+  14,
+  20,
+  3
+ ],
+ "why_open": "the road out of the Great Gate at the south edge, down to the Pelennor",
+ "why": "the pale stone of Mindolluin's spur, the hill the city is built on, between the tiers; key colour palette 6 index 2 (0,152,0): no tile of the four levels shows that colour",
+ "why_block_void": "each level's own backdrop round it becomes stone",
+ "why_recolour": "Mindolluin's pale stone, in the city's own wall colours (darker than the paving so the tiers read)",
+ "void_b": 1,
+ "rock_under": 1
+}

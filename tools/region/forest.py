@@ -175,6 +175,8 @@ pack(C['deep'] if isinstance(C['deep'], list) else [C['deep']], okA, okB, 'deep 
 # the walkable wood: groves of trees on the patches of forest earth (region.py's "patches") inside the walk outline,
 # farther apart (a hero passes between the trunks; crowns are walked under, as in the Entwood's own groves)
 if C.get('groves'):
+    if 'tone_names' not in R:                 # (Minas Tirith) a region of one plain tone: every spot is that tone
+        R['tone_names'] = list(C['groves']['tones'][:1]); R['tone_at'] = np.zeros((len(R['GA']) // 4 + 1, len(R['GA'][0]) // 4 + 1), int)
     gc_ = C['groves']; tn = [R['tone_names'].index(t) for t in gc_['tones']]
     on_tone = np.kron(np.isin(R['tone_at'], tn), np.ones((4, 4), bool))[:H8, :W8]
     on_tone = ndimage.binary_erosion(on_tone, iterations=gc_.get('inset', 1))
