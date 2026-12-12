@@ -1,0 +1,195 @@
+{
+ "slot": 123,
+ "tileset_level": 123,
+ "levels": [
+  {
+   "level": 123,
+   "block": "Campsite"
+  },
+  {
+   "level": 128,
+   "block": "Hidden Trail"
+  },
+  {
+   "level": 126,
+   "block": "Narrow Pass"
+  },
+  {
+   "level": 122,
+   "block": "Approach"
+  },
+  {
+   "level": 125,
+   "block": "Foothills"
+  },
+  {
+   "level": 129,
+   "block": "Storm"
+  },
+  {
+   "level": 124,
+   "block": "Edge"
+  },
+  {
+   "level": 127,
+   "block": "SE Mountains Edge"
+  }
+ ],
+ "walked": [
+  126,
+  122,
+  123,
+  129,
+  124,
+  127
+ ],
+ "move_doors": {
+  "123": [
+   256,
+   404,
+   24,
+   12
+  ]
+ },
+ "why_move_doors": "the Campsite's story exits (Pelargir 2, the Edge 93, Minas Tirith 92; one per story step, stacked) filled its whole east opening (touch box about 60 x 180 px), where the road from the Pelennor now comes in: they move to the notch in its south edge (level px 232-280), the way down the mountains' south foot",
+ "why_walked": "every level but the two the heroes start in is walked into along the ways (the story doors between the levels go: 128 -> 126 -> 122 -> 123, 125 -> 129 or 124, 124 -> 127 -> 123); the Ice Caves door (129 -> 48) and the doors out of the region stay as in the game",
+ "aliases": [
+  {
+   "slot": 128,
+   "base": 123,
+   "start": [
+    304,
+    1389,
+    1
+   ],
+   "first_zone": 0,
+   "why": "Edoras' Campsite door into the Hidden Trail (Gandalf)"
+  },
+  {
+   "slot": 125,
+   "base": 123,
+   "start": [
+    315,
+    2990,
+    1
+   ],
+   "first_zone": 1,
+   "why": "Dunharrow's door into the Foothills (Eowyn)"
+  },
+  {
+   "slot": 124,
+   "base": 123,
+   "start": [
+    3358,
+    3828,
+    3
+   ],
+   "first_zone": 2,
+   "why": "the Ice Caves' door out into the Edge (Eowyn)"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   56
+  ],
+  [
+   56,
+   106
+  ],
+  [
+   106,
+   157
+  ],
+  [
+   157,
+   210
+  ],
+  [
+   210,
+   238
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 4,
+ "interiors": {},
+ "doors": [
+  [
+   6796,
+   7058,
+   32,
+   100,
+   97,
+   7,
+   "(v319) the east road: down to the Pelennor (the Edge's west road end, entry 7)"
+  ],
+  [
+   6796,
+   7158,
+   32,
+   100,
+   97,
+   7,
+   "the same road, box 2 of 3"
+  ],
+  [
+   6796,
+   7258,
+   32,
+   100,
+   97,
+   7,
+   "the same road, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   6596,
+   7208,
+   3,
+   2,
+   "(v319) up from the Pelennor along the east road, facing west"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window: its neighbours Dunharrow and the Pelennor Fields are in the second half",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1010,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Gandalf's and Eowyn's chapters in the mountains)",
+ "rim_swappable": 1,
+ "campfire_level": 123,
+ "why_campfire_level": "the Campsite's fire is the region's fireside entry"
+}

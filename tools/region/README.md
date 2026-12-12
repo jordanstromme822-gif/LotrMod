@@ -116,6 +116,10 @@ The Anduin (`anduin.build.json`, v317) is the twelfth: the Corsair levels 2 Camp
 from `anduin_gen.py`, on two banks of a page-drawn river. New: region `shore_lum_hi` (no bright boulder bits in the
 shore lip), mountains `quiet_block_void` (a level's own see-through spots seed no rock outside it), level_scripts record
 0x1E and op 27. Level 0 is walked, not aliased (the game also uses 0 for the story screens).
+The White Mountains (`whitemts.build.json`, v319) are the thirteenth: levels 128, 126, 122, 125, 129, 124, 127 and the
+123 Campsite (slot) from `whitemts_gen.py`, valleys between peaks. New: tone `snow`, region `land_paths` (land only
+near polylines), block `void_ids` and `unframe`, mountains `terrace_rows`, `open_land_only` and `open_keeps_block_void`,
+pack `move_doors` (a level's story doors moved together; their touch boxes are far bigger than w x h).
 
 ## The 3D World (Story map) and regions
 

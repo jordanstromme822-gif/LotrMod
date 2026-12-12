@@ -1,0 +1,109 @@
+{
+ "name": "White Mountains",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square; the White Mountains draw their own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "props",
+   "why": "the eight levels' own firs, rocks and snow pieces, each with its root shadow",
+   "env": {
+    "CMASK": "7",
+    "SHADOW": "1",
+    "LEVELS": "123,128,126,122,125,129,124,127"
+   },
+   "run": [
+    [
+     "tools/region/props_scan.py",
+     "{ROM}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the eight mountain levels in five bands of rows and the snowfields between them",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/whitemts.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "mountains",
+   "why": "the peaks round the snowfields",
+   "run": [
+    [
+     "tools/region/mountains.py",
+     "{ROM}",
+     "{ground}",
+     "{CFG:tools/region/whitemts.mountains.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "tile sets fitted into VRAM: one zone per band",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/whitemts.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "forest",
+   "why": "the levels' own snowy firs along the ways",
+   "run": [
+    [
+     "tools/region/forest.py",
+     "{props}/props.pkl",
+     "{zonefit}",
+     "{CFG:tools/region/whitemts.pack.json}",
+     "tools/region/whitemts.forest.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file: eight levels' objects and scripts in one",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{forest}",
+     "{CFG:tools/region/whitemts.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R123.webp)",
+   "run": [
+    [
+     "tools/region/w3d_preview.py",
+     "{mountains}",
+     "{OUT}/R123.webp"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}

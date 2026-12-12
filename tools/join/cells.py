@@ -7,7 +7,7 @@ BLANK = 0   # this tileset (Isengard 0x893b038): tile 0 is the empty tile on bot
 # Tilesets whose empty (see-through) tile is not tile 0 (Fangorn's Entwood 0x88d150c: tile 40 is empty, tile 0 is grass).
 # The region tools all take tile 0 as the empty tile, so for these tilesets load() swaps the two ids in the grids and
 # rom_tiles() swaps them back when the pixels are read from the cartridge.
-SWAP = {0x089AD5BC: 26, 0x088D150C: 40, 0x08907F54: 47, 0x08A98D5C: 49, 0x088AB7C4: 4, 0x08862070: 764, 0x08A688FC: 994, 0x08A49360: 143}   # + the Minas Tirith city set (2026-12-11): 26; + the Pelennor first set (Pelennor Fields, 2026-12-10): 143; + the Pelennor second set (Mindolluin, 2026-12-10): 994; + the Dimholt's (2026-12-07): 764; + Dunharrow's (2026-12-05): 4; + the Hornburg's (Helm's Deep, 2026-12-04): tile 47 is empty; + Rohan's (Edoras, 2026-12-05): 49
+SWAP = {0x08AEF2BC: 694, 0x089AD5BC: 26, 0x088D150C: 40, 0x08907F54: 47, 0x08A98D5C: 49, 0x088AB7C4: 4, 0x08862070: 764, 0x08A688FC: 994, 0x08A49360: 143}   # + the White Mountains set (2026-12-12): 694; + the Minas Tirith city set (2026-12-11): 26; + the Pelennor first set (Pelennor Fields, 2026-12-10): 143; + the Pelennor second set (Mindolluin, 2026-12-10): 994; + the Dimholt's (2026-12-07): 764; + Dunharrow's (2026-12-05): 4; + the Hornburg's (Helm's Deep, 2026-12-04): tile 47 is empty; + Rohan's (Edoras, 2026-12-05): 49
 def swap_id(ts, t):
     k = SWAP.get(ts)
     return t if k is None else (k if t == 0 else (0 if t == k else t))

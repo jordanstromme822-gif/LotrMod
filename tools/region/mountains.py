@@ -140,6 +140,7 @@ for b in R['blocks']:
         bm = np.zeros_like(void); bm[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
         excl |= bm & ~void
     else: excl[ys_, xs_] = True
+_excl0 = excl.copy()
 for x0, y0, x1, y1 in CFG.get('open', []):
     if CFG.get('open_wobble'):   # its sides wavy (noise, up to open_wobble spots), not a ruler's line (Helm's Deep's Fords pass)
         r_ = np.zeros_like(void); r_[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
@@ -147,6 +148,14 @@ for x0, y0, x1, y1 in CFG.get('open', []):
         nzo = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 4).standard_normal(void.shape), 4)
         excl |= sd_ + nzo / nzo.std() * CFG['open_wobble'] > 0
     else: excl[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
+if CFG.get('open_land_only'):   # (White Mountains 2026-12-12) an 'open' rect keeps rock off the land only: its void spots (a pocket's
+    excl = _excl0 | (excl & ~void)   # wavy side inside the rect) still take rock, so no backdrop shows through
+if CFG.get('open_keeps_block_void'):   # (White Mountains 2026-12-12) an 'open' rect that runs into a block_void level (so its wavy side
+    bv = CFG.get('block_void')         # never walls the opening off) still lets that level's own see-through spots take rock: no backdrop
+    for b in R['blocks']:
+        if bv and (not isinstance(bv, list) or b.get('name') in bv):
+            sl = (slice(b['y'] * 4, b['y'] * 4 + b['h'] * 4), slice(b['x'] * 4, b['x'] * 4 + b['w'] * 4))
+            excl[sl] &= ~void[sl]
 d_land = ndimage.distance_transform_edt(void)          # void spots: distance to land
 _vseed = void
 if CFG.get('quiet_block_void'):   # (Anduin 2026-12-11) a level's own see-through spots (the Camp's channel water, a cut trunk) seed
@@ -214,6 +223,11 @@ per, first = CFG.get('terrace', [12, 7])
 yy, xx = np.mgrid[0:H8, 0:W8]
 wob = 2.0 * np.sin(xx / 6.1 + yy / 5.3) + 1.5 * np.sin(xx / 3.7 - yy / 4.1)
 ter = M & (np.mod(dM + wob, per) < 1.0) & (dM > first) & (dM < CFG.get('terrace_max', 1e9))   # (Dunharrow) tiers only near the valley
+if CFG.get('terrace_rows'):     # (White Mountains 2026-12-12) [period, wave, first] spots: snow ledges run across, wavy, the way the
+    tp_, ta_, tf_ = CFG['terrace_rows']   # levels' own ridges stack up the slope (not rings round the valley); near it the rings stay
+    nzt = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 6).standard_normal((H8, W8)), (tp_ * 1.2, 7))
+    off_ = yy + nzt / (nzt.std() or 1) * ta_
+    ter = M & (((np.mod(dM + wob, per) < 1.0) & (dM > first) & (dM <= tf_)) | ((np.mod(off_, tp_) < 1.0) & (dM > tf_)))
 target = np.where(M & ~ter, 1, 0)
 print('mountain spots', int(M.sum()), 'terrace', int(ter.sum()))
 

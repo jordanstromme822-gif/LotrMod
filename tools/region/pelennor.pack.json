@@ -230,6 +230,33 @@
    "the same road, box 3 of 3"
   ],
   [
+   156,
+   4950,
+   32,
+   100,
+   123,
+   3,
+   "(v319) the Edge's west road: up into the White Mountains (their Campsite's east road end, entry 3)"
+  ],
+  [
+   156,
+   5050,
+   32,
+   100,
+   123,
+   3,
+   "the same road, box 2 of 3"
+  ],
+  [
+   156,
+   5150,
+   32,
+   100,
+   123,
+   3,
+   "the same road, box 3 of 3"
+  ],
+  [
    3106,
    7544,
    100,
@@ -285,6 +312,13 @@
    6,
    0,
    "(v317) up from the Anduin along the south road, facing north"
+  ],
+  [
+   316,
+   5100,
+   7,
+   1,
+   "(v319) down from the White Mountains along the Edge's west road, facing east"
   ]
  ],
  "orc_bands": [],

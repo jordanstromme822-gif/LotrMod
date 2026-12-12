@@ -541,6 +541,25 @@
      "w": 64,
      "wobble": 14,
      "note": "(v317) the road south off the Hidden Plains road, out of the Rammas down to the Anduin"
+    },
+    {
+     "pts": [
+      [
+       37300,
+       18144
+      ],
+      [
+       37560,
+       18154
+      ],
+      [
+       37632,
+       18156
+      ]
+     ],
+     "w": 64,
+     "wobble": 12,
+     "note": "(v319) the road west from the Edge, up into the White Mountains (their Campsite's east road); it stops at the Edge's side (drawn into the level it cut holes in its own ground)"
     }
    ]
   }

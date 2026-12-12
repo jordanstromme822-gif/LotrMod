@@ -143,13 +143,15 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
     off = {e['level']: (blocks[e['block']]['x'] * 32 + e.get('at', [0, 0])[0], blocks[e['block']]['y'] * 32 + e.get('at', [0, 0])[1]) for e in lv}
     dtypes = set(P.get('drop_off_land', []))
     pos = lambda it: struct.unpack('<HH', it[4:8])
-    walk = lambda x, y: 0 <= y < len(GA) and 0 <= x < len(GA[0]) and GA[y][x][0] and not isinstance(GA[y][x][0], tuple) and not (GC[y][x] & 7) in (1, 2)
+    # a tile id, or (split_far) ('dup', tile, zone): a copy of a real tile; other tuples are the mountains' key tiles
+    real = lambda t: bool(t) and (not isinstance(t, tuple) or t[0] == 'dup')
+    walk = lambda x, y: 0 <= y < len(GA) and 0 <= x < len(GA[0]) and real(GA[y][x][0]) and not (GC[y][x] & 7) in (1, 2)
 
     def on_land(it):
         if it[0] not in dtypes: return True
         x, y = pos(it); x //= 8; y //= 8
         if not (0 <= y < len(GA) and 0 <= x < len(GA[0])): return False
-        t = GA[y][x][0]; return bool(t) and not isinstance(t, tuple)
+        return real(GA[y][x][0])
 
     data = {e['level']: obj_parts(e['level']) for e in lv}
     B = lv[0]['level']; bx, by = off[B]
@@ -177,8 +179,18 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
         # Tower Base is in another group than the door)
         if gone_doors is None: gone_doors = [pos(it) for it in items if it[0] == 3 and it[0xB] in walked]
         out = []
+        # PACK.json 'move_doors' {level: [x, y, w, h]} (White Mountains 2026-12-12): every door of that level that stays
+        # (into a level outside the region) is put at x, y (level px) with that touch box, and the 0x12 markers within 64 px
+        # of a door move with it: the Campsite's story exits filled its east opening, where the road from the Pelennor comes in
+        md = P.get('move_doors', {}).get(str(L))
+        mdoors = [pos(it) for it in items if it[0] == 3 and it[0xB] not in walked] if md else []
         for it in items:
             m_ = bytearray(move(it, dx, dy))
+            if md and it[0] == 3 and it[0xB] not in walked:
+                struct.pack_into('<HHBB', m_, 4, md[0] + dx, md[1] + dy, md[2], md[3]); moved_doors.append((L, it[0xB]))
+            elif md and it[0] == 0x12 and any(abs(pos(it)[0] - x) <= 64 and abs(pos(it)[1] - y) <= 64 for x, y in mdoors):
+                x0, y0 = min(mdoors, key=lambda q: abs(q[0] - pos(it)[0]) + abs(q[1] - pos(it)[1]))
+                struct.pack_into('<HH', m_, 4, pos(it)[0] - x0 + md[0] + dx, pos(it)[1] - y0 + md[1] + dy)
             door = it[0] == 3 and it[0xB] in walked
             mark = it[0] == 0x12 and any(abs(pos(it)[0] - x) <= 64 and abs(pos(it)[1] - y) <= 64 for x, y in gone_doors)
             if door or mark or it[0] in offtypes.get(L, ()) or not on_land(m_):
@@ -196,7 +208,7 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
         return out
 
     ident = {i: i for i in range(256)}
-    dropped, pruned = [], []
+    dropped, pruned, moved_doors = [], [], []
     # the base: part 0 and its hero parts, moved to its block (records, their coordinates, paths and script commands)
     rnB = LS.Renumber(ident, ident, ident, {**ident, **vslots[B]}, bx, by, walked)
     bsub, bents, bparts = data[B]
@@ -316,5 +328,5 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
     if P.get('campfire_first'): ents += arrivals(P, GA, GC)
     import collections as C_
     info = dict(level_px={str(L): list(o) for L, o in off.items()}, scripts=info_levels, hero_parts=heromap,
-                level_vars={str(k): v for k, v in vslots.items() if v}, scripts_kept=[list(x) for x in pruned], _rom_scripts=rom_scripts, off_map={'%d/0x%X' % k: n for k, n in C_.Counter(dropped).items()})
+                level_vars={str(k): v for k, v in vslots.items() if v}, scripts_kept=[list(x) for x in pruned], _rom_scripts=rom_scripts, off_map={'%d/0x%X' % k: n for k, n in C_.Counter(dropped).items()}, **({'moved_doors': ['%d->%d' % k for k in moved_doors]} if moved_doors else {}))
     return newparts, ents, sub, FX, FY, info
