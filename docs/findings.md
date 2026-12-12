@@ -1104,3 +1104,25 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   the heroes just above it (`campfire_offsets`: the ground below is the spiral's lip).
 - Tests: walkcheck (every way joins; no level loses a walkable spot), 2P warps through all four levels and the
   tunnels, 1P alias 88, both story doors, online pair at 86 in sync, update suite 6/6.
+
+## The Mines of Moria, the twentieth region (v326, 2026-12-12)
+
+- The Moria tile set (0x08926AA4, empty tile 3: `cells.py` SWAP). The Fellowship's way through the Dwarrowdelf: 82 Hall
+  Top (slot) > [door] 83 Long Stairs > 84 Treasure Hoards > [door] 81 Hall > [story door] 49 Balin's Tomb (four parts,
+  one per hero: stays a story level). 84 walked (the Long Stairs' door to it goes: a passage joins the Stairs' east
+  opening to the Hoards' west one); 83 and 81 are aliases, so the halls' own doors 82 -> 83 and 84 -> 81 are level
+  changes into the region's own slots and land at the halls' entries. First storage half (the Paths are in the
+  second). 3968 x 8960 px, file 555,260. `moria_gen.py`.
+- Layout: four bands, one hall each (every pair passes a zone: 82 alone is 1,015 of 1,020 A tiles). Borders index 22
+  at (37000, 22200), a free stretch of the grid (the outline is its own `land_poly`).
+- Rock: the halls draw the solid rock past their walls as one flat colour (16, 0, 0), not as rock tiles. Rock grown
+  from the walls' row (15) came out as brick noise, so new `mountains.py` option `rock_solid` [r, g, b]: every rock
+  spot is that flat colour. Bites (2-9 spots, blocked spots only) and `seam_rock` give the halls' map edges a ragged
+  rock edge; 8 px steps, as the halls' own void edges. `block_void` on 82, 84, 81 (their black past the walls takes
+  the rock; else it showed the key colour); not on 83 (its see-through spots are rows under its props: black bars).
+- Script op 14 (two uses, both in 83: (group, item) at 4, like 53/60).
+- Page: a mountain layer is drawn only for its `level` and `also` slots: `mountains.py --also` must list the aliases.
+  v325 missed it (the Paths' 88: no rock when entered from the Glen): fixed in v326 (`--also 88`).
+- Tests: walkcheck (the passage joins), 2P warps through all four halls, doors 82 -> 83 and 84 -> 81 land at the
+  aliases' entries with the rock drawn, 1P at alias 81, online pair at 82 in sync, update suite. The Hall's door to
+  Balin's Tomb does not open with the test save (a story door).

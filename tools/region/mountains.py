@@ -412,6 +412,9 @@ for y, x in zip(*np.nonzero(M)):
     RK[y, x] = rock_ids[int(rock[y, x])]; GR[y, x] = gtile(under[(y, x)])
     if fillc and _dF[y, x] > fillc[3] and RK[y, x]: RK[y, x] = fill_id(int(RK[y, x]))
     SH[y, x] = int(round(15 * min(1.0, max(0.0, (dM[y, x] - s0) / s1))))
+if CFG.get('rock_solid'):   # (Moria 2026-12-12) [r, g, b]: the rock is one flat colour, as the halls draw the solid rock past their walls
+    _t = np.zeros((8, 8, 4), np.uint8); _t[..., :3] = CFG['rock_solid'][:3]; _t[..., 3] = 255   # (the levels' own void is a flat 16, 0, 0)
+    _sid = len(rock_tiles); rock_tiles.append(_t); RK[M] = _sid
 # the drop (CONFIG 'drop', tools/region/drop.py): every void spot left (past the mountains, the open south) shows the far
 # valley below; ground 0xFFFF marks it, shade = how many drop spots lie above it in its column (0 = right under the edge,
 # 255 = none above), so the page hangs the earth bank under the edge

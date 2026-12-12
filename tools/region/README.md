@@ -141,6 +141,11 @@ The Paths of the Dead (`paths.build.json`, v325) is the nineteenth: 88 Grey Vapo
 Chasm and 86 Campsite (slot) from `paths_gen.py`, joined by tunnels (`land_paths`) through rock grown from the caves'
 own roof (`rock_pal` 13, `rock_dark`, `rock_fill_floor`, `seam_rock`, `bite_no_walk`, `keep_level_walk`).
 
+The Mines of Moria (`moria.build.json`, v326) is the twentieth: 82 Hall Top (slot), 83 Long Stairs and 81 Hall
+(aliases: the halls' own doors land there) and 84 Treasure Hoards (walked, by a passage from the Long Stairs) from
+`moria_gen.py`, one band per hall, in flat rock (`rock_solid`: the halls' own 16, 0, 0 past their walls). A region
+with aliases needs `tools/page/mountains.py --also` listing them, or its rock is not drawn in those slots.
+
 ## The 3D World (Story map) and regions
 
 Each region's picture and screen offsets sit in `W3R` (module 041-world3djs). Since v310 each entry also lists its
