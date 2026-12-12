@@ -235,7 +235,8 @@
     // v319 the White Mountains: the Hidden Trail, the Narrow Pass and the Approach (Gandalf's way), the Foothills, the Storm, the Edge and the SE Mountains' Edge (Eowyn's), down to the Campsite, in snow valleys between the peaks (tools/region/whitemts.region.json)
     { at: 123, src: "maps/x/R123.webp?v=319", w: 7104, h: 7616, of: { 123: [5888, 7008], 128: [256, 256], 126: [1696, 256], 122: [4640, 2080], 125: [256, 2080], 129: [1408, 3680], 124: [2816, 3680], 127: [4096, 5312] }, doors: [[6796, 7158, 97]] },
     // v320 the Morgul Vale: the Vale, the Crossroads, Minas Morgul, the Gate, the Bridge, the Valley and the Campsite (Frodo's way to the Stairs) in stony gorges under the Mountains of Shadow (tools/region/morgul.region.json)
-    { at: 75, src: "maps/x/R75.webp?v=320", w: 7104, h: 7840, of: { 75: [5984, 7104], 79: [256, 2144], 76: [1280, 3936], 78: [1664, 5792], 77: [2656, 0], 74: [5120, 2144], 80: [3968, 6816] }, doors: [] }];
+    { at: 75, src: "maps/x/R75.webp?v=321", w: 7104, h: 7840, of: { 75: [5984, 7104], 79: [256, 2144], 76: [1280, 3936], 78: [1664, 5792], 77: [2656, 0], 74: [5120, 2144], 80: [3968, 6816] }, doors: [[6451, 7358, 7]] },
+    { at: 7, src: "maps/x/R7.webp?v=321", w: 6816, h: 9056, of: { 7: [4288, 1152], 12: [160, 7296], 8: [1440, 6048], 10: [2720, 4416], 13: [1184, 3360], 6: [4224, 2336], 9: [5856, 0] }, doors: [[320, 9000, 75]] }];
   // v310 the regions' own doors (tools/region/*.pack.json): door lines and hero paths between regions go door to door;
   // the old screen-to-screen links of two region screens are walked ground now and are not drawn.
   const regOf = (l) => W3R.find((r) => r.of[l]);

@@ -121,7 +121,15 @@
  "first_zone": 4,
  "interiors": {},
  "doors": [],
- "arrivals": [],
+ "arrivals": [
+  [
+   6314,
+   7358,
+   3,
+   2,
+   "(v321) down the Stairs of Cirith Ungol: in from the Campsite's east opening, facing west (the Stairs door's touch box stays clear)"
+  ]
+ ],
  "orc_bands": [],
  "walk_mask": 7,
  "base": "0x1E80000",

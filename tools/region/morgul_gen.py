@@ -149,7 +149,7 @@ pack = {
  "keep_types": [11, 22, 29, 34, 17, 8, 12],
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(len(BAND))], "margin": 8, "first_zone": zone_of[75], "interiors": {},
- "doors": [], "arrivals": [],
+ "doors": [], "arrivals": [o(75, 330, 254) + [3, 2, "(v321) down the Stairs of Cirith Ungol: in from the Campsite's east opening, facing west (the Stairs door's touch box stays clear)"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1E80000", "table_room": 32,
  "why_base": "the second half of the region window: the Stairs of Cirith Ungol (the next region, first half) are its neighbour",

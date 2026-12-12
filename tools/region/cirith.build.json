@@ -1,0 +1,109 @@
+{
+ "name": "Cirith Ungol",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square; Cirith Ungol draws its own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "props",
+   "why": "the seven levels' own crags, webs, dead trees and stones, each with its root shadow",
+   "env": {
+    "CMASK": "7",
+    "SHADOW": "1",
+    "LEVELS": "7,12,8,10,13,6,9"
+   },
+   "run": [
+    [
+     "tools/region/props_scan.py",
+     "{ROM}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the seven Cirith Ungol levels in seven bands of rows and the cliff ways between them",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/cirith.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "mountains",
+   "why": "the Mountains of Shadow round the cliff ways",
+   "run": [
+    [
+     "tools/region/mountains.py",
+     "{ROM}",
+     "{ground}",
+     "{CFG:tools/region/cirith.mountains.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "tile sets fitted into VRAM: one zone per band",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/cirith.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "forest",
+   "why": "the levels' own crags and dead trees along the ways",
+   "run": [
+    [
+     "tools/region/forest.py",
+     "{props}/props.pkl",
+     "{zonefit}",
+     "{CFG:tools/region/cirith.pack.json}",
+     "tools/region/cirith.forest.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file: seven levels' objects and scripts in one",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{forest}",
+     "{CFG:tools/region/cirith.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R7.webp)",
+   "run": [
+    [
+     "tools/region/w3d_preview.py",
+     "{mountains}",
+     "{OUT}/R7.webp"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}
