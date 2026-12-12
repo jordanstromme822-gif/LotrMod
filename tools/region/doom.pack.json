@@ -1,0 +1,144 @@
+{
+ "slot": 26,
+ "tileset_level": 26,
+ "levels": [
+  {
+   "level": 26,
+   "block": "Campsite"
+  },
+  {
+   "level": 29,
+   "block": "Slopes"
+  },
+  {
+   "level": 27,
+   "block": "Foot"
+  }
+ ],
+ "walked": [
+  29
+ ],
+ "why_walked": "the Slopes are walked into from the Foot (the story door 27 -> 29 goes). The Sammath Naur doors (29 -> 28) and the Campsite's way down to the Crack (26 -> 18) stay",
+ "aliases": [
+  {
+   "slot": 27,
+   "base": 26,
+   "start": [
+    839,
+    3879,
+    1
+   ],
+   "first_zone": 2,
+   "why": "the Gorgoroth Campsite's door to the Foot (40 -> 27 entry 0)"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   32
+  ],
+  [
+   32,
+   78
+  ],
+  [
+   78,
+   109
+  ],
+  [
+   109,
+   140
+  ]
+ ],
+ "margin": 6,
+ "why_margin": "6 rows (192 px) still covers the wide view (320 x 240, the hero 138 px from its top and 102 from its bottom); with 8 the Foot fits in no cut",
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   380,
+   3770,
+   48,
+   100,
+   40,
+   3,
+   "west across the ash back to the Gorgoroth Campsite (its east arrival, entry 3)"
+  ],
+  [
+   380,
+   3870,
+   48,
+   100,
+   40,
+   3,
+   "the same way, box 2 of 3"
+  ],
+  [
+   380,
+   3970,
+   48,
+   100,
+   40,
+   3,
+   "the same way, box 3 of 3"
+  ]
+ ],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window: Gorgoroth (its neighbour) is in the second",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1010,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Frodo's and Sam's chapter on Mount Doom)",
+ "rim_swappable": 1,
+ "entry_words": {
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "no back layer: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground in other zones",
+ "campfire_level": 26,
+ "why_campfire_level": "the Campsite's fire is the region's fireside entry",
+ "campfire_offsets": [
+  [
+   10,
+   -34
+  ],
+  [
+   44,
+   -20
+  ]
+ ],
+ "why_campfire_offsets": "the fire stands at the foot of the ledge's lower wall: the heroes wake just above and right of it"
+}

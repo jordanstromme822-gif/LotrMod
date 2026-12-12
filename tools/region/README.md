@@ -130,6 +130,9 @@ whatever the tiles), tone `stone` with green/blue limits, pack level `part`, lev
 Gorgoroth (`gorgoroth.build.json`, v322) is the sixteenth: levels 42, 43, 41 and the 40 Campsite (slot) from
 `gorgoroth_gen.py`, an open ash plain with rock ridges along the levels' sides. New: mountains `recolour` used to tint the
 Cirith rock source to Mordor's ash, level_scripts record 0x1B.
+Mount Doom (`doom.build.json`, v323) is the seventeenth: the 27 Foot and 29 Slopes on ash round the cone and the 26
+Campsite (slot) on a ledge walled off by rock, from `doom_gen.py`. New: pack `margin` 6 with a zone cut through a level,
+region `pad`, mountains `bite_keeps_open` and `road_wobble`, tone `not_ids` for ash, level_scripts record 0x30.
 
 ## The 3D World (Story map) and regions
 

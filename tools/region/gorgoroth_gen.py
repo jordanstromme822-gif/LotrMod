@@ -140,7 +140,7 @@ pack = {
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(len(BAND))], "margin": 8, "first_zone": zone_of[40], "interiors": {},
  "doors": [[W42[0] - 140 + SX, W42[1] - 150 + 100 * i + SY, 32, 100, 7, 3, "west along the Orc Road back up to the Cirith Campsite (its west arrival, entry 3)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
- "arrivals": [],
+ "arrivals": [o(40, 330, 230) + [3, 2, "(v323) back from the Foot of Mount Doom: in at the Campsite's east side, facing west (the Foot door's box stays clear)"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1E80000", "table_room": 32,
  "why_base": "the second half of the region window: Cirith Ungol (its neighbour up the Orc Road) is in the first",

@@ -1030,3 +1030,28 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   (40 -> 27) are story doors; the first does not fire with the test save in the original level either.
 - Tests: walkcheck, 2P warps, Gorgoroth -> Cirith door (2P), 1P alias 42 (the Orc Road disguise scene), online pair at
   40 in sync, update suite 6/6.
+
+## Mount Doom, the seventeenth region (v323, 2026-12-12)
+
+- The Mount Doom tile set (0x08890FE0, empty tile 570: added to `cells.py` SWAP): [40 Gorgoroth Campsite] > 27 Foot >
+  29 Slopes > [28 Sammath Naur, story door] > 26 Campsite (slot) > [18 Tunnel, the Crack]. The Campsite is only reached
+  through the Sammath Naur in the story, so it sits on a ledge walled off by rock above the Slopes (outside the land
+  polygon); the Foot and the Slopes are joined by an ash way (27 -> 29 walked). Alias 27 (the Gorgoroth Campsite's
+  door), first storage half (0x1C80000, Gorgoroth is in the second). 3008 x 4480 px, file 282,288. `doom_gen.py`.
+- VRAM: the Foot alone uses 1,019 A tiles, so no zone with 8 rows of margin holds it. Pack `margin` 6 (192 px; the wide
+  view's hero sits 138 px below its top and 102 above its bottom) and a zone cut through the Foot at its cell row 22
+  (976 and 984 A tiles for the level's halves). Bands also need 18 empty cells between levels so margins don't overlap.
+- Edges: rock ridges flush with the levels' sides and mountains `bite` (2-9 spots, no `bite_blue`) over the terraces,
+  walls and cones the edges cut (standing the ridges off the edges with ash between showed the cut terraces). New
+  mountains `bite_keeps_open`: no bite in the `open` rects (the story doors' ways: Slopes east to the Sammath Naur,
+  the Campsite's foot to the Crack). New `road_wobble`: the rock beside a road wobbles instead of a ruler's line.
+- New region `pad` [l, t, r, b] cells: void (rock) past the bounds; the Campsite's ledge is the land's top, so 8 rows
+  of rock go above it (the view showed the backdrop past the map's top).
+- Tone `not_ids`: four striped edge tiles left out of the ash. Few props: the zones are full (forest_max_a).
+- level_scripts: record 0x30 (27, 58: bytes 9-10 a group/script or 0). Campfire offsets above the fire (its foot is
+  the ledge's lower wall).
+- Doors: the Foot's west road -> 40 entry 3 (boxes x 380, y 3770-4070; at x 316 the hero, stopped by the border rock
+  at 357, never touched them), a new Gorgoroth arrival (6986, 4422) facing west. The Gorgoroth Campsite's door to the
+  Foot (40 -> 27) does not fire with the test save, in the original level too (story).
+- Tests: walkcheck (story door ways and the Campsite apart), 2P warps, Mount Doom -> Gorgoroth door (2P), 1P alias 27
+  at the Foot's entry, online pair at 26 in sync, update suite 6/6.

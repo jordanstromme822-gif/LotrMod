@@ -111,7 +111,10 @@ road = R.get('road')
 passes = np.zeros_like(void)
 if road is not None:
     rg = CFG.get('road_gap', 5)
-    excl |= ndimage.binary_dilation(road, iterations=rg)
+    if CFG.get('road_wobble'):   # (Mount Doom 2026-12-12) the rock's edge beside a road wobbles (up to road_wobble spots more), not a ruler's line
+        _nzr = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 6).standard_normal(void.shape), 7)
+        excl |= ndimage.distance_transform_edt(~road) <= rg + np.clip(_nzr / _nzr.std() * CFG['road_wobble'] * 0.5 + CFG['road_wobble'] * 0.5, 0, None)
+    else: excl |= ndimage.binary_dilation(road, iterations=rg)
     meet = ndimage.binary_dilation(void, iterations=2) & road
     lab, n = ndimage.label(ndimage.binary_dilation(meet, iterations=4))
     yy0, xx0 = np.mgrid[0:void.shape[0], 0:void.shape[1]]
@@ -192,6 +195,8 @@ for bn, (b0, b1) in CFG.get('bite', {}).items():   # (Dunharrow's Plateau, 2026-
                 p_ = pix(_bpx[a_[0]]).reshape(-1); c_ = _brgb[(a_[1] >> 12) * 16 + p_].reshape(-1, 3)[p_ != 0]   # see-through pixels left out
                 c_ = c_.mean(0) if len(c_) else (0, 0, 0)
                 if not ((c_[2] > c_[0] + 30 and c_[2] > 70) or (p_ == 0).sum() >= 16): bite[y, x] = False   # (the Morgul water is dithered: half see-through)
+            for x0, y0, x1, y1 in CFG.get('open', []): bite[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = False
+        if CFG.get('bite_keeps_open') and not CFG.get('bite_blue'):   # (Mount Doom 2026-12-12) no bite in the 'open' rects either: the story doors' ways stay walkable
             for x0, y0, x1, y1 in CFG.get('open', []): bite[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = False
         M |= bite; print('bite', bn, int(bite.sum()), 'spots')
         if CFG.get('bite_blue'): _bitw |= bite   # the water under it is not kept: the rock's gaps show the stony ground

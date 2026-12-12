@@ -80,6 +80,8 @@ for b in CFG['blocks']:
         if 'CLR' in d: b = dict(b, CLR=d['CLR'])   # spots this block clears of what earlier blocks put there (the Ring)
     blocks.append(dict(b, A8=A8, B8=B8, C8=C8, w=w, h=h))
     bx0, by0 = min(bx0, b['cell'][0]), min(by0, b['cell'][1]); bx1, by1 = max(bx1, b['cell'][0] + w), max(by1, b['cell'][1] + h)
+if CFG.get('pad'):                              # (Mount Doom 2026-12-12) [left, top, right, bottom] cells of void (rock) added past the bounds:
+    bx0, by0, bx1, by1 = bx0 - CFG['pad'][0], by0 - CFG['pad'][1], bx1 + CFG['pad'][2], by1 + CFG['pad'][3]   # a level at the land's top (the Campsite's ledge) has rock above it, not the map's edge
 W, H = bx1 - bx0, by1 - by0
 print('region', CFG['name'], 'cells', W, H)
 for b in blocks: b['x'], b['y'] = b['cell'][0] - bx0, b['cell'][1] - by0
