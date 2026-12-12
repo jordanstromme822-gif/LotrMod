@@ -958,3 +958,56 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests: walkcheck both regions, 2P walks on four levels, doors both ways 1P + 2P, walking on into the Campsite,
   the moved story door, 1P alias loads 128/125/124, online pair at 123, update suite 6/6.
 - Left: 8 px stair steps on rock edges; the Pelennor's west road shows its trodden-earth patches on the open field.
+
+## Morgul Vale, the fourteenth region (v320, 2026-12-12)
+
+- Plan row 9 ("Minas Morgul and Cirith Ungol") is two regions, one per tile set. This one is the Morgul set
+  (0x089E66D8): 79 Vale > 76 Crossroads > 78 Minas Morgul > 77 Gate > [89 Secret Cave] > 74 Bridge > 80 Valley >
+  75 Campsite (slot). Five row bands, second storage half (0x1E80000), aliases 79 (Frodo's start) and 74 (the Secret
+  Cave's way out). Walked: 76, 78, 77, 80, 75. 7,104 x 7,840 px. Built by `tools/region/morgul_gen.py`.
+- **The levels have invisible edge walls**: collision 1/2 along the map edge even where the paving runs on. The region
+  option `walkfix` (rects in region px) clears it on plain ground; the gen puts a strip 112 px deep inside and
+  16 px outside each opening. Road ends get square approach points (260 px straight out), or the void strips beside
+  each level side cut the gorge mouth.
+- **The Gate's east "opening" is a mine door**, and the Gate's mines teleport inside the level ((3856, 709) lands at
+  (2733, 207)): game behaviour, kept. The Gate's road forks to the Bridge instead. The Secret Cave door (77 -> 89)
+  does not fire with the test save in the original level either (story-gated).
+- **Level 75's back layer**: entry words 17-18 draw a 32 x 32 map in sky palette row 11 over VRAM tile slots, which in
+  the region hold region tiles: orange/yellow junk over the water. New pack option `entry_words` {"17": 0, "18": 0}
+  sets entry words in the slot's level entry. The water is now the levels' own dark zig-zag.
+- **Morgul water is dithered** (32 of 64 pixels see-through), so mountains' bite tore it on straight block edges. New
+  mountains `bite_blue`: bite only takes water tiles (bluish mean or 16+ see-through pixels) and the bitten spots
+  (`_bitw`) are not put back by rock_under. Also `rock_under_reach` (dilation), `rock_under_min` (default 2),
+  `rock_under_max` (skip tiles with more see-through pixels) and `under_own_banks` (own tiles kept under rock only from
+  these palette banks: the Bridge's bank-8 wood planks showed orange in the rock).
+- Pack alias `entries_from` [[level, entry id]] adds a level's own ROM entries (shifted by its level_px) to an alias:
+  89's way out lands at 74 entry 1. `campfire_offsets` places the two heroes beside the fire. Tone `one_palette`.
+  level_scripts op 40.
+- Tests: walkcheck (every road both ways), 2P warps on every level, Stairs door 75 -> 12 in 2P, 1P alias 79 walking
+  out of the Vale, 1P alias 74, online pair at 75 in sync, update suite 6/6.
+- Left: the Bridge's torch-lit floor squares are the level's own orange; a few blocky rock/stone edges.
+
+## Cirith Ungol, the fifteenth region (v321, 2026-12-12)
+
+- Plan row 9's second half: the Cirith Ungol tile set (0x0881BF60): 12 Stairs > 8 Ledge > 10 Pass > [117 Shelob's Lair] >
+  13 Summit > 6 Ambush > 9 Parapet > [5 Tower > 4 Top Room] > 7 Campsite (slot) > [42 Orc Road]. Every level alone
+  fills most of a VRAM zone (770-920 A tiles), so seven row bands, one level each: the way climbs north-east up the
+  mountain wall in switchbacks, the Parapet at the top, the Campsite below it. First storage half (0x1C80000), aliases
+  12 (the Morgul Campsite's door), 10 and 13 (Shelob's Lair's ways out, entries_from 10/1 and 13/2). Walked: 8, 10, 13,
+  6, 9. 6816 x 9056 px. Built by `tools/region/cirith_gen.py`.
+- The Ambush (6) is Sam's level: pack level `part` 2 (his part has the stair door up to the Parapet; part 1's only door
+  is a drop inside the level, 6 -> 6 entry 1, which `walked` would have taken away).
+- **Cells drawn once**: the Cirith levels repeat almost no 32 px cell, so walkfix's "walkable elsewhere" test never
+  passes. New region option `framefix` (rects): clears the level frame (collision 2) whatever the tiles; the gen puts a
+  24 px strip across each opening. The cobbles are cyan-blue, so tone `stone` now takes [lum, dark, green, blue].
+- level_scripts: record 0x24 (6, 116, 117: bytes 9-10 a group/script, as 0x25) and op 10 (one byte, no references).
+- Mountains: `band_out` 900 (the box corners were further than 400 spots from land and showed the backdrop); `open`
+  rects keep rock off the ledge under the Summit (a strip corner grew a spur across it) and the Stairs' foot through
+  the map's bottom border (always rock) to the Morgul door.
+- Doors: the Stairs' foot (boxes x 220-520, y 8984) -> 75 entry 3, a new Morgul arrival at (6314, 7358) facing west,
+  137 px inside the Campsite's Stairs door (75 -> 12 entry 0, which lands at the Stairs' foot). Shelob's Lair
+  (10 -> 117, 13 -> 117), the Tower (9 -> 5) and the Orc Road (7 -> 42) stay story doors; with the test save none of them
+  fires in the original levels either.
+- Tests: walkcheck (every road), 2P warps, Morgul <-> Stairs doors both ways (2P), story doors as in the original, 1P
+  alias loads 12/10/13, online pair at 7 in sync, update suite 6/6.
+- Left: the Campsite's piece of the Tower's wall stands in the rock (the Tower's Parapet is up the road, not above it).

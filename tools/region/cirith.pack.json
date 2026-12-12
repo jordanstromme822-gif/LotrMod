@@ -1,0 +1,200 @@
+{
+ "slot": 7,
+ "tileset_level": 7,
+ "levels": [
+  {
+   "level": 7,
+   "block": "Cirith Campsite"
+  },
+  {
+   "level": 12,
+   "block": "Stairs"
+  },
+  {
+   "level": 8,
+   "block": "Ledge"
+  },
+  {
+   "level": 10,
+   "block": "Pass"
+  },
+  {
+   "level": 13,
+   "block": "Summit"
+  },
+  {
+   "level": 6,
+   "block": "Ambush",
+   "part": 2
+  },
+  {
+   "level": 9,
+   "block": "Parapet"
+  }
+ ],
+ "why_part": "the Ambush is Sam's level: his part (2) has the stair door up to the Parapet; part 1's only door is a drop inside the level",
+ "walked": [
+  8,
+  10,
+  13,
+  6,
+  9
+ ],
+ "why_walked": "the levels walked into along the ways (the story doors go 12 -> 8 -> 10 -> [117 Shelob's Lair] -> 13 -> 6 -> 9 -> [5 Tower]): their doors go, with the Ledge's door into the Summit. The Stairs and the Campsite are walked into from outside only (75 -> 12, 4 -> 7). Shelob's Lair (10 -> 117, 13 -> 117), the Tower (9 -> 5) and the Orc Road (7 -> 42) stay story doors",
+ "aliases": [
+  {
+   "slot": 12,
+   "base": 7,
+   "start": [
+    310,
+    8696,
+    0
+   ],
+   "first_zone": 6,
+   "why": "the Morgul Campsite's Stairs door (75 -> 12 entry 0)"
+  },
+  {
+   "slot": 10,
+   "base": 7,
+   "start": [
+    2747,
+    5585,
+    0
+   ],
+   "first_zone": 4,
+   "entries_from": [
+    [
+     10,
+     1
+    ]
+   ],
+   "why": "Shelob's Lair's way out into the Pass (117 -> 10 entry 1)"
+  },
+  {
+   "slot": 13,
+   "base": 7,
+   "start": [
+    1267,
+    3797,
+    1
+   ],
+   "first_zone": 3,
+   "entries_from": [
+    [
+     13,
+     2
+    ]
+   ],
+   "why": "Shelob's Lair's way out onto the Summit (117 -> 13 entry 2)"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   32
+  ],
+  [
+   32,
+   65
+  ],
+  [
+   65,
+   99
+  ],
+  [
+   99,
+   129
+  ],
+  [
+   129,
+   183
+  ],
+  [
+   183,
+   222
+  ],
+  [
+   222,
+   283
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 1,
+ "interiors": {},
+ "doors": [
+  [
+   220,
+   8984,
+   100,
+   32,
+   75,
+   3,
+   "down the Stairs' foot to the Morgul Campsite (its east arrival, entry 3)"
+  ],
+  [
+   320,
+   8984,
+   100,
+   32,
+   75,
+   3,
+   "the same way, box 2 of 3"
+  ],
+  [
+   420,
+   8984,
+   100,
+   32,
+   75,
+   3,
+   "the same way, box 3 of 3"
+  ]
+ ],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window: the Morgul Vale (its neighbour down the Stairs) is in the second",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1010,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Frodo's and Sam's chapter at Cirith Ungol)",
+ "rim_swappable": 1,
+ "entry_words": {
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "no back layer: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground in other zones (as the Morgul Campsite's)",
+ "campfire_level": 7,
+ "why_campfire_level": "the Campsite's fire is the region's fireside entry"
+}

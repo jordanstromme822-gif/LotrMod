@@ -1,0 +1,193 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  7,
+  12,
+  8,
+  10,
+  13,
+  6,
+  9
+ ],
+ "band_out": 900,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "block_void": [
+  "Cirith Campsite",
+  "Stairs",
+  "Ledge",
+  "Pass",
+  "Summit",
+  "Ambush",
+  "Parapet"
+ ],
+ "min_piece": 40,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   4336,
+   1768,
+   4608,
+   1964
+  ],
+  [
+   4148,
+   1656,
+   4344,
+   1840
+  ],
+  [
+   136,
+   8680,
+   608,
+   8876
+  ],
+  [
+   744,
+   7296,
+   940,
+   7464
+  ],
+  [
+   1300,
+   6792,
+   1496,
+   6928
+  ],
+  [
+   2024,
+   6168,
+   2220,
+   6416
+  ],
+  [
+   2580,
+   5504,
+   2776,
+   5688
+  ],
+  [
+   4008,
+   4392,
+   4204,
+   4544
+  ],
+  [
+   1288,
+   3784,
+   1512,
+   3980
+  ],
+  [
+   3528,
+   3384,
+   3724,
+   3656
+  ],
+  [
+   5512,
+   2196,
+   5656,
+   2392
+  ],
+  [
+   4084,
+   2552,
+   4280,
+   2744
+  ],
+  [
+   5716,
+   664,
+   5912,
+   856
+  ],
+  [
+   1400,
+   4136,
+   4524,
+   4248
+  ],
+  [
+   210,
+   8616,
+   490,
+   9056
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "open_keeps_block_void": 1,
+ "no_lone_rock": 1,
+ "fill_holes": 300,
+ "quiet_block_void": 1,
+ "under_tone": [
+  "stone"
+ ],
+ "why": "the Ephel Duath round the cliff ways",
+ "why_band_out": "the box corners lie more than 400 spots from the cliff ways: rock all the way out",
+ "why_edge_wobble": "the gorges are narrow: a longer wobble ran rock tongues across them from the strips by the levels",
+ "rock_under_max": 15,
+ "why_rock_under_max": "dithered water (half see-through over the game's water layer): rock under it showed the key colour",
+ "bite": {
+  "Cirith Campsite": [
+   2,
+   9
+  ],
+  "Stairs": [
+   2,
+   9
+  ],
+  "Ledge": [
+   2,
+   9
+  ],
+  "Pass": [
+   2,
+   9
+  ],
+  "Summit": [
+   2,
+   9
+  ],
+  "Ambush": [
+   2,
+   9
+  ],
+  "Parapet": [
+   2,
+   9
+  ]
+ },
+ "bite_blue": 1,
+ "why_bite": "the levels' own pools that the map's edge cut end in the rock with a wobbly shore",
+ "why_block_void": "the sky past the levels' edges takes the rock (the mountains go on behind them)",
+ "why_open": "the mouths of the levels' openings: no rock closes them"
+}

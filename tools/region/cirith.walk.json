@@ -1,0 +1,46 @@
+{
+ "Stairs east": [
+  760,
+  7380
+ ],
+ "Ledge west": [
+  1480,
+  6860
+ ],
+ "Ledge east": [
+  2040,
+  6292
+ ],
+ "Pass west": [
+  2760,
+  5596
+ ],
+ "Pass east": [
+  4024,
+  4464
+ ],
+ "Summit south": [
+  1400,
+  3800
+ ],
+ "Summit east": [
+  3544,
+  3520
+ ],
+ "Ambush west": [
+  4264,
+  2648
+ ],
+ "Ambush north": [
+  5584,
+  2176
+ ],
+ "Parapet west": [
+  5896,
+  760
+ ],
+ "Campsite south": [
+  4472,
+  1784
+ ]
+}

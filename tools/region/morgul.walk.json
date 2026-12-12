@@ -1,0 +1,46 @@
+{
+ "Vale east": [
+  1240,
+  2656
+ ],
+ "Crossroads west": [
+  1320,
+  4152
+ ],
+ "Crossroads south": [
+  2000,
+  4946
+ ],
+ "Minas Morgul west": [
+  1704,
+  5936
+ ],
+ "Minas Morgul north": [
+  2564,
+  5832
+ ],
+ "Gate south": [
+  3804,
+  1560
+ ],
+ "Bridge west": [
+  5160,
+  2340
+ ],
+ "Bridge east": [
+  6170,
+  3176
+ ],
+ "Valley west": [
+  4008,
+  6904
+ ],
+ "Valley east": [
+  5562,
+  7344
+ ],
+ "Campsite west": [
+  6024,
+  7348
+ ]
+}

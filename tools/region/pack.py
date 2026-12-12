@@ -306,6 +306,13 @@ if GENERIC:
             walk = lambda x, y: GA[y // 8][x // 8][0] and not (GC[y // 8][x // 8] & 7) in (1, 2)
             assert walk(sx, sy) and walk(sx + 24, sy), ('alias start blocked', al)
             ents2 = [struct.pack('<HHBBBB', sx + 24 * pl, sy, 0, pl, sf, 0xff) for pl in (0, 1)] + [e for e in ents if e[4] != 0]
+            for L_, eid_ in al.get('entries_from', []):   # (Morgul 2026-12-12) [[level, entry id]]: that level's own entry (shifted to
+                ox_, oy_ = oinfo['level_px'][str(L_)]        # its place in the region) too: the Gate's mine door leads to the Bridge's entry 1
+                bl_ = struct.unpack('<3I', R.rom[OBJECTS - 0x08000000 + 12 * L_:][:12])[1]; bb_ = R.rom[bl_ - 0x08000000:]
+                for i_ in range(struct.unpack('<HH', bb_[:4])[1]):
+                    e_ = bytes(bb_[4 + 8 * i_:12 + 8 * i_])
+                    if e_[4] == eid_:
+                        x_, y_ = struct.unpack('<HH', e_[:4]); ents2.append(struct.pack('<HH', x_ + ox_, y_ + oy_) + e_[4:])
             ALIASES.append(dict(al, newparts=newparts, ents=ents2, sub=sub, info={}))
             continue
         lv2 = sorted(P['levels'], key=lambda e: e['level'] != al['slot'])
@@ -458,6 +465,8 @@ entry[8] = entry[9] = 0
 entry[10], entry[11] = pDefs, pCol
 entry[12] = entry[13] = 0
 entry[14] = pTS
+for k_, v_ in P.get('entry_words', {}).items():   # (Morgul 2026-12-12) the slot level's own words replaced: the Campsite's back layer
+    entry[int(k_)] = int(v_, 0) if isinstance(v_, str) else v_   # (words 17-18, a 32 x 32 map in the sky palette row over tile slots the region's ground uses) drew junk
 obj = list(struct.unpack('<3I', R.rom[OBJECTS - 0x08000000 + 12 * SLOT:][:12])); obj[1] = pBlob
 os.makedirs(out_dir, exist_ok=True)
 open(os.path.join(out_dir, 'region.bin'), 'wb').write(out)

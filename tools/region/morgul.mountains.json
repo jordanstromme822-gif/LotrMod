@@ -1,0 +1,183 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  75,
+  79,
+  76,
+  78,
+  77,
+  74,
+  80
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "block_void": [
+  "Campsite",
+  "Vale of Morgul",
+  "Crossroads",
+  "Minas Morgul",
+  "Gate",
+  "Bridge",
+  "Valley"
+ ],
+ "min_piece": 40,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   5844,
+   7216,
+   6040,
+   7480
+  ],
+  [
+   6408,
+   7208,
+   6604,
+   7528
+  ],
+  [
+   116,
+   2624,
+   312,
+   2856
+  ],
+  [
+   1224,
+   2532,
+   1420,
+   2776
+  ],
+  [
+   1952,
+   4936,
+   2184,
+   5132
+  ],
+  [
+   1140,
+   4072,
+   1336,
+   4232
+  ],
+  [
+   2216,
+   5652,
+   2608,
+   5848
+  ],
+  [
+   1524,
+   5816,
+   1720,
+   6056
+  ],
+  [
+   3680,
+   1544,
+   3928,
+   1740
+  ],
+  [
+   4980,
+   2136,
+   5176,
+   2544
+  ],
+  [
+   6152,
+   2936,
+   6348,
+   3416
+  ],
+  [
+   3828,
+   6792,
+   4024,
+   7016
+  ],
+  [
+   5544,
+   7248,
+   5740,
+   7440
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "open_keeps_block_void": 1,
+ "no_lone_rock": 1,
+ "fill_holes": 300,
+ "quiet_block_void": 1,
+ "under_tone": [
+  "stone"
+ ],
+ "why": "the Ephel Duath round the gorges",
+ "why_edge_wobble": "the gorges are narrow: a longer wobble ran rock tongues across them from the strips by the levels",
+ "under_own_banks": [
+  4
+ ],
+ "rock_under_max": 15,
+ "why_rock_under_max": "the Morgul water is dithered (half see-through over the game's water layer): rock under it showed the key colour in the game",
+ "bite": {
+  "Campsite": [
+   2,
+   9
+  ],
+  "Vale of Morgul": [
+   2,
+   9
+  ],
+  "Crossroads": [
+   2,
+   9
+  ],
+  "Minas Morgul": [
+   2,
+   9
+  ],
+  "Gate": [
+   2,
+   9
+  ],
+  "Bridge": [
+   2,
+   9
+  ],
+  "Valley": [
+   2,
+   9
+  ]
+ },
+ "bite_blue": 1,
+ "why_bite": "the levels' own water (the Vale's pool, the Morgulduin) that the map's edge cut ends in the rock with a wobbly shore",
+ "why_block_void": "the sky past the levels' edges takes the rock (the mountains go on behind them)",
+ "why_open": "the mouths of the levels' openings: no rock closes them"
+}
