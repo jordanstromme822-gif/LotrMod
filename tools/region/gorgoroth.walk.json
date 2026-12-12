@@ -1,0 +1,34 @@
+{
+ "Orc Road west": [
+  584,
+  1128
+ ],
+ "Orc Road east": [
+  2424,
+  1088
+ ],
+ "Plains north": [
+  2924,
+  2120
+ ],
+ "Plains east": [
+  3416,
+  2748
+ ],
+ "Hills west": [
+  4072,
+  3700
+ ],
+ "Hills east": [
+  6040,
+  3568
+ ],
+ "Campsite west": [
+  6696,
+  4672
+ ],
+ "Campsite east": [
+  7096,
+  4452
+ ]
+}

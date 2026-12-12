@@ -176,7 +176,15 @@
    "the same way, box 3 of 3"
   ]
  ],
- "arrivals": [],
+ "arrivals": [
+  [
+   4398,
+   1748,
+   3,
+   1,
+   "(v322) up the Orc Road from Gorgoroth: in at the Campsite's west side, facing east (the Orc Road door's box stays clear)"
+  ]
+ ],
  "orc_bands": [],
  "walk_mask": 7,
  "base": "0x1C80000",

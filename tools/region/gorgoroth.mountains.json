@@ -1,0 +1,197 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  40,
+  42,
+  43,
+  41
+ ],
+ "band_out": 900,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "block_void": [
+  "Campsite",
+  "Orc Road",
+  "Plains",
+  "Hills"
+ ],
+ "min_piece": 40,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   6600,
+   4592,
+   6796,
+   4752
+  ],
+  [
+   6996,
+   4376,
+   7192,
+   4528
+  ],
+  [
+   488,
+   1016,
+   684,
+   1416
+  ],
+  [
+   2324,
+   1016,
+   2520,
+   1384
+  ],
+  [
+   2856,
+   2024,
+   2992,
+   2220
+  ],
+  [
+   3316,
+   2624,
+   3512,
+   2872
+  ],
+  [
+   3976,
+   3640,
+   4172,
+   3760
+  ],
+  [
+   5940,
+   3488,
+   6136,
+   3648
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "open_keeps_block_void": 1,
+ "no_lone_rock": 1,
+ "fill_holes": 300,
+ "quiet_block_void": 1,
+ "under_tone": [
+  "stone"
+ ],
+ "rock_under_max": 15,
+ "bite": {
+  "Campsite": [
+   2,
+   9
+  ],
+  "Orc Road": [
+   2,
+   9
+  ],
+  "Plains": [
+   2,
+   9
+  ],
+  "Hills": [
+   2,
+   9
+  ]
+ },
+ "bite_blue": 1,
+ "why": "the Ered Lithui and the Ephel Duath round the plain of Gorgoroth",
+ "why_block_void": "the levels' black sky past their north edges takes the rock: the Ered Lithui",
+ "recolour": {
+  "1": [
+   24,
+   24,
+   24
+  ],
+  "2": [
+   56,
+   48,
+   48
+  ],
+  "3": [
+   72,
+   64,
+   56
+  ],
+  "4": [
+   88,
+   80,
+   72
+  ],
+  "5": [
+   112,
+   96,
+   88
+  ],
+  "6": [
+   144,
+   128,
+   112
+  ],
+  "7": [
+   160,
+   144,
+   128
+  ],
+  "8": [
+   192,
+   176,
+   160
+  ],
+  "9": [
+   240,
+   216,
+   192
+  ],
+  "11": [
+   24,
+   24,
+   24
+  ],
+  "12": [
+   48,
+   40,
+   40
+  ],
+  "13": [
+   80,
+   72,
+   64
+  ],
+  "14": [
+   104,
+   96,
+   88
+  ]
+ },
+ "why_recolour": "the Cirith Ungol crags (the rock source, palette row 3) in the ash's warm grey: the same lightness, Gorgoroth's hue (the Plains' own mean colour 108, 97, 87)",
+ "why_open": "the mouths of the levels' openings: no rock closes them"
+}
