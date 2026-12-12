@@ -1011,3 +1011,22 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests: walkcheck (every road), 2P warps, Morgul <-> Stairs doors both ways (2P), story doors as in the original, 1P
   alias loads 12/10/13, online pair at 7 in sync, update suite 6/6.
 - Left: the Campsite's piece of the Tower's wall stands in the rock (the Tower's Parapet is up the road, not above it).
+
+## Gorgoroth, the sixteenth region (v322, 2026-12-12)
+
+- Plan row 10 starts with the Gorgoroth tile set (0x088EE738): [7 Cirith Campsite] > 42 Orc Road > 43 Plains > 41 Hills >
+  40 Campsite (slot) > [27 Foot of Mount Doom]. Four row bands (the Plains with the Hills took 1132 A tiles with the ash
+  and rock round them), second storage half (0x1E80000, Cirith Ungol is in the first), alias 42 (the Cirith Campsite's
+  Orc Road door). Walked: 43, 41, 40. 7808 x 5504 px. Built by `tools/region/gorgoroth_gen.py`.
+- An open plain of ash, not gorges: no land_paths, so all the land inside the box is plain; rock ridges (void strips)
+  run along each level's sides but its openings and hide where its cones, walls and black sky end.
+- Rock colour: the mountain layer's rock source is always the Cirith Ungol crags (palette row 3, blue-grey); mountains
+  `recolour` gives each index the ash's hue at the same lightness (the Plains' mean colour 108, 97, 87).
+- The levels' own pits, cones, rocks and a rare blue crystal (props picked by colour from the props sheet) stand on the
+  plain, far apart.
+- level_scripts: record 0x1B (99 in the game: bytes 9-10 a group/script, as 0x24).
+- Doors: the Orc Road's west stub (boxes x 344, y 978-1278) -> 7 entry 3, a new Cirith Ungol arrival at (4398, 1748)
+  facing east. The Cirith Campsite's own Orc Road door (7 -> 42) and the Campsite's door to the Foot of Mount Doom
+  (40 -> 27) are story doors; the first does not fire with the test save in the original level either.
+- Tests: walkcheck, 2P warps, Gorgoroth -> Cirith door (2P), 1P alias 42 (the Orc Road disguise scene), online pair at
+  40 in sync, update suite 6/6.

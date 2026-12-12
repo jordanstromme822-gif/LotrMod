@@ -49,6 +49,7 @@ RECS = {
     0x2A: [('xy', 8), ('gs', 16)],   # (Pelennor camps 2026-12-11) 20-byte records in 99 (3) and 106 (7): x, y, a second point at 8 (its target), a kind at 12, then (group, script) at 16 (99: scripts 10, 12, 11 of its 14; 106: 0)
     0x28: [('gs', 9)],  # (Pelennor 2026-12-10) only in 98 Witch King (the boss): bytes 8-11 04 05 0d ff = kind 4, group 5 (the exit door's group), script 13 (the level's last), so (group, script) at 9
     0x1E: [('gs', 10)],  # (Anduin 2026-12-11) 12-byte records, 77 in the game (0, 2, 3, 14, 24, ...): x, y, then bytes 8-11; bytes 10-11 are 0 or a (group, script) in range (0: 6/29 of 56, 2: 0/9 of 23, 14: 3/3 and 0/3 of 4), as in 0x1D
+    0x1B: [('gs', 9)],  # (Gorgoroth 2026-12-12) 99 in the game (16, 18, 27, 29, 42, 81, 84-88, 115-117): x, y, a kind at byte 8, bytes 9-10 0 0 or a (group, script) in range (18: 15/27, 16/28 of 31; 84: 0/39 of 39), as 0x24
     0x24: [('gs', 9)],  # (Cirith Ungol 2026-12-12) 6 in the game (6, 116, 117): x, y, a kind at byte 8, bytes 9-10 0 0 or a (group, script) in range (6 part 2: 2, 18 of 18), as in 0x25
     0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }
