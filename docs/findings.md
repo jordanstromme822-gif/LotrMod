@@ -928,3 +928,33 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   their entries, and walking out of the arrival band kept the arrival band's tile set (garbled fences and black squares
   in the West Fields as slot 98). regions.js now puts the entries of the level the game is heading for and the one it
   is in first, and writes the table again whenever those two change (only the bytes that differ).
+
+## White Mountains, the thirteenth region (v319, 2026-12-12)
+
+- Plan row 8 ("Pelargir and the south"): the eight levels of the White Mountains tile set (0x08AEF2BC, empty tile 694):
+  Gandalf's 128 Hidden Trail > 126 Narrow Pass > 122 Approach > 123 Campsite and Éowyn's 125 Foothills > 129 Storm >
+  [48 Ice Caves] > 124 Edge > 127 SE Mountains' Edge > 123. Five row bands (one VRAM zone each), slot 123 (first storage
+  half), aliases 128 / 125 / 124 (the Edoras door, the Dunharrow door, the Ice Caves' way out). 7,104 x 7,616 px.
+  Built by `tools/region/whitemts_gen.py` (writes whitemts.*.json; run, build, run again, build again).
+- Snow: plain_cell's `snow` test (bright cells, few dark spots, little blue) picks the levels' own snow; the meadows at
+  128's, 125's and 123's feet take their green (`inside` polygons with ragged edges, from each level's own grass rows).
+- Valleys, not a plain: region `land_paths` (land only near the ways' polylines; the rest is peaks), void strips
+  beside each level side but its openings (the ridges run on), flared pockets at the openings, and level `unframe`
+  (opens the level's own outer collision wall where the spot inside is walkable: the levels' frames closed every side).
+- Mountains: `terrace_rows` (wavy snow ledges in the rock, not contour rings), WM rock palette one step lighter,
+  `open` mouths at each opening that reach 56 px into the level with `open_wobble` 5 (more opens holes in a mouth's
+  middle), `open_land_only` (a mouth keeps rock off land only, so no backdrop shows in its void) and
+  `open_keeps_block_void` (a level's sky spots inside a mouth still take rock). Block `void_ids` voids the Narrow Pass's
+  black abyss (tile 293) past a ragged band and the Storm's painted dusk (by colour).
+- pack_objects: split_far's ('dup', ...) tiles counted as blocked in merge_scripted (the campfire entry failed).
+- **A story door's touch box is big**: the Campsite's three stacked exits (to 2, 93, 92, one per story step) at level
+  (477, 269) with w 30 / h 90 fired from level y 232 and 332 and from x 512: they cover its whole east opening. A road
+  in there threw anyone walking in from the Pelennor straight to Pelargir. New pack option `move_doors`
+  {level: [x, y, w, h]} moves a level's remaining doors (and their 0x12 markers) together: they sit in the Campsite's
+  south notch (level 256, 404). The road comes in along the top of the east opening.
+- Doors: the east road (boxes x 6796, y 7058-7358) -> 97 entry 7; the Pelennor's new west road (off the Edge, boxes
+  x 156, y 4950-5250) -> 123 entry 3 (6596, 7208) facing west. Pelennor arrival 7 at (316, 5100) facing east; its
+  road stops at the Edge's side (drawn into the level it cut holes in the level's ground). Pelennor 1,049,440 bytes.
+- Tests: walkcheck both regions, 2P walks on four levels, doors both ways 1P + 2P, walking on into the Campsite,
+  the moved story door, 1P alias loads 128/125/124, online pair at 123, update suite 6/6.
+- Left: 8 px stair steps on rock edges; the Pelennor's west road shows its trodden-earth patches on the open field.

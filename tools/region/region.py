@@ -52,6 +52,15 @@ if CFG.get('land_poly'):                      # optional hand outline ([[x, y], 
         ImageDraw.Draw(m2).polygon([((x - X0) / G, (y - Y0) / G) for x, y in ln['poly']], fill=1)
         r = ln['px'] / G; yy, xx = np.ogrid[-int(r) - 1:int(r) + 2, -int(r) - 1:int(r) + 2]
         mk &= ndimage.binary_dilation(np.array(m2) > 0, structure=yy * yy + xx * xx <= r * r)
+    if CFG.get('land_paths'):                 # (White Mountains 2026-12-12) and only within px of these polylines ([{pts, px}],
+        from scipy import ndimage             # layout px): valleys winding through the peaks along the ways, the rest is mountain
+        m3 = Image.new('L', (own.shape[1], own.shape[0]), 0); d3 = ImageDraw.Draw(m3)
+        for lp in CFG['land_paths']:
+            q = [((x - X0) / G, (y - Y0) / G) for x, y in lp['pts']]; r = lp['px'] / G
+            for (ax, ay), (bx_, by_) in zip(q[:-1], q[1:]) if len(q) > 1 else [(q[0], q[0])]:
+                d3.line([(ax, ay), (bx_, by_)], fill=1, width=max(1, int(round(2 * r))))
+            for x_, y_ in q: d3.ellipse([x_ - r, y_ - r, x_ + r, y_ + r], fill=1)
+        mk &= np.array(m3) > 0
     own = np.where(mk, CFG['index'], -1)
 RX, RY = CFG['origin_px']                     # layout px of cell (0, 0) before trimming
 ys, xs = np.where(own == CFG['index'])
@@ -166,7 +175,7 @@ for L in levels:
             for k in range(16): col_votes[c[0][k]][c[2][k]] += 1; src_count[c[0][k]] += 1
 col_of = {k: v.most_common(1)[0][0] for k, v in col_votes.items()}
 def tpx(k): return shore8.tile_px(k, pixels, rgb)
-def plain_cell(c, grass=False, earth=False, water=False, dark=False):    # a cell of plain walkable ground: nothing on top, no water, walkable
+def plain_cell(c, grass=False, earth=False, water=False, dark=False, snow=False):    # a cell of plain walkable ground: nothing on top, no water, walkable
     if dark:                                      # (Helm's Deep) the Deep's dark ground: blocked, nothing on top, dark, no black holes
         if any(t[0] != BLANK for t in c[1]): return False
         im, tr = cell_img(c, pixels, rgb)
@@ -179,6 +188,8 @@ def plain_cell(c, grass=False, earth=False, water=False, dark=False):    # a cel
     lum = im.mean(-1); r, g, b_ = im[..., 0], im[..., 1], im[..., 2]
     if water:                                     # (Helm's Deep) open stream water: blue all over (the Deeping Stream, wadeable)
         return (b_ > g + 15).mean() > 0.97
+    if snow:                                      # (White Mountains 2026-12-12) a tone of snow: bright all over, no dark rock
+        return lum.mean() > snow and (lum < 100).mean() < 0.03 and (b_ > g + 30).mean() < 0.05   # bits, no blue ice
     if grass:                                     # a tone of grass (Fangorn): green is the ground; no blue water, no dark holes
         return not ((b_ > g + 10).mean() > 0.01 or (lum < 40).mean() > 0.06)
     if earth:                                     # a tone of forest earth (Fangorn's deep wood): mostly not green, no water
@@ -189,7 +200,7 @@ def plain_cell(c, grass=False, earth=False, water=False, dark=False):    # a cel
 tones = {}
 for name, t in CFG['tones'].items():
     cnt = collections.Counter(c for L in t['levels'] for row in grids[L] for c in row)
-    top = [c for c, n in cnt.most_common() if plain_cell(c, t.get('grass'), t.get('earth'), t.get('water'), t.get('dark'))][:t.get('top', 12)]
+    top = [c for c, n in cnt.most_common() if plain_cell(c, t.get('grass'), t.get('earth'), t.get('water'), t.get('dark'), t.get('snow'))][:t.get('top', 12)]
     keys = {k for c in top for k in c[0]}
     cols = {tuple(int(u) for u in v) for k in keys for v in tpx(k)[0].reshape(-1, 3)}
     def gk_ok(k, cols=cols):
@@ -203,7 +214,7 @@ for name, t in CFG['tones'].items():
         im, tr = tpx(k)
         if tr.any() or (np.linalg.norm(im.reshape(-1, 3) - med, axis=1) > spread).sum() > 2: return False
         q = im.reshape(-1, 3).astype(np.float32); warm = (q[:, 0] + q[:, 1]) / 2 - q[:, 2]
-        if t.get('grass') or t.get('earth') or t.get('water') or t.get('dark'): return True
+        if t.get('grass') or t.get('earth') or t.get('water') or t.get('dark') or t.get('snow'): return True
         if ((warm > 18) & (q[:, 0] > 110)).any(): return False          # road-brick beige
         medwarm = (med[0] + med[1]) / 2 - med[2]
         return ((-warm > 25).sum() <= 4) and warm.mean() > medwarm - 7   # blue blots (water rim pieces)
@@ -423,6 +434,31 @@ for b in blocks:                                # 'void_sky' (Dunharrow 2026-12-
             if GA[y8 + y][x8 + x][0] == 0 and GB[y8 + y][x8 + x][0] == BLANK:
                 GA[y8 + y][x8 + x] = VOID; GB[y8 + y][x8 + x] = VOID; GC[y8 + y][x8 + x] = 1; n_ += 1; sky8.add((y8 + y, x8 + x))
     print('sky made void', b['name'], n_)
+for b in blocks:                                # 'void_ids': [[ids], keep px, [x0, y0, x1, y1] block 8 px rect or null] (White
+    for ids_, keep_, rc_ in b.get('void_ids', []):   # Mountains 2026-12-12): spots of those plain tiles (the Narrow Pass's black
+        x8, y8 = b['x'] * 4, b['y'] * 4          # abyss) farther than keep px (wobbling) from any other spot become void like
+        h8_, w8_ = b['h'] * 4, b['w'] * 4         # the sky: the mountains rise past a ragged dark band under the cliff, not a box
+        if isinstance(ids_, dict):            # {"warm": d, "frac": f}: tiles with more than f of their pixels red over blue by d, or
+            def _hue(k, _c={}):               # blue over red by 40 (the Storm's painted dusk sky and far peaks): ids by colour
+                if k not in _c:
+                    q = tpx(k)[0].reshape(-1, 3).astype(int); _c[k] = ((q[:, 0] > q[:, 2] + ids_['warm']) | (q[:, 2] > q[:, 0] + 40)).mean() > ids_['frac']
+                return _c[k]
+            isid = np.array([[isinstance(GA[y8 + y][x8 + x][0], int) and GA[y8 + y][x8 + x][0] != 0 and _hue(GA[y8 + y][x8 + x]) for x in range(w8_)] for y in range(h8_)])
+        else:
+            isid = np.array([[GA[y8 + y][x8 + x][0] in ids_ and GB[y8 + y][x8 + x][0] == BLANK for x in range(w8_)] for y in range(h8_)])
+        inr = np.zeros_like(isid)
+        if rc_: inr[rc_[1]:rc_[3], rc_[0]:rc_[2]] = True
+        else: inr[:] = True
+        dd = ndimage.distance_transform_edt(isid)   # 8 px spots to the nearest other piece
+        nzv = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 41).normal(0, 1, (h8_, w8_)), 3); nzv /= nzv.std() or 1
+        vv = isid & inr & (dd * 8 + nzv * keep_ * 0.35 > keep_)
+        lb_, nl_ = ndimage.label(vv); sz_ = ndimage.sum(vv, lb_, range(1, nl_ + 1))
+        vv &= np.isin(lb_, [i + 1 for i, v in enumerate(sz_) if v >= (60 if keep_ else 8)])   # no specks: too small for the rock to grow in
+        for y, x in zip(*np.nonzero(vv)):
+            if GB[y8 + y][x8 + x][0] != BLANK:   # a tree drawn in layer B over it stays whole, on the block's own ground
+                GA[y8 + y][x8 + x] = tones[b['tone']]['keys'][0]; continue
+            GA[y8 + y][x8 + x] = VOID; GB[y8 + y][x8 + x] = VOID; GC[y8 + y][x8 + x] = 1; sky8.add((y8 + y, x8 + x))
+        print('plain tiles made void', b['name'], int(vv.sum()))
 for b in blocks:                                # 'void_clear': N (Dunharrow 2026-12-05): the level's own empty spots (its sky,
     if not b.get('void_clear'): continue        # the Plateau's top) and see-through spots within N of them are cleared to new
     x8, y8 = b['x'] * 4, b['y'] * 4              # ground, so the land runs on where the level showed the backdrop
@@ -431,6 +467,15 @@ for b in blocks:                                # 'void_clear': N (Dunharrow 202
     vc = emp | (seethru & ndimage.binary_dilation(emp, iterations=b['void_clear']))
     print('void cleared', b['name'], int(vc.sum()))
     cutobj |= {(y8 + y, x8 + x) for y, x in zip(*np.nonzero(vc))}
+for b in blocks:                                # 'unframe' (White Mountains 2026-12-12): the level's own wall round its map
+    if not b.get('unframe'): continue           # (collision 2 on the outer spot row) opens wherever the spot inside it is
+    x8, y8, w8_, h8_ = b['x'] * 4, b['y'] * 4, b['w'] * 4, b['h'] * 4   # walkable: the hero walks on out of the level
+    n_ = 0                                       # (past it the rock or the void still blocks)
+    for (y, x), (yi, xi) in ([((y8, x8 + i), (y8 + 1, x8 + i)) for i in range(w8_)] + [((y8 + h8_ - 1, x8 + i), (y8 + h8_ - 2, x8 + i)) for i in range(w8_)]
+                             + [((y8 + i, x8), (y8 + i, x8 + 1)) for i in range(h8_)] + [((y8 + i, x8 + w8_ - 1), (y8 + i, x8 + w8_ - 2)) for i in range(h8_)]):
+        if GC[y][x] is not None and (GC[y][x] & 7) == 2 and GC[yi][xi] is not None and (GC[yi][xi] & 7) == 0 and GB[y][x][0] == BLANK:
+            GC[y][x] = GC[yi][xi]; n_ += 1
+    print('level wall opened', b['name'], n_)
 print('cut edge pieces cleared', len(cutobj))
 for p in cutobj: fixed8[p] = False; open8[p] = True
 if CFG.get('rim_erode'):   # (Edoras) a level's bare earth that runs to its edge ends in a ruler line; its outer spots, a ragged
