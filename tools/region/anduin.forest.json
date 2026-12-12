@@ -1,0 +1,267 @@
+{
+ "why": "the river banks as the levels show them; nothing on the paths or the entries",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   3130,
+   6133,
+   120
+  ],
+  [
+   4591,
+   4830,
+   120
+  ],
+  [
+   3152,
+   3563,
+   120
+  ],
+  [
+   1552,
+   1204,
+   120
+  ],
+  [
+   1896,
+   366,
+   120
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     1628,
+     1196
+    ],
+    [
+     1738,
+     1226
+    ],
+    [
+     1616,
+     1346
+    ],
+    [
+     1696,
+     1626
+    ],
+    [
+     1676,
+     1796
+    ]
+   ],
+   "w": 104
+  },
+  {
+   "pts": [
+    [
+     3162,
+     3646
+    ],
+    [
+     3132,
+     3786
+    ],
+    [
+     3052,
+     3873
+    ],
+    [
+     3086,
+     3970
+    ],
+    [
+     3056,
+     4100
+    ]
+   ],
+   "w": 104
+  },
+  {
+   "pts": [
+    [
+     4560,
+     4924
+    ],
+    [
+     4610,
+     5084
+    ],
+    [
+     4584,
+     5230
+    ],
+    [
+     4544,
+     5380
+    ]
+   ],
+   "w": 104
+  },
+  {
+   "pts": [
+    [
+     1738,
+     1226
+    ],
+    [
+     1816,
+     856
+    ],
+    [
+     1876,
+     406
+    ],
+    [
+     1896,
+     106
+    ]
+   ],
+   "w": 112
+  }
+ ],
+ "place": [
+  [
+   29,
+   3608,
+   5424,
+   "Camp top edge, where its cut trunks were"
+  ],
+  [
+   121,
+   3864,
+   5400,
+   "Camp top edge, where its cut trunks were"
+  ]
+ ],
+ "why_place": "the Camp's top edge cuts its wood of tall trunks (their crowns were off the level's screen): they are cleared (block 'clear') and two of the levels' own tall trees stand there",
+ "groves": {
+  "tones": [
+   "grass",
+   "dark"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the levels' tall autumn trees in stands on the darker grass (gap in 8 px spots)",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "dark"
+    ],
+    "gap": [
+     12,
+     26
+    ],
+    "flat": 0.7,
+    "seed": 71
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' orange shrubs under them",
+    "ids": [
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
+     88,
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
+    ],
+    "tones": [
+     "dark"
+    ],
+    "gap": [
+     7,
+     14
+    ],
+    "seed": 72
+   },
+   {
+    "kind": "grove",
+    "why": "a lone tall tree here and there on the open grass",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     90,
+     160
+    ],
+    "flat": 0.7,
+    "seed": 75
+   },
+   {
+    "kind": "grove",
+    "why": "a few lone shrubs on the open grass",
+    "ids": [
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
+     88,
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     45,
+     90
+    ],
+    "seed": 76
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' pale boulders, few",
+    "ids": [
+     34,
+     39
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     90,
+     170
+    ],
+    "seed": 73
+   }
+  ]
+ }
+}

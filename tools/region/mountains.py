@@ -148,7 +148,12 @@ for x0, y0, x1, y1 in CFG.get('open', []):
         excl |= sd_ + nzo / nzo.std() * CFG['open_wobble'] > 0
     else: excl[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = True
 d_land = ndimage.distance_transform_edt(void)          # void spots: distance to land
-d_void = ndimage.distance_transform_edt(land)          # land spots: distance to void
+_vseed = void
+if CFG.get('quiet_block_void'):   # (Anduin 2026-12-11) a level's own see-through spots (the Camp's channel water, a cut trunk) seed
+    _inb = np.zeros_like(void)    # no rock on the grass past its edge: only void outside the levels counts for the land's rock band
+    for b in R['blocks']: _inb[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
+    _vseed = void & ~_inb
+d_void = ndimage.distance_transform_edt(~_vseed)       # land spots: distance to void
 # where the land runs close to the map's border there is no room past its edge: the mountains take the land there
 yb, xb = np.mgrid[0:H8, 0:W8]
 d_border = np.minimum(np.minimum(yb, H8 - 1 - yb), np.minimum(xb, W8 - 1 - xb)).astype(np.float64)

@@ -156,6 +156,12 @@
    1000,
    986,
    1316
+  ],
+  [
+   3176,
+   7276,
+   3316,
+   7592
   ]
  ],
  "rock_fill": [
@@ -164,7 +170,7 @@
   20,
   3
  ],
- "why_open": "the road in from Mindolluin at the west edge; (v315) the road east to the Pelennor camps; (v316) the road north to the Great Gate",
+ "why_open": "the road in from Mindolluin at the west edge; (v315) the road east to the Pelennor camps; (v316) the road north to the Great Gate; (v317) the road south to the Anduin",
  "why": "the White Mountains' grey stone as the frame round the fields (the page needs an edge); key colour palette 8 index 1: row 8 is used by none of the six levels' tiles",
  "why_block_void": "each level's own backdrop round it (empty tiles) becomes stone",
  "why_rock_fill": "deep rock gaps take the stone's shadow colour (no earth specks through the stone)"

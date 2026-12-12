@@ -141,7 +141,7 @@
   ],
   [
    209,
-   241
+   247
   ]
  ],
  "margin": 8,
@@ -228,6 +228,33 @@
    69,
    3,
    "the same road, box 3 of 3"
+  ],
+  [
+   3106,
+   7544,
+   100,
+   32,
+   2,
+   3,
+   "(v317) the south road: down to the Anduin (the river region's north road end, entry 3)"
+  ],
+  [
+   3206,
+   7544,
+   100,
+   32,
+   2,
+   3,
+   "the same road, box 2 of 3"
+  ],
+  [
+   3306,
+   7544,
+   100,
+   32,
+   2,
+   3,
+   "the same road, box 3 of 3"
   ]
  ],
  "arrivals": [
@@ -251,6 +278,13 @@
    5,
    3,
    "(v316) down from Minas Tirith along the gate road, facing south"
+  ],
+  [
+   3246,
+   7436,
+   6,
+   0,
+   "(v317) up from the Anduin along the south road, facing north"
   ]
  ],
  "orc_bands": [],

@@ -1,0 +1,160 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   24,
+   28,
+   36
+  ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
+  "13": [
+   70,
+   72,
+   74
+  ],
+  "14": [
+   94,
+   96,
+   98
+  ],
+  "15": [
+   8,
+   8,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  11,
+  10
+ ],
+ "block_void": 0,
+ "open": [
+  [
+   1826,
+   0,
+   1966,
+   526
+  ]
+ ],
+ "open_wobble": 5,
+ "min_piece": 40,
+ "water_tone": [
+  1.0,
+  1.0
+ ],
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    24,
+    99,
+    123
+   ],
+   [
+    115,
+    198,
+    189
+   ]
+  ],
+  "why": "the Anduin: the game's own water ripples (Isengard's maps/x/M51w.png) recoloured along the turquoise of the Banks' own river (the story map's level 0 picture: 3rd and 90th percentile of its open water)"
+ },
+ "under_tone": [
+  "grass"
+ ],
+ "border_wobble": 14,
+ "why_open": "the road north to the Pelennor",
+ "why": "the hills of Lebennin and South Ithilien round the river land; key colour palette 11 index 10 (248,0,0): no tile of the four levels shows it",
+ "why_water_tone": "no page greying: the Banks' own water is this bright",
+ "quiet_block_void": 1,
+ "why_quiet_block_void": "the levels' own see-through spots seed no rock on the grass past their edges (a lump by the Camp's top pond)",
+ "bank_holes": 4000,
+ "why_bank_holes": "void the shore pass left between the river (or a level's channel) and the bank is water too, not a lump of rock on the bank"
+}
