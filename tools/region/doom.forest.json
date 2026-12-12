@@ -1,0 +1,140 @@
+{
+ "why": "Mount Doom as the levels show it; nothing on the ways or the entries",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   839,
+   3879,
+   120
+  ],
+  [
+   1241,
+   2188,
+   120
+  ],
+  [
+   2252,
+   359,
+   120
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     984,
+     2724
+    ],
+    [
+     984,
+     2496
+    ],
+    [
+     1184,
+     2496
+    ],
+    [
+     1184,
+     2268
+    ]
+   ],
+   "w": 104
+  },
+  {
+   "pts": [
+    [
+     740,
+     3920
+    ],
+    [
+     340,
+     3920
+    ]
+   ],
+   "w": 104
+  }
+ ],
+ "groves": {
+  "tones": [
+   "stone"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the levels' own ash pits, few and far apart",
+    "ids": [
+     19,
+     28,
+     35,
+     46
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     200,
+     420
+    ],
+    "seed": 51,
+    "p": 0.6
+   },
+   {
+    "kind": "grove",
+    "why": "the Slopes' small ash cones",
+    "ids": [
+     41,
+     43,
+     45
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     260,
+     520
+    ],
+    "seed": 52,
+    "p": 0.55
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' streaks of rubble and slag in the ash",
+    "ids": [
+     4,
+     9,
+     12,
+     14,
+     20,
+     26,
+     30,
+     33,
+     34,
+     39,
+     49,
+     52,
+     54,
+     61,
+     62,
+     66,
+     70,
+     75,
+     76,
+     78,
+     80
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     48,
+     120
+    ],
+    "seed": 53,
+    "p": 0.7
+   }
+  ]
+ }
+}

@@ -127,6 +127,15 @@ layer off), alias `entries_from` and `campfire_offsets`.
 Cirith Ungol (`cirith.build.json`, v321) is the fifteenth: levels 12, 8, 10, 13, 6, 9 and the 7 Campsite (slot) from
 `cirith_gen.py`, one row band each, cliff ways in switchbacks. New: region `framefix` (clears level frames across openings
 whatever the tiles), tone `stone` with green/blue limits, pack level `part`, level_scripts record 0x24 and op 10.
+Gorgoroth (`gorgoroth.build.json`, v322) is the sixteenth: levels 42, 43, 41 and the 40 Campsite (slot) from
+`gorgoroth_gen.py`, an open ash plain with rock ridges along the levels' sides. New: mountains `recolour` used to tint the
+Cirith rock source to Mordor's ash, level_scripts record 0x1B.
+Mount Doom (`doom.build.json`, v323) is the seventeenth: the 27 Foot and 29 Slopes on ash round the cone and the 26
+Campsite (slot) on a ledge walled off by rock, from `doom_gen.py`. New: pack `margin` 6 with a zone cut through a level,
+region `pad`, mountains `bite_keeps_open` and `road_wobble`, tone `not_ids` for ash, level_scripts record 0x30.
+The Black Road (`blackgate.build.json`, v324) is the eighteenth: 60 North (slot) and 59 Black Road from
+`blackgate_gen.py`, olive and grass tones with a track on the road, empty fields cut out with `void_polys`; the Black
+Gate (58, one part per hero) stays a story level.
 
 ## The 3D World (Story map) and regions
 

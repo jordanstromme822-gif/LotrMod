@@ -1,0 +1,175 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  26,
+  29,
+  27
+ ],
+ "band_out": 900,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "block_void": [
+  "Campsite",
+  "Slopes",
+  "Foot"
+ ],
+ "min_piece": 40,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   968,
+   2068,
+   1400,
+   2264
+  ],
+  [
+   880,
+   2728,
+   1088,
+   2924
+  ],
+  [
+   744,
+   3840,
+   940,
+   4000
+  ],
+  [
+   2280,
+   1724,
+   2464,
+   2064
+  ],
+  [
+   2508,
+   616,
+   2688,
+   736
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "open_keeps_block_void": 1,
+ "no_lone_rock": 1,
+ "fill_holes": 300,
+ "quiet_block_void": 1,
+ "under_tone": [
+  "stone"
+ ],
+ "rock_under_max": 15,
+ "bite": {
+  "Campsite": [
+   2,
+   9
+  ],
+  "Slopes": [
+   2,
+   9
+  ],
+  "Foot": [
+   2,
+   9
+  ]
+ },
+ "why": "the cone of Orodruin round the Foot, the Slopes and the Campsite's ledge",
+ "bite_keeps_open": 1,
+ "road_wobble": 16,
+ "why_bite": "the rock bites a wobbly 2-9 spots into the levels' edges, over the terraces, walls and cones the edges cut",
+ "why_block_void": "the Slopes' black sky past their north edge takes the rock: the cone above them",
+ "recolour": {
+  "1": [
+   24,
+   24,
+   24
+  ],
+  "2": [
+   56,
+   48,
+   48
+  ],
+  "3": [
+   72,
+   64,
+   56
+  ],
+  "4": [
+   88,
+   80,
+   72
+  ],
+  "5": [
+   112,
+   96,
+   88
+  ],
+  "6": [
+   144,
+   128,
+   112
+  ],
+  "7": [
+   160,
+   144,
+   128
+  ],
+  "8": [
+   192,
+   176,
+   160
+  ],
+  "9": [
+   240,
+   216,
+   192
+  ],
+  "11": [
+   24,
+   24,
+   24
+  ],
+  "12": [
+   48,
+   40,
+   40
+  ],
+  "13": [
+   80,
+   72,
+   64
+  ],
+  "14": [
+   104,
+   96,
+   88
+  ]
+ },
+ "why_recolour": "the Cirith Ungol crags (the rock source, palette row 3) in the ash's warm grey, as Gorgoroth",
+ "why_open": "the mouths of the levels' openings: no rock closes them"
+}

@@ -158,7 +158,7 @@ pack = {
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(len(BAND))], "margin": 8, "first_zone": zone_of[7], "interiors": {},
  "doors": [[E[12][0] + SX - 130 + 100 * i, HH * 32 - 72, 100, 32, 75, 3, "down the Stairs' foot to the Morgul Campsite (its east arrival, entry 3)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
- "arrivals": [],
+ "arrivals": [o(7, 110, 596) + [3, 1, "(v322) up the Orc Road from Gorgoroth: in at the Campsite's west side, facing east (the Orc Road door's box stays clear)"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1C80000", "table_room": 32,
  "why_base": "the first half of the region window: the Morgul Vale (its neighbour down the Stairs) is in the second",

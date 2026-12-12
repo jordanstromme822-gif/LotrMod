@@ -1011,3 +1011,66 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests: walkcheck (every road), 2P warps, Morgul <-> Stairs doors both ways (2P), story doors as in the original, 1P
   alias loads 12/10/13, online pair at 7 in sync, update suite 6/6.
 - Left: the Campsite's piece of the Tower's wall stands in the rock (the Tower's Parapet is up the road, not above it).
+
+## Gorgoroth, the sixteenth region (v322, 2026-12-12)
+
+- Plan row 10 starts with the Gorgoroth tile set (0x088EE738): [7 Cirith Campsite] > 42 Orc Road > 43 Plains > 41 Hills >
+  40 Campsite (slot) > [27 Foot of Mount Doom]. Four row bands (the Plains with the Hills took 1132 A tiles with the ash
+  and rock round them), second storage half (0x1E80000, Cirith Ungol is in the first), alias 42 (the Cirith Campsite's
+  Orc Road door). Walked: 43, 41, 40. 7808 x 5504 px. Built by `tools/region/gorgoroth_gen.py`.
+- An open plain of ash, not gorges: no land_paths, so all the land inside the box is plain; rock ridges (void strips)
+  run along each level's sides but its openings and hide where its cones, walls and black sky end.
+- Rock colour: the mountain layer's rock source is always the Cirith Ungol crags (palette row 3, blue-grey); mountains
+  `recolour` gives each index the ash's hue at the same lightness (the Plains' mean colour 108, 97, 87).
+- The levels' own pits, cones, rocks and a rare blue crystal (props picked by colour from the props sheet) stand on the
+  plain, far apart.
+- level_scripts: record 0x1B (99 in the game: bytes 9-10 a group/script, as 0x24).
+- Doors: the Orc Road's west stub (boxes x 344, y 978-1278) -> 7 entry 3, a new Cirith Ungol arrival at (4398, 1748)
+  facing east. The Cirith Campsite's own Orc Road door (7 -> 42) and the Campsite's door to the Foot of Mount Doom
+  (40 -> 27) are story doors; the first does not fire with the test save in the original level either.
+- Tests: walkcheck, 2P warps, Gorgoroth -> Cirith door (2P), 1P alias 42 (the Orc Road disguise scene), online pair at
+  40 in sync, update suite 6/6.
+
+## Mount Doom, the seventeenth region (v323, 2026-12-12)
+
+- The Mount Doom tile set (0x08890FE0, empty tile 570: added to `cells.py` SWAP): [40 Gorgoroth Campsite] > 27 Foot >
+  29 Slopes > [28 Sammath Naur, story door] > 26 Campsite (slot) > [18 Tunnel, the Crack]. The Campsite is only reached
+  through the Sammath Naur in the story, so it sits on a ledge walled off by rock above the Slopes (outside the land
+  polygon); the Foot and the Slopes are joined by an ash way (27 -> 29 walked). Alias 27 (the Gorgoroth Campsite's
+  door), first storage half (0x1C80000, Gorgoroth is in the second). 3008 x 4480 px, file 282,288. `doom_gen.py`.
+- VRAM: the Foot alone uses 1,019 A tiles, so no zone with 8 rows of margin holds it. Pack `margin` 6 (192 px; the wide
+  view's hero sits 138 px below its top and 102 above its bottom) and a zone cut through the Foot at its cell row 22
+  (976 and 984 A tiles for the level's halves). Bands also need 18 empty cells between levels so margins don't overlap.
+- Edges: rock ridges flush with the levels' sides and mountains `bite` (2-9 spots, no `bite_blue`) over the terraces,
+  walls and cones the edges cut (standing the ridges off the edges with ash between showed the cut terraces). New
+  mountains `bite_keeps_open`: no bite in the `open` rects (the story doors' ways: Slopes east to the Sammath Naur,
+  the Campsite's foot to the Crack). New `road_wobble`: the rock beside a road wobbles instead of a ruler's line.
+- New region `pad` [l, t, r, b] cells: void (rock) past the bounds; the Campsite's ledge is the land's top, so 8 rows
+  of rock go above it (the view showed the backdrop past the map's top).
+- Tone `not_ids`: four striped edge tiles left out of the ash. Few props: the zones are full (forest_max_a).
+- level_scripts: record 0x30 (27, 58: bytes 9-10 a group/script or 0). Campfire offsets above the fire (its foot is
+  the ledge's lower wall).
+- Doors: the Foot's west road -> 40 entry 3 (boxes x 380, y 3770-4070; at x 316 the hero, stopped by the border rock
+  at 357, never touched them), a new Gorgoroth arrival (6986, 4422) facing west. The Gorgoroth Campsite's door to the
+  Foot (40 -> 27) does not fire with the test save, in the original level too (story).
+- Tests: walkcheck (story door ways and the Campsite apart), 2P warps, Mount Doom -> Gorgoroth door (2P), 1P alias 27
+  at the Foot's entry, online pair at 26 in sync, update suite 6/6.
+
+## The Black Road, the eighteenth region (v324, 2026-12-12)
+
+- The Black Gate tile set (0x08973EBC, empty tile 452: added to `cells.py` SWAP). The host's way: [63 Court of Kings /
+  92 Minas Entrance] > 60 North (slot; [61 Waterfall], own set, story door both ways) > 59 Black Road > [58 Black Gate].
+  The Black Gate stays its own story level: it has four parts, one per hero (sub table 04 01 03 02 02 01 03 01 03), and
+  a region keeps one part per level. 59 walked (60 -> 59 door goes). No campfire in the region (the Waterfall's fire
+  stays). First storage half. 3392 x 4672 px, file 323,356. `blackgate_gen.py`.
+- Layout: the North (Ithilien) at the bottom left, its south-east way runs round its east side and north into the Black
+  Road's foot; the Black Road runs north to the Gate's door. Two bands (the two levels share no rows: together 1,367 A).
+  `void_polys` cut the empty fields out of the land box, so the land keeps to the levels and the road.
+- Ground: two tones, the Black Road's olive (main) and Ithilien's grass within 9 cells of the North; a `track` tone
+  (the North's own grey path) along the road. Rock: Cirith crags recoloured to the levels' dark cliff grey-brown;
+  `under_tone` olive with `under_dark` 0.3 (the gaps were lime streaks); `border` 60. Props: the North's trees, the
+  Black Road's bare trees and rock heaps (few fit: the land is mostly the road).
+- Doors: all story doors kept and working: North -> Waterfall (61) and back (lands at the region's 60 entry 1),
+  Black Road top -> Black Gate (58 entry 0). `bite_keeps_open` rects keep them and the North's west entry clear.
+- Tests: walkcheck, 2P warps (the Black Road's orcs and camps in place), both Waterfall doors, the Black Gate door,
+  1P at the North's entry, online pair at 60 in sync, update suite 6/6.
