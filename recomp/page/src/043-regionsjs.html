@@ -63,8 +63,16 @@
   // the zone table at the window's start: the entries of every region this cartridge holds (tableOf below)
   // put region i into a cartridge buffer (a page copy); who = the key st.win remembers it by
   const put = (b, i, who) => { const r = REGIONS[i], d = st.got[i]; if (!b || !d || b.length < r.at + r.size) return false; b.set(d, r.at); mark(who, i); b.set(tableOf(who), WIN.at); return true; };
+  // v318: the engine's bm_frame only looks up the entries of the level it is in (one per zone of that slot), but the
+  // room is TABLE_ROOM entries and two regions can hold more (the Pelennor alone has 36: six zones for each of its six
+  // slots, so with a first-half region in, Eowyn's slots 94, 96 and 98 lost theirs and walking out of the arrival band
+  // kept the wrong tile set). So the entries of the level the game is heading for and the one it is in go first, and
+  // the watch below writes the table again when those change (only the bytes that differ).
+  let tblLv = [0, 0];
   const tableOf = (who) => { const m = st.win.get(who); const ents = [];
     for (const [, i] of (m || new Map())) { const d = st.got[i]; if (!d || d[0] !== 0x42 || d[1] !== 0x4D) continue; const n = d[4] | d[5] << 8; for (let k = 0; k < n; k++) ents.push(d.subarray(8 + 32 * k, 40 + 32 * k)); }
+    const rank = (e) => (e[0] === tblLv[0] ? 0 : e[0] === tblLv[1] ? 1 : 2);
+    ents.sort((a, b) => rank(a) - rank(b));   // stable: each level's zones keep their order
     const t = new Uint8Array(8 + 32 * TABLE_ROOM); t.set([0x42, 0x4D, 0x50, 0x32, Math.min(ents.length, TABLE_ROOM)]);
     ents.slice(0, TABLE_ROOM).forEach((e, k) => t.set(e, 8 + 32 * k)); return t; };
   // the engine running now (1-player and 2-player on this page: link games share one cartridge buffer; online, each
@@ -120,6 +128,11 @@
     const M = engine();
     if (M) {
       const [nx, lv] = levels(M);
+      if (nx !== tblLv[0] || lv !== tblLv[1]) {   // v318: the table again, this level's entries first
+        tblLv = [nx, lv];
+        try { if (st.win.get(M)) write(M, WIN.at, tableOf(M)); } catch (e) {}
+        for (const b of bufs) if (st.win.get(b)) try { b.buf.set(tableOf(b), WIN.at); } catch (e) {}
+      }
       let need = of(nx); if (need < 0) need = of(lv);
       if (need >= 0 && holds(M, need)) need = -1;
       if (need >= 0 && st.got[need]) {

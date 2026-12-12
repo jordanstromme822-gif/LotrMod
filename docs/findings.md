@@ -918,3 +918,13 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   facing south; Pelennor arrival 6 at (3246, 7436) facing north. The Pelennor grew to 7,104 x 7,904 px (1,042,008
   bytes); `pelennor_gen.py` reads its height from `PKH` (the work dir's ground pkl). Campfire: the Campsite's fire is
   the region's fireside entry 2 (1237, 1177).
+
+## Zone table order (v318, 2026-12-12)
+
+- bm_frame only looks up entries whose level is the one the game is in (one per zone of that slot), but the merged
+  table at 0x09C80000 has room for 32 entries (the first-half file's `table_room`), and two regions can hold more: the
+  Pelennor alone has 36 (six zones for each of its six slots). The page cut the list at 32 with the first half's
+  entries first, so with any first-half region in, the Pelennor's last slots (Éowyn's 94, 96, 98) lost some or all of
+  their entries, and walking out of the arrival band kept the arrival band's tile set (garbled fences and black squares
+  in the West Fields as slot 98). regions.js now puts the entries of the level the game is heading for and the one it
+  is in first, and writes the table again whenever those two change (only the bytes that differ).
