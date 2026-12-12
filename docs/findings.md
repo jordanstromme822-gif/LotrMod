@@ -1055,3 +1055,22 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   Foot (40 -> 27) does not fire with the test save, in the original level too (story).
 - Tests: walkcheck (story door ways and the Campsite apart), 2P warps, Mount Doom -> Gorgoroth door (2P), 1P alias 27
   at the Foot's entry, online pair at 26 in sync, update suite 6/6.
+
+## The Black Road, the eighteenth region (v324, 2026-12-12)
+
+- The Black Gate tile set (0x08973EBC, empty tile 452: added to `cells.py` SWAP). The host's way: [63 Court of Kings /
+  92 Minas Entrance] > 60 North (slot; [61 Waterfall], own set, story door both ways) > 59 Black Road > [58 Black Gate].
+  The Black Gate stays its own story level: it has four parts, one per hero (sub table 04 01 03 02 02 01 03 01 03), and
+  a region keeps one part per level. 59 walked (60 -> 59 door goes). No campfire in the region (the Waterfall's fire
+  stays). First storage half. 3392 x 4672 px, file 323,356. `blackgate_gen.py`.
+- Layout: the North (Ithilien) at the bottom left, its south-east way runs round its east side and north into the Black
+  Road's foot; the Black Road runs north to the Gate's door. Two bands (the two levels share no rows: together 1,367 A).
+  `void_polys` cut the empty fields out of the land box, so the land keeps to the levels and the road.
+- Ground: two tones, the Black Road's olive (main) and Ithilien's grass within 9 cells of the North; a `track` tone
+  (the North's own grey path) along the road. Rock: Cirith crags recoloured to the levels' dark cliff grey-brown;
+  `under_tone` olive with `under_dark` 0.3 (the gaps were lime streaks); `border` 60. Props: the North's trees, the
+  Black Road's bare trees and rock heaps (few fit: the land is mostly the road).
+- Doors: all story doors kept and working: North -> Waterfall (61) and back (lands at the region's 60 entry 1),
+  Black Road top -> Black Gate (58 entry 0). `bite_keeps_open` rects keep them and the North's west entry clear.
+- Tests: walkcheck, 2P warps (the Black Road's orcs and camps in place), both Waterfall doors, the Black Gate door,
+  1P at the North's entry, online pair at 60 in sync, update suite 6/6.

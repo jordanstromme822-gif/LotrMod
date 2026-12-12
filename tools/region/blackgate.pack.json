@@ -1,0 +1,78 @@
+{
+ "slot": 60,
+ "tileset_level": 60,
+ "levels": [
+  {
+   "level": 60,
+   "block": "North"
+  },
+  {
+   "level": 59,
+   "block": "Black Road"
+  }
+ ],
+ "walked": [
+  59
+ ],
+ "why_walked": "the Black Road is walked into from the North (the story door 60 -> 59 goes). The North's door up to the Waterfall (60 -> 61) and the Black Road's door to the Black Gate (59 -> 58) stay",
+ "aliases": [],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   86
+  ],
+  [
+   86,
+   146
+  ]
+ ],
+ "margin": 6,
+ "why_margin": "as Mount Doom: 192 px covers the wide view",
+ "first_zone": 1,
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window (no region borders it by a door)",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1010,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (the host's march to the Morannon)",
+ "rim_swappable": 1,
+ "entry_words": {
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "no back layer: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground in other zones"
+}

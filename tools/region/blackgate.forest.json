@@ -1,0 +1,122 @@
+{
+ "why": "Ithilien and the Black Road as the levels show them; nothing on the ways or the entries",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   583,
+   3366,
+   120
+  ],
+  [
+   2365,
+   2477,
+   120
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     2048,
+     3964
+    ],
+    [
+     2048,
+     4104
+    ],
+    [
+     2428,
+     4104
+    ],
+    [
+     2388,
+     2716
+    ],
+    [
+     2388,
+     2556
+    ]
+   ],
+   "w": 104
+  }
+ ],
+ "groves": {
+  "tones": [
+   "grass",
+   "olive"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "Ithilien's own green trees and bushes round the North",
+    "ids": [
+     9,
+     11,
+     19,
+     38
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     140,
+     320
+    ],
+    "seed": 61,
+    "p": 0.6
+   },
+   {
+    "kind": "grove",
+    "why": "the Black Road's own bare, twisted trees on the olive land",
+    "ids": [
+     52,
+     54,
+     60,
+     62,
+     66,
+     70,
+     74,
+     81,
+     83,
+     85,
+     87,
+     95,
+     102,
+     105,
+     107
+    ],
+    "tones": [
+     "olive"
+    ],
+    "gap": [
+     170,
+     380
+    ],
+    "seed": 62,
+    "p": 0.55
+   },
+   {
+    "kind": "grove",
+    "why": "its rock heaps, few",
+    "ids": [
+     55,
+     68,
+     108,
+     111
+    ],
+    "tones": [
+     "olive"
+    ],
+    "gap": [
+     320,
+     640
+    ],
+    "seed": 63,
+    "p": 0.45
+   }
+  ]
+ }
+}

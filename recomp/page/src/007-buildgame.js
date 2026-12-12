@@ -330,6 +330,8 @@
         g.set(hexBytes("000000007835cc090d000000"), 0x6C228);
         g.set(hexBytes("9808c9098c10c9098012c9095879c9090000000000000000c00acb099871cb090000000000000000c09ccb09e4c9cb090000000000000000942ac80944c58908b0ad28080000000000000000"), 0x6A25C);
         g.set(hexBytes("000000001442cc090d000000"), 0x6C234);
+        g.set(hexBytes("7822c9095429c9095c2dc9094ca6c9090000000000000000b418cb09a491cb0900000000000000006c23cc09f061cc0900000000000000003c18c809c4339808ccbb28080000000000000000"), 0x6AC28);
+        g.set(hexBytes("c8990608a0dfcc091b000000"), 0x6C3C0);
         game = g; }
       // v247 lore colours (Jordan 2026-11-22): new level palettes for the purple lands, and each outside level's sky
       // keyframes (bank, own colours, morning/noon/dusk/night as BGR555 hex) for the day cycle below.
