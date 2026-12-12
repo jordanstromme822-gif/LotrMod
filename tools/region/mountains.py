@@ -172,6 +172,7 @@ nz = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5)).standard_
 nz2 = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 1).standard_normal((H8, W8)), 6)
 d_border += nz / nz.std() * CFG.get('border_wobble', 5)      # a wavy line, not a ruler's
 M = ((void & (d_land <= CFG.get('band_out', 64))) | (land & (d_void <= CFG.get('band_in', 2) + np.clip(nz2 / nz2.std() * CFG.get('edge_wobble', 4) + CFG.get('edge_shift', 0), 0, None))) | (d_border < CFG.get('border', 40))) & ~excl
+_bitw = np.zeros_like(void)
 for bn, (b0, b1) in CFG.get('bite', {}).items():   # (Dunharrow's Plateau, 2026-12-06) {block name or level: [min, max] spots}: where the land's
     # edge is that block's own edge, the rock bites into the block's outer spots (a wobbly min-max), so the level's cliffs that its
     # map edge cut run on into the mountain side instead of stopping in a straight line
@@ -182,7 +183,18 @@ for bn, (b0, b1) in CFG.get('bite', {}).items():   # (Dunharrow's Plateau, 2026-
         bite = bm & land & (d_void <= b0 + (b1 - b0) * np.clip(0.5 + 0.35 * nzb, 0, 1))
         if road is not None: bite &= ~ndimage.binary_dilation(road, iterations=CFG.get('road_gap', 5))
         bite &= ~trackgap
+        if CFG.get('bite_blue'):   # (Morgul 2026-12-12) only the level's own water tiles (bluish spots): its pools and the Morgulduin,
+            if '_brgb' not in globals():   # cut by the map's edge, end in the rock with a wobbly shore, its paths and cliffs stay as they are
+                _, _, _brgb, _, _bpx = load(rom, CFG.get('region_levels', [50, 51, 55]))
+            for y, x in zip(*np.nonzero(bite)):
+                a_ = GA[y][x]
+                if not (isinstance(a_[0], int) and a_[0]): bite[y, x] = False; continue
+                p_ = pix(_bpx[a_[0]]).reshape(-1); c_ = _brgb[(a_[1] >> 12) * 16 + p_].reshape(-1, 3)[p_ != 0]   # see-through pixels left out
+                c_ = c_.mean(0) if len(c_) else (0, 0, 0)
+                if not ((c_[2] > c_[0] + 30 and c_[2] > 70) or (p_ == 0).sum() >= 16): bite[y, x] = False   # (the Morgul water is dithered: half see-through)
+            for x0, y0, x1, y1 in CFG.get('open', []): bite[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = False
         M |= bite; print('bite', bn, int(bite.sum()), 'spots')
+        if CFG.get('bite_blue'): _bitw |= bite   # the water under it is not kept: the rock's gaps show the stony ground
 if CFG.get('fill_holes'):       # (Dunharrow) small pits of ground left inside the rock (the wobbly sides of an 'open' rect, the edge
     inb_ = np.zeros_like(M)      # wobble meeting itself): rock too, unless a level, a track or water is in them
     for b in R['blocks']: inb_[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
@@ -206,15 +218,16 @@ if CFG.get('void_rock'):        # (Dimholt) every void spot the rock left (besid
 UNDER = []
 if CFG.get('rock_under'):       # (Minas Tirith) a level's edge piece with see-through pixels (the wall's stepped top) beside the rock
     _, _, _urgb, _, _upx = load(rom, CFG.get('region_levels', [50, 51, 55]))   # showed the game's backdrop colour through them: the
-    near_ = ndimage.binary_dilation(M, iterations=1, structure=np.ones((3, 3), bool)) & ~M   # piece moves up to layer B and the rock runs
+    near_ = ndimage.binary_dilation(M, iterations=CFG.get('rock_under_reach', 1), structure=np.ones((3, 3), bool)) & ~M   # (Morgul: 'rock_under_reach' 3, 'rock_under_min' 1)   # piece moves up to layer B and the rock runs
     for y, x in zip(*np.nonzero(near_)):        # on under it (a key tile in layer A, its rock grown with the rest)
         a_, b_ = GA[y][x], GB[y][x]
         if not isinstance(a_[0], int) or not isinstance(b_[0], int): continue
         if a_[0] == 0 and b_[0] != 0:            # a roof or wall top drawn in layer B over an empty spot: rock goes under it as it is
-            if (pix(_upx[b_[0]]) == 0).sum() >= 2: UNDER.append((int(y), int(x), b_, GC[y][x]))
+            if (pix(_upx[b_[0]]) == 0).sum() >= CFG.get('rock_under_min', 2): UNDER.append((int(y), int(x), b_, GC[y][x]))
             continue
         if a_[0] == 0 or b_[0] != 0: continue
-        if (pix(_upx[a_[0]]) == 0).sum() < 2: continue
+        if (pix(_upx[a_[0]]) == 0).sum() < CFG.get('rock_under_min', 2): continue
+        if (pix(_upx[a_[0]]) == 0).sum() > CFG.get('rock_under_max', 64): continue   # (Morgul) the dithered water: the game's water layer shows through it, not rock
         UNDER.append((int(y), int(x), a_, GC[y][x]))
     for y, x, _a, _c in UNDER: M[y, x] = True
     print('edge pieces with rock under them', len(UNDER))
@@ -295,7 +308,8 @@ if CFG.get('under_dark'):                     # (Dimholt) only the darkest share
     print('under-rock cells, darkest', len(plain_u))
 deepM = ndimage.distance_transform_edt(M) > 1 if plain_u is not plain else np.zeros_like(M)   # land deep under the rock too
 for y, x in zip(*np.nonzero(M)):
-    if land[y, x] and not deepM[y, x] and not CFG.get('under_dark'): under[(y, x)] = GA[y][x]; continue
+    if land[y, x] and not deepM[y, x] and not CFG.get('under_dark') and not _bitw[y, x] and (not CFG.get('under_own_banks') or (isinstance(GA[y][x][0], int) and GA[y][x][1] >> 12 in CFG['under_own_banks'])):
+        under[(y, x)] = GA[y][x]; continue   # ('under_own_banks', Morgul: only the stony ground's own row; a bridge plank under the rock showed orange)
     c = (y // 4, x // 4)
     if c not in cellpick: cellpick[c] = plain_u[rnd.randrange(len(plain_u))]
     sy, sx = cellpick[c]; under[(y, x)] = GA[sy * 4 + y % 4][sx * 4 + x % 4]

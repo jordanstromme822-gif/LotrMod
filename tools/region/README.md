@@ -120,6 +120,10 @@ The White Mountains (`whitemts.build.json`, v319) are the thirteenth: levels 128
 123 Campsite (slot) from `whitemts_gen.py`, valleys between peaks. New: tone `snow`, region `land_paths` (land only
 near polylines), block `void_ids` and `unframe`, mountains `terrace_rows`, `open_land_only` and `open_keeps_block_void`,
 pack `move_doors` (a level's story doors moved together; their touch boxes are far bigger than w x h).
+Morgul Vale (`morgul.build.json`, v320) is the fourteenth: levels 79, 76, 78, 77, 74, 80 and the 75 Campsite (slot)
+from `morgul_gen.py`, joined by gorge roads. New: tone
+`one_palette`, mountains `bite_blue`, `rock_under_reach/min/max` and `under_own_banks`, pack `entry_words` (75's back
+layer off), alias `entries_from` and `campfire_offsets`.
 
 ## The 3D World (Story map) and regions
 

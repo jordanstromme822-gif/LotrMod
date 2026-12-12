@@ -175,7 +175,7 @@ for L in levels:
             for k in range(16): col_votes[c[0][k]][c[2][k]] += 1; src_count[c[0][k]] += 1
 col_of = {k: v.most_common(1)[0][0] for k, v in col_votes.items()}
 def tpx(k): return shore8.tile_px(k, pixels, rgb)
-def plain_cell(c, grass=False, earth=False, water=False, dark=False, snow=False):    # a cell of plain walkable ground: nothing on top, no water, walkable
+def plain_cell(c, grass=False, earth=False, water=False, dark=False, snow=False, stone=None):    # a cell of plain walkable ground: nothing on top, no water, walkable
     if dark:                                      # (Helm's Deep) the Deep's dark ground: blocked, nothing on top, dark, no black holes
         if any(t[0] != BLANK for t in c[1]): return False
         im, tr = cell_img(c, pixels, rgb)
@@ -188,6 +188,8 @@ def plain_cell(c, grass=False, earth=False, water=False, dark=False, snow=False)
     lum = im.mean(-1); r, g, b_ = im[..., 0], im[..., 1], im[..., 2]
     if water:                                     # (Helm's Deep) open stream water: blue all over (the Deeping Stream, wadeable)
         return (b_ > g + 15).mean() > 0.97
+    if stone:                                     # (Morgul 2026-12-12) a tone of grey stony ground: mid-light on the whole, few dark
+        return lum.mean() > stone[0] and (lum < 70).mean() < stone[1] and (g > r + 10).mean() < 0.02 and (b_ > g + 15).mean() < 0.12   # bits, not green, no water
     if snow:                                      # (White Mountains 2026-12-12) a tone of snow: bright all over, no dark rock
         return lum.mean() > snow and (lum < 100).mean() < 0.03 and (b_ > g + 30).mean() < 0.05   # bits, no blue ice
     if grass:                                     # a tone of grass (Fangorn): green is the ground; no blue water, no dark holes
@@ -200,7 +202,7 @@ def plain_cell(c, grass=False, earth=False, water=False, dark=False, snow=False)
 tones = {}
 for name, t in CFG['tones'].items():
     cnt = collections.Counter(c for L in t['levels'] for row in grids[L] for c in row)
-    top = [c for c, n in cnt.most_common() if plain_cell(c, t.get('grass'), t.get('earth'), t.get('water'), t.get('dark'), t.get('snow'))][:t.get('top', 12)]
+    top = [c for c, n in cnt.most_common() if plain_cell(c, t.get('grass'), t.get('earth'), t.get('water'), t.get('dark'), t.get('snow'), t.get('stone'))][:t.get('top', 12)]
     keys = {k for c in top for k in c[0]}
     cols = {tuple(int(u) for u in v) for k in keys for v in tpx(k)[0].reshape(-1, 3)}
     def gk_ok(k, cols=cols):
@@ -214,7 +216,7 @@ for name, t in CFG['tones'].items():
         im, tr = tpx(k)
         if tr.any() or (np.linalg.norm(im.reshape(-1, 3) - med, axis=1) > spread).sum() > 2: return False
         q = im.reshape(-1, 3).astype(np.float32); warm = (q[:, 0] + q[:, 1]) / 2 - q[:, 2]
-        if t.get('grass') or t.get('earth') or t.get('water') or t.get('dark') or t.get('snow'): return True
+        if t.get('grass') or t.get('earth') or t.get('water') or t.get('dark') or t.get('snow') or t.get('stone'): return True
         if ((warm > 18) & (q[:, 0] > 110)).any(): return False          # road-brick beige
         medwarm = (med[0] + med[1]) / 2 - med[2]
         return ((-warm > 25).sum() <= 4) and warm.mean() > medwarm - 7   # blue blots (water rim pieces)

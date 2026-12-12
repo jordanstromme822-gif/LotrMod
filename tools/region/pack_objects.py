@@ -321,7 +321,9 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
         assert fires, 'no campfire in level %d' % CL
         FX, FY = fires[0][0] + cx, fires[0][1] + cy
         wk = lambda x, y: walk(x // 8, y // 8)
-        for pl, (dx, dy) in enumerate([(-20, 55), (20, 58)]):
+        # PACK.json 'campfire_offsets' [[dx, dy], [dx, dy]] (Morgul 2026-12-12): where the two players stand from the fire
+        # (the Morgul Campsite's fire is just above its cliff, so a step below it is rock)
+        for pl, (dx, dy) in enumerate(P.get('campfire_offsets', [(-20, 55), (20, 58)])):
             x, y = FX + dx, FY + dy
             assert wk(x, y), ('campfire entry blocked', x, y)
             ents.append(struct.pack('<HHBBBB', x, y, P.get('campfire_entry', 2), pl, 2, 0xff))

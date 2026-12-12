@@ -27,6 +27,7 @@ OPS = {
     48: [('group', 4)], 49: [('group', 4)], 50: [('group', 4)], 51: [('group', 4)],
     53: [('obj', 4)],   # (Pelennor 2026-12-10) 19 uses, mostly boss levels (98 Witch King, 53, 49, 58): bytes 4-5 (group, item), 6-7 ff ff; in 98 it names the 0x23 and 0x28 (boss) records
     27: [('obj', 4)],   # (Anduin 2026-12-11) 2 uses (0 part 2 script 5, 2 part 1 script 16): 8 bytes 00 ff nn ff: (group 0, item ff) = the players, then a value (100 / 1)
+    40: [('obj', 4)],   # (Morgul 2026-12-12) 1 use (76 Crossroads part 1 script 0): 8 bytes 01 0c ff ff, (group, item) like 53/60
     60: [('obj', 4)],   # (Minas Tirith 2026-12-11) 6 uses, all in 69 Gates (scripts 10, 11, 14 of parts 1 and 2): 8 bytes, 4-5 = 00 01, 6-7 ff ff, the same shape as 53: (group, item)
     52: [('gs', 7), ('gs', 9)], 57: [('gs', 7), ('gs', 9)], 55: [('xy', 4), ('obj', 8), ('gs', 10)], 62: [('var', 4), ('gs', 7), ('gs', 9)], 63: [('var', 4)], 68: [('gs', 4), ('gs', 6)],
 }

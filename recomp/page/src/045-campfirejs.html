@@ -35,7 +35,6 @@
     ["helmsdeep", 47, 660, 665, 46, 2],        // the old Hornburg Valley map's fire, if a door still leads there
     ["isengard", 51, 4357, 4685, 51, 2],       // the Isengard region's Campsite (region px)
     ["isengard", 50, 325, 205, 51, 2],         // the old Campsite map, if a door still leads there
-    ["morgul", 75, 47, 298, 75, 0],
     ["dead", 86, 172, 519, 86, 0],
     ["pelennor", 103, 5065, 509, 103, 5],      // v312: the Mindolluin region's fire, at the Campsite (region px; entry 5: the Fork has its own 0-2)
     ["pelennor", 100, 5065, 509, 103, 5],      // slots 100, 105 and 107 load the same region
@@ -48,6 +47,9 @@
     ["whitemts", 128, 6115, 7157, 123, 2],
     ["whitemts", 125, 6115, 7157, 123, 2],
     ["whitemts", 124, 6115, 7157, 123, 2],
+    ["morgul", 75, 6031, 7402, 75, 2],          // v320: the Morgul Vale region's fire, at the Campsite under the Stairs (region px; slots 79 and 74 load the same region)
+    ["morgul", 79, 6031, 7402, 75, 2],
+    ["morgul", 74, 6031, 7402, 75, 2],
   ];
   const NEAR = 64, FOUND = 420;   // px from the fire: the Travel button shows / in a region, the campfire is lit (a campsite's own map lights it on entering)
   const KEY = "rotk-campfires";

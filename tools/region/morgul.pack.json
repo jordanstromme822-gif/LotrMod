@@ -1,0 +1,156 @@
+{
+ "slot": 75,
+ "tileset_level": 75,
+ "levels": [
+  {
+   "level": 75,
+   "block": "Campsite"
+  },
+  {
+   "level": 79,
+   "block": "Vale of Morgul"
+  },
+  {
+   "level": 76,
+   "block": "Crossroads"
+  },
+  {
+   "level": 78,
+   "block": "Minas Morgul"
+  },
+  {
+   "level": 77,
+   "block": "Gate"
+  },
+  {
+   "level": 74,
+   "block": "Bridge"
+  },
+  {
+   "level": 80,
+   "block": "Valley"
+  }
+ ],
+ "walked": [
+  76,
+  78,
+  77,
+  80,
+  75
+ ],
+ "why_walked": "the levels walked into along the ways (the story doors go 79 -> 76 -> 78 -> 77 -> [89] -> 74 -> 80 -> 75): their doors go. The Bridge is not walked: the Gate's mine door into it (77 -> 74 entry 1), the Secret Cave door (77 -> 89) and the Stairs door (75 -> 12) stay as in the game; a fork of the Gate's road also reaches the Bridge's west trail",
+ "aliases": [
+  {
+   "slot": 79,
+   "base": 75,
+   "start": [
+    286,
+    2726,
+    1
+   ],
+   "first_zone": 1,
+   "why": "Frodo's part starts in the Vale of Morgul"
+  },
+  {
+   "slot": 74,
+   "base": 75,
+   "start": [
+    5202,
+    2325,
+    1
+   ],
+   "first_zone": 1,
+   "entries_from": [
+    [
+     74,
+     1
+    ]
+   ],
+   "why": "the Secret Cave's door out into the Bridge; entry 1 (the Bridge's mine mouth) for the Gate's mine door"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   58
+  ],
+  [
+   58,
+   114
+  ],
+  [
+   114,
+   168
+  ],
+  [
+   168,
+   208
+  ],
+  [
+   208,
+   245
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 4,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "table_room": 32,
+ "why_base": "the second half of the region window: the Stairs of Cirith Ungol (the next region, first half) are its neighbour",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1010,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (Frodo's and Sam's chapter in the Morgul Vale)",
+ "rim_swappable": 1,
+ "campfire_offsets": [
+  [
+   -30,
+   -18
+  ],
+  [
+   10,
+   -18
+  ]
+ ],
+ "why_campfire_offsets": "the Campsite's fire stands just above its cliff: the heroes wake a step above it, not below",
+ "entry_words": {
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "no back layer (as the Vale has none): the Campsite's sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground in other zones, so it showed yellow and orange junk through the dithered water",
+ "campfire_level": 75,
+ "why_campfire_level": "the Campsite's fire is the region's fireside entry"
+}
