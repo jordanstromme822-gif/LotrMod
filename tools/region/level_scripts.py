@@ -33,6 +33,9 @@ OPS = {
 }
 SAFE_OPS = {0, 6, 7, 8, 9, 10, 15, 22, 25, 26, 45, 46, 54, 58, 59, 67}   # no references (sounds, music, globals, HUD; 46 ends the chapter;
 # Pelennor 2026-12-10: 54 has no arguments (4 bytes; the Witch King's fight); Dunharrow 2026-12-05: 58 sets and 59 adds to a counter at 0x03003238 + [4], 67 plays a sound [4])
+# 0x2B (Paths of the Dead 2026-12-12): 4 in the game (25, 85, 86): x, y, a kind at byte 8 (3/4/6), bytes 9-10 always 0. 0x2E: 50, only in 85
+# and 88: rows of points (the Chasm's lip by its east door, the Vapors' ledges), bytes 8-11 the same along a row (00 04 00 00 in both
+# levels, 01 06 00 1c, 00 00 15 17): settings, read as no references
 # Cirith Ungol 2026-12-12: 10 has one byte at [4] (20-125, steps of 5; 6, 115-117 only), no references
 # op 26 makes the level's screen effect object (0x0801CCE0(2), kept at 0x03003BB0); its pictures go into the tile
 # slots the region's ground uses (black squares on the ground at Edoras Fields), so a merged level's is left out
@@ -51,10 +54,11 @@ RECS = {
     0x1E: [('gs', 10)],  # (Anduin 2026-12-11) 12-byte records, 77 in the game (0, 2, 3, 14, 24, ...): x, y, then bytes 8-11; bytes 10-11 are 0 or a (group, script) in range (0: 6/29 of 56, 2: 0/9 of 23, 14: 3/3 and 0/3 of 4), as in 0x1D
     0x1B: [('gs', 9)],  # (Gorgoroth 2026-12-12) 99 in the game (16, 18, 27, 29, 42, 81, 84-88, 115-117): x, y, a kind at byte 8, bytes 9-10 0 0 or a (group, script) in range (18: 15/27, 16/28 of 31; 84: 0/39 of 39), as 0x24
     0x30: [('gs', 9)],  # (Mount Doom 2026-12-12) 10 in the game (27, 58): x, y, a kind 1 at byte 8, bytes 9-10 0 0 (27) or 4/5 0 (58: a group in range, as 0x1B)
+    0x1F: [('gs', 9)],  # (Paths of the Dead 2026-12-12) 133 in the game, only in 85-88: x, y, a kind at byte 8 (2-7), bytes 9-10 0 0, a group in range (87: 6-19 of 21) or a script (88: 6, 10, 17), as 0x1B
     0x24: [('gs', 9)],  # (Cirith Ungol 2026-12-12) 6 in the game (6, 116, 117): x, y, a kind at byte 8, bytes 9-10 0 0 or a (group, script) in range (6 part 2: 2, 18 of 18), as in 0x25
     0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }
-SAFE_RECS = {0x01, 0x08, 0x11, 0x26, 0x2F}   # 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references
+SAFE_RECS = {0x01, 0x08, 0x11, 0x26, 0x2F, 0x2B, 0x2E}   # 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references
 NOOP = struct.pack('<I4B', 68, 0, 0, 0, 0)       # op 68 with (0, 0) both ways: runs nothing (same length as 19 / 28)
 OFF_MAP = (8, 8)                                  # where a record that must go (a door into a walked level) is put
 

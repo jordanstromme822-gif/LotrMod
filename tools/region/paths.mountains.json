@@ -1,0 +1,232 @@
+{
+ "levels": [
+  86,
+  88,
+  87,
+  85
+ ],
+ "rock_pal": 13,
+ "ground_pal": 10,
+ "region_levels": [
+  86,
+  88,
+  87,
+  85
+ ],
+ "band_out": 900,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 40,
+ "terrace": [
+  10000,
+  10000
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "block_void": [
+  "Paths Campsite",
+  "Grey Vapors",
+  "Dark Paths",
+  "Black Chasm"
+ ],
+ "min_piece": 40,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   4500,
+   3528,
+   4696,
+   3688
+  ],
+  [
+   1128,
+   1864,
+   1360,
+   2060
+  ],
+  [
+   2848,
+   1588,
+   3000,
+   1784
+  ],
+  [
+   1396,
+   2536,
+   1592,
+   2664
+  ],
+  [
+   2920,
+   1704,
+   3116,
+   1832
+  ],
+  [
+   3316,
+   3696,
+   3512,
+   3864
+  ],
+  [
+   4360,
+   3544,
+   4556,
+   3688
+  ],
+  [
+   320,
+   380,
+   520,
+   540
+  ],
+  [
+   4640,
+   4152,
+   4760,
+   4372
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "open_keeps_block_void": 1,
+ "no_lone_rock": 1,
+ "fill_holes": 300,
+ "quiet_block_void": 1,
+ "under_tone": [
+  "sand"
+ ],
+ "rock_under_max": 15,
+ "bite": {
+  "Paths Campsite": [
+   2,
+   9
+  ],
+  "Grey Vapors": [
+   2,
+   9
+  ],
+  "Dark Paths": [
+   2,
+   9
+  ],
+  "Black Chasm": [
+   2,
+   9
+  ]
+ },
+ "why": "the caves' own rock walls round the tunnels, grown from the four levels' dark rock (palette 13) on their sandy floor (palette 10)",
+ "why_terrace": "no ledges: a cave roof is one dark mass (the levels draw theirs so)",
+ "bite_keeps_open": 1,
+ "bite_no_walk": 1,
+ "keep_level_walk": 1,
+ "road_wobble": 12,
+ "why_bite": "the rock bites a wobbly 2-9 spots into the levels' edges, over the walls the edges cut",
+ "rock_fill": [
+  24,
+  16,
+  16,
+  2
+ ],
+ "rock_fill_floor": 1,
+ "why_rock_fill": "the cave roof is solid: its gaps past its edge take its own darkest brown, not the sandy floor",
+ "rock_dark": 0.15,
+ "why_rock_dark": "the roof's pale pillar and ledge bits alone in the rock read as specks: dark roof tiles there",
+ "seam_rock": [
+  3,
+  8
+ ],
+ "why_seam_rock": "the levels' cave walls go on over the tunnel floor beside their openings: no straight cut where a level's rock meets the floor",
+ "bite_keep": [
+  [
+   4500,
+   3528,
+   4696,
+   3688
+  ],
+  [
+   1128,
+   1864,
+   1360,
+   2060
+  ],
+  [
+   2848,
+   1588,
+   3000,
+   1784
+  ],
+  [
+   1396,
+   2536,
+   1592,
+   2664
+  ],
+  [
+   2920,
+   1704,
+   3116,
+   1832
+  ],
+  [
+   3316,
+   3696,
+   3512,
+   3864
+  ],
+  [
+   4360,
+   3544,
+   4556,
+   3688
+  ],
+  [
+   320,
+   380,
+   520,
+   540
+  ],
+  [
+   4640,
+   4152,
+   4760,
+   4372
+  ],
+  [
+   320,
+   1320,
+   440,
+   1920
+  ],
+  [
+   1220,
+   1480,
+   1344,
+   1920
+  ],
+  [
+   1200,
+   420,
+   1344,
+   1080
+  ],
+  [
+   4640,
+   3912,
+   4780,
+   4352
+  ]
+ ],
+ "why_open": "the mouths of the levels' openings and the story doors' ways: no rock closes or bites them"
+}

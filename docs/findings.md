@@ -1074,3 +1074,33 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   Black Road top -> Black Gate (58 entry 0). `bite_keeps_open` rects keep them and the North's west entry clear.
 - Tests: walkcheck, 2P warps (the Black Road's orcs and camps in place), both Waterfall doors, the Black Gate door,
   1P at the North's entry, online pair at 60 in sync, update suite 6/6.
+
+## The Paths of the Dead, the nineteenth region (v325, 2026-12-12)
+
+- The Paths tile set (0x08A1A398, empty tile 0). Aragorn, Gimli and Legolas's way under the mountain: [22 Glen, the
+  Dimholt region] > 88 Grey Vapors > 87 Dark Paths > 85 Black Chasm > 86 Campsite (slot) > [125 Foothills, the White
+  Mountains region]. 89 Secret Cave (same set) stays Morgul's story door. 87, 85 and 86 walked (their doors go); 88 is
+  an alias (the Glen's door lands at its entry). Second storage half (both neighbours are in the first). 5440 x 4672
+  px, file 419,464. `paths_gen.py`.
+- Layout: two bands (87 + 85 together pass a zone, 1,110 A): the Vapors and the Dark Paths above, the Chasm and the
+  Campsite below; the way runs down and east, deeper under the mountain. Land is only tunnels along the ways
+  (`land_paths`, 200 px: at 150 the 100 px own grid's smoothing left the long tunnel 128 px wide and the rock shut it).
+  `pad` 10 cells all round: the map's border rock never covers a level.
+- Rock: grown from the four cave levels' own roof (palette 13) on their sandy floor (palette 10), not from the Cirith
+  crags: the region's rock is the caves' own. New `mountains.py` options: `rock_pal` may list rows; `rock_dark` (a tile
+  with more than that share of light pixels, or deep in the rock with the floor showing through, takes a dark roof
+  tile: the roof's pale pillar and ledge bits read as specks alone); `rock_fill` + `rock_fill_floor` (the gaps take the
+  roof's darkest brown, depth counted from the region's floor only, so by a level's mist the gaps are not sand);
+  `seam_rock` (where the tunnel floor runs beside a level's own wall at its edge, the wall goes on over the floor,
+  wobbly; the floor straight out from the level's walkable edge stays clear); `bite_no_walk` (bites take only walls and
+  mist: the Grey Vapors' halves join only by paths along its west and east edges); `keep_level_walk` (no rock on any
+  spot a level walks, the Chasm's way under its canopy beside the sky included); `bite_keep` (the rects bites keep out
+  of, instead of all of `open`). No terraces (a cave roof is one mass). The deep rock matches the levels' own dark
+  masses (mean 26,17,15 against 87's 28,18,17).
+- Records: 0x1F (133, only in 85-88: x, y, a kind, then (group, script) at 9 like 0x1B), 0x2B and 0x2E (settings, no
+  references; 0x2E rows of points along the Chasm's lip and the Vapors' ledges).
+- Doors: the Glen -> Grey Vapors (lands at (407,453)) and Campsite -> Foothills (lands in the White Mountains region at
+  125's arrival) both work; `bite_keep` rects keep their ways and 88's and 86's edge paths. Campfire at (4812,4071),
+  the heroes just above it (`campfire_offsets`: the ground below is the spiral's lip).
+- Tests: walkcheck (every way joins; no level loses a walkable spot), 2P warps through all four levels and the
+  tunnels, 1P alias 88, both story doors, online pair at 86 in sync, update suite 6/6.

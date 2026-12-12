@@ -137,6 +137,10 @@ The Black Road (`blackgate.build.json`, v324) is the eighteenth: 60 North (slot)
 `blackgate_gen.py`, olive and grass tones with a track on the road, empty fields cut out with `void_polys`; the Black
 Gate (58, one part per hero) stays a story level.
 
+The Paths of the Dead (`paths.build.json`, v325) is the nineteenth: 88 Grey Vapors (alias), 87 Dark Paths, 85 Black
+Chasm and 86 Campsite (slot) from `paths_gen.py`, joined by tunnels (`land_paths`) through rock grown from the caves'
+own roof (`rock_pal` 13, `rock_dark`, `rock_fill_floor`, `seam_rock`, `bite_no_walk`, `keep_level_walk`).
+
 ## The 3D World (Story map) and regions
 
 Each region's picture and screen offsets sit in `W3R` (module 041-world3djs). Since v310 each entry also lists its
