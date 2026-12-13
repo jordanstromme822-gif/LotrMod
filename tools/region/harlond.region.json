@@ -1,0 +1,431 @@
+{
+ "name": "Harlond",
+ "why": "the Harlond, Minas Tirith's quays on the Anduin, as one region (Phase 3, 2026-12-13): the Minas Tirith Docks level on the river's west bank, with the fields of the Pelennor's south end round it.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 11,
+ "origin_px": [
+  30000,
+  20000
+ ],
+ "land_poly": [
+  [
+   30068,
+   20400
+  ],
+  [
+   32944,
+   20400
+  ],
+  [
+   32944,
+   21880
+  ],
+  [
+   30068,
+   21880
+  ]
+ ],
+ "why_poly": "the fields round the quays; hills close them",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 25,
+ "blocks": [
+  {
+   "name": "Minas Tirith Docks",
+   "level": 25,
+   "cell": [
+    24,
+    30
+   ],
+   "tone": "grass",
+   "clean": "sew",
+   "clear": [
+    [
+     0,
+     0,
+     1,
+     44
+    ],
+    [
+     1,
+     0,
+     2,
+     33
+    ],
+    [
+     2,
+     0,
+     3,
+     33
+    ],
+    [
+     3,
+     0,
+     4,
+     43
+    ],
+    [
+     4,
+     0,
+     5,
+     43
+    ],
+    [
+     5,
+     0,
+     6,
+     43
+    ],
+    [
+     6,
+     0,
+     7,
+     43
+    ],
+    [
+     7,
+     0,
+     8,
+     42
+    ],
+    [
+     8,
+     0,
+     9,
+     42
+    ],
+    [
+     9,
+     0,
+     10,
+     41
+    ],
+    [
+     10,
+     0,
+     11,
+     41
+    ],
+    [
+     11,
+     0,
+     12,
+     41
+    ],
+    [
+     12,
+     0,
+     13,
+     40
+    ],
+    [
+     13,
+     0,
+     14,
+     29
+    ],
+    [
+     14,
+     0,
+     15,
+     29
+    ],
+    [
+     15,
+     0,
+     16,
+     39
+    ],
+    [
+     16,
+     0,
+     17,
+     39
+    ],
+    [
+     17,
+     0,
+     18,
+     37
+    ],
+    [
+     18,
+     0,
+     19,
+     35
+    ],
+    [
+     19,
+     0,
+     20,
+     34
+    ],
+    [
+     20,
+     0,
+     21,
+     34
+    ],
+    [
+     21,
+     0,
+     22,
+     33
+    ],
+    [
+     22,
+     0,
+     23,
+     33
+    ],
+    [
+     23,
+     0,
+     24,
+     32
+    ],
+    [
+     24,
+     0,
+     25,
+     32
+    ],
+    [
+     25,
+     0,
+     26,
+     26
+    ],
+    [
+     26,
+     0,
+     27,
+     26
+    ],
+    [
+     27,
+     0,
+     28,
+     31
+    ],
+    [
+     28,
+     0,
+     29,
+     31
+    ],
+    [
+     29,
+     0,
+     30,
+     30
+    ],
+    [
+     30,
+     0,
+     31,
+     30
+    ],
+    [
+     31,
+     0,
+     32,
+     29
+    ],
+    [
+     32,
+     0,
+     33,
+     28
+    ],
+    [
+     33,
+     0,
+     34,
+     27
+    ],
+    [
+     34,
+     0,
+     35,
+     27
+    ],
+    [
+     35,
+     0,
+     36,
+     26
+    ],
+    [
+     36,
+     0,
+     37,
+     18
+    ],
+    [
+     37,
+     0,
+     38,
+     18
+    ],
+    [
+     38,
+     0,
+     39,
+     26
+    ],
+    [
+     39,
+     0,
+     40,
+     26
+    ],
+    [
+     40,
+     0,
+     41,
+     26
+    ],
+    [
+     41,
+     0,
+     42,
+     25
+    ],
+    [
+     42,
+     0,
+     43,
+     25
+    ],
+    [
+     43,
+     0,
+     44,
+     7
+    ],
+    [
+     44,
+     0,
+     45,
+     4
+    ],
+    [
+     45,
+     0,
+     46,
+     1
+    ]
+   ]
+  }
+ ],
+ "source_levels": [
+  25
+ ],
+ "tones": {
+  "grass": {
+   "levels": [
+    25
+   ],
+   "top": 200,
+   "grass": 1,
+   "max_tiles": 40,
+   "specks": {
+    "warm_lo": -100,
+    "lum_hi": 999,
+    "red_hi": 28,
+    "n": 2
+   },
+   "why": "the quay's own olive grass"
+  },
+  "track": {
+   "levels": [
+    25
+   ],
+   "top": 400,
+   "grass": 0,
+   "earth": 1,
+   "warm": [
+    -10,
+    45
+   ],
+   "max_tiles": 24,
+   "with": "grass",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       31728,
+       21412
+      ],
+      [
+       31878,
+       21408
+      ],
+      [
+       32118,
+       21438
+      ],
+      [
+       32398,
+       21388
+      ],
+      [
+       32944,
+       21418
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "the road east from the quays, up through the fields towards Mindolluin's slopes"
+    }
+   ],
+   "why": "the quay's own cobbled road, on east from its edge"
+  }
+ },
+ "rivers": [
+  {
+   "pts": [
+    [
+     29400,
+     20700
+    ],
+    [
+     30508,
+     20970
+    ],
+    [
+     31288,
+     20840
+    ],
+    [
+     32084,
+     20920
+    ],
+    [
+     33544,
+     20640
+    ]
+   ],
+   "w": 660,
+   "wobble": 26,
+   "margin": 0,
+   "note": "the Anduin past the quays, west to east along the level's own water"
+  }
+ ],
+ "why_rivers": "the Anduin past the quays, see-through water drawn by the page",
+ "fringe": "tone",
+ "bank_cols": true,
+ "shore_plain": [
+  "grass"
+ ],
+ "ground_walkable": 1,
+ "tone_clean": 2
+}

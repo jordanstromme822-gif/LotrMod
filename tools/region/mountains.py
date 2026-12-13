@@ -465,6 +465,29 @@ if R.get('water8') is not None:
     Wr = R['water8'] & blank0 & ~passes
     M &= ~Wr; RK[Wr] = 0; GR[Wr] = 0xFFFE; SH[Wr] = 0; Wt = Wt | Wr
     print('river spots', int(Wr.sum()))
+    if CFG.get('rock_rim_water'):   # (Harlond 2026-12-13) [reach, opaque] the rock's lower rim beside the river: spots within reach of the
+        _op = np.array([(t[..., 3] > 0).mean() for t in rock_tiles])   # water whose rock tile covers less than 'opaque' of its pixels
+        _rr, _ro = CFG['rock_rim_water']   # showed their ground (yellow grass bars) over the river: they are the river too
+        for _ in range(_rr):
+            RW = M & ndimage.binary_dilation(Wt, iterations=1) & (_op[RK] < _ro)
+            if not RW.any(): break
+            M &= ~RW; RK[RW] = 0; GR[RW] = 0xFFFE; SH[RW] = 0; Wt = Wt | RW
+            print('rock rim spots made river', int(RW.sum()))
+    if CFG.get('crumbs_river'):   # (Harlond 2026-12-13) N: pieces of ground of at most N spots, outside the levels, left between the rock
+        _inb2 = np.zeros_like(void)   # and the river (the far bank's crumbs the river's wobble cut off) are the river too
+        for b in R['blocks']: _inb2[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
+        _gd = ~M & ~Wt & ~void & ~_inb2 & ~passes
+        _lb, _nl = ndimage.label(_gd); _sz = ndimage.sum(_gd, _lb, range(1, _nl + 1))
+        _nearw = ndimage.binary_dilation(Wt, iterations=1)
+        CR = np.isin(_lb, [i + 1 for i in range(_nl) if _sz[i] <= CFG['crumbs_river'] and (_nearw & (_lb == i + 1)).any()])
+        M &= ~CR; RK[CR] = 0; GR[CR] = 0xFFFE; SH[CR] = 0; Wt = Wt | CR
+        print('ground crumbs made river', int(CR.sum()))
+    if CFG.get('water_under'):   # (Harlond 2026-12-13, with void_b) a level's piece drawn in layer B over an empty layer A spot (the
+        _e = np.array([[isinstance(a[0], int) and a[0] == 0 and isinstance(b[0], int) and b[0] != 0 for a, b in zip(ra, rb)] for ra, rb in zip(GA, GB)])
+        WU = _e & ndimage.binary_dilation(Wr, iterations=CFG['water_under']) & ~passes   # quay tower's roof edge, a post) beside the river
+        for y, x in zip(*np.nonzero(WU)): UNDER.append((int(y), int(x), GB[y][x], GC[y][x]))   # stays in layer B, the river's water under it
+        RK[WU] = 0; GR[WU] = 0xFFFE; SH[WU] = 0; Wt = Wt | WU   # (key tile in layer A): no backdrop colour through its see-through pixels
+        print('pieces with river water under them', int(WU.sum()))
 print('rock tiles', len(rock_tiles) - 1, 'ground tiles', len(ground_tiles) - 1)
 def atlas(tiles, mode):
     n = len(tiles); rows_ = (n + 63) // 64

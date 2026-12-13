@@ -1,0 +1,82 @@
+{
+ "slot": 25,
+ "tileset_level": 25,
+ "levels": [
+  {
+   "level": 25,
+   "block": "Minas Tirith Docks"
+  }
+ ],
+ "walked": [],
+ "aliases": [],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   50
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "move_entries": {
+  "0.0": [
+   236,
+   292
+  ],
+  "0.1": [
+   268,
+   280
+  ]
+ },
+ "why_move_entries": "the heroes stepped off the flagship's gangway onto the pier (entries (129,168), (157,156)); the pier is river now, so they land on the quay's grass where it met the shore",
+ "move_doors": {
+  "25": [
+   1736,
+   388,
+   30,
+   120
+  ]
+ },
+ "why_move_doors": "the quay's story exit (-> 107, the Outpost on Mindolluin) stood on its east edge, where the road now runs on: it moves to the road's end",
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "table_room": 32,
+ "why_base": "the second half of the region window: its neighbour by the story door, Mindolluin, is in the first",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1000,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "the level keeps its groups, scripts and paths (the landing at the Harlond)",
+ "rim_swappable": 1
+}

@@ -113,6 +113,10 @@ def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra,
 
     def shift(e, dx, dy):
         x, y = struct.unpack('<HH', e[:4]); return struct.pack('<HH', x + dx, y + dy) + e[4:]
+    # PACK.json 'move_entries' {"id.player": [x, y]} (Harlond 2026-12-13): the slot level's own entries with that id stand at
+    # x, y (level px) instead: the Docks' entries were on the pier the region cleared to the river
+    _me = P.get('move_entries', {})
+    bents = [struct.pack('<HH', *_me['%d.%d' % (e[4], e[5])]) + e[4:] if '%d.%d' % (e[4], e[5]) in _me else e for e in bents]
     ents = [shift(e, bx, by) for e in bents]
     walkable = lambda x, y: GA[y // 8][x // 8][0] and not (GC[y // 8][x // 8] & 7) in (1, 2)
     ents += arrivals(P, GA, GC)
@@ -309,6 +313,10 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
 
     def shift(e, dx, dy):
         x, y = struct.unpack('<HH', e[:4]); return struct.pack('<HH', x + dx, y + dy) + e[4:]
+    # PACK.json 'move_entries' {"id.player": [x, y]} (Harlond 2026-12-13): the slot level's own entries with that id stand at
+    # x, y (level px) instead: the Docks' entries were on the pier the region cleared to the river
+    _me = P.get('move_entries', {})
+    bents = [struct.pack('<HH', *_me['%d.%d' % (e[4], e[5])]) + e[4:] if '%d.%d' % (e[4], e[5]) in _me else e for e in bents]
     ents = [shift(e, bx, by) for e in bents]
     for L, eid in P.get('entries_from', []):
         ents += [shift(e, *off[L]) for e in data[L][1] if e[4] == eid]
