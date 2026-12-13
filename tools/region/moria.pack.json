@@ -1,0 +1,117 @@
+{
+ "slot": 82,
+ "tileset_level": 82,
+ "levels": [
+  {
+   "level": 82,
+   "block": "Hall Top"
+  },
+  {
+   "level": 83,
+   "block": "Long Stairs"
+  },
+  {
+   "level": 84,
+   "block": "Treasure Hoards"
+  },
+  {
+   "level": 81,
+   "block": "Hall"
+  }
+ ],
+ "walked": [
+  84
+ ],
+ "why_walked": "the Treasure Hoards are walked into down the passage from the Long Stairs: the Stairs' door to them goes. The halls' other doors (82 -> 83, 84 -> 81) stay and land in the region's own slots 83 and 81; the Hall's door to Balin's Tomb (49) stays a story door",
+ "aliases": [
+  {
+   "slot": 83,
+   "base": 82,
+   "start": [
+    459,
+    2367,
+    3
+   ],
+   "first_zone": 1,
+   "why": "Hall Top's door to the Long Stairs (82 -> 83 entry 0)"
+  },
+  {
+   "slot": 81,
+   "base": 82,
+   "start": [
+    2483,
+    6962,
+    3
+   ],
+   "first_zone": 3,
+   "why": "the Treasure Hoards' door to the Hall (84 -> 81 entry 0)"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   63
+  ],
+  [
+   63,
+   136
+  ],
+  [
+   136,
+   205
+  ],
+  [
+   205,
+   280
+  ]
+ ],
+ "margin": 6,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1C80000",
+ "table_room": 32,
+ "why_base": "the first half of the region window: the Paths of the Dead (the other cave region) is in the second",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1010,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every hall keeps its groups, scripts and paths (the Fellowship's chapter in Moria)",
+ "rim_swappable": 1,
+ "entry_words": {
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "no back layer: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground in other zones"
+}

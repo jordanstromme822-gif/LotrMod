@@ -1,0 +1,113 @@
+{
+ "slot": 86,
+ "tileset_level": 86,
+ "levels": [
+  {
+   "level": 86,
+   "block": "Paths Campsite"
+  },
+  {
+   "level": 88,
+   "block": "Grey Vapors"
+  },
+  {
+   "level": 87,
+   "block": "Dark Paths"
+  },
+  {
+   "level": 85,
+   "block": "Black Chasm"
+  }
+ ],
+ "walked": [
+  87,
+  85,
+  86
+ ],
+ "why_walked": "the levels walked into along the tunnels (the story doors go 88 -> 87 -> 85 -> 86): their doors go. The Glen's door into the Grey Vapors (22 -> 88) and the Campsite's way out to the Foothills (86 -> 125) stay story doors",
+ "aliases": [
+  {
+   "slot": 88,
+   "base": 86,
+   "start": [
+    407,
+    453,
+    1
+   ],
+   "first_zone": 0,
+   "why": "the Glen's door into the Paths (22 -> 88 entry 0)"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   97
+  ],
+  [
+   97,
+   146
+  ]
+ ],
+ "margin": 6,
+ "first_zone": 1,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "table_room": 32,
+ "why_base": "the second half of the region window: the Dimholt and the White Mountains (its neighbours by the story doors) are in the first",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1010,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths (the Dead's chapter under the mountain)",
+ "rim_swappable": 1,
+ "entry_words": {
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "no back layer: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground in other zones",
+ "campfire_level": 86,
+ "why_campfire_level": "the Campsite's fire is the region's fireside entry",
+ "campfire_offsets": [
+  [
+   -24,
+   -30
+  ],
+  [
+   24,
+   -28
+  ]
+ ],
+ "why_campfire_offsets": "the fire stands on the spiral's tip over the mist: the ground below it is the chasm's lip, so the heroes wake just above it"
+}

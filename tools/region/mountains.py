@@ -47,15 +47,17 @@ rnd = random.Random(CFG.get('seed', 5))
 
 # ---- source: the mountain levels' ridges ---------------------------------------------------------------------------
 LS = CFG.get('levels', [6, 8, 9, 10, 12, 13]); RP, GP = CFG.get('rock_pal', 3), CFG.get('ground_pal', 4)
+RPS = set(RP) if isinstance(RP, list) else {RP}   # (Paths of the Dead 2026-12-12) rock_pal may list rows: the caves' roof (13) and its pillar walls (14)
+RP = sorted(RPS)[0]   # the row 'recolour' changes
 _, _, srgb, sgrids, spixels = load(rom, LS)
 def g8(L, k):
     g = sgrids[L]; return [[g[y // 4][x // 4][k][(y % 4) * 4 + x % 4] for x in range(len(g[0]) * 4)] for y in range(len(g) * 4)]
 GID = ('G', 0)
 def sym(a, b):
     pa, pb = a[1] >> 12, b[1] >> 12
-    if not (a[0] and pa in (RP, GP)): return None              # stairs, statues, webs, void: not used
-    if b[0] and pb not in (RP, GP): return None
-    return (a if pa == RP else 'G', b if (b[0] and pb == RP) else 0)
+    if not (a[0] and (pa in RPS or pa == GP)): return None     # stairs, statues, webs, void: not used
+    if b[0] and not (pb in RPS or pb == GP): return None
+    return (a if pa in RPS else 'G', b if (b[0] and pb in RPS) else 0)
 ids = {GID: 0}; syms = [GID]
 def sid(s):
     if s is None: return -1
@@ -184,6 +186,8 @@ for bn, (b0, b1) in CFG.get('bite', {}).items():   # (Dunharrow's Plateau, 2026-
         bm = np.zeros_like(void); bm[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
         nzb = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 9).standard_normal((H8, W8)), 3); nzb /= nzb.std()
         bite = bm & land & (d_void <= b0 + (b1 - b0) * np.clip(0.5 + 0.35 * nzb, 0, 1))
+        if CFG.get('bite_no_walk'):   # (Paths of the Dead 2026-12-12) the rock bites only the level's walls and mist: its paths that run
+            bite &= np.array([[bool(GC[y][x] & 7) for x in range(W8)] for y in range(H8)])   # along its edge (the Grey Vapors' sides) stay walkable
         if road is not None: bite &= ~ndimage.binary_dilation(road, iterations=CFG.get('road_gap', 5))
         bite &= ~trackgap
         if CFG.get('bite_blue'):   # (Morgul 2026-12-12) only the level's own water tiles (bluish spots): its pools and the Morgulduin,
@@ -197,9 +201,32 @@ for bn, (b0, b1) in CFG.get('bite', {}).items():   # (Dunharrow's Plateau, 2026-
                 if not ((c_[2] > c_[0] + 30 and c_[2] > 70) or (p_ == 0).sum() >= 16): bite[y, x] = False   # (the Morgul water is dithered: half see-through)
             for x0, y0, x1, y1 in CFG.get('open', []): bite[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = False
         if CFG.get('bite_keeps_open') and not CFG.get('bite_blue'):   # (Mount Doom 2026-12-12) no bite in the 'open' rects either: the story doors' ways stay walkable
-            for x0, y0, x1, y1 in CFG.get('open', []): bite[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = False
+            # ('bite_keep', Paths of the Dead: only these rects, the story doors' ways; the openings' floor is far from the void)
+            for x0, y0, x1, y1 in CFG.get('bite_keep', CFG.get('open', [])):bite[max(0, y0 // 8):max(0, y1 // 8), max(0, x0 // 8):max(0, x1 // 8)] = False
         M |= bite; print('bite', bn, int(bite.sum()), 'spots')
         if CFG.get('bite_blue'): _bitw |= bite   # the water under it is not kept: the rock's gaps show the stony ground
+if CFG.get('seam_rock'):        # (Paths of the Dead 2026-12-12) [min, max] spots: where the region's floor runs beside a level's own
+    s0_, s1_ = CFG['seam_rock']  # rock at its edge (a cave wall the map's edge cut), the rock goes on over the floor (wobbly), so the wall
+    inb_ = np.zeros_like(M); post = np.zeros_like(M); walk_ = np.zeros_like(M)   # ends in rock, not a straight cut; the floor in front of
+    blk_ = np.array([[bool(GC[y][x] & 7) for x in range(W8)] for y in range(H8)])  # the level's walkable edge spots stays clear
+    for b in R['blocks']:
+        y0_, x0_, y1_, x1_ = b['y'] * 4, b['x'] * 4, (b['y'] + b['h']) * 4, (b['x'] + b['w']) * 4
+        inb_[y0_:y1_, x0_:x1_] = True
+        for ys_, xs_, dy_, dx_ in ((slice(y0_, y1_), x0_, 0, -1), (slice(y0_, y1_), x1_ - 1, 0, 1), (y0_, slice(x0_, x1_), -1, 0), (y1_ - 1, slice(x0_, x1_), 1, 0)):
+            e_ = np.zeros_like(M); e_[ys_, xs_] = True
+            post |= e_ & blk_ & land
+            for y, x in zip(*np.nonzero(e_ & ~blk_ & land)):   # a walkable edge spot: the floor straight out from it stays clear
+                for k_ in range(1, s1_ + 3):
+                    yy, xx = y + dy_ * k_, x + dx_ * k_
+                    if 0 <= yy < H8 and 0 <= xx < W8: walk_[yy, xx] = True
+    nzs = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 5) + 11).standard_normal((H8, W8)), 3); nzs /= nzs.std()
+    seam = land & ~inb_ & ~walk_ & (ndimage.distance_transform_edt(~post) <= s0_ + (s1_ - s0_) * np.clip(0.5 + 0.35 * nzs, 0, 1))
+    M |= seam; print('seam rock spots', int(seam.sum()))
+if CFG.get('keep_level_walk'):  # (Paths of the Dead 2026-12-12) no rock on any spot a level itself walks (the Chasm's way under its
+    _kb = np.zeros_like(M)        # dark canopy runs beside the sky the region makes rock)
+    for b in R['blocks']: _kb[b['y'] * 4:(b['y'] + b['h']) * 4, b['x'] * 4:(b['x'] + b['w']) * 4] = True
+    _kw = _kb & ~np.array([[bool(GC[y][x] & 7) for x in range(W8)] for y in range(H8)])   # (void too: the canopy is drawn on the upper layer only)
+    print('level walk spots kept from the rock', int((M & _kw).sum())); M &= ~_kw
 if CFG.get('fill_holes'):       # (Dunharrow) small pits of ground left inside the rock (the wobbly sides of an 'open' rect, the edge
     inb_ = np.zeros_like(M)      # wobble meeting itself): rock too, unless a level, a track or water is in them
     for b in R['blocks']: inb_[b['y'] * 4:b['y'] * 4 + b['h'] * 4, b['x'] * 4:b['x'] * 4 + b['w'] * 4] = True
@@ -278,6 +305,27 @@ for y in range(max(0, y0r - PAD), y1r):
     for x in range(max(0, xs.min() - 2), min(W8, xs.max() + 1)):
         if target[y, x]: place(y, x, target[y, x])
         else: grid[y + PAD, x + 1] = 0
+if CFG.get('rock_dark') is not None:   # (Paths of the Dead 2026-12-12) the caves' rock row also draws their pale pillar faces and sandy ledge
+    def _sl(s_):                      # bits: one alone in the roof reads as a speck. Spots whose tile has more than rock_dark of its pixels
+        a_, b_ = syms[s_]; n_ = 0     # light (or none: ground showing) take a dark roof tile from the source instead
+        px_ = np.zeros((8, 8), bool); lt = np.zeros((8, 8), bool)
+        for tt in (a_, b_):
+            if tt in ('G', 0): continue
+            p_ = pix(spixels[tt[0]]); pal_ = tt[1] >> 12; m_ = p_ != 0; px_ |= m_   # (flips don't change the count)
+            lt[m_] = (srgb[pal_ * 16 + p_][m_] @ np.array([.3, .59, .11])) > 100
+        return lt.sum() / 64.0, (~px_).sum() / 64.0
+    _lumc = {}
+    _dark = [s_ for s_ in range(1, len(syms)) if syms[s_][0] != 'G' and max(_lumc.setdefault(s_, _sl(s_))) <= CFG['rock_dark']]
+    _cnt = collections.Counter(int(v) for g_ in S for v in g_.ravel() if v in set(_dark))
+    _pool = [s_ for s_, n_ in _cnt.items() for _ in range(min(n_, 50))]
+    nrep = 0
+    for y, x in zip(*np.nonzero(M)):
+        s_ = int(grid[y + PAD, x + 1])
+        if s_ not in _lumc: _lumc[s_] = _sl(s_) if s_ else (0.0, 1.0)
+        li_, tr_ = _lumc[s_]   # by the floor a see-through edge piece is the roof's rounded rim: kept; deeper in, the floor showing is a speck
+        if li_ > CFG['rock_dark'] or (tr_ > CFG['rock_dark'] and min(TD[0][y, x], TD[1][y, x], TD[2][y, x], TD[3][y, x]) >= 2):
+            grid[y + PAD, x + 1] = rnd.choice(_pool); nrep += 1
+    print('light rock spots made dark', nrep)
 rock = grid[PAD:PAD + H8, 1:1 + W8] * M
 print('rock spots', int((rock > 0).sum()))
 
@@ -348,6 +396,11 @@ def gtile(t):
     return ground_ids[t]
 s0, s1, smax = CFG.get('shade', [8, 40, 0.35])
 RK = np.zeros((H8, W8), np.uint16); GR = np.zeros((H8, W8), np.uint16); SH = np.zeros((H8, W8), np.uint8)
+_dF = dM
+if CFG.get('rock_fill_floor'):   # (Paths of the Dead 2026-12-12) depth counted from the region's own floor only: by a level's edge (its walls,
+    _ib = np.zeros_like(M)       # its mist) the rock's gaps take the fill colour too, not the sandy floor
+    for b in R['blocks']: _ib[b['y'] * 4:(b['y'] + b['h']) * 4, b['x'] * 4:(b['x'] + b['w']) * 4] = True
+    _dF = ndimage.distance_transform_edt(~(~M & ~_ib & ~void))
 fillc = CFG.get('rock_fill')   # (Mindolluin) [r, g, b, depth]: rock more than depth spots from its edge has its gaps filled with that
 fill_ids = {}                 # colour (the stone's shadow), so the ground under it (golden earth there) shows only at the rock's edge
 def fill_id(i):
@@ -357,8 +410,11 @@ def fill_id(i):
     return fill_ids[i]
 for y, x in zip(*np.nonzero(M)):
     RK[y, x] = rock_ids[int(rock[y, x])]; GR[y, x] = gtile(under[(y, x)])
-    if fillc and dM[y, x] > fillc[3] and RK[y, x]: RK[y, x] = fill_id(int(RK[y, x]))
+    if fillc and _dF[y, x] > fillc[3] and RK[y, x]: RK[y, x] = fill_id(int(RK[y, x]))
     SH[y, x] = int(round(15 * min(1.0, max(0.0, (dM[y, x] - s0) / s1))))
+if CFG.get('rock_solid'):   # (Moria 2026-12-12) [r, g, b]: the rock is one flat colour, as the halls draw the solid rock past their walls
+    _t = np.zeros((8, 8, 4), np.uint8); _t[..., :3] = CFG['rock_solid'][:3]; _t[..., 3] = 255   # (the levels' own void is a flat 16, 0, 0)
+    _sid = len(rock_tiles); rock_tiles.append(_t); RK[M] = _sid
 # the drop (CONFIG 'drop', tools/region/drop.py): every void spot left (past the mountains, the open south) shows the far
 # valley below; ground 0xFFFF marks it, shade = how many drop spots lie above it in its column (0 = right under the edge,
 # 255 = none above), so the page hangs the earth bank under the edge

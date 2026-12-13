@@ -23,7 +23,7 @@
   const RISE = { "Crack of Doom": 9, "Mt Doom": 7, "Cirith Ungol": 6, "Orc Tower": 6.5, "Shelob's Lair": 4.5, "Morgul": 4, "Gorgoroth": 3.5,
     "White Mountains": 6, "Dimholt": 5, "Dunharrow": 4.5, "Paths of the Dead": 3.5, "Isengard": 2.5, "Rohan": 1.5, "Fangorn": 2,
     "Hornburg": 3, "Minas Tirith": 5, "Balcony": 6, "Pelennor Beacon": 3, "Pelennor Battle": 1, "Pelennor Fields": 0.6, "Ithilien": 2,
-    "Docks": 0.2, "Anduin River": 0, "Corsair Flagship": 0.3, "Ice Cave": 5, "Dwarf Halls": 1.5, "Amon Sul": 3 };
+    "Docks": 0.2, "Anduin River": 0, "Corsair Flagship": 0.3, "Ice Cave": 5, "Moria": 1.5, "Amon Sul": 3 };
 
   let THREE = null, loading = null;
   function loadThree() {
@@ -241,7 +241,10 @@
     // v323 Mount Doom: the Foot and the Slopes on the ash round the cone, the Campsite on its ledge above (tools/region/doom.region.json)
     { at: 26, src: "maps/x/R26.webp?v=323", w: 3008, h: 4480, of: { 26: [2208, 256], 29: [640, 1344], 27: [800, 2784] }, doors: [[404, 3870, 40]] },
     // v324 the Black Road: North Ithilien (the Waterfall's woods) and the road north to the Black Gate under the Ephel Duath (tools/region/blackgate.region.json)
-    { at: 60, src: "maps/x/R60.webp?v=324", w: 3392, h: 4672, of: { 60: [544, 3008], 59: [2048, 416] }, doors: [] }];
+    { at: 60, src: "maps/x/R60.webp?v=324", w: 3392, h: 4672, of: { 60: [544, 3008], 59: [2048, 416] }, doors: [] },
+    // v325 the Paths of the Dead: the Grey Vapors, the Dark Paths, the Black Chasm and the Campsite, joined by tunnels through the mountain's rock (tools/region/paths.region.json)
+    { at: 86, src: "maps/x/R86.webp?v=325", w: 5440, h: 4672, of: { 86: [4640, 3552], 88: [320, 320], 87: [1536, 1728], 85: [3456, 3392] }, doors: [] },
+    { at: 82, src: "maps/x/R82.webp?v=326", w: 3968, h: 8960, of: { 82: [320, 320], 83: [384, 2304], 84: [1600, 4640], 81: [2240, 6848] }, doors: [] }];
   // v310 the regions' own doors (tools/region/*.pack.json): door lines and hero paths between regions go door to door;
   // the old screen-to-screen links of two region screens are walked ground now and are not drawn.
   const regOf = (l) => W3R.find((r) => r.of[l]);
