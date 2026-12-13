@@ -1152,3 +1152,47 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests: walkcheck, 2P warps (quay, fields, road end), 1P arrives on the quay, online pair at 25 in sync, update
   suite. The road-end door does not open during the docks fight with the test save (a story door, as the original's
   east exit; the harness cannot boot the unjoined level to compare).
+
+## Pelargir, the twenty-second region (v330, 2026-12-13)
+
+- 24 Anduin Docks (own tile set 0x088852B0, empty tile 113: `cells.py` SWAP; key palette 4 index 2, no tile uses it),
+  named Pelargir (the port where Aragorn takes the Corsair fleet; banner 028 [24,24,"Pelargir"]). Reached by the
+  story from the Anduin Campsite's west door (1 -> 24, lands at the level's own entries). Second storage half (the
+  Anduin region, the road door's neighbour, is in the first). 1792 x 1088 px, file 100,224. `pelargir_gen.py`, page
+  script `scratchpad/anor/site16.sh`.
+- The flagship and its gangway (door -> 15 Below, the boarding) stay as drawn. The ship is cut by the level's top and
+  left edges, so the level is the region's top-left corner: `land_poly` starts inside the level (bounds are the land's
+  minus one cell, or the block's cell when that is smaller), so nothing lies past those edges.
+- Edge clean-up (`clean`) is off: on this small level it took the house's lower 64 px and every tree near the edges.
+  The two trees each edge cuts are cleared by `clear` rects instead.
+- The river follows the level's own black band under the ship and runs on east along the map's top. The 8 px redraw
+  left a strip of void between the river and the new ground east of the level, which grew a rock wall: new mountains
+  option `void_near_river` N makes void spots within N of the river river too.
+- The road's track tone is the level's cobbles (`stone` [80, 0.25, 0.15, 0.1]); the grass/track fringe picked plank
+  pieces (brown bits along the road): new region option `bank_no_red` N leaves out edge tiles with any pixel red over
+  green by more than N.
+- Doors: the road's end (3 stacked boxes) -> level 1 entry 0, the Anduin region's Campsite: 2P and 1P (1P waits for
+  the level's opening scene, WAIT 60 s) land in the Anduin region at (1552, 1204).
+- Tests: walkcheck, 2P warps (entry, gangway fight with the Corsairs, fields, road), the road door 1P and 2P, online
+  pair at 24 in sync, update suite.
+
+
+## Amon Sûl, the twenty-third region (v331, 2026-12-13)
+
+- 121 Amon Sûl (own tile set 0x08AE5390, empty tile 0, every cell unique; key palette 9 index 1, no tile uses it),
+  Weathertop's crown with the ruined ring of the watch-tower. Nothing in the game leads in (a bonus level); its one
+  door (-> 0, group 8) is story-gated, opened by the level's scripts. Second storage half (the Anduin region, the
+  door's neighbour, is in the first). 1952 x 1888 px, file 111,840. `amonsul_gen.py`, page script
+  `scratchpad/anor/site17.sh`. Banner stays 028's [118,121,"Amon Sul"].
+- The ring's north third is black sky: `block_void` makes it the hill's rock (Isengard's warm grey recolour),
+  `void_b` keeps the arches drawn in layer B over it, `void_rock` fills the sky spots between them. The arches'
+  see-through pixels showed the backdrop (blue in the preview, black in the game): new mountains option
+  `rock_under_sky` (see the README). Left: a few pixels where an arch's top meets the rock band.
+- The ring's sides cut its arches: `bite` [2, 6] (2-9 ate the arches, 1-4 left a ruler-straight edge). Its south
+  side is cut open (`clear` spots 33-44 x 80-92, a crystal cluster) for the path; the gap is the only way out.
+- Lore (FR I 11): the path wound up from the south-west, from the Road. The slope is the crown's own grey-brown
+  earth (`stone` [100, 0.12]) with its loose stones (props 5, 6, 15); the path is its darker cracked earth.
+- The story door moved from the ring's south-west corner (where the path now leaves) to the path's end at the
+  hill's foot (`move_doors`). It stays shut with the test save (gated by the level's scripts, as in the game).
+- Tests: walkcheck ALL OK, 2P warps (ring, arches, gap, slope, foot), 1P at the gap, online pair at 121 in sync,
+  update suite.

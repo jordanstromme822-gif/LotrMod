@@ -23,7 +23,7 @@
   const RISE = { "Crack of Doom": 9, "Mt Doom": 7, "Cirith Ungol": 6, "Orc Tower": 6.5, "Shelob's Lair": 4.5, "Morgul": 4, "Gorgoroth": 3.5,
     "White Mountains": 6, "Dimholt": 5, "Dunharrow": 4.5, "Paths of the Dead": 3.5, "Isengard": 2.5, "Rohan": 1.5, "Fangorn": 2,
     "Hornburg": 3, "Minas Tirith": 5, "Balcony": 6, "Pelennor Beacon": 3, "Pelennor Battle": 1, "Pelennor Fields": 0.6, "Ithilien": 2,
-    "Docks": 0.2, "Harlond": 0.2, "Anduin River": 0, "Corsair Flagship": 0.3, "Ice Cave": 5, "Moria": 1.5, "Amon Sul": 3 };
+    "Docks": 0.2, "Harlond": 0.2, "Pelargir": 0.2, "Anduin River": 0, "Corsair Flagship": 0.3, "Ice Cave": 5, "Moria": 1.5, "Amon Sul": 3 };
 
   let THREE = null, loading = null;
   function loadThree() {
@@ -146,6 +146,7 @@
   #w3d .w-ctl button{width:42px;height:42px;border-radius:50%;border:2px solid #d8b25a;background:radial-gradient(circle at 50% 30%,#2f2922,#16120f 60%,#0a0807);color:#f3ead6;font:700 18px/1 var(--display,Georgia,serif);cursor:pointer;
     box-shadow:0 0 0 2px #0d0b09,0 0 10px rgba(240,170,80,.3);display:grid;place-items:center;padding:0}
   #w3d .w-ctl button.wide{font-size:11px;letter-spacing:.02em}
+  #w3d .w-ctl button.wide.sm{font-size:9px;letter-spacing:0}
   #w3d .w-card{position:absolute;left:8px;bottom:8px;width:min(330px,calc(100% - 70px));max-height:calc(100% - 64px);overflow:auto;padding:10px 12px;box-sizing:border-box;color:#2b1d10;
     font:500 13px/1.3 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;background:radial-gradient(ellipse at 30% 40%,#fbf1d4,#ecd9a8 60%,#d2b57a);border:2px solid #b8893a;border-radius:4px;
     box-shadow:0 0 0 1px #4a3415,inset 0 0 22px rgba(120,80,30,.45),0 4px 12px rgba(0,0,0,.6)}
@@ -160,6 +161,8 @@
   #w3d .w-ctl button.on{background:radial-gradient(circle at 50% 30%,#7a5a22,#3a2a10 60%,#1a1208);color:#fff3c8;box-shadow:0 0 0 2px #0d0b09,0 0 14px rgba(255,200,90,.8)}
   #w3d .w-arr{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 74px);box-sizing:border-box;display:none;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-radius:16px;background:rgba(14,11,8,.9);border:1.5px solid #d8b25a;color:#f3e6c4;font:600 12px var(--ui,system-ui,sans-serif);z-index:3}
   #w3d .w-arr.on{display:flex}
+  #w3d .w-arr input[type=range]{width:min(150px,32vw);accent-color:#d8b25a;margin:0 2px}
+  #w3d .w-arr output{min-width:34px;text-align:right;color:#ffe9a8}
   #w3d .w-arr button{height:28px;padding:0 11px;border-radius:14px;border:1.5px solid #c99a46;background:linear-gradient(#1c1a1f,#0d0c10);color:#f3d27a;font:700 11.5px/1 var(--display,Georgia,serif);cursor:pointer}
   #w3d .w-arr button:disabled{opacity:.4}
   #w3d .w-arr button.grp{display:inline-flex;align-items:center;gap:6px}
@@ -178,6 +181,9 @@
 
   let cur = null;   // the mounted view
   // ---------- v239 arrange: player's own moves of screens, in map px {l: [dx, dy]} ----------
+  // Our own Middle-earth map (tools/world3d/me_map.py); regions are snapped onto it (lore-snapped arrangement, v329); world px.
+  const ME_MAP = { src: "maps/x/middle-earth.webp?v=328", x: -112950, y: -136926, w: 288000, h: 240000 };   // 200 px a mile, Edoras at its region's centre
+  const ME_KEY = "w3d-memap-v1", LABELS_KEY = "w3d-labels-v1";
   const ARR_KEY = "w3d-arrange-v1";
   let OFF = {}; try { OFF = JSON.parse(localStorage.getItem(ARR_KEY) || "{}") || {}; } catch (e) { OFF = {}; }
   let offHist = [], arrDoc = null, arrOn = false, keep = null, lastMount = null;
@@ -245,7 +251,9 @@
     // v325 the Paths of the Dead: the Grey Vapors, the Dark Paths, the Black Chasm and the Campsite, joined by tunnels through the mountain's rock (tools/region/paths.region.json)
     { at: 86, src: "maps/x/R86.webp?v=325", w: 5440, h: 4672, of: { 86: [4640, 3552], 88: [320, 320], 87: [1536, 1728], 85: [3456, 3392] }, doors: [] },
     { at: 82, src: "maps/x/R82.webp?v=326", w: 3968, h: 8960, of: { 82: [320, 320], 83: [384, 2304], 84: [1600, 4640], 81: [2240, 6848] }, doors: [] },
-    { at: 25, src: "maps/x/R25.webp?v=327", w: 3072, h: 1600, of: { 25: [800, 608] }, doors: [] }];
+    { at: 25, src: "maps/x/R25.webp?v=327", w: 3072, h: 1600, of: { 25: [800, 608] }, doors: [] },
+    { at: 24, src: "maps/x/R24.webp?v=330", w: 1792, h: 1088, of: { 24: [0, 0] }, doors: [] },
+    { at: 121, src: "maps/x/R121.webp?v=331", w: 1952, h: 1888, of: { 121: [736, 96] }, doors: [] }];
   // v310 the regions' own doors (tools/region/*.pack.json): door lines and hero paths between regions go door to door;
   // the old screen-to-screen links of two region screens are walked ground now and are not drawn.
   const regOf = (l) => W3R.find((r) => r.of[l]);
@@ -316,7 +324,21 @@
       c.strokeStyle = "rgba(216,178,90,0.10)"; c.lineWidth = 2; c.strokeRect(0, 0, 256, 256);
       const tx = new THREE.CanvasTexture(g); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; const S = spanW * 8; tx.repeat.set(S / 24, S / 24); tx.anisotropy = maxAniso;
       const gm = new THREE.Mesh(new THREE.PlaneGeometry(S, S), new THREE.MeshLambertMaterial({ map: tx, color: 0x8a7a68 }));
-      gm.rotation.x = -Math.PI / 2; gm.position.set(cxW, -0.6, czW); scene.add(gm);
+      gm.rotation.x = -Math.PI / 2; gm.position.set(cxW, -0.6, czW); gm.material.depthWrite = false; gm.renderOrder = -2; scene.add(gm);   // no depth, so the map above it never flickers
+    }
+    // Middle-earth map under the screens, see-through; loaded the first time it is shown.
+    let meOp = 0; try { meOp = Math.max(0, Math.min(100, +localStorage.getItem(ME_KEY) || 0)); } catch (e) { meOp = 0; }
+    let meMesh = null;
+    let labelsOn = true; try { labelsOn = localStorage.getItem(LABELS_KEY) !== "0"; } catch (e) {}
+    function meShow() {
+      if (meOp > 0 && !meMesh) {
+        const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+        meMesh = new THREE.Mesh(new THREE.PlaneGeometry(ME_MAP.w / U, ME_MAP.h / U), mat);
+        meMesh.rotation.x = -Math.PI / 2; meMesh.position.set((ME_MAP.x + ME_MAP.w / 2) / U, -0.58, (ME_MAP.y + ME_MAP.h / 2) / U); meMesh.renderOrder = -1; scene.add(meMesh);
+        new THREE.TextureLoader().load(ME_MAP.src, (tx) => { if (view.dead) { tx.dispose(); return; } tx.anisotropy = maxAniso; mat.map = tx; mat.needsUpdate = true; meMesh.userData.ready = true; meShow(); });
+      }
+      if (meMesh) { meMesh.visible = meOp > 0 && !!meMesh.userData.ready; meMesh.material.opacity = meOp / 100; }
+      dirty();
     }
 
     // Slabs.
@@ -565,6 +587,8 @@
       camera.position.set(cam.x + cam.dist * sp * Math.sin(cam.az), ty + cam.dist * cp, cam.z + cam.dist * sp * Math.cos(cam.az));
       camera.lookAt(cam.x, ty, cam.z);
       scene.fog.near = cam.dist * 1.6 + 40; scene.fog.far = cam.dist * 4.5 + 200;
+      const nf = Math.max(0.5, cam.dist / 400), ff = Math.max(4000, cam.dist * 6 + 400);   // a wide world needs a far reach; near grows with it for depth precision
+      if (camera.near !== nf || camera.far !== ff) { camera.near = nf; camera.far = ff; camera.updateProjectionMatrix(); }
     }
     function fitTo(ls, instant) {
       const ks = ls.map((l) => tiles[l]).filter(Boolean); if (!ks.length) return;
@@ -584,10 +608,21 @@
     });
     hud.addEventListener("click", (e) => { const b = e.target.closest("[data-h]"); if (!b) return; e.preventDefault(); pickHero(+b.dataset.h); });
     const ctl = document.createElement("div"); ctl.className = "w-ctl"; root.appendChild(ctl);
-    ctl.innerHTML = '<button type="button" data-c="in" aria-label="Zoom in">+</button><button type="button" data-c="out" aria-label="Zoom out">−</button><button type="button" data-c="rl" aria-label="Turn left">⟲</button><button type="button" data-c="rr" aria-label="Turn right">⟳</button><button type="button" data-c="tilt" class="wide" aria-label="Tilt">3D</button><button type="button" data-c="all" class="wide" aria-label="Whole campaign">ALL</button><button type="button" data-c="move" class="wide" aria-label="Arrange screens">MOVE</button><button type="button" data-c="join" class="wide" aria-label="Pick maps to connect">JOIN</button>';
+    ctl.innerHTML = '<button type="button" data-c="in" aria-label="Zoom in">+</button><button type="button" data-c="out" aria-label="Zoom out">−</button><button type="button" data-c="rl" aria-label="Turn left">⟲</button><button type="button" data-c="rr" aria-label="Turn right">⟳</button><button type="button" data-c="tilt" class="wide" aria-label="Tilt">3D</button><button type="button" data-c="all" class="wide" aria-label="Whole campaign">ALL</button><button type="button" data-c="labels" class="wide sm" aria-label="Show or hide labels">LABELS</button><button type="button" data-c="join" class="wide" aria-label="Pick maps to connect">JOIN</button><button type="button" data-c="map" class="wide" aria-label="Middle-earth map underneath">MAP</button>';
     const arrBar = document.createElement("div"); arrBar.className = "w-arr"; root.appendChild(arrBar);
     arrBar.innerHTML = '<span>Drag a screen to slide it</span><button type="button" data-r="undo">UNDO</button><button type="button" data-r="reset">RESET</button><button type="button" data-r="done">DONE</button>';
     const joinBar = document.createElement("div"); joinBar.className = "w-arr"; root.appendChild(joinBar);
+    const meBar = document.createElement("div"); meBar.className = "w-arr"; root.appendChild(meBar);
+    meBar.innerHTML = '<span>Middle-earth map</span><input type="range" min="0" max="100" step="5" aria-label="Map see-through"><output></output><button type="button" data-m="done">DONE</button>';
+    const meIn = meBar.querySelector("input"), meOut = meBar.querySelector("output");
+    let meOn = false;
+    function meUi() {
+      ctl.querySelector('[data-c="map"]').classList.toggle("on", meOn || meOp > 0); meBar.classList.toggle("on", meOn);
+      meIn.value = meOp; meOut.textContent = meOp ? meOp + "%" : "off";
+    }
+    meIn.addEventListener("input", () => { meOp = +meIn.value; try { localStorage.setItem(ME_KEY, String(meOp)); } catch (e) {} meUi(); meShow(); });
+    meBar.addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; e.preventDefault(); meOn = false; meUi(); });
+    ["pointerdown", "touchstart", "wheel"].forEach((ev) => meBar.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
     const JCOL = ["#ffd24a", "#4aa8ff", "#5ee07a", "#ff6a5a", "#c07bff", "#3fe0e0", "#ff9a3a", "#ff7ac8"];
     let joinMarks = [];
     function joinDraw() {   // a coloured glow and outline on every screen picked to be connected
@@ -626,8 +661,8 @@
       joinDraw();
     });
     function arrUi() {
-      const mb = ctl.querySelector('[data-c="move"]'); mb.classList.toggle("on", arrOn); arrBar.classList.toggle("on", arrOn);
-      labLayer.style.display = arrOn ? "none" : "";
+      arrBar.classList.toggle("on", arrOn);
+      labLayer.style.display = arrOn || !labelsOn ? "none" : ""; ctl.querySelector('[data-c="labels"]').classList.toggle("on", labelsOn);
       arrBar.querySelector('[data-r="undo"]').disabled = !offHist.length; arrBar.querySelector('[data-r="reset"]').disabled = !Object.keys(OFF).length;
     }
     arrBar.addEventListener("click", (e) => {
@@ -642,8 +677,10 @@
       else if (c === "rl") goal.az += Math.PI / 4; else if (c === "rr") goal.az -= Math.PI / 4;
       else if (c === "tilt") { goal.pol = goal.pol > 0.3 ? 0.02 : 0.95; b.textContent = goal.pol > 0.3 ? "TOP" : "3D"; }
       else if (c === "all") { goal.az = 0; goal.pol = 0.5; fitTo(sel(hero)); }
-      else if (c === "move") { arrOn = !arrOn; if (arrOn && joinOn) { joinOn = false; joinDraw(); } arrUi(); if (arrOn) { showCard(-1); help.style.display = "none"; } return; }
-      else if (c === "join") { joinOn = !joinOn; if (joinOn && arrOn) { arrOn = false; arrUi(); } if (joinOn) { showCard(-1); help.style.display = "none"; JG = JG.filter((g) => g.length); JG.push([]); joinCur = JG.length - 1; } else { JG = JG.filter((g) => g.length); joinCur = 0; } joinDraw(); return; }
+      else if (c === "labels") { labelsOn = !labelsOn; try { localStorage.setItem(LABELS_KEY, labelsOn ? "1" : "0"); } catch (e) {} arrUi(); dirty(); return; }
+      else if (c === "map") { meOn = !meOn; if (meOn && !meOp) { meOp = 50; try { localStorage.setItem(ME_KEY, "50"); } catch (e) {} meShow(); } if (meOn) { if (arrOn) { arrOn = false; arrUi(); } if (joinOn) ctl.querySelector('[data-c="join"]').click(); showCard(-1); help.style.display = "none"; } meUi(); return; }
+      else if (c === "move") { if (meOn) { meOn = false; meUi(); } arrOn = !arrOn; if (arrOn && joinOn) { joinOn = false; joinDraw(); } arrUi(); if (arrOn) { showCard(-1); help.style.display = "none"; } return; }
+      else if (c === "join") { if (meOn) { meOn = false; meUi(); } joinOn = !joinOn; if (joinOn && arrOn) { arrOn = false; arrUi(); } if (joinOn) { showCard(-1); help.style.display = "none"; JG = JG.filter((g) => g.length); JG.push([]); joinCur = JG.length - 1; } else { JG = JG.filter((g) => g.length); joinCur = 0; } joinDraw(); return; }
       flying = true; dirty();
     });
     const help = document.createElement("div"); help.className = "w-help"; help.textContent = "Drag to move · pinch to zoom · twist to turn · two fingers up/down to tilt · tap a screen"; root.appendChild(help);
@@ -859,10 +896,10 @@
       regionMeshes.forEach((q) => { q.mat.map && q.mat.map.dispose(); q.mat.dispose(); q.m.geometry.dispose(); });
       renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); root.remove();
     };
-    view.api = { pickHero, showCard, fitTo, cam, goal, tiles, layout: L, dirty, bridges, regions: regionMeshes, hero: () => hero, ty: () => ty, moves: () => JSON.parse(JSON.stringify(OFF)), arrange: (on) => { arrOn = !!on; arrUi(); }, joins: () => JSON.parse(JSON.stringify(JG.filter((g) => g.length))), join: (on) => { if (!!on !== joinOn) ctl.querySelector('[data-c="join"]').click(); }, joinTap, joinDraw };
+    view.api = { pickHero, showCard, fitTo, cam, goal, tiles, layout: L, dirty, bridges, regions: regionMeshes, hero: () => hero, ty: () => ty, moves: () => JSON.parse(JSON.stringify(OFF)), arrange: (on) => { arrOn = !!on; arrUi(); }, joins: () => JSON.parse(JSON.stringify(JG.filter((g) => g.length))), join: (on) => { if (!!on !== joinOn) ctl.querySelector('[data-c="join"]').click(); }, joinTap, joinDraw, meMap: (v) => { if (v != null) { meOp = v; meUi(); meShow(); } return meOp; } };
     if (keep) { const kp = keep; keep = null; touched = true; ty = kp.ty || 0; Object.assign(cam, kp.cam); Object.assign(goal, kp.cam); if (kp.hero >= 0) pickHero(kp.hero); }
     else fitTo(sel(-1), true);
-    arrUi(); joinDraw(); applyCam(); dirty();
+    arrUi(); joinDraw(); meUi(); meShow(); applyCam(); dirty();
   }
 
   window.World3D = { mount, unmount, layout, get view() { return cur; } };

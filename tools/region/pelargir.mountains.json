@@ -1,0 +1,163 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  24
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 12,
+ "terrace": [
+  10000,
+  10000
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   24,
+   28,
+   36
+  ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
+  "13": [
+   70,
+   72,
+   74
+  ],
+  "14": [
+   94,
+   96,
+   98
+  ],
+  "15": [
+   8,
+   8,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  4,
+  2
+ ],
+ "block_void": 0,
+ "open": [
+  [
+   1372,
+   330,
+   1972,
+   610
+  ]
+ ],
+ "open_wobble": 5,
+ "min_piece": 40,
+ "water_tone": [
+  1.0,
+  1.0
+ ],
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    24,
+    99,
+    123
+   ],
+   [
+    115,
+    198,
+    189
+   ]
+  ],
+  "why": "the Anduin: the game's own water ripples (Isengard's maps/x/M51w.png) recoloured along the turquoise of the Banks' own river (the story map's level 0 picture: 3rd and 90th percentile of its open water)"
+ },
+ "under_tone": [
+  "grass"
+ ],
+ "border_wobble": 14,
+ "quiet_block_void": 1,
+ "bank_holes": 4000,
+ "why_open": "the road's end, at the door to the Anduin Campsite",
+ "why": "the low hills of Lebennin round the quay's fields; key colour palette 4 index 2: no tile of the level shows it",
+ "void_b": 1,
+ "why_void_b": "pieces drawn in layer B over empty layer A spots stay, with the river under them",
+ "water_under": 2,
+ "crumbs_river": 200,
+ "fill_holes": 400,
+ "no_lone_rock": 1,
+ "void_near_river": 8,
+ "why_border": "a small region: the map border rock only 96 px deep, not the Anduin region's 320",
+ "why_terrace": "no ledges of the fields' straw between the hills' rock: one mass"
+}

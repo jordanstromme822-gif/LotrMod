@@ -1,0 +1,100 @@
+{
+ "why": "the slope as the crown shows it; nothing on the path or the entry",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   976,
+   696,
+   120
+  ],
+  [
+   956,
+   1652,
+   120
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     1036,
+     706
+    ],
+    [
+     1044,
+     832
+    ],
+    [
+     986,
+     976
+    ],
+    [
+     856,
+     1126
+    ],
+    [
+     996,
+     1296
+    ],
+    [
+     1166,
+     1426
+    ],
+    [
+     1066,
+     1566
+    ],
+    [
+     956,
+     1772
+    ]
+   ],
+   "w": 96
+  }
+ ],
+ "groves": {
+  "tones": [
+   "dirt"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the crown's loose stones down the slope",
+    "ids": [
+     5,
+     6,
+     15
+    ],
+    "tones": [
+     "dirt"
+    ],
+    "gap": [
+     6,
+     80
+    ],
+    "seed": 121,
+    "p": 0.02
+   },
+   {
+    "kind": "grove",
+    "why": "the crown's dark crystal clusters, few and far apart",
+    "ids": [
+     12,
+     17
+    ],
+    "tones": [
+     "dirt"
+    ],
+    "gap": [
+     70,
+     140
+    ],
+    "seed": 122,
+    "p": 0.5
+   }
+  ]
+ }
+}

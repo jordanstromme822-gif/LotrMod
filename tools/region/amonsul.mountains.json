@@ -1,0 +1,157 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  121
+ ],
+ "band_out": 900,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 12,
+ "terrace": [
+  10000,
+  10000
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  9,
+  1
+ ],
+ "block_void": [
+  "Amon Sul"
+ ],
+ "min_piece": 40,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   960,
+   696,
+   1128,
+   896
+  ],
+  [
+   536,
+   1632,
+   1336,
+   1972
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "open_keeps_block_void": 1,
+ "no_lone_rock": 1,
+ "fill_holes": 300,
+ "quiet_block_void": 1,
+ "under_tone": [
+  "dirt"
+ ],
+ "rock_under_max": 64,
+ "bite": {
+  "Amon Sul": [
+   2,
+   6
+  ]
+ },
+ "bite_keeps_open": 1,
+ "road_wobble": 16,
+ "recolour": {
+  "1": [
+   24,
+   32,
+   32
+  ],
+  "2": [
+   40,
+   40,
+   40
+  ],
+  "3": [
+   56,
+   48,
+   40
+  ],
+  "4": [
+   72,
+   64,
+   56
+  ],
+  "5": [
+   88,
+   80,
+   72
+  ],
+  "6": [
+   104,
+   96,
+   88
+  ],
+  "7": [
+   120,
+   112,
+   104
+  ],
+  "8": [
+   152,
+   140,
+   140
+  ],
+  "9": [
+   184,
+   168,
+   176
+  ],
+  "10": [
+   8,
+   8,
+   8
+  ],
+  "11": [
+   24,
+   24,
+   24
+  ],
+  "12": [
+   40,
+   36,
+   32
+  ],
+  "13": [
+   72,
+   64,
+   56
+  ],
+  "14": [
+   96,
+   88,
+   80
+  ],
+  "15": [
+   8,
+   8,
+   8
+  ]
+ },
+ "void_b": 1,
+ "void_rock": 1,
+ "rock_under_min": 1,
+ "rock_under_reach": 2,
+ "rock_under_sky": 1,
+ "why": "Weathertop's steep grey flanks round the ring and the slope (Isengard's warm grey); key colour palette 9 index 1: no tile of the level shows it",
+ "why_open": "the ring's south gap and the hill's foot, where the path leaves the map"
+}

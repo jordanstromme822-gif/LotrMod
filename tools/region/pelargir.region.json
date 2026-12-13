@@ -1,0 +1,211 @@
+{
+ "name": "Pelargir",
+ "why": "Pelargir, the Anduin Docks, as one region (Phase 3, 2026-12-13): the quay where the Corsair flagship lies, the river along the map's top, the fields of Lebennin to the south and east.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 11,
+ "origin_px": [
+  34000,
+  20000
+ ],
+ "land_poly": [
+  [
+   34832,
+   21000
+  ],
+  [
+   36440,
+   21000
+  ],
+  [
+   36440,
+   21992
+  ],
+  [
+   34804,
+   21992
+  ],
+  [
+   34804,
+   21430
+  ],
+  [
+   34832,
+   21430
+  ]
+ ],
+ "why_poly": "the fields round the quay; hills close them south and east",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 25,
+ "blocks": [
+  {
+   "name": "Anduin Docks",
+   "level": 24,
+   "cell": [
+    24,
+    30
+   ],
+   "tone": "grass",
+   "clean": "",
+   "clear": [
+    [
+     0,
+     58,
+     4,
+     64
+    ],
+    [
+     24,
+     60,
+     37,
+     64
+    ],
+    [
+     54,
+     24,
+     64,
+     40
+    ],
+    [
+     61,
+     16,
+     64,
+     24
+    ]
+   ]
+  }
+ ],
+ "source_levels": [
+  24
+ ],
+ "tones": {
+  "grass": {
+   "levels": [
+    24
+   ],
+   "top": 200,
+   "grass": 1,
+   "max_tiles": 40,
+   "specks": {
+    "warm_lo": -100,
+    "lum_hi": 999,
+    "red_hi": 28,
+    "n": 2
+   },
+   "why": "the quay's own green grass"
+  },
+  "track": {
+   "levels": [
+    24
+   ],
+   "top": 400,
+   "grass": 0,
+   "stone": [
+    80,
+    0.25,
+    0.15,
+    0.1
+   ],
+   "specks": {
+    "warm_lo": -100,
+    "lum_hi": 999,
+    "red_hi": 16,
+    "n": 2
+   },
+   "max_tiles": 24,
+   "with": "grass",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       35238,
+       21412
+      ],
+      [
+       35308,
+       21430
+      ],
+      [
+       35568,
+       21450
+      ],
+      [
+       35868,
+       21400
+      ],
+      [
+       36440,
+       21430
+      ]
+     ],
+     "w": 56,
+     "wobble": 12,
+     "note": "the road east from the quay, along the river towards the Anduin Campsite"
+    }
+   ],
+   "why": "the quay's own cobbled path, on east as a road"
+  }
+ },
+ "rivers": [
+  {
+   "pts": [
+    [
+     34468,
+     21430
+    ],
+    [
+     34768,
+     21320
+    ],
+    [
+     34896,
+     21272
+    ],
+    [
+     35024,
+     21188
+    ],
+    [
+     35168,
+     21110
+    ],
+    [
+     35280,
+     21055
+    ],
+    [
+     35528,
+     21040
+    ],
+    [
+     35868,
+     21055
+    ],
+    [
+     36740,
+     21040
+    ]
+   ],
+   "w": 120,
+   "wobble": 8,
+   "margin": 0,
+   "note": "the Anduin along the quay (the level's own black band under the ship), on east along the map's top"
+  }
+ ],
+ "why_rivers": "the Anduin past the quay, see-through water drawn by the page",
+ "fringe": "tone",
+ "bank_cols": true,
+ "shore_plain": [
+  "grass"
+ ],
+ "bank_no_red": 30,
+ "ground_walkable": 1,
+ "tone_clean": 2
+}

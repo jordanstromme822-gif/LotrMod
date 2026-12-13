@@ -1,0 +1,113 @@
+{
+"_": "Lore spots in miles from Edoras (x east, y south) for each region's 'at' screen, used to fit the Middle-earth map under the 3D World.",
+"51": [
+-125,
+-95,
+"Isengard"
+],
+"37": [
+-80,
+-165,
+"Fangorn"
+],
+"46": [
+-95,
+-35,
+"Helm's Deep"
+],
+"114": [
+0,
+0,
+"Edoras"
+],
+"32": [
+5,
+18,
+"Dunharrow"
+],
+"23": [
+14,
+28,
+"Dimholt"
+],
+"86": [
+25,
+55,
+"Paths of the Dead"
+],
+"90": [
+210,
+12,
+"Anórien"
+],
+"103": [
+300,
+55,
+"Mindolluin"
+],
+"69": [
+320,
+42,
+"Minas Tirith"
+],
+"97": [
+342,
+46,
+"Pelennor"
+],
+"25": [
+333,
+62,
+"Harlond"
+],
+"2": [
+365,
+235,
+"Pelargir"
+],
+"75": [
+393,
+42,
+"Minas Morgul"
+],
+"7": [
+408,
+28,
+"Cirith Ungol"
+],
+"60": [
+380,
+-70,
+"Ithilien"
+],
+"40": [
+455,
+-75,
+"Gorgoroth"
+],
+"26": [
+500,
+0,
+"Mount Doom"
+],
+"82": [
+-178,
+-365,
+"Moria"
+],
+"24": [
+355,
+226,
+"Pelargir docks"
+],
+"99": [
+352,
+60,
+"Camps"
+],
+"123": [
+255,
+82,
+"White Mountains"
+]
+}

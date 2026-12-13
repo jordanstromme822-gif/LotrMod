@@ -104,6 +104,9 @@ if R.get('water8') is not None:               # (Edoras' rivers, 2026-12-05) wat
         sz_ = ndimage.sum(void & ~R['water8'], lab_, range(1, n_ + 1)); wnear = ndimage.binary_dilation(R['water8'], iterations=2)
         small = np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if v <= CFG['bank_holes'] and i + 1 not in outer_]) & wnear
         R['water8'] = R['water8'] | small; print('bank holes made river', int(small.sum()))
+    if CFG.get('void_near_river'):            # (Pelargir 2026-12-13) N: void spots within N spots of the river (the strip the river's
+        _vn = void & ~R['water8'] & ndimage.binary_dilation(R['water8'], iterations=CFG['void_near_river'])   # 8 px redraw left between its
+        R['water8'] = R['water8'] | _vn; print('void by the river made river', int(_vn.sum()))   # water and the new ground) are the river too, not a rock wall
     void &= ~R['water8']                      # mountains or drop there; the game's water layer shows through it
 land = ~void
 excl = np.zeros_like(void)
@@ -251,12 +254,17 @@ UNDER = []
 if CFG.get('rock_under'):       # (Minas Tirith) a level's edge piece with see-through pixels (the wall's stepped top) beside the rock
     _, _, _urgb, _, _upx = load(rom, CFG.get('region_levels', [50, 51, 55]))   # showed the game's backdrop colour through them: the
     near_ = ndimage.binary_dilation(M, iterations=CFG.get('rock_under_reach', 1), structure=np.ones((3, 3), bool)) & ~M   # (Morgul: 'rock_under_reach' 3, 'rock_under_min' 1)   # piece moves up to layer B and the rock runs
+    if CFG.get('rock_under_sky'):   # (Amon Sûl 2026-12-13) every layer-B piece over an empty layer-A spot (void_b keeps them) whose own
+        near_ |= ~M & np.array([[a[0] == 0 and b[0] != 0 for a, b in zip(ra, rb)] for ra, rb in zip(GA, GB)])   # see-through pixels show the sky: the ring's arches inside, far from the rock's edge, get rock under them too
     for y, x in zip(*np.nonzero(near_)):        # on under it (a key tile in layer A, its rock grown with the rest)
         a_, b_ = GA[y][x], GB[y][x]
         if not isinstance(a_[0], int) or not isinstance(b_[0], int): continue
         if a_[0] == 0 and b_[0] != 0:            # a roof or wall top drawn in layer B over an empty spot: rock goes under it as it is
             if (pix(_upx[b_[0]]) == 0).sum() >= CFG.get('rock_under_min', 2): UNDER.append((int(y), int(x), b_, GC[y][x]))
             continue
+        if CFG.get('rock_under_sky') and a_[0] != 0 and b_[0] != 0 and (pix(_upx[a_[0]]) == 0).sum() >= CFG.get('rock_under_min', 2) \
+                and M[max(0, y - 1):y + 2, max(0, x - 1):x + 2].any():   # (Amon Sûl) the ground's sky edge under a pillar: its see-through
+            UNDER.append((int(y), int(x), b_, GC[y][x])); continue      # pixels showed the sky; the rock takes layer A, the pillar stays
         if a_[0] == 0 or b_[0] != 0: continue
         if (pix(_upx[a_[0]]) == 0).sum() < CFG.get('rock_under_min', 2): continue
         if (pix(_upx[a_[0]]) == 0).sum() > CFG.get('rock_under_max', 64): continue   # (Morgul) the dithered water: the game's water layer shows through it, not rock

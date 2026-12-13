@@ -1,0 +1,71 @@
+{
+ "slot": 121,
+ "tileset_level": 121,
+ "levels": [
+  {
+   "level": 121,
+   "block": "Amon Sul"
+  }
+ ],
+ "walked": [],
+ "aliases": [],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   59
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "move_doors": {
+  "121": [
+   160,
+   1596,
+   120,
+   30
+  ]
+ },
+ "why_move_doors": "the ring's story exit (-> 0) stood in its south-west corner, where the path now leaves the ring: it moves to the path's end at the hill's foot",
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "table_room": 32,
+ "why_base": "the second half of the region window: its story door's region, the Anduin, is in the first",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1000,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "the level keeps its groups, scripts and paths",
+ "rim_swappable": 1
+}
