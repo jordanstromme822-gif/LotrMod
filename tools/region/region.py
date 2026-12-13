@@ -797,6 +797,7 @@ if any(SPECIAL(tn) for tn in CFG['tones']):
         def BANK_OK(k):
             im, tr = tpx(k); q = im[~tr].reshape(-1, 3).astype(int)
             grey = (np.abs(q[:, 0] - q[:, 2]) < 10) & (np.abs(q[:, 1] - q[:, 2]) < 10) & (q.mean(1) > 70)   # rubble stone
+            if CFG.get('bank_no_red') is not None and ((q[:, 0] - q[:, 1]) > CFG['bank_no_red']).any(): return False   # (Pelargir 2026-12-13) no plank bits
             return not grey.any() and all(tuple(int(u) for u in v) in okc for v in q)
     for L in levels:
         g = grids[L]; h8, w8 = len(g) * 4, len(g[0]) * 4

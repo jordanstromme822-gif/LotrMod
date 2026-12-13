@@ -1,0 +1,91 @@
+{
+ "slot": 24,
+ "tileset_level": 24,
+ "levels": [
+  {
+   "level": 24,
+   "block": "Anduin Docks"
+  }
+ ],
+ "walked": [],
+ "aliases": [],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [
+  3,
+  4,
+  5,
+  8,
+  11,
+  12,
+  14,
+  17,
+  18,
+  19,
+  22,
+  25,
+  26,
+  29,
+  34
+ ],
+ "zones": [
+  [
+   0,
+   34
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   1622,
+   320,
+   32,
+   100,
+   1,
+   0,
+   "the road's end, east: back to the Anduin Campsite (its own entry 0)"
+  ],
+  [
+   1622,
+   420,
+   32,
+   100,
+   1,
+   0,
+   "the road's end, east: back to the Anduin Campsite (its own entry 0)"
+  ],
+  [
+   1622,
+   520,
+   32,
+   100,
+   1,
+   0,
+   "the road's end, east: back to the Anduin Campsite (its own entry 0)"
+  ]
+ ],
+ "arrivals": [],
+ "why_doors": "the story's door from the Campsite (level 1, west edge) comes in at the quay's own entries; the road's end leads back",
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "table_room": 32,
+ "why_base": "the second half of the region window: its neighbour by the road's door, the Anduin region, is in the first",
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "forest_max_a": 1000,
+ "split_far": 1,
+ "scripts": true,
+ "why_scripts": "the level keeps its groups, scripts and paths (the boarding of the flagship)",
+ "rim_swappable": 1
+}

@@ -1,0 +1,74 @@
+{
+ "why": "the fields as the quay shows them; nothing on the road, the entry or the gangway",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   493,
+   407,
+   120
+  ],
+  [
+   1572,
+   470,
+   120
+  ],
+  [
+   300,
+   180,
+   120
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     470,
+     452
+    ],
+    [
+     540,
+     470
+    ],
+    [
+     800,
+     490
+    ],
+    [
+     1100,
+     440
+    ],
+    [
+     1672,
+     470
+    ]
+   ],
+   "w": 104
+  }
+ ],
+ "groves": {
+  "tones": [
+   "grass"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the quay's autumn bushes on the fields of Lebennin, far apart",
+    "ids": [
+     13
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     34,
+     70
+    ],
+    "seed": 243,
+    "p": 0.3
+   }
+  ]
+ }
+}

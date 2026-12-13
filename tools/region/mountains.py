@@ -104,6 +104,9 @@ if R.get('water8') is not None:               # (Edoras' rivers, 2026-12-05) wat
         sz_ = ndimage.sum(void & ~R['water8'], lab_, range(1, n_ + 1)); wnear = ndimage.binary_dilation(R['water8'], iterations=2)
         small = np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if v <= CFG['bank_holes'] and i + 1 not in outer_]) & wnear
         R['water8'] = R['water8'] | small; print('bank holes made river', int(small.sum()))
+    if CFG.get('void_near_river'):            # (Pelargir 2026-12-13) N: void spots within N spots of the river (the strip the river's
+        _vn = void & ~R['water8'] & ndimage.binary_dilation(R['water8'], iterations=CFG['void_near_river'])   # 8 px redraw left between its
+        R['water8'] = R['water8'] | _vn; print('void by the river made river', int(_vn.sum()))   # water and the new ground) are the river too, not a rock wall
     void &= ~R['water8']                      # mountains or drop there; the game's water layer shows through it
 land = ~void
 excl = np.zeros_like(void)

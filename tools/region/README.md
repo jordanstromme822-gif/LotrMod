@@ -154,6 +154,12 @@ it, so pack `move_entries` puts the arrival on the quay. A river region whose wa
 black. New options: mountains `water_under`, `crumbs_river`, region `shore_plain`, pack `move_entries`
 (docs/findings.md).
 
+Pelargir (`pelargir.build.json`, v330) is the twenty-second: 24 Anduin Docks (slot, own tile set 0x088852B0, empty tile
+113) from `pelargir_gen.py`. The Corsair flagship's gangway is the story's door on (-> 15), so the ship stays whole: the
+level sits at the region's top-left corner (its `land_poly` starts inside the level, so the bounds add no ground past
+its top and left edges and the ship runs to the map's edge as in the game). A road east ends at a door back to the
+Anduin Campsite (level 1, entry 0). New options: mountains `void_near_river`, region `bank_no_red`.
+
 ## The 3D World (Story map) and regions
 
 Each region's picture and screen offsets sit in `W3R` (module 041-world3djs). Since v310 each entry also lists its
