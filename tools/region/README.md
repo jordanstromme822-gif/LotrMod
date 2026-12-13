@@ -146,6 +146,14 @@ The Mines of Moria (`moria.build.json`, v326) is the twentieth: 82 Hall Top (slo
 `moria_gen.py`, one band per hall, in flat rock (`rock_solid`: the halls' own 16, 0, 0 past their walls). A region
 with aliases needs `tools/page/mountains.py --also` listing them, or its rock is not drawn in those slots.
 
+The Harlond (`harlond.build.json`, v327) is the twenty-first: 25 Minas Tirith Docks (slot, own tile set 0x0888C7C4,
+empty tile 13) from `harlond_gen.py`, with the Anduin north of it and a road east to the story's door to the Outpost
+(107). The moored flagship the level's edges cut is cleared to the river by a per-column `clear`; its pier went with
+it, so pack `move_entries` puts the arrival on the quay. A river region whose water is page-drawn needs its
+`water.png` (`tools/region/water.py`, here the Anduin's own as v317) before `tools/page/mountains.py`, or the river is
+black. New options: mountains `water_under`, `crumbs_river`, region `shore_plain`, pack `move_entries`
+(docs/findings.md).
+
 ## The 3D World (Story map) and regions
 
 Each region's picture and screen offsets sit in `W3R` (module 041-world3djs). Since v310 each entry also lists its

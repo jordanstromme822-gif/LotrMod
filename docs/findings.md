@@ -1126,3 +1126,29 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests: walkcheck (the passage joins), 2P warps through all four halls, doors 82 -> 83 and 84 -> 81 land at the
   aliases' entries with the rock drawn, 1P at alias 81, online pair at 82 in sync, update suite. The Hall's door to
   Balin's Tomb does not open with the test save (a story door).
+
+## The Harlond, the twenty-first region (v327, 2026-12-13)
+
+- The picture-19 regions left after plan row 11: the Harlond (25), the Anduin Docks (24) and Amon Sûl (121). 25 Minas
+  Tirith Docks has its own tile set (0x0888C7C4, empty tile 13: `cells.py` SWAP). Reached by the story from 14 Above
+  (the Corsair flagship); its story exit (-> 107, the Outpost) moves to the end of a new road east (pack
+  `move_doors`). Second storage half (Mindolluin, the door's neighbour, is in the first). 3072 x 1600 px, file
+  105,332. One zone (A 308). `harlond_gen.py`, page script `scratchpad/anor/site15.sh`.
+- The moored flagship's hull, cut by the level's top and left edges, its gangway and the pier: block `clear` rows per
+  8 px column (`HULL` in the gen, found by a flood over the brown and black cells stopped by grass and pale stone),
+  with river `margin` 0 so the cleared spots are water. The obelisks on the shore and the posts standing in the
+  void stay. The level's two entries stood on the pier: new pack option `move_entries` {"id.player": [x, y]} (level
+  px) puts them on the quay's grass.
+- The quay tower's roof and walls are layer B over empty layer A spots: mountains `void_b` keeps them, and new
+  `water_under` N gives such pieces within N spots of the river a key tile under them (the river shows through
+  their see-through pixels, not the backdrop).
+- New mountains `crumbs_river` N: pieces of ground of at most N spots outside the levels left between the hills'
+  rock and the river (the far bank's crumbs) become river. `fill_holes` 400 fills a grass pocket in the hills.
+- New region option `shore_plain` [tones]: the new shore's lips only from tiles of those tones' colours that are
+  mostly straw (the quay's stone edge and the pier's planks drew long grey and brown stripes along the new shore).
+- Page water: `tools/region/water.py` must write the mountains dir's `water.png` before `tools/page/mountains.py`, or
+  the layer has no `water` and the river is black (first 2P test). The Harlond uses the Anduin's own (v317).
+- Banner: levels 24-25 were one "Docks" name; 25 is now "Harlond" (028 REG; 041 height 0.2).
+- Tests: walkcheck, 2P warps (quay, fields, road end), 1P arrives on the quay, online pair at 25 in sync, update
+  suite. The road-end door does not open during the docks fight with the test save (a story door, as the original's
+  east exit; the harness cannot boot the unjoined level to compare).

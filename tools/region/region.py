@@ -845,11 +845,16 @@ for L in levels:
             nb = ndimage.binary_dilation(tr, iterations=2)
             for v in im[nb & ~tr]: SHORE_COL[tuple(int(u) for u in v)] += 1
 OK_COL = grav_col | {k for k, n in SHORE_COL.items() if n >= 40}
+if CFG.get('shore_plain'): OK_COL = set().union(*[tones[tn]['cols'] for tn in CFG['shore_plain']])   # (Harlond 2026-12-13) [tone names] lips of those tones' colours only: the quay's stone edge and the pier's planks drew
+                                             # long grey and brown stripes along a new shore
 def key_ok(k):
     im, tr = tpx(k)
     landpx = im[~tr]
     if not CFG.get('shore_green') and any(int(v[1]) > int(v[0]) + 6 for v in landpx): return False   # (Fangorn: the levels' own grassy lips)
     if CFG.get('shore_lum_hi') and len(landpx) and (landpx.mean(1) > CFG['shore_lum_hi']).any(): return False   # (Anduin) no bits of the levels' white boulders in a bank
+    if CFG.get('shore_plain') and len(landpx):   # (Harlond) and mostly the straw's own yellow-green: no planks (red over green), no grey stone
+        q_ = landpx.astype(int)
+        if ((q_[:, 1] > q_[:, 2] + 35) & (q_[:, 0] < q_[:, 1] + 30)).mean() < 0.8: return False
     return all(tuple(int(u) for u in v) in OK_COL for v in landpx)
 skeys = [k for k in src_count if key_ok(k)]
 for k in skeys: col_of.setdefault(k, col_votes[k].most_common(1)[0][0])
