@@ -29,9 +29,9 @@ box = L([(B0 + 200, BY + 700), (B0 + 420, BY + 700), (B0 + 720, BY + 860), (B0 +
 # the ring's south side, cut for the path (8 px spots [x0, y0, x1, y1] of the level): the crystal cluster between its pillars
 CUT = [[GAPX[0] // 8, 80, GAPX[1] // 8, 92]]
 GROVES = [   # the crown's own pieces on the slope: loose stones often, the dark crystal clusters (the hill's bare rock) seldom
- {"kind": "grove", "why": "the crown's loose stones down the slope", "ids": [5, 6, 15], "tones": ["dirt"], "gap": [22, 52], "seed": 121, "p": 0.6},
+ {"kind": "grove", "why": "the crown's loose stones down the slope", "ids": [5, 6, 15], "tones": ["dirt"], "gap": [6, 80], "seed": 121, "p": 0.02},
  {"kind": "grove", "why": "the crown's dark crystal clusters, few and far apart", "ids": [12, 17], "tones": ["dirt"], "gap": [70, 140], "seed": 122, "p": 0.5}]
-ground = {"levels": LV}
+ground = {"levels": LV, "not_ids": [323, 229, 231, 355, 426, 228, 293, 384, 227, 408], "why_not_ids": "earth tiles with a bright dash (a stone slab's lit edge): white streaks on the open slope"}
 region = {
  "name": "Amon Sul",
  "why": "Amon Sûl, Weathertop, as one region (Phase 3, 2026-12-13): the ruined ring on the hill's crown, its steep flanks, and the path down the south slope to the hill's foot.",

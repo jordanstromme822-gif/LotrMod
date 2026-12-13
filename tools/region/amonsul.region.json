@@ -91,6 +91,19 @@
    "levels": [
     121
    ],
+   "not_ids": [
+    323,
+    229,
+    231,
+    355,
+    426,
+    228,
+    293,
+    384,
+    227,
+    408
+   ],
+   "why_not_ids": "earth tiles with a bright dash (a stone slab's lit edge): white streaks on the open slope",
    "top": 120,
    "stone": [
     100,
@@ -103,6 +116,19 @@
    "levels": [
     121
    ],
+   "not_ids": [
+    323,
+    229,
+    231,
+    355,
+    426,
+    228,
+    293,
+    384,
+    227,
+    408
+   ],
+   "why_not_ids": "earth tiles with a bright dash (a stone slab's lit edge): white streaks on the open slope",
    "top": 120,
    "stone": [
     78,
