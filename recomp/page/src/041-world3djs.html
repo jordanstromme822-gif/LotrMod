@@ -180,8 +180,8 @@
 
   let cur = null;   // the mounted view
   // ---------- v239 arrange: player's own moves of screens, in map px {l: [dx, dy]} ----------
-  // Our own Middle-earth map (tools/world3d/me_map.py), fitted to the arrangement by one lore spot per region; world px.
-  const ME_MAP = { src: "maps/x/middle-earth.webp?v=328", x: -32443, y: -24344, w: 104145, h: 86788 };
+  // Our own Middle-earth map (tools/world3d/me_map.py); regions are snapped onto it (lore-snapped arrangement, v329); world px.
+  const ME_MAP = { src: "maps/x/middle-earth.webp?v=328", x: -112950, y: -136926, w: 288000, h: 240000 };   // 200 px a mile, Edoras at its region's centre
   const ME_KEY = "w3d-memap-v1";
   const ARR_KEY = "w3d-arrange-v1";
   let OFF = {}; try { OFF = JSON.parse(localStorage.getItem(ARR_KEY) || "{}") || {}; } catch (e) { OFF = {}; }
@@ -583,6 +583,8 @@
       camera.position.set(cam.x + cam.dist * sp * Math.sin(cam.az), ty + cam.dist * cp, cam.z + cam.dist * sp * Math.cos(cam.az));
       camera.lookAt(cam.x, ty, cam.z);
       scene.fog.near = cam.dist * 1.6 + 40; scene.fog.far = cam.dist * 4.5 + 200;
+      const nf = Math.max(0.5, cam.dist / 400), ff = Math.max(4000, cam.dist * 6 + 400);   // a wide world needs a far reach; near grows with it for depth precision
+      if (camera.near !== nf || camera.far !== ff) { camera.near = nf; camera.far = ff; camera.updateProjectionMatrix(); }
     }
     function fitTo(ls, instant) {
       const ks = ls.map((l) => tiles[l]).filter(Boolean); if (!ks.length) return;
