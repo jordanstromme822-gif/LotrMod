@@ -1176,3 +1176,23 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Tests: walkcheck, 2P warps (entry, gangway fight with the Corsairs, fields, road), the road door 1P and 2P, online
   pair at 24 in sync, update suite.
 
+
+## Amon Sûl, the twenty-third region (v331, 2026-12-13)
+
+- 121 Amon Sûl (own tile set 0x08AE5390, empty tile 0, every cell unique; key palette 9 index 1, no tile uses it),
+  Weathertop's crown with the ruined ring of the watch-tower. Nothing in the game leads in (a bonus level); its one
+  door (-> 0, group 8) is story-gated, opened by the level's scripts. Second storage half (the Anduin region, the
+  door's neighbour, is in the first). 1952 x 1888 px, file 111,840. `amonsul_gen.py`, page script
+  `scratchpad/anor/site17.sh`. Banner stays 028's [118,121,"Amon Sul"].
+- The ring's north third is black sky: `block_void` makes it the hill's rock (Isengard's warm grey recolour),
+  `void_b` keeps the arches drawn in layer B over it, `void_rock` fills the sky spots between them. The arches'
+  see-through pixels showed the backdrop (blue in the preview, black in the game): new mountains option
+  `rock_under_sky` (see the README). Left: a few pixels where an arch's top meets the rock band.
+- The ring's sides cut its arches: `bite` [2, 6] (2-9 ate the arches, 1-4 left a ruler-straight edge). Its south
+  side is cut open (`clear` spots 33-44 x 80-92, a crystal cluster) for the path; the gap is the only way out.
+- Lore (FR I 11): the path wound up from the south-west, from the Road. The slope is the crown's own grey-brown
+  earth (`stone` [100, 0.12]) with its loose stones (props 5, 6, 15); the path is its darker cracked earth.
+- The story door moved from the ring's south-west corner (where the path now leaves) to the path's end at the
+  hill's foot (`move_doors`). It stays shut with the test save (gated by the level's scripts, as in the game).
+- Tests: walkcheck ALL OK, 2P warps (ring, arches, gap, slope, foot), 1P at the gap, online pair at 121 in sync,
+  update suite.

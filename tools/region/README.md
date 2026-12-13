@@ -160,6 +160,13 @@ level sits at the region's top-left corner (its `land_poly` starts inside the le
 its top and left edges and the ship runs to the map's edge as in the game). A road east ends at a door back to the
 Anduin Campsite (level 1, entry 0). New options: mountains `void_near_river`, region `bank_no_red`.
 
+Amon Sûl (`amonsul.build.json`, v331) is the twenty-third: 121 Amon Sûl, Weathertop (slot, own tile set 0x08AE5390,
+empty tile 0) from `amonsul_gen.py`. The ring's black sky is the hill's rock (`block_void`, `void_b` keeps the arches,
+`void_rock`), the rock bites its cut sides, and a gap cut through the ring's south side (`clear`) opens on a slope with
+a path down to the hill's foot, where the ring's story door (-> 0) now stands (`move_doors`). New mountains option
+`rock_under_sky`: rock under every layer-B piece over an empty layer-A spot (not only by the rock's edge), and under a
+pillar whose ground tile shows the sky (layer A gives way to the rock, the pillar stays in B).
+
 ## The 3D World (Story map) and regions
 
 Each region's picture and screen offsets sit in `W3R` (module 041-world3djs). Since v310 each entry also lists its

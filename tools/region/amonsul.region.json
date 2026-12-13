@@ -1,0 +1,165 @@
+{
+ "name": "Amon Sul",
+ "why": "Amon S\u00fbl, Weathertop, as one region (Phase 3, 2026-12-13): the ruined ring on the hill's crown, its steep flanks, and the path down the south slope to the hill's foot.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 11,
+ "origin_px": [
+  38000,
+  20000
+ ],
+ "pad": [
+  4,
+  3,
+  4,
+  0
+ ],
+ "why_pad": "rock round the crown: the view never runs off the map's top or sides",
+ "land_poly": [
+  [
+   38968,
+   21660
+  ],
+  [
+   39188,
+   21660
+  ],
+  [
+   39488,
+   21820
+  ],
+  [
+   39688,
+   22110
+  ],
+  [
+   39728,
+   22636
+  ],
+  [
+   38248,
+   22636
+  ],
+  [
+   38308,
+   22060
+  ],
+  [
+   38548,
+   21820
+  ],
+  [
+   38828,
+   21720
+  ]
+ ],
+ "why_poly": "the south slope below the ring, narrow at the crown and wide at the foot",
+ "land_to_edge": 3,
+ "blend": 3,
+ "pool": 40,
+ "seed": 121,
+ "blocks": [
+  {
+   "name": "Amon Sul",
+   "level": 121,
+   "cell": [
+    24,
+    30
+   ],
+   "tone": "dirt",
+   "clean": "",
+   "clear": [
+    [
+     33,
+     80,
+     44,
+     92
+    ]
+   ],
+   "void_sky": 1
+  }
+ ],
+ "source_levels": [
+  121
+ ],
+ "tones": {
+  "dirt": {
+   "levels": [
+    121
+   ],
+   "top": 120,
+   "stone": [
+    100,
+    0.12
+   ],
+   "one_palette": 1,
+   "why": "the crown's own grey-brown earth (mid-light, few dark bits)"
+  },
+  "track": {
+   "levels": [
+    121
+   ],
+   "top": 120,
+   "stone": [
+    78,
+    0.5
+   ],
+   "lum": [
+    80,
+    101
+   ],
+   "one_palette": 1,
+   "max_tiles": 24,
+   "with": "dirt",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       39068,
+       21570
+      ],
+      [
+       39076,
+       21696
+      ],
+      [
+       39018,
+       21840
+      ],
+      [
+       38888,
+       21990
+      ],
+      [
+       39028,
+       22160
+      ],
+      [
+       39198,
+       22290
+      ],
+      [
+       39098,
+       22430
+      ],
+      [
+       38988,
+       22636
+      ]
+     ],
+     "w": 48,
+     "wobble": 10,
+     "note": "the path down Weathertop's south slope from the ring to the hill's foot"
+    }
+   ],
+   "why": "the crown's own cracked, darker earth: the trodden path"
+  }
+ },
+ "ground_walkable": 1,
+ "tone_clean": 2
+}
