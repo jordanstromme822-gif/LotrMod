@@ -55,7 +55,12 @@
   ]).map((r) => Object.assign({ at: WIN.at, levels: [r.level] }, r));
   const TABLE_ROOM = 32;   // zone entries room at the window's start (tools/region/pack.py 'table_room' of the first half's regions)
   const NEXT = 0x030041F8, LEVEL = 0x03004174;
-  // st.win: who -> Map(half's start -> region) ; put[i]: the engine holding region i
+  // st.win: who -> Map(region -> its start) ; put[i]: the engine holding region i
+  // v332 (plan Phase 3b, the ground between regions): a region's storage is its byte range [at, at + size), not one of
+  // two halves. The rule stays the same in a wider form: two regions joined by a door (walked or story) are built for
+  // ranges that don't overlap, so the one the hero walks into is put in without touching the one the game is in. Two
+  // fixed halves only allowed two colours, and a wild region between a first-half and a second-half region had none
+  // left; small regions can now sit in the bytes the big ones leave free (e.g. after Edoras' 1.25 MB, before 2 MB).
   const st = { got: REGIONS.map(() => null), win: new Map(), put: REGIONS.map(() => null), swaps: 0, held: null, heldMs: 0, err: null };
   window.__regionsState = st;
   const bufs = [];   // page-side copies of the cartridge that later engines are made from (P2 joining)
@@ -68,9 +73,12 @@
   };
   const loads = REGIONS.map((r, i) => { const p = get(r, i); p.then(() => fill(), () => {}); return p; });
   const of = (lv) => REGIONS.findIndex((r) => r.levels.includes(lv));
-  const halves = [...new Set(REGIONS.map((r) => r.at))];
-  const holds = (who, i) => { const m = st.win.get(who); return !!m && m.get(REGIONS[i].at) === i; };
-  const mark = (who, i) => { let m = st.win.get(who); if (!m) st.win.set(who, (m = new Map())); m.set(REGIONS[i].at, i); };
+  const halves = [...new Set(REGIONS.map((r) => r.at))];   // the starts regions are built for ("banks")
+  const overlap = (i, j) => { const a = REGIONS[i], b = REGIONS[j]; return a.at < b.at + b.size && b.at < a.at + a.size; };
+  const holds = (who, i) => { const m = st.win.get(who); return !!m && m.has(i); };
+  // putting region i in overwrites every region whose bytes overlap it
+  const mark = (who, i) => { let m = st.win.get(who); if (!m) st.win.set(who, (m = new Map())); for (const j of [...m.keys()]) if (j !== i && overlap(i, j)) m.delete(j); m.set(i, REGIONS[i].at); };
+  const heldAt = (who, at) => { const m = st.win.get(who); if (m) for (const [i, a] of m) if (a === at) return i; return -1; };
   // the zone table at the window's start: the entries of every region this cartridge holds (tableOf below)
   // put region i into a cartridge buffer (a page copy); who = the key st.win remembers it by
   const put = (b, i, who) => { const r = REGIONS[i], d = st.got[i]; if (!b || !d || b.length < r.at + r.size) return false; b.set(d, r.at); mark(who, i); b.set(tableOf(who), WIN.at); return true; };
@@ -81,7 +89,7 @@
   // the watch below writes the table again when those change (only the bytes that differ).
   let tblLv = [0, 0];
   const tableOf = (who) => { const m = st.win.get(who); const ents = [];
-    for (const [, i] of (m || new Map())) { const d = st.got[i]; if (!d || d[0] !== 0x42 || d[1] !== 0x4D) continue; const n = d[4] | d[5] << 8; for (let k = 0; k < n; k++) ents.push(d.subarray(8 + 32 * k, 40 + 32 * k)); }
+    for (const [i] of (m || new Map())) { const d = st.got[i]; if (!d || d[0] !== 0x42 || d[1] !== 0x4D) continue; const n = d[4] | d[5] << 8; for (let k = 0; k < n; k++) ents.push(d.subarray(8 + 32 * k, 40 + 32 * k)); }
     const rank = (e) => (e[0] === tblLv[0] ? 0 : e[0] === tblLv[1] ? 1 : 2);
     ents.sort((a, b) => rank(a) - rank(b));   // stable: each level's zones keep their order
     const t = new Uint8Array(8 + 32 * TABLE_ROOM); t.set([0x42, 0x4D, 0x50, 0x32, Math.min(ents.length, TABLE_ROOM)]);
@@ -94,8 +102,17 @@
   // already there; else the first region of that half that has arrived
   const wantHalf = (M, at, who) => {
     if (M) { const [nx, lv] = levels(M); for (const l of [nx, lv]) { const i = of(l); if (i >= 0 && REGIONS[i].at === at) return i; } }
-    const m = st.win.get(who); if (m && m.has(at)) return m.get(at);
+    const h = heldAt(who, at); if (h >= 0) return h;
     const i = REGIONS.findIndex((r, j) => r.at === at && st.got[j]); return i >= 0 ? i : REGIONS.findIndex((r) => r.at === at);
+  };
+  // v332: what a cartridge should hold: the regions the game is heading for and is in first, then one per start, each only
+  // if its bytes don't overlap one already chosen (a bank's pick never overwrites the region the hero stands in)
+  const wanted = (M, who) => {
+    const keep = [];
+    const add = (i) => { if (i >= 0 && !keep.includes(i) && keep.every((j) => !overlap(i, j))) keep.push(i); };
+    if (M) { const [nx, lv] = levels(M); add(of(nx)); add(of(lv)); }   // heading for first, as wantHalf (campfire travel within one range)
+    for (const at of halves) add(wantHalf(M, at, who));
+    return keep;
   };
   // the engine's cartridge: written only where it differs (an engine made from a page copy already holds that copy's
   // regions), so a game that never changes region never has its cartridge written while it runs
@@ -115,8 +132,8 @@
   };
   const fill = () => {
     const M = engine();
-    for (const b of bufs) for (const at of halves) { const i = wantHalf(M, at, b); if (i >= 0 && !holds(b, i) && st.got[i]) put(b.buf, i, b); }
-    if (M) for (const at of halves) { const i = wantHalf(M, at, M); if (i >= 0 && !holds(M, i) && st.got[i]) putEngine(M, i); }
+    for (const b of bufs) for (const i of wanted(M, b)) { if (!holds(b, i) && st.got[i]) put(b.buf, i, b); }
+    if (M) for (const i of wanted(M, M)) { if (!holds(M, i) && st.got[i]) putEngine(M, i); }
   };
   window.__regions = REGIONS;
   // wait: the region the game starts in is in before returning (2-player and online), the others come when needed.
