@@ -1284,3 +1284,6 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   save loads and a joining P2's cartridge copy: PASS (run in a browser harness on this PC, no Node).
 - Not covered yet: 028's banner/story-map data (SZ, EE, names) and 041's 3D World are keyed by level; a sharing region
   needs `window.__regionOf(level)` there (the first sharing region wires it).
+- Anorien moved to 0x1F81000 (3.00-3.29 MB, v336), past the Pelennor's end (0x1F800D8): the story door Anorien <->
+  Pelennor no longer swaps over the region the game is in. It still clears Edoras, the Eastfold and Mindolluin
+  (banks.py: 0 walked-door overlaps; one story-door overlap left, Mindolluin <-> Pelennor Camps).
