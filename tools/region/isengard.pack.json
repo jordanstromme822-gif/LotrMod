@@ -154,6 +154,15 @@
    46,
    3,
    "the south road's end below the barricade: down to the Fords of Isen, into Helm's Deep (its entry 3)"
+  ],
+  [
+   4880,
+   15830,
+   100,
+   40,
+   118,
+   0,
+   "the Westfold road's end, east of the barricade: down into the Westfold (its entry 0, the north pass)"
   ]
  ],
  "arrivals": [
@@ -170,6 +179,13 @@
    4,
    0,
    "back from Helm's Deep, on the south road below the barricade"
+  ],
+  [
+   4918,
+   15752,
+   5,
+   0,
+   "back from the Westfold, at the Westfold road's end, facing north"
   ]
  ],
  "table_room": 32,

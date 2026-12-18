@@ -1,0 +1,30 @@
+{
+ "north arrival": [
+  2070,
+  190
+ ],
+ "west arrival": [
+  170,
+  1682
+ ],
+ "east arrival": [
+  4636,
+  1782
+ ],
+ "junction": [
+  2082,
+  1592
+ ],
+ "mid north road": [
+  2102,
+  932
+ ],
+ "mid west road": [
+  932,
+  1712
+ ],
+ "mid east road": [
+  3232,
+  1752
+ ]
+}

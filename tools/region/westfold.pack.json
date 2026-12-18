@@ -1,0 +1,161 @@
+{
+ "slot": 118,
+ "tileset_level": 108,
+ "levels": [
+  {
+   "level": 118
+  }
+ ],
+ "why_levels": "slot 118 (Amon Sul's Campsite in the level list, empty: no map the game shows, two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
+ "walked": [],
+ "aliases": [],
+ "zones": [
+  [
+   0,
+   81
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   16,
+   1532,
+   32,
+   100,
+   46,
+   4,
+   "the west pass: out to Helm's Deep's east pass (its entry 4)"
+  ],
+  [
+   16,
+   1632,
+   32,
+   100,
+   46,
+   4,
+   "the same pass, box 2"
+  ],
+  [
+   16,
+   1732,
+   32,
+   100,
+   46,
+   4,
+   "the same pass, box 3"
+  ],
+  [
+   16,
+   1832,
+   32,
+   20,
+   46,
+   4,
+   "the same pass, box 4"
+  ],
+  [
+   4848,
+   1632,
+   32,
+   100,
+   108,
+   3,
+   "the east pass: on along the mountains' feet to Edoras (its entry 3, the west pass)"
+  ],
+  [
+   4848,
+   1732,
+   32,
+   100,
+   108,
+   3,
+   "the same pass, box 2"
+  ],
+  [
+   4848,
+   1832,
+   32,
+   100,
+   108,
+   3,
+   "the same pass, box 3"
+  ],
+  [
+   4848,
+   1932,
+   32,
+   20,
+   108,
+   3,
+   "the same pass, box 4"
+  ],
+  [
+   1932,
+   16,
+   100,
+   32,
+   51,
+   5,
+   "the north road: up to Isengard's south road (its entry 5)"
+  ],
+  [
+   2032,
+   16,
+   100,
+   32,
+   51,
+   5,
+   "the same pass, box 2"
+  ],
+  [
+   2132,
+   16,
+   100,
+   32,
+   51,
+   5,
+   "the same pass, box 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   2070,
+   190,
+   0,
+   3,
+   "in from Isengard's south road, at the north pass, facing south"
+  ],
+  [
+   170,
+   1682,
+   1,
+   1,
+   "in from Helm's Deep's east pass, at the west pass, facing east"
+  ],
+  [
+   4636,
+   1782,
+   2,
+   2,
+   "in from Edoras' west pass, at the east pass, facing west"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "entry_words": {
+  "15": "0x8aa7ec8",
+  "16": "0x828d1f8",
+  "17": "0x82a9374",
+  "18": "0x10040"
+ },
+ "why_entry_words": "the Rohan levels' own palette and the rest of their level entry (108's words 15-18): slot 118's are Amon Sul's",
+ "base": "0x1F04000",
+ "table_room": 32,
+ "why_base": "tools/region/banks.py: the lowest range clear of Isengard (0-1.78 MB), Helm's Deep (2.00-2.51 MB) and Edoras (0-1.19 MB)",
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "split_far": 1,
+ "rim_swappable": 1
+}

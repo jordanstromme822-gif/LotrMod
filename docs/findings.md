@@ -1196,3 +1196,16 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   hill's foot (`move_doors`). It stays shut with the test save (gated by the level's scripts, as in the game).
 - Tests: walkcheck ALL OK, 2P warps (ring, arches, gap, slope, foot), 1P at the gap, online pair at 121 in sync,
   update suite.
+
+## The Westfold (level slot 118, v332, 2026-12-17)
+
+- Rohan's grassland between Isengard (51), Helm's Deep (46) and Edoras (108), made from scratch by
+  `tools/region/westfold_gen.py` (writes the westfold.*.json configs) and wired into the page by
+  `tools/region/westfold_page.py`. Storage 0x1F04000, 258,020 bytes (banks.py: 2.52-2.76 MB, no walked-door overlap).
+- Doors: Helm's Deep's east pass -> 118 entry 1, Edoras' west pass -> 118 entry 2 (they no longer lead to each other),
+  Isengard's new Westfold road (south, east of the barricade) -> 118 entry 0; Isengard's door to Helm's Deep stays.
+  The Westfold leads back west (46/4), east (108/3) and north (51/5). The Fords of Isen stay inside Helm's Deep.
+- Level 118 has no blocks of its own: the ground is grown everywhere (region.py now allows zero blocks, and
+  pack_objects.py a level without a block). The east pass's mountain gap had to be 700 px deep to open the way.
+- Windows: build.py writes {step} paths with forward slashes so CFG JSON stays valid.
+- Tests: walkcheck ALL OK (every place reaches every other); the neighbours' new arrivals reach their regions.

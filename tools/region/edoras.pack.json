@@ -130,17 +130,17 @@
    4900,
    32,
    110,
-   46,
-   4,
-   "the Westfold pass, west edge of the heartland: out to Helm's Deep's east pass (its entry 4); 4 stacked touch boxes, each under 128 px tall (signed bytes); x 304-336 (v300: the 2-player hero stopped at x 320, the old box's edge)"
+   118,
+   2,
+   "the Westfold pass, west edge of the heartland: out into the Westfold (its entry 2, the east pass); 4 stacked touch boxes, each under 128 px tall (signed bytes); x 304-336 (v300: the 2-player hero stopped at x 320, the old box's edge)"
   ],
   [
    304,
    5010,
    32,
    100,
-   46,
-   4,
+   118,
+   2,
    "the same pass, box 2 of 4"
   ],
   [
@@ -148,8 +148,8 @@
    5110,
    32,
    100,
-   46,
-   4,
+   118,
+   2,
    "the same pass, box 3 of 4"
   ],
   [
@@ -157,8 +157,8 @@
    5210,
    32,
    100,
-   46,
-   4,
+   118,
+   2,
    "the same pass, box 4 of 4"
   ],
   [
@@ -231,7 +231,7 @@
    5110,
    3,
    1,
-   "in from Helm's Deep's east pass, facing east"
+   "in from the Westfold's east pass, facing east"
   ],
   [
    420,
