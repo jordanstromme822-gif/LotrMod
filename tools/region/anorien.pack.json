@@ -68,17 +68,17 @@
    1530,
    32,
    100,
-   108,
-   5,
-   "the Great West Road, west edge: out to Rohan (Edoras' east road, its entry 5); 4 stacked touch boxes, each under 128 px tall"
+   120,
+   2,
+   "the Great West Road, west edge: out to Rohan (the Eastfold's east edge, its entry 2; Edoras' east road before 2026-12-18); 4 stacked touch boxes, each under 128 px tall"
   ],
   [
    304,
    1630,
    32,
    100,
-   108,
-   5,
+   120,
+   2,
    "the same road, box 2 of 4"
   ],
   [
@@ -86,8 +86,8 @@
    1730,
    32,
    100,
-   108,
-   5,
+   120,
+   2,
    "the same road, box 3 of 4"
   ],
   [
@@ -95,8 +95,8 @@
    1830,
    32,
    40,
-   108,
-   5,
+   120,
+   2,
    "the same road, box 4 of 4"
   ],
   [
@@ -142,7 +142,7 @@
    1692,
    3,
    1,
-   "in from Rohan along the Great West Road, facing east"
+   "in from Rohan (the Eastfold) along the Great West Road, facing east"
   ],
   [
    4640,

@@ -208,6 +208,10 @@ if C.get('groves'):
             if ps.get('water') and 'water8' in R:   # (the Wold) and near open water: reeds and rushes along the river
                 wt = np.asarray(R['water8'], bool)[:H8, :W8]
                 if wt.any(): D += ps['water']['boost'] * np.exp(-ndimage.distance_transform_edt(~wt) / (ps['water']['px'] / 8))
+            if ps.get('farms'):    # (the Eastfold) soft discs at set places (region px): haystacks and hedges round farmsteads
+                fm = ps['farms']; yy_, xx_ = np.mgrid[0:H8, 0:W8]
+                for fx, fy in fm['at']:
+                    D += fm['boost'] * np.exp(-((xx_ - fx / 8) ** 2 + (yy_ - fy / 8) ** 2) / (2 * (fm['r'] / 8) ** 2))
             if ps.get('clumps'):
                 cl = ps['clumps']; cr = random.Random(cl.get('seed', 7)); ys_, xs_ = np.nonzero(g); Cm = np.zeros((H8, W8))
                 yy_, xx_ = np.ogrid[:H8, :W8]

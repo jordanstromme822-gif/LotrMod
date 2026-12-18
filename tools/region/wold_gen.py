@@ -74,7 +74,7 @@ for s in b['steps']:
                 "mountains": "the rocky downs round the wold, and the Entwash's water",
                 "zonefit": "the tile set fitted into VRAM: one zone",
                 "forest": "Fangorn's dark edge, clumps of trees, stones and the reeds along the Entwash",
-                "pack": "the region file: its doors to Fangorn and Edoras and their arrivals",
+                "pack": "the region file: its doors to Fangorn, Edoras and the Eastfold and their arrivals",
                 "picture": "the 3D World picture (maps/x/R119.webp)"}[s['id']]
 open(T + 'wold.build.json', 'w').write(json.dumps(b, indent=1))
 
@@ -90,9 +90,11 @@ def row(y, x0, x1, h, level, entry, note):     # the same across a pass running 
         w = min(100, x1 - x); out.append([x, y, w, h, level, entry, note if k == 0 else 'the same pass, box %d' % (k + 1)]); x += w; k += 1
     return out
 doors = (stack(16, FANG_Y - 160 + SY, FANG_Y + 160 + SY, 32, 37, 3, "Fangorn's eaves: into Fangorn's east eaves, where the Entwash leaves the wood (its entry 3)")
-         + row(HR - 48, EDO_X - 150 + SX, EDO_X + 150 + SX, 32, 108, 4, "the way south: to Edoras' Entwash pass (its entry 4)"))
+         + row(HR - 48, EDO_X - 150 + SX, EDO_X + 150 + SX, 32, 108, 4, "the way south: to Edoras' Entwash pass (its entry 4)")
+         + stack(WR - 48, EAST_Y - 160 + SY, EAST_Y + 160 + SY, 32, 120, 1, "the east road: on to the Eastfold, down its north track (its entry 1)"))
 arrivals = [[170, FANG_Y - 10 + SY, 0, 1, "in from Fangorn's east eaves, at the west edge, facing east"],
-            [EDO_X - 12 + SX, HR - 200, 1, 0, "in from Edoras' Entwash pass, at the south edge, facing north"]]
+            [EDO_X - 12 + SX, HR - 200, 1, 0, "in from Edoras' Entwash pass, at the south edge, facing north"],
+            [WR - 260, EAST_Y - 10 + SY, 2, 2, "in from the Eastfold's north track, at the east edge, facing west"]]
 pack = {
  "slot": 119, "tileset_level": 108,
  "levels": [{"level": 119}],

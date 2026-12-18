@@ -21,7 +21,7 @@ box = {}
 for x, y, w, h, lv, ent, *_ in P['doors']:
     b = box.setdefault(lv, [x, y, x + w, y + h]); box[lv] = [min(b[0], x), min(b[1], y), max(b[2], x + w), max(b[3], y + h)]
 mid = {lv: ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2) for lv, b in box.items()}
-AT = {37: 37, 108: 114}                    # each neighbour's 3D World 'at' screen
+AT = {37: 37, 108: 114, 120: 120}                  # each neighbour's 3D World 'at' screen
 k = lambda v, m: max(0, min(1000, round(v * 1000 / m)))
 ee = [[0, k(x, W), k(y, H)] for x, y, eid, *_ in P['arrivals']] + [[1, k(x, W), k(y, H), lv] for lv, (x, y) in mid.items()]
 wdoors = ', '.join('[%d, %d, %d]' % (x, y, AT[lv]) for lv, (x, y) in mid.items())

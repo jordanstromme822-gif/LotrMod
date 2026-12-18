@@ -1242,3 +1242,18 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   every walkable piece but the biggest into rock (the far-bank slivers, pockets at the map's edge), so no ground is out of
   reach; "no_lone_rock" took away a ring of rock standing alone near the south door. w3d_over.py shows the levels'
   see-through water colours on a bank tile beside the rock as the river (cyan specks in the picture only). 574,208 bytes.
+
+## The Eastfold (slot 120, v335, 2026-12-18)
+
+- tools/region/eastfold_gen.py writes eastfold.*.json (EF_WORK names the work folder; build twice after an outline change).
+  Rohan's farmland under the White Mountains, 7776 x 3584 px, 546,248 bytes at 0x1ECB000 (2.29-2.81 MB, clear of Anorien,
+  Edoras and the Wold). The Great West Road runs from Edoras' east road (west edge, entry 0) east past the Firien Wood
+  (thick trees under the mountains, west of the stream) and fords the Mering Stream (two river reaches with a gap where the
+  road crosses) to Anorien's west road end (east edge, entry 2); a track runs north from the road to the Wold's east road
+  (north edge, entry 1). Haystacks (props 81, 82, 87) and copses round five farmsteads (forest.py's new "farms" density:
+  soft discs at set places).
+- Doors re-pointed: Edoras' east road (was Anorien entry 3) now into the Eastfold entry 0; Anorien's west road (was Edoras
+  entry 5) now into the Eastfold entry 2; the Wold gains an east door (to the Eastfold entry 1) and an arrival (entry 2).
+  Edoras' and Anorien's rebuilds differ from live only in those door bytes.
+- Page: tools/region/eastfold_page.py (as wold_page.py); wold_page.py --update now knows the Eastfold's 3D World screen.
+- Checks: walkcheck ALL OK (Eastfold, Wold); banks.py 0 walked-door overlaps; region-banks test PASS.

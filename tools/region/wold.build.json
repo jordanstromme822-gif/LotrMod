@@ -82,7 +82,7 @@
   },
   {
    "id": "pack",
-   "why": "the region file: its doors to Fangorn and Edoras and their arrivals",
+   "why": "the region file: its doors to Fangorn, Edoras and the Eastfold and their arrivals",
    "run": [
     [
      "tools/region/pack.py",

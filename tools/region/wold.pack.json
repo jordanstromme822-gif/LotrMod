@@ -81,6 +81,42 @@
    108,
    4,
    "the same pass, box 3"
+  ],
+  [
+   7728,
+   2034,
+   32,
+   100,
+   120,
+   1,
+   "the east road: on to the Eastfold, down its north track (its entry 1)"
+  ],
+  [
+   7728,
+   2134,
+   32,
+   100,
+   120,
+   1,
+   "the same pass, box 2"
+  ],
+  [
+   7728,
+   2234,
+   32,
+   100,
+   120,
+   1,
+   "the same pass, box 3"
+  ],
+  [
+   7728,
+   2334,
+   32,
+   20,
+   120,
+   1,
+   "the same pass, box 4"
   ]
  ],
  "arrivals": [
@@ -97,6 +133,13 @@
    1,
    0,
    "in from Edoras' Entwash pass, at the south edge, facing north"
+  ],
+  [
+   7516,
+   2184,
+   2,
+   2,
+   "in from the Eastfold's north track, at the east edge, facing west"
   ]
  ],
  "orc_bands": [],

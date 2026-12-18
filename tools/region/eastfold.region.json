@@ -1,0 +1,319 @@
+{
+ "name": "Eastfold",
+ "why": "The Eastfold as one region (Phase 3, 2026-12-18): Rohan's farmland and low hills under the White Mountains between Edoras (west), the Wold (north) and Anorien (east), grown from the Rohan levels' own tiles in the empty level slot 120.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 26,
+ "origin_px": [
+  65000,
+  21500
+ ],
+ "land_poly": [
+  [
+   65000,
+   23000
+  ],
+  [
+   65600,
+   22750
+  ],
+  [
+   66500,
+   22600
+  ],
+  [
+   67100,
+   22400
+  ],
+  [
+   67300,
+   21500
+  ],
+  [
+   67650,
+   21500
+  ],
+  [
+   67800,
+   22350
+  ],
+  [
+   68800,
+   22450
+  ],
+  [
+   70000,
+   22500
+  ],
+  [
+   71000,
+   22300
+  ],
+  [
+   71250,
+   21500
+  ],
+  [
+   71750,
+   21500
+  ],
+  [
+   71900,
+   22400
+  ],
+  [
+   72600,
+   22950
+  ],
+  [
+   72600,
+   23650
+  ],
+  [
+   72100,
+   24000
+  ],
+  [
+   71900,
+   24700
+  ],
+  [
+   71200,
+   24950
+  ],
+  [
+   70200,
+   24500
+  ],
+  [
+   69200,
+   24600
+  ],
+  [
+   68000,
+   24450
+  ],
+  [
+   66800,
+   24550
+  ],
+  [
+   65800,
+   24200
+  ],
+  [
+   65000,
+   23950
+  ]
+ ],
+ "why_poly": "the fold: a long strip of farmland under the mountains (south), downs to the north with a neck to the Wold, the Mering Stream's dale in the east",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 120,
+ "blocks": [],
+ "source_levels": [
+  113,
+  114,
+  111,
+  112,
+  109,
+  110,
+  108
+ ],
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "tones": {
+  "straw": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    60,
+    100
+   ],
+   "why": "Rohan's straw-gold grass, the levels' own"
+  },
+  "earth": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "blobs": [
+    3.0,
+    1.2
+   ],
+   "with": "straw",
+   "why": "the levels' grey-brown earth: ploughed fields and bare patches through the grass"
+  },
+  "track": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       65000,
+       23500
+      ],
+      [
+       66200,
+       23550
+      ],
+      [
+       67300,
+       23460
+      ],
+      [
+       68500,
+       23400
+      ],
+      [
+       69800,
+       23450
+      ],
+      [
+       71000,
+       23350
+      ],
+      [
+       71500,
+       23300
+      ],
+      [
+       72600,
+       23300
+      ]
+     ],
+     "w": 88,
+     "wobble": 5,
+     "note": "the Great West Road, from Edoras east through the Eastfold to the Mering Stream and Anorien"
+    },
+    {
+     "pts": [
+      [
+       67300,
+       23460
+      ],
+      [
+       67420,
+       23000
+      ],
+      [
+       67450,
+       22400
+      ],
+      [
+       67470,
+       21500
+      ]
+     ],
+     "w": 72,
+     "wobble": 5,
+     "note": "the track north over the downs to the Wold"
+    }
+   ],
+   "why": "the roads: the levels' bare earth, trodden"
+  }
+ },
+ "rivers": [
+  {
+   "pts": [
+    [
+     71450,
+     21440
+    ],
+    [
+     71520,
+     22100
+    ],
+    [
+     71440,
+     22700
+    ],
+    [
+     71500,
+     23190
+    ]
+   ],
+   "w": 150,
+   "wobble": 18,
+   "meander": [
+    50,
+    700
+   ],
+   "note": "the Mering Stream (north of the ford)"
+  },
+  {
+   "pts": [
+    [
+     71500,
+     23410
+    ],
+    [
+     71560,
+     23900
+    ],
+    [
+     71650,
+     24500
+    ],
+    [
+     71700,
+     25160
+    ]
+   ],
+   "w": 150,
+   "wobble": 18,
+   "meander": [
+    50,
+    700
+   ],
+   "note": "the Mering Stream (south of the ford)"
+  }
+ ],
+ "why_rivers": "the Mering Stream, Rohan's border with Anorien, in two reaches either side of the road's ford",
+ "ground_walkable": 1
+}

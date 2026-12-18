@@ -1,0 +1,38 @@
+{
+ "Edoras arrival": [
+  170,
+  2022
+ ],
+ "Wold arrival": [
+  2490,
+  190
+ ],
+ "Anorien arrival": [
+  7516,
+  1822
+ ],
+ "junction": [
+  2332,
+  1992
+ ],
+ "mid road west": [
+  1232,
+  2082
+ ],
+ "mid road east": [
+  4832,
+  1982
+ ],
+ "west of the ford": [
+  6282,
+  1862
+ ],
+ "east of the ford": [
+  6832,
+  1832
+ ],
+ "mid north track": [
+  2482,
+  932
+ ]
+}
