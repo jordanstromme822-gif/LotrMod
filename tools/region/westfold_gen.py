@@ -122,7 +122,7 @@ GROVES = [   # biggest first: a pass keeps its gap from every foot placed before
              # the mountains' feet, few on the open grass (forest.py's density, the chance a spot is tried: open / foot / clumps)
  {"kind": "grove", "why": "great boulders, mostly under the mountains", "ids": [20, 30, 55], "tones": ["straw"], "gap": [30, 80], "seed": 121, "p": 1,
   "open": 0.00008, "foot": {"px": 200, "boost": 0.012}, "clumps": {"n": 14, "r": [50, 110], "boost": 0.012, "seed": 31}},
- {"kind": "grove", "why": "trees and bushes in clumps, a few strays", "ids": [1, 10, 21, 43, 47, 48, 51, 58, 66, 74], "tones": ["straw"], "gap": [8, 30], "seed": 119, "p": 1,
+ {"kind": "grove", "why": "trees and bushes in clumps, a few strays", "ids": [1, 10, 21, 43, 47, 51, 58, 66, 74], "tones": ["straw"], "gap": [8, 30], "seed": 119, "p": 1,
   "open": 0.00012, "foot": {"px": 240, "boost": 0.015}, "clumps": {"n": 40, "r": [70, 170], "boost": 0.15, "seed": 32}},
  {"kind": "grove", "why": "stones, in scatters", "ids": [6, 14, 18, 19, 75], "tones": ["straw", "earth"], "gap": [10, 40], "seed": 120, "p": 1,
   "open": 0.0003, "foot": {"px": 200, "boost": 0.015}, "clumps": {"n": 30, "r": [60, 150], "boost": 0.02, "seed": 33}},

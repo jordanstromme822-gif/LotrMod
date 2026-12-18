@@ -205,6 +205,9 @@ if C.get('groves'):
             if ps.get('foot'):
                 dist = ndimage.distance_transform_edt(~rock)
                 D += ps['foot']['boost'] * np.exp(-dist / (ps['foot']['px'] / 8))
+            if ps.get('water') and 'water8' in R:   # (the Wold) and near open water: reeds and rushes along the river
+                wt = np.asarray(R['water8'], bool)[:H8, :W8]
+                if wt.any(): D += ps['water']['boost'] * np.exp(-ndimage.distance_transform_edt(~wt) / (ps['water']['px'] / 8))
             if ps.get('clumps'):
                 cl = ps['clumps']; cr = random.Random(cl.get('seed', 7)); ys_, xs_ = np.nonzero(g); Cm = np.zeros((H8, W8))
                 yy_, xx_ = np.ogrid[:H8, :W8]
