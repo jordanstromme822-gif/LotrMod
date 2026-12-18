@@ -227,8 +227,8 @@
        24140
       ]
      ],
-     "w": 56,
-     "wobble": 16,
+     "w": 88,
+     "wobble": 5,
      "note": "the road from the Fords of Isen (Helm's Deep's east pass) east across the Westfold to Edoras"
     },
     {
@@ -254,8 +254,8 @@
        21500
       ]
      ],
-     "w": 48,
-     "wobble": 14,
+     "w": 76,
+     "wobble": 5,
      "note": "the road north out of the Westfold toward the Isen and Isengard"
     }
    ],

@@ -1219,3 +1219,6 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   picture). Isengard's picture gets the Westfold road laid over the published one (`isengard_w3d_road.py`).
 - `westfold_page.py --update [--r51]` refreshes the screen size, exits and 3D World entry after a rebuild.
 - Tests: walkcheck ALL OK; region-banks PASS (run in a browser with a small require/vm shim, Node not installed).
+- Art pass (same day): the main road 88 px wide with a 5 px wobble (76 px north road), so it never thins to nothing; the
+  pieces go in clumps and strays (forest.py groves: "open" / "foot" / "clumps" scale each pass's chance by a density
+  map): 64 boulders, 411 trees and bushes, 81 stones, 255 tufts, thickest at the mountains' feet. 527,448 bytes.

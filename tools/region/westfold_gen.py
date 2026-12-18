@@ -29,8 +29,8 @@ WEST_Y, EAST_Y, NORTH_X = S(0, 1660)[1], S(0, 1760)[1], S(2050, 0)[0]
 JUNC = S(2050, 1560)
 roads = [
  dict(pts=[(0, 1660), (420, 1700), (900, 1680), (1450, 1620), JUNC, (2650, 1640), (3200, 1720), (3800, 1780), (4300, 1760), (4800, 1760)],
-      w=56, wobble=16, note="the road from the Fords of Isen (Helm's Deep's east pass) east across the Westfold to Edoras"),
- dict(pts=[JUNC, (2110, 1200), (2030, 820), (2080, 420), (2050, 0)], w=48, wobble=14,
+      w=88, wobble=5, note="the road from the Fords of Isen (Helm's Deep's east pass) east across the Westfold to Edoras"),
+ dict(pts=[JUNC, (2110, 1200), (2030, 820), (2080, 420), (2050, 0)], w=76, wobble=5,
       note="the road north out of the Westfold toward the Isen and Isengard"),
 ]
 for q in roads: q['pts'] = [p if p == JUNC else S(*p) for p in q['pts']]
@@ -118,11 +118,16 @@ W = {"north arrival": arrivals[0][:2], "west arrival": arrivals[1][:2], "east ar
 open(T + 'westfold.walk.json', 'w').write(json.dumps(W, indent=1))
 # the Rohan levels' own pieces (props_scan ids, LEVELS 108-114): a few lone trees and bushes, stones, grass tufts, rare
 # boulders; the wold is open grassland, so everything is far apart
-GROVES = [   # biggest first: a pass keeps its gap from every foot placed before it
- {"kind": "grove", "why": "a few great boulders", "ids": [20, 30, 55], "tones": ["straw"], "gap": [60, 110], "seed": 121, "p": 0.5},
- {"kind": "grove", "why": "lone trees and bushes", "ids": [1, 10, 21, 43, 47, 48, 51, 58, 66, 74], "tones": ["straw"], "gap": [24, 60], "seed": 119, "p": 0.3},
- {"kind": "grove", "why": "stones in the grass", "ids": [6, 14, 18, 19, 75], "tones": ["straw", "earth"], "gap": [20, 50], "seed": 120, "p": 0.3},
- {"kind": "grove", "why": "grass tufts all over", "ids": [3, 8, 9, 23, 25, 40, 41, 42], "tones": ["straw"], "gap": [8, 30], "seed": 118, "p": 0.04}]
+GROVES = [   # biggest first: a pass keeps its gap from every foot placed before it. v333: clumps and lone strays, more at
+             # the mountains' feet, few on the open grass (forest.py's density, the chance a spot is tried: open / foot / clumps)
+ {"kind": "grove", "why": "great boulders, mostly under the mountains", "ids": [20, 30, 55], "tones": ["straw"], "gap": [30, 80], "seed": 121, "p": 1,
+  "open": 0.00008, "foot": {"px": 200, "boost": 0.012}, "clumps": {"n": 14, "r": [50, 110], "boost": 0.012, "seed": 31}},
+ {"kind": "grove", "why": "trees and bushes in clumps, a few strays", "ids": [1, 10, 21, 43, 47, 48, 51, 58, 66, 74], "tones": ["straw"], "gap": [8, 30], "seed": 119, "p": 1,
+  "open": 0.00012, "foot": {"px": 240, "boost": 0.015}, "clumps": {"n": 40, "r": [70, 170], "boost": 0.15, "seed": 32}},
+ {"kind": "grove", "why": "stones, in scatters", "ids": [6, 14, 18, 19, 75], "tones": ["straw", "earth"], "gap": [10, 40], "seed": 120, "p": 1,
+  "open": 0.0003, "foot": {"px": 200, "boost": 0.015}, "clumps": {"n": 30, "r": [60, 150], "boost": 0.02, "seed": 33}},
+ {"kind": "grove", "why": "grass tufts, thicker in patches", "ids": [3, 8, 9, 23, 25, 40, 41, 42], "tones": ["straw"], "gap": [8, 30], "seed": 118, "p": 1,
+  "open": 0.004, "clumps": {"n": 60, "r": [120, 320], "boost": 0.03, "seed": 34}}]
 keep = [(NORTH_X, 190 - SY), (170 - SX, WEST_Y), (WR - 260 - SX, EAST_Y), JUNC]
 F = {"why": "the grass as the Rohan levels show it; nothing on the roads or the arrivals",
      "keep_heights": 1, "deep": [],
