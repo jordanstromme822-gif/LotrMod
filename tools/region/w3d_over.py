@@ -19,6 +19,9 @@ h, w = min(m.shape[0], f.shape[0]), min(m.shape[1], f.shape[1])
 m, f = m[:h, :w], f[:h, :w]
 fill = (f == np.array([70, 100, 120], np.uint8)).all(-1)
 a = np.where(fill[..., None], m, f)
+# (the Wold) the levels' see-through water colours left on a bank tile beside the rock show as the river's own colour, as the
+# page's water layer shows through them in play
+see = ((a == np.array([0, 248, 248])) | (a == np.array([0, 0, 248]))).all(-1); a[see] = (60, 96, 100)
 im = Image.fromarray(a)
 s = 3000 / max(im.size)
 im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS).save(out, quality=88, method=6)

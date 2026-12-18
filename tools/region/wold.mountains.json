@@ -166,5 +166,8 @@
  ],
  "border_wobble": 14,
  "why": "Rocky downs round the wold, grey limestone as at Edoras; key colour palette 7 index 8; the Entwash's water as Edoras' rivers",
+ "no_lone_rock": 1,
+ "rock_pockets": 6000,
+ "why_no_lone_rock": "a ring of rock stood alone in the grass near the south door",
  "why_open": "the three ways out: west into Fangorn, south to Edoras, east toward the Eastfold"
 }

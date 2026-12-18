@@ -1238,3 +1238,7 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   live except its door bytes.
 - Pieces: Fangorn's dark edge (Rohan trees, close, in the north-west), boulders, clumped trees, stones, reeds thick along
   the Entwash (forest.py's "water" density). Bush 48 is left out everywhere: its cut carries grey earth round its crown.
+- Fixes (same day): the land outline now follows the Entwash's west bank, and mountains.py's new "rock_pockets" turns
+  every walkable piece but the biggest into rock (the far-bank slivers, pockets at the map's edge), so no ground is out of
+  reach; "no_lone_rock" took away a ring of rock standing alone near the south door. w3d_over.py shows the levels'
+  see-through water colours on a bank tile beside the rock as the river (cyan specks in the picture only). 574,208 bytes.

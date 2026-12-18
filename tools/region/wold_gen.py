@@ -12,7 +12,7 @@ L = lambda pts: [[x + OX, y + OY] for x, y in pts]
 # level slot 119 (an empty Amon Sul level the game never loads) holds it, grown from the Rohan levels' own tiles.
 W_, H_ = 7600, 4200                   # design size
 POLY = [(0, 600), (800, 450), (1600, 350), (2600, 300), (3800, 350), (5000, 600), (6200, 900), (7000, 1500), (7600, 2100),
-        (7600, 2800), (7100, 3000), (6400, 3500), (5200, 3700), (4200, 3900), (3600, 4200), (800, 4200), (0, 3100)]
+        (7600, 2800), (7100, 3000), (6400, 3500), (5200, 3700), (4200, 3950), (3700, 4150), (3400, 4200), (960, 4200), (870, 3500), (670, 2850), (320, 2250), (0, 2060)]
 pk = WORK + '/ground/region.pkl'
 reg_ = pickle.load(open(pk, 'rb')) if os.path.exists(pk) else None
 OC = reg_['origin_cell'] if reg_ else [0, 0]
@@ -60,6 +60,7 @@ m.update({"open": [r(-40, FANG_Y - PASS // 2) + r(DEEP, FANG_Y + PASS // 2),
                    [EDO_X - PASS // 2 + SX, HR - DEEP, EDO_X + PASS // 2 + SX, HR + 40],
                    [WR - DEEP, EAST_Y - PASS // 2 + SY, WR + 40, EAST_Y + PASS // 2 + SY]],
           "why": "Rocky downs round the wold, grey limestone as at Edoras; key colour palette 7 index 8; the Entwash's water as Edoras' rivers",
+          "no_lone_rock": 1, "rock_pockets": 6000, "why_no_lone_rock": "a ring of rock stood alone in the grass near the south door",
           "why_open": "the three ways out: west into Fangorn, south to Edoras, east toward the Eastfold"})
 open(T + 'wold.mountains.json', 'w').write(json.dumps(m, indent=1))
 
