@@ -1209,3 +1209,13 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   pack_objects.py a level without a block). The east pass's mountain gap had to be 700 px deep to open the way.
 - Windows: build.py writes {step} paths with forward slashes so CFG JSON stays valid.
 - Tests: walkcheck ALL OK (every place reaches every other); the neighbours' new arrivals reach their regions.
+## The Westfold grown (v333, 2026-12-17, not live yet)
+
+- `westfold_gen.py` scales the first draft's design by 1.8 x 1.5: the region is now 8576 x 3872 px (268 x 121
+  cells), 523,168 bytes at 0x1F04000 (banks.py: 2.52-3.01 MB, no walked-door overlap), one tile zone (451 A + 147 B).
+- Groves placed: 70 boulders, 231 trees and bushes, 69 stones, 628 tufts, all from the Rohan levels' own pieces.
+- The north pass's mountain gap had to be opened 700 px deep, like the east one (the narrow neck filled with rock).
+- The 3D World picture is now drawn with the trees and stones (`w3d_over.py`: the forest pkl over the mountains
+  picture). Isengard's picture gets the Westfold road laid over the published one (`isengard_w3d_road.py`).
+- `westfold_page.py --update [--r51]` refreshes the screen size, exits and 3D World entry after a rebuild.
+- Tests: walkcheck ALL OK; region-banks PASS (run in a browser with a small require/vm shim, Node not installed).

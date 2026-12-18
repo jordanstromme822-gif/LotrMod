@@ -98,8 +98,11 @@
    "why": "the 3D World picture (maps/x/R118.webp)",
    "run": [
     [
-     "tools/region/w3d_preview.py",
+     "tools/region/w3d_over.py",
+     "{ROM}",
      "{mountains}",
+     "{forest}",
+     "108,109,110,111,112,113,114",
      "{OUT}/R118.webp"
     ]
    ]

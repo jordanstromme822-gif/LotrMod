@@ -11,10 +11,13 @@ L = lambda pts: [[x + OX, y + OY] for x, y in pts]
 # (TT III 7-8): the Westfold's farms and the road that runs from the Fords of Isen east to Edoras; the White Mountains'
 # northern spurs close it in the south. No level of the game is this country: level slot 118 (an empty Amon Sul level the
 # game never loads) holds it, all of its ground grown from the Rohan levels' own tiles.
-W_, H_ = 4400, 2600                   # design size
+KX, KY = 1.8, 1.5                     # v333: grown from the 4400 x 2600 draft to ~7900 x 3900 (the walk from pass to pass)
+S = lambda x, y: (round(x * KX), round(y * KY))
+W_, H_ = S(4400, 2600)                # design size
 POLY = [(0, 1380), (260, 1180), (820, 900), (1500, 640), (1840, 380), (1860, 0), (2240, 0), (2300, 380), (2700, 620),
         (3300, 820), (3900, 1100), (4300, 1440), (4700, 1560), (4700, 1960), (4300, 2080), (3900, 2280), (3200, 2420), (2400, 2480), (1500, 2440),
         (800, 2300), (300, 2120), (0, 1980)]
+POLY = [S(x, y) for x, y in POLY]
 pk = WORK + '/ground/region.pkl'
 OC = pickle.load(open(pk, 'rb'))['origin_cell'] if os.path.exists(pk) else [0, 0]
 reg_ = pickle.load(open(pk, 'rb')) if os.path.exists(pk) else None
@@ -22,14 +25,15 @@ reg_ = pickle.load(open(pk, 'rb')) if os.path.exists(pk) else None
 SX, SY = -OC[0] * 32, -OC[1] * 32
 r = lambda x, y: [x + SX, y + SY]
 WR = reg_['W'] * 32 if reg_ else W_ + 300   # the map's right edge (region px)
-WEST_Y, EAST_Y, NORTH_X = 1660, 1760, 2050
-JUNC = (2050, 1560)
+WEST_Y, EAST_Y, NORTH_X = S(0, 1660)[1], S(0, 1760)[1], S(2050, 0)[0]
+JUNC = S(2050, 1560)
 roads = [
- dict(pts=[(0, WEST_Y), (420, 1700), (900, 1680), (1450, 1620), JUNC, (2650, 1640), (3200, 1720), (3800, 1780), (4300, EAST_Y), (4800, EAST_Y)],
+ dict(pts=[(0, 1660), (420, 1700), (900, 1680), (1450, 1620), JUNC, (2650, 1640), (3200, 1720), (3800, 1780), (4300, 1760), (4800, 1760)],
       w=56, wobble=16, note="the road from the Fords of Isen (Helm's Deep's east pass) east across the Westfold to Edoras"),
- dict(pts=[JUNC, (2110, 1200), (2030, 820), (2080, 420), (NORTH_X, 0)], w=48, wobble=14,
+ dict(pts=[JUNC, (2110, 1200), (2030, 820), (2080, 420), (2050, 0)], w=48, wobble=14,
       note="the road north out of the Westfold toward the Isen and Isengard"),
 ]
+for q in roads: q['pts'] = [p if p == JUNC else S(*p) for p in q['pts']]
 region = {
  "name": "Westfold",
  "why": "The Westfold as one region (Phase 3, 2026-12-17): Rohan's grassland between Helm's Deep (west), Isengard (north) and Edoras (east), grown from the Rohan levels' own tiles in the empty level slot 118.",
@@ -54,7 +58,7 @@ m = json.load(open(T + 'edoras.mountains.json'))
 for k in [k for k in m if k.startswith('why')] + ['river_water', 'water_tone']: m.pop(k, None)
 PASS = 260
 m.update({"open": [r(-40, WEST_Y - PASS // 2) + r(200, WEST_Y + PASS // 2), [WR - 700, EAST_Y - PASS // 2 + SY, WR + 40, EAST_Y + PASS // 2 + SY],
-                   r(NORTH_X - PASS // 2, -40) + r(NORTH_X + PASS // 2, 200)],
+                   r(NORTH_X - PASS // 2, -40) + r(NORTH_X + PASS // 2, 700)],
           "why": "The White Mountains' northern spurs round the vale, grey limestone as at Helm's Deep and Edoras; key colour palette 7 index 8 (no Rohan tile uses it; row 14 is the sky bank the day cycle rewrites)",
           "why_open": "the three passes where the roads leave: west to Helm's Deep, east to Edoras, north to Isengard"})
 open(T + 'westfold.mountains.json', 'w').write(json.dumps(m, indent=1))
@@ -64,6 +68,7 @@ b['name'] = 'Westfold'
 for s in b['steps']:
     s['run'] = [[a.replace('amonsul', 'westfold').replace('R121.', 'R118.') for a in q] for q in s['run']]
     if s['id'] == 'props': s['env']['LEVELS'] = '108,109,110,111,112,113,114'
+    if s['id'] == 'picture': s['run'] = [['tools/region/w3d_over.py', '{ROM}', '{mountains}', '{forest}', '108,109,110,111,112,113,114', '{OUT}/R118.webp']]   # with the trees and stones
     s['why'] = {"borders": "which region owns each 100 px square; the Westfold draws its own outline (land_poly)",
                 "props": "the Rohan levels' own bushes, stones and haystacks, each with its root shadow",
                 "ground": "the vale's straw grass, earth patches and the roads",
@@ -109,7 +114,7 @@ pack = {
 }
 open(T + 'westfold.pack.json', 'w').write(json.dumps(pack, indent=1))
 W = {"north arrival": arrivals[0][:2], "west arrival": arrivals[1][:2], "east arrival": arrivals[2][:2],
-     "junction": r(*JUNC), "mid north road": r(2070, 900), "mid west road": r(900, 1680), "mid east road": r(3200, 1720)}
+     "junction": r(*JUNC), "mid north road": r(*S(2070, 900)), "mid west road": r(*S(900, 1680)), "mid east road": r(*S(3200, 1720))}
 open(T + 'westfold.walk.json', 'w').write(json.dumps(W, indent=1))
 # the Rohan levels' own pieces (props_scan ids, LEVELS 108-114): a few lone trees and bushes, stones, grass tufts, rare
 # boulders; the wold is open grassland, so everything is far apart
