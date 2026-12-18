@@ -1257,3 +1257,30 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   Edoras' and Anorien's rebuilds differ from live only in those door bytes.
 - Page: tools/region/eastfold_page.py (as wold_page.py); wold_page.py --update now knows the Eastfold's 3D World screen.
 - Checks: walkcheck ALL OK (Eastfold, Wold); banks.py 0 walked-door overlaps; region-banks test PASS.
+
+## Slot sharing: several regions in one level slot (v336, 2026-12-18)
+
+- The empty level slots are used up (118 Westfold, 119 Wold, 120 Eastfold), so a slot can now hold several regions. The
+  page (043-regionsjs.html) picks the region by where the game is heading: the next level (0x030041F8) and the hero's
+  **arrival entry, IWRAM 0x03003F68 + player** (not 0x030041F4: that is the load's mode, 0 for a door, a fall or campfire
+  travel, 5 for a save's load or the level select).
+- The arrival entry is kept in saves: the save header packer writes it at 0x0803CBA0 (`ldrb [0x03003F68 + player]`, next
+  to the level and 0x03003240), and the unpacker restores it at 0x0803C634 together with the level (0x03004174) before the
+  load, when [0x03004144] & 0x20 is clear and [0x03003C00 + 0x358] <= 1 (otherwise it clears it to 0). So a save made in
+  a shared-slot region loads back into it with no page-side record; the page's own memory of the last pick
+  (localStorage "rotk-slot-pick") is only a fallback (the level select keeps a stale arrival).
+- A fall reloads the level with arrival 0 and mode 0 (0x08033170(1, 0, level)); that keeps the region the hero fell in.
+  Campfire travel writes the campfire's arrival (045 warp), so a campfire in another region of the same slot switches.
+- Each sharing region's 043 line lists `entries` (its arrivals; no number in two regions of a slot) and `tab`: its slot's
+  level-table record (0x08069A58 + 0x4C * slot) and object-table record (0x0806C0F0 + 12 * slot), from pack.py
+  tables.bin. The page writes the picked region's records (and its data, and a zone table holding only its zones for that
+  slot) into the cartridge before the load, in the engine and in the page's cartridge copies (a P2 joining). 007 keeps
+  one region's records from the build; the page writes the picked one's anyway.
+- Regions sharing a slot must never be joined by a door: banks.py checks that (and distinct entries). 3D World entries
+  name a sharing region (`region: "<043 name>"`) and doors into one give the arrival as a 4th number `[x, y, at, entry]`.
+- Build: PACK.json `"shared": true` (and `"file"`, the region file's name, e.g. "R118b"); pack.py adds `shared`,
+  `own_entries` and `file` to region.json; tools/page/regions.py then writes `entries` and `tab` into the 043 line.
+- tools/test/region-banks.js "shared": two regions in slot 120, doors in by arrival 1 and 3, a fall, campfire travel, two
+  save loads and a joining P2's cartridge copy: PASS (run in a browser harness on this PC, no Node).
+- Not covered yet: 028's banner/story-map data (SZ, EE, names) and 041's 3D World are keyed by level; a sharing region
+  needs `window.__regionOf(level)` there (the first sharing region wires it).

@@ -492,6 +492,12 @@ info = dict(slot=SLOT, base=BASE, size=len(out), cells=[W, H], zones=ZONES, slot
 # their doors (darkness closing in / the doorway's shade) instead of a black screen; any other door target is a
 # change of region (or the story screens, level 0)
 info['interiors'] = {str(k): v for k, v in P.get('interiors', {}).items()}
+# v336 slot sharing (PACK.json 'shared': true): the page picks this region for its slot by the hero's arrival entry, so it
+# lists the entries it owns (its arrivals' entry numbers, 'own_entries' adds more, e.g. a campfire's) and its own file name
+if P.get('shared'):
+    info['shared'] = True
+    info['own_entries'] = sorted({a[2] for a in P.get('arrivals', [])} | set(P.get('own_entries', [])))
+    info['file'] = P.get('file', 'R%d' % SLOT)
 for d in sorted({d[2] for d in info['doors']} - {0} - {int(k) for k in info['interiors']}): print('door to level', d, 'is not an interior: a change of region')
 json.dump(info, open(os.path.join(out_dir, 'region.json'), 'w'), indent=1)
 print(json.dumps({k: v for k, v in info.items() if k not in ('level_entry',)}))

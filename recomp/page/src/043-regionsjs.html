@@ -57,14 +57,26 @@
     { level: 120, name: "Eastfold", file: "maps/x/R120data.wasm?v=335", at: 0x1ECB000, size: 546248 },   // v335: the Eastfold: Rohan's farmland and low hills under the White Mountains, the Great West Road from Edoras (west) past the Firien Wood to the Mering Stream and Anorien (east), the Wold to the north; grown from the Rohan levels' own tiles in the empty slot 120
   ]).map((r) => Object.assign({ at: WIN.at, levels: [r.level] }, r));
   const TABLE_ROOM = 32;   // zone entries room at the window's start (tools/region/pack.py 'table_room' of the first half's regions)
-  const NEXT = 0x030041F8, LEVEL = 0x03004174;
+  const NEXT = 0x030041F8, LEVEL = 0x03004174, ARRIVE = 0x03003F68, MODE = 0x030041F4;
+  // v336 (plan "Gondor's links", slot sharing): the game has no empty level slots left (118-120 hold the Westfold, the
+  // Wold and the Eastfold), so one slot can hold several regions. A region that shares its slot lists its arrival
+  // entries ('entries', each region its own numbers) and its slot's level and object table records ('tab': [[ROM
+  // offset, hex]], tools/region/pack.py tables.bin, which 007 writes for one region per slot only). The game says where
+  // it is heading before it loads: the next level (0x030041F8) and the hero's arrival entry (0x03003F68 + player; a door
+  // and campfire travel write it, and a save keeps it in its slot header: 0x0803CBA0 packs it, 0x0803C634 unpacks it
+  // before the load), so the page picks the region whose entries hold it and puts its data and its slot's records in
+  // during the ~17 frames before the engine reads them, holding the game as for any region still downloading. A fall
+  // reloads the level with arrival 0 (0x08033170(1, 0, level)): that stays in the region the hero fell in. Regions
+  // that share a slot never share a door (tools/region/banks.py), so the records of the slot the game is in are only
+  // ever rewritten while it loads another of them. 0x030041F4 is the load's mode (0 a door, a fall or campfire travel;
+  // 5 a save or the level select), not the entry.
   // st.win: who -> Map(region -> its start) ; put[i]: the engine holding region i
   // v332 (plan Phase 3b, the ground between regions): a region's storage is its byte range [at, at + size), not one of
   // two halves. The rule stays the same in a wider form: two regions joined by a door (walked or story) are built for
   // ranges that don't overlap, so the one the hero walks into is put in without touching the one the game is in. Two
   // fixed halves only allowed two colours, and a wild region between a first-half and a second-half region had none
   // left; small regions can now sit in the bytes the big ones leave free (e.g. after Edoras' 1.25 MB, before 2 MB).
-  const st = { got: REGIONS.map(() => null), win: new Map(), put: REGIONS.map(() => null), swaps: 0, held: null, heldMs: 0, err: null };
+  const st = { got: REGIONS.map(() => null), win: new Map(), put: REGIONS.map(() => null), swaps: 0, held: null, heldMs: 0, err: null, pick: new Map(), tabs: new Map() };
   window.__regionsState = st;
   const bufs = [];   // page-side copies of the cartridge that later engines are made from (P2 joining)
   const get = async (r, i) => {
@@ -76,6 +88,25 @@
   };
   const loads = REGIONS.map((r, i) => { const p = get(r, i); p.then(() => fill(), () => {}); return p; });
   const of = (lv) => REGIONS.findIndex((r) => r.levels.includes(lv));
+  const sharers = (lv) => { const c = []; REGIONS.forEach((r, i) => { if (r.levels.includes(lv)) c.push(i); }); return c; };
+  const sharedLv = new Set(); REGIONS.forEach((r) => r.levels.forEach((l) => { if (sharers(l).length > 1) sharedLv.add(l); }));
+  // st.pick: level -> the region of a shared slot the game is in or heading for (the slot's records hold it); kept on
+  // this device too, for the level select (it has no arrival of its own) and as a fallback
+  const pickKey = "rotk-slot-pick";
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(pickKey) || "{}") || {}; } catch (e) {}
+  const savedPick = (lv) => { const n = saved[lv]; const i = REGIONS.findIndex((r) => r.name === n && r.levels.includes(lv)); return i >= 0 ? i : -1; };
+  const choose = (lv, i) => { if (st.pick.get(lv) === i) return; st.pick.set(lv, i); saved[lv] = REGIONS[i].name; try { localStorage.setItem(pickKey, JSON.stringify(saved)); } catch (e) {} };
+  const arrival = (M) => { try { const iw = M._rotk_iwram(), H = M.HEAPU8; return [H[iw + (ARRIVE & 0x7fff)], H[iw + (MODE & 0x7fff)]]; } catch (e) { return [0, 0]; } };
+  // the region for level lv: heading = the game is about to load lv (read its arrival), else the one it is in
+  const pickOf = (M, lv, heading) => {
+    if (!sharedLv.has(lv)) return of(lv);
+    const c = sharers(lv), had = st.pick.has(lv) ? st.pick.get(lv) : savedPick(lv);
+    if (!heading || !M) return had >= 0 ? had : c[0];
+    const [e, mode] = arrival(M), cur = levels(M)[1];
+    if (lv === cur && e === 0 && mode === 0 && had >= 0) return had;   // a fall: the level reloads where the hero fell (a save's load is mode 5)
+    const hit = c.find((i) => (REGIONS[i].entries || []).includes(e));
+    return hit !== undefined ? hit : had >= 0 ? had : c[0];
+  };
   const halves = [...new Set(REGIONS.map((r) => r.at))];   // the starts regions are built for ("banks")
   const overlap = (i, j) => { const a = REGIONS[i], b = REGIONS[j]; return a.at < b.at + b.size && b.at < a.at + a.size; };
   const holds = (who, i) => { const m = st.win.get(who); return !!m && m.has(i); };
@@ -84,7 +115,24 @@
   const heldAt = (who, at) => { const m = st.win.get(who); if (m) for (const [i, a] of m) if (a === at) return i; return -1; };
   // the zone table at the window's start: the entries of every region this cartridge holds (tableOf below)
   // put region i into a cartridge buffer (a page copy); who = the key st.win remembers it by
-  const put = (b, i, who) => { const r = REGIONS[i], d = st.got[i]; if (!b || !d || b.length < r.at + r.size) return false; b.set(d, r.at); mark(who, i); b.set(tableOf(who), WIN.at); return true; };
+  // v336: whose level and object records a shared slot holds in this cartridge (st.tabs: who -> Map(level -> region));
+  // -1 until the page wrote them (007 put one region's in at build, but the page always writes the picked one's, so a
+  // rebuilt region never runs on stale records)
+  const slotHolder = (who, lv) => { const t = st.tabs.get(who); return t && t.has(lv) ? t.get(lv) : -1; };
+  const hexb = (h) => { const b = new Uint8Array(h.length >> 1); for (let k = 0; k < b.length; k++) b[k] = parseInt(h.substr(2 * k, 2), 16); return b; };
+  // the records of region i for each shared slot it loads as (wr(at, bytes) writes into that cartridge)
+  const putTabs = (who, i, wr) => {
+    let t = st.tabs.get(who); if (!t) st.tabs.set(who, (t = new Map()));
+    for (const l of REGIONS[i].levels) if (sharedLv.has(l) && slotHolder(who, l) !== i) {
+      for (const [at, h] of (REGIONS[i].tab || [])) { const lvOf = at >= 0x6C0F0 ? (at - 0x6C0F0) / 12 : (at - 0x69A58) / 0x4C; if (lvOf === l) wr(at, hexb(h)); }
+      t.set(l, i);
+    }
+  };
+  // the shared slots' picks this cartridge should follow: the region the game is heading for or is in
+  const syncTabs = (who, M, wr) => { if (!sharedLv.size) return false; let ch = false;
+    for (const l of sharedLv) { const i = st.pick.has(l) ? st.pick.get(l) : -1; if (i >= 0 && st.got[i] && slotHolder(who, l) !== i) { putTabs(who, i, wr); ch = true; } }
+    return ch; };
+  const put = (b, i, who) => { const r = REGIONS[i], d = st.got[i]; if (!b || !d || b.length < r.at + r.size) return false; b.set(d, r.at); mark(who, i); syncTabs(who, null, (at, x) => b.set(x, at)); b.set(tableOf(who), WIN.at); return true; };
   // v318: the engine's bm_frame only looks up the entries of the level it is in (one per zone of that slot), but the
   // room is TABLE_ROOM entries and two regions can hold more (the Pelennor alone has 36: six zones for each of its six
   // slots, so with a first-half region in, Eowyn's slots 94, 96 and 98 lost theirs and walking out of the arrival band
@@ -92,7 +140,8 @@
   // the watch below writes the table again when those change (only the bytes that differ).
   let tblLv = [0, 0];
   const tableOf = (who) => { const m = st.win.get(who); const ents = [];
-    for (const [i] of (m || new Map())) { const d = st.got[i]; if (!d || d[0] !== 0x42 || d[1] !== 0x4D) continue; const n = d[4] | d[5] << 8; for (let k = 0; k < n; k++) ents.push(d.subarray(8 + 32 * k, 40 + 32 * k)); }
+    for (const [i] of (m || new Map())) { const d = st.got[i]; if (!d || d[0] !== 0x42 || d[1] !== 0x4D) continue; const n = d[4] | d[5] << 8;
+      for (let k = 0; k < n; k++) { const e = d.subarray(8 + 32 * k, 40 + 32 * k); if (sharedLv.has(e[0]) && slotHolder(who, e[0]) !== i) continue; ents.push(e); } }
     const rank = (e) => (e[0] === tblLv[0] ? 0 : e[0] === tblLv[1] ? 1 : 2);
     ents.sort((a, b) => rank(a) - rank(b));   // stable: each level's zones keep their order
     const t = new Uint8Array(8 + 32 * TABLE_ROOM); t.set([0x42, 0x4D, 0x50, 0x32, Math.min(ents.length, TABLE_ROOM)]);
@@ -104,16 +153,17 @@
   // which region each half should hold now: the one the game is in or heading for, if it is in that half; else the one
   // already there; else the first region of that half that has arrived
   const wantHalf = (M, at, who) => {
-    if (M) { const [nx, lv] = levels(M); for (const l of [nx, lv]) { const i = of(l); if (i >= 0 && REGIONS[i].at === at) return i; } }
+    if (M) { const [nx, lv] = levels(M); for (const [l, h] of [[nx, true], [lv, false]]) { const i = pickOf(M, l, h); if (i >= 0 && REGIONS[i].at === at) return i; } }
     const h = heldAt(who, at); if (h >= 0) return h;
-    const i = REGIONS.findIndex((r, j) => r.at === at && st.got[j]); return i >= 0 ? i : REGIONS.findIndex((r) => r.at === at);
+    const i = REGIONS.findIndex((r, j) => r.at === at && st.got[j] && !(r.levels.some((l) => sharedLv.has(l)) && !r.levels.some((l) => st.pick.get(l) === j)));
+    return i >= 0 ? i : REGIONS.findIndex((r) => r.at === at);
   };
   // v332: what a cartridge should hold: the regions the game is heading for and is in first, then one per start, each only
   // if its bytes don't overlap one already chosen (a bank's pick never overwrites the region the hero stands in)
   const wanted = (M, who) => {
     const keep = [];
     const add = (i) => { if (i >= 0 && !keep.includes(i) && keep.every((j) => !overlap(i, j))) keep.push(i); };
-    if (M) { const [nx, lv] = levels(M); add(of(nx)); add(of(lv)); }   // heading for first, as wantHalf (campfire travel within one range)
+    if (M) { const [nx, lv] = levels(M); add(pickOf(M, nx, true)); add(pickOf(M, lv, false)); }   // heading for first, as wantHalf (campfire travel within one range)
     for (const at of halves) add(wantHalf(M, at, who));
     return keep;
   };
@@ -129,7 +179,7 @@
       const r = REGIONS[i], d = st.got[i]; if (!d) return false;
       if (!M._rotk_rom() || M._rotk_rom_size() < r.at + r.size) return false;
       if (write(M, r.at, d)) st.swaps++;
-      mark(M, i); write(M, WIN.at, tableOf(M));
+      mark(M, i); syncTabs(M, M, (at, x) => write(M, at, x)); write(M, WIN.at, tableOf(M));
       st.put = REGIONS.map((_, j) => (holds(M, j) ? M : st.put[j] === M ? null : st.put[j])); return true;
     } catch (e) {} return false;
   };
@@ -139,6 +189,8 @@
     if (M) for (const i of wanted(M, M)) { if (!holds(M, i) && st.got[i]) putEngine(M, i); }
   };
   window.__regions = REGIONS;
+  // v336: the region a level loads as now (a shared slot's pick), for the banner, the 3D World and the story map
+  window.__regionOf = (lv) => { const i = sharedLv.has(lv) ? (st.pick.has(lv) ? st.pick.get(lv) : pickOf(null, lv, false)) : of(lv); return i >= 0 ? REGIONS[i] : null; };
   // wait: the region the game starts in is in before returning (2-player and online), the others come when needed.
   // Otherwise put in what has arrived and keep the buffer, so the right region goes in when it comes.
   window.__regionsIn = async (game, wait = true) => {
@@ -159,12 +211,18 @@
     const M = engine();
     if (M) {
       const [nx, lv] = levels(M);
-      if (nx !== tblLv[0] || lv !== tblLv[1]) {   // v318: the table again, this level's entries first
+      // v336: a shared slot's pick, for where the game is heading (and the slot it is in, if not picked yet)
+      let picked = false;
+      if (sharedLv.has(nx)) { const i = pickOf(M, nx, true); if (st.pick.get(nx) !== i) { choose(nx, i); picked = true; } }
+      if (lv !== nx && sharedLv.has(lv) && !st.pick.has(lv)) { choose(lv, pickOf(M, lv, false)); picked = true; }
+      if (picked || nx !== tblLv[0] || lv !== tblLv[1]) {   // v318: the table again, this level's entries first
         tblLv = [nx, lv];
+        try { if (st.win.get(M)) { syncTabs(M, M, (at, x) => write(M, at, x)); } } catch (e) {}
+        for (const b of bufs) if (st.win.get(b)) try { syncTabs(b, null, (at, x) => b.buf.set(x, at)); } catch (e) {}
         try { if (st.win.get(M)) write(M, WIN.at, tableOf(M)); } catch (e) {}
         for (const b of bufs) if (st.win.get(b)) try { b.buf.set(tableOf(b), WIN.at); } catch (e) {}
       }
-      let need = of(nx); if (need < 0) need = of(lv);
+      let need = pickOf(M, nx, true); if (need < 0) need = pickOf(M, lv, false);
       if (need >= 0 && holds(M, need)) need = -1;
       if (need >= 0 && st.got[need]) {
         // swap now: page copies too, so a P2 who joins later starts with the same cartridge

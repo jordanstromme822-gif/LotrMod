@@ -36,6 +36,57 @@ function run(regions, walk, name) {
   })();
 }
 
+// v336 slot sharing: two regions in one slot (120), picked by the hero's arrival entry (0x03003F68). Checks that the one
+// the game heads for is whole, that the slot's level and object records (the 'tab' lines) are that region's, that the
+// zone table lists only its zones for the slot, and that a fall (arrival 0, mode 0) stays, a save's load (mode 5) and
+// campfire travel (an arrival of the other region) switch.
+function shared() {
+  const LT = (l) => 0x69A58 + 0x4C * l, OT = (l) => 0x6C0F0 + 12 * l;
+  const hex = (v, n) => Array.from({ length: n }, () => (v & 255).toString(16).padStart(2, "0")).join("");
+  const regions = [
+    { level: 108, name: "Edoras", file: "E", at: W0, size: 1249776 },
+    { level: 90, name: "Anorien", file: "A", at: W0 + 2 * MB, size: 303348 },
+    { level: 120, name: "Eastfold", file: "EF", at: W0 + 0x250000, size: 0x130000, entries: [0, 1, 2], tab: [[LT(120), hex(0xA1, 0x4C)], [OT(120), hex(0xA2, 12)]] },
+    { level: 120, name: "Druadan", file: "DR", at: W0 + 0x150000, size: 0x100000, entries: [3, 4], tab: [[LT(120), hex(0xB1, 0x4C)], [OT(120), hex(0xB2, 12)]] },
+  ];
+  const files = {};
+  regions.forEach((r, k) => { const d = new Uint8Array(r.size); d[0] = 0x42; d[1] = 0x4D; d[4] = 1; d[8] = r.level; d[12] = k; d.fill(k + 1, 40); files[r.file] = d; });
+  const rom = new Uint8Array(0x2000000), iw = new Uint8Array(0x8000);
+  const R0 = 16, HEAP = new Uint8Array(R0 + rom.length + iw.length), IW = R0 + rom.length;
+  const M = { HEAPU8: HEAP, _rotk_rom: () => R0, _rotk_rom_size: () => rom.length, _rotk_iwram: () => IW, _rotk_pause() {}, _rotk_link_on: () => 0 };
+  HEAP.fill(0xA1, R0 + LT(120), R0 + LT(120) + 0x4C); HEAP.fill(0xA2, R0 + OT(120), R0 + OT(120) + 12);   // 007 writes one region's records at build (the page writes the picked one's anyway)
+  let timers = [];
+  const win = { __regionsTest: regions.map((r) => Object.assign({}, r)), __wideM: M };
+  const ctx = { window: win, document: { visibilityState: "visible", createElement: () => ({ style: {} }), body: { appendChild() {} } },
+    performance: { now: () => 0 }, setTimeout: (f) => timers.push(f), Promise, Uint8Array, Map, Set, Math, JSON, parseInt, localStorage: { getItem: () => null, setItem() {} },
+    fetch: async (f) => ({ ok: true, arrayBuffer: async () => files[f].buffer.slice(0) }) };
+  vm.createContext(ctx); vm.runInContext(code, ctx);
+  const tick = async (n = 3) => { for (let k = 0; k < n; k++) { await new Promise((r) => setImmediate(r)); const t = timers; timers = []; t.forEach((f) => f()); } };
+  const set = (nx, lv, e, mode = 0) => { HEAP[IW + 0x41F8] = nx; HEAP[IW + 0x4174] = lv; HEAP[IW + 0x3F68] = e; HEAP[IW + 0x41F4] = mode; };
+  const whole = (k) => { const r = regions[k]; for (let x = r.at + 0x800; x < r.at + r.size; x += 997) if (HEAP[R0 + x] !== k + 1) return false; return true; };
+  const tabs = (k) => HEAP[R0 + LT(120)] === (k === 2 ? 0xA1 : 0xB1) && HEAP[R0 + LT(120) + 0x4B] === (k === 2 ? 0xA1 : 0xB1) && HEAP[R0 + OT(120) + 11] === (k === 2 ? 0xA2 : 0xB2);
+  const zones = (k) => { const n = HEAP[R0 + W0 + 4]; const of120 = []; for (let j = 0; j < n; j++) if (HEAP[R0 + W0 + 8 + 32 * j] === 120) of120.push(HEAP[R0 + W0 + 8 + 32 * j + 4]); return of120.length === 1 && of120[0] === k; };
+  const at = (k, m) => { ok(whole(k), "shared: " + m + ": " + regions[k].name + " whole"); ok(tabs(k), "shared: " + m + ": slot records " + regions[k].name); ok(zones(k), "shared: " + m + ": zone table only " + regions[k].name); };
+  return (async () => {
+    await tick(10);
+    set(108, 108, 0); await tick();
+    set(120, 108, 1); await tick(); at(2, "Edoras -> Eastfold (arrival 1)");
+    set(120, 120, 1); await tick(); at(2, "in the Eastfold");
+    set(90, 120, 3); await tick(); set(90, 90, 3); await tick();
+    set(120, 90, 3); await tick(); at(3, "Anorien -> Druadan (arrival 3)");
+    set(120, 120, 3); await tick(); at(3, "in Druadan");
+    const copy = new Uint8Array(0x2000000); copy.fill(0xA1, LT(120), LT(120) + 0x4C); win.__regionsTrack(copy); await tick();   // a P2 joining: the page's copy of the cartridge
+    ok(copy[LT(120)] === 0xB1 && copy[OT(120)] === 0xB2 && copy[regions[3].at + 0x900] === 4, "shared: a joining P2's cartridge copy holds Druadan and its records");
+    set(120, 120, 0, 0); await tick(); at(3, "a fall in Druadan (arrival 0) stays");
+    set(120, 120, 1, 0); await tick(); at(2, "campfire travel to the Eastfold (arrival 1)");
+    set(120, 120, 1); await tick();
+    set(120, 120, 4, 5); await tick(); at(3, "a save made in Druadan (mode 5, arrival 4)");
+    set(120, 120, 0, 5); await tick(); at(2, "a save made at the Eastfold's start (mode 5, arrival 0)");
+    ok(win.__regionOf(120).name === "Eastfold", "shared: __regionOf");
+    console.log("shared swaps", win.__regionsState.swaps);
+  })();
+}
+
 (async () => {
   // today's layout (two halves): Isengard 1, Fangorn 2, Helm's Deep 2, Edoras 1, Anorien 2, Dunharrow 2
   const today = [
@@ -52,6 +103,7 @@ function run(regions, walk, name) {
     { level: 120, file: "EF", at: W0 + 0x250000, size: 0x130000 },
   ]);
   await run(hub, [[51, 118], [118, 46], [46, 118], [118, 108], [108, 119], [119, 37], [37, 119], [119, 120], [120, 90], [90, 120], [120, 108], [108, 32]], "ranges");
+  await shared();
   console.log(fails ? fails + " FAILED" : "PASS");
   process.exit(fails ? 1 : 0);
 })();
