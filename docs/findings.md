@@ -1222,3 +1222,19 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Art pass (same day): the main road 88 px wide with a 5 px wobble (76 px north road), so it never thins to nothing; the
   pieces go in clumps and strays (forest.py groves: "open" / "foot" / "clumps" scale each pass's chance by a density
   map): 64 boulders, 411 trees and bushes, 81 stones, 255 tufts, thickest at the mountains' feet. 527,448 bytes.
+
+## The Wold and the Entwash vale (level slot 119, v334, 2026-12-18, not live yet)
+
+- `tools/region/wold_gen.py` writes the wold.*.json configs; `wold_page.py` wires the page. 7776 x 4096 px,
+  593,976 bytes at 0x1DB2000 (banks.py: 1.20-1.76 MB, clear of Fangorn 2.00-3.43 and Edoras 0-1.19), one tile zone.
+- The Entwash comes out of the west edge below Fangorn's door and winds south to the south edge west of the Edoras door,
+  so no road crosses it; its water is Edoras' (the mountains config's river_water; the page layer M119w.png is a copy of
+  the live M108w.png, which tools/region/water.py made from Isengard's M51w.png, not in the recipe).
+- Doors: west edge -> Fangorn entry 3 (its east eaves), south edge -> Edoras entry 4 (its Entwash pass). Fangorn's east
+  door and Edoras' Entwash pass now lead to the Wold (entries 0 and 1); entry 2 is kept for the Eastfold, whose road
+  already reaches the east edge.
+- Fangorn's region file is the live v305 one with its door's two bytes changed (entry 4 level 108 -> entry 0 level 119):
+  a rebuild with today's tools no longer matches v305 (961,756 bytes differ, 5.6 KB smaller). Edoras' rebuild matches
+  live except its door bytes.
+- Pieces: Fangorn's dark edge (Rohan trees, close, in the north-west), boulders, clumped trees, stones, reeds thick along
+  the Entwash (forest.py's "water" density). Bush 48 is left out everywhere: its cut carries grey earth round its crown.

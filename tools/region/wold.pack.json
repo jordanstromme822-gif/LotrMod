@@ -1,0 +1,118 @@
+{
+ "slot": 119,
+ "tileset_level": 108,
+ "levels": [
+  {
+   "level": 119
+  }
+ ],
+ "why_levels": "slot 119 (Amon Sul's Hills in the level list, empty: no map the game shows, two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
+ "walked": [],
+ "aliases": [],
+ "zones": [
+  [
+   0,
+   128
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   16,
+   834,
+   32,
+   100,
+   37,
+   3,
+   "Fangorn's eaves: into Fangorn's east eaves, where the Entwash leaves the wood (its entry 3)"
+  ],
+  [
+   16,
+   934,
+   32,
+   100,
+   37,
+   3,
+   "the same pass, box 2"
+  ],
+  [
+   16,
+   1034,
+   32,
+   100,
+   37,
+   3,
+   "the same pass, box 3"
+  ],
+  [
+   16,
+   1134,
+   32,
+   20,
+   37,
+   3,
+   "the same pass, box 4"
+  ],
+  [
+   2882,
+   4048,
+   100,
+   32,
+   108,
+   4,
+   "the way south: to Edoras' Entwash pass (its entry 4)"
+  ],
+  [
+   2982,
+   4048,
+   100,
+   32,
+   108,
+   4,
+   "the same pass, box 2"
+  ],
+  [
+   3082,
+   4048,
+   100,
+   32,
+   108,
+   4,
+   "the same pass, box 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   170,
+   984,
+   0,
+   1,
+   "in from Fangorn's east eaves, at the west edge, facing east"
+  ],
+  [
+   3020,
+   3896,
+   1,
+   0,
+   "in from Edoras' Entwash pass, at the south edge, facing north"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "entry_words": {
+  "15": "0x8aa7ec8",
+  "16": "0x828d1f8",
+  "17": "0x82a9374",
+  "18": "0x10040"
+ },
+ "why_entry_words": "the Rohan levels' own palette and the rest of their level entry (108's words 15-18): slot 119's are Amon Sul's",
+ "base": "0x1DB2000",
+ "table_room": 32,
+ "why_base": "tools/region/banks.py: past Edoras' end (1.19 MB) and below 2 MB, so clear of Fangorn (2.00-3.43 MB) and Edoras, the two it joins (entry 2 is kept for the Eastfold)",
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "split_far": 1,
+ "rim_swappable": 1
+}

@@ -30,9 +30,9 @@
   // writes there one table listing the zones of every region in the window (each region file starts with its own).
   const REGIONS = (window.__regionsTest || [
     { level: 51, name: "Isengard", file: "maps/x/R51data.wasm?v=332", at: 0x1C80000, size: 1874048 },
-    { level: 37, name: "Fangorn", file: "maps/x/R37data.wasm?v=305", at: 0x1E80000, size: 1502056 },
+    { level: 37, name: "Fangorn", file: "maps/x/R37data.wasm?v=334", at: 0x1E80000, size: 1502056 },
     { level: 46, name: "Helm's Deep", file: "maps/x/R46data.wasm?v=332", at: 0x1E80000, size: 538680 },
-    { level: 108, levels: [108, 109, 113], name: "Edoras", file: "maps/x/R108data.wasm?v=332", at: 0x1C80000, size: 1249776 },   // v300: also loaded as Edoras Fields (Eowyn's start) and the Plains (Gandalf's)
+    { level: 108, levels: [108, 109, 113], name: "Edoras", file: "maps/x/R108data.wasm?v=334", at: 0x1C80000, size: 1249776 },   // v300: also loaded as Edoras Fields (Eowyn's start) and the Plains (Gandalf's)
     { level: 32, levels: [32, 31], name: "Dunharrow", file: "maps/x/R32data.wasm?v=308", at: 0x1E80000, size: 652376 },   // v306: also loaded as the Campsite (the Hollow's doors lead there)
     { level: 23, name: "Dimholt", file: "maps/x/R23data.wasm?v=309", at: 0x1C80000, size: 760000 },   // v308: the Road, the Dwimorberg's Base and Mountain, the Campsite and the Glen (Dark Door)
     { level: 90, levels: [90, 91], name: "Anorien", file: "maps/x/R90data.wasm?v=312", at: 0x1E80000, size: 303348 },   // v311: the West and East Beacon (Gandalf's fourth chapter) and the Great West Road; also loaded as the East Beacon (the Fork's door into 91)
@@ -53,6 +53,7 @@
     { level: 24, name: "Pelargir", file: "maps/x/R24data.wasm?v=330", at: 0x1E80000, size: 100416 },   // v330: Pelargir: the Anduin Docks (the Corsair flagship and its gangway, as the game draws them, at the map's top-left), the Anduin along the top, Lebennin's fields; a road east to a door back to the Anduin Campsite
     { level: 121, name: "Amon Sul", file: "maps/x/R121data.wasm?v=331", at: 0x1E80000, size: 112240 },   // v331: Amon Sûl, Weathertop: the ruined ring on the crown (its north sky is the hill's rock), the steep flanks, and a path down the south slope to the hill's foot, where the ring's story door (-> 0) now stands
     { level: 118, name: "Westfold", file: "maps/x/R118data.wasm?v=333", at: 0x1F04000, size: 524192 },   // v332: the Westfold: Rohan's grassland between Helm's Deep (west), Isengard (north) and Edoras (east), grown from the Rohan levels' own tiles in the empty slot 118; its roads join the three passes
+    { level: 119, name: "Wold", file: "maps/x/R119data.wasm?v=334", at: 0x1DB2000, size: 593976 },   // v334: the Wold and the Entwash vale: Rohan's rolling grassland between Fangorn (north-west), Edoras (south) and the Eastfold (east, later), grown from the Rohan levels' own tiles in the empty slot 119
   ]).map((r) => Object.assign({ at: WIN.at, levels: [r.level] }, r));
   const TABLE_ROOM = 32;   // zone entries room at the window's start (tools/region/pack.py 'table_room' of the first half's regions)
   const NEXT = 0x030041F8, LEVEL = 0x03004174;
