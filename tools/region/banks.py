@@ -79,6 +79,7 @@ def graph(regs, w3r, ee):
     for i, r in enumerate(regs):
         # the game's own exits; exits to level 0 go to its story screens (chapter ends), not into the Anduin region
         for l in r['all']:
+            if l in sh: continue   # a shared slot's game exits are its first region's (the Westfold's); a sharer's walked doors and screen (e.g. 218) say the rest
             for e in ee.get(str(l), []):
                 if e[0] == 1 and e[3] != 0: link(i, e[3], 'story')
         for d in (r['w3r'] or {}).get('doors', []): link(i, d[2], 'walk', d[3] if len(d) > 3 else None)

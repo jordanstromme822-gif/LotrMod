@@ -99,6 +99,8 @@ arrivals = [[NORTH_X - 12 + SX, 190, 0, 3, "in from Isengard's south road, at th
             [WR - 260, EAST_Y - 10 + SY, 2, 2, "in from Edoras' west pass, at the east pass, facing west"]]
 pack = {
  "slot": 118, "tileset_level": 108,
+ "shared": True,
+ "why_shared": "(v336) slot 118 also holds the Druadan Forest road (arrivals 3 and 4); the page picks the Westfold by the hero's arrival entry (0 Isengard, 1 Helm's Deep, 2 Edoras) and writes its level and object records (043 'tab')",
  "levels": [{"level": 118}],
  "why_levels": "slot 118 (Amon Sul's Campsite in the level list, empty: no map the game shows, two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
  "walked": [], "aliases": [],

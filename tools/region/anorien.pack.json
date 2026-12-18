@@ -104,16 +104,16 @@
    1480,
    32,
    100,
-   103,
+   118,
    3,
-   "the Great West Road, east edge: on to the Pelennor (the Mindolluin region's north road, its entry 3)"
+   "the Great West Road, east edge: on to the Pelennor (the Druadan Forest road, slot 118's entry 3)"
   ],
   [
    4752,
    1580,
    32,
    100,
-   103,
+   118,
    3,
    "the same road, box 2 of 4"
   ],
@@ -122,7 +122,7 @@
    1680,
    32,
    100,
-   103,
+   118,
    3,
    "the same road, box 3 of 4"
   ],
@@ -131,7 +131,7 @@
    1780,
    32,
    40,
-   103,
+   118,
    3,
    "the same road, box 4 of 4"
   ]

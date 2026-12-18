@@ -1287,3 +1287,39 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
 - Anorien moved to 0x1F81000 (3.00-3.29 MB, v336), past the Pelennor's end (0x1F800D8): the story door Anorien <->
   Pelennor no longer swaps over the region the game is in. It still clears Edoras, the Eastfold and Mindolluin
   (banks.py: 0 walked-door overlaps; one story-door overlap left, Mindolluin <-> Pelennor Camps).
+
+## Gondor's links: three wild areas planned, the Druadan Forest road built (v336, 2026-12-18, not live yet)
+
+The game has no empty level slots left, so Gondor's new country shares the Rohan slots (043 'entries', above). Each new
+area takes arrival entries 3 and 4 of a slot whose Rohan region keeps 0-2. tools/region/banks.py placed all three
+(plan file: an extra region per area with its size estimate and neighbours; room left after each in brackets):
+
+| area | lore | slot (shares with) | base | joins |
+| --- | --- | --- | --- | --- |
+| **Druadan Forest road** (built) | RK V 5: the Great West Road under Amon Din; the Rohirrim's camp in the forest; Ghan-buri-Ghan's Stonewain Valley | 118 (Westfold) | 0x1D71000 (0.94-1.54 MB) | Anorien (west), Mindolluin's north road (east) |
+| Lebennin and the Erui crossings | RK V 9 / VI 4: Aragorn's ride from the Paths of the Dead over the Erui to Pelargir; the green fields and seven rivers | 119 (Wold) | 0x1D2C000 (0.67-1.34 MB) | the Pelennor (the Footpath), the Anduin, Pelargir |
+| Southern foothills | the White Mountains' feet south of Minas Tirith; the road up from Lossarnach | 120 (Eastfold) | 0x1D41000 (0.75-1.37 MB) | the Pelennor (the Footpath), the White Mountains |
+
+No sharer may have a door into its own slot's partner (banks.py check_shared); none of these does.
+
+**The Druadan Forest road** (tools/region/druadan_gen.py, druadan_page.py; 7776 x 3488 px, 629,648 bytes): the Great
+West Road enters from Anorien's beacon hills at the west edge (arrival entry 3), runs under Amon Din's spur (a notch
+of rock from the north edge) and along the forest's north eaves, and goes down to the Pelennor at the east edge
+(Mindolluin's north road, entry 4). The dense golden forest (Mindolluin's levels' own autumn trees, about 800, with
+the Outpost's russet brakes between them) fills the land between the road and a long ridge; south of the ridge the
+Stonewain Valley's road leaves the Great West Road at a fork and rejoins it near the east end, the hidden way round.
+Ground: the levels' dry straw, rounded patches of brown earth, trodden roads. Walkcheck: every spot reaches every
+other. The Footpath's standing stones were tried as watch-stones along the Stonewain road and dropped: cut from their
+ground they show as thin grey lines.
+
+Anorien's east road (was: to Mindolluin entry 3) and Mindolluin's north road (was: to Anorien entry 4) now lead into
+the road (slot 118, entries 3 and 4); the road's ends lead on to them by those same entries.
+
+**A shared slot on the maps.** The 3D World, the Story map's banner and the sky are keyed by level number. A sharing
+region may name a 'screen' (the road: 218, which no level uses): window.__screenOf(lv) gives the picked region's
+screen, and __lvName (028, the menus' place name) and the region banner (044) go through it. The 3D World has the
+road as its own entry (at 218, region "Druadan"), and the Westfold's entry says region "Westfold". Mountain layers
+of a shared slot carry 'region' too (tools/page/mountains.py --region NAME --file TAG): a layer draws only while its
+region is picked (the road's is M118d). The sky (014) takes a region's 'sky' in place of its slot's: the road has
+null, so it keeps its own palette's sky (Mindolluin's), not Rohan's. The light groups put 118 and 103 both in
+"Plains", so nothing changes there.

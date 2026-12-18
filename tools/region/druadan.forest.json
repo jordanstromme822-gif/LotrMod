@@ -1,0 +1,311 @@
+{
+ "why": "the road's country as Mindolluin's levels show it: dry straw, the forest's golden trees, grey boulders; nothing on the roads or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   170,
+   948,
+   140
+  ],
+  [
+   7516,
+   2348,
+   140
+  ],
+  [
+   1532,
+   898,
+   140
+  ],
+  [
+   6482,
+   1998,
+   140
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     32,
+     948
+    ],
+    [
+     832,
+     928
+    ],
+    [
+     1532,
+     898
+    ],
+    [
+     2332,
+     898
+    ],
+    [
+     2932,
+     978
+    ],
+    [
+     3532,
+     908
+    ],
+    [
+     4532,
+     1048
+    ],
+    [
+     5532,
+     1398
+    ],
+    [
+     6132,
+     1698
+    ],
+    [
+     6482,
+     1998
+    ],
+    [
+     7032,
+     2248
+    ],
+    [
+     7632,
+     2348
+    ]
+   ],
+   "w": 136
+  },
+  {
+   "pts": [
+    [
+     1532,
+     898
+    ],
+    [
+     1732,
+     1448
+    ],
+    [
+     2232,
+     2098
+    ],
+    [
+     3032,
+     2598
+    ],
+    [
+     4032,
+     2848
+    ],
+    [
+     5032,
+     2798
+    ],
+    [
+     5832,
+     2498
+    ],
+    [
+     6482,
+     1998
+    ]
+   ],
+   "w": 108
+  }
+ ],
+ "groves": {
+  "tones": [
+   "straw",
+   "earth"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the Druadan Forest: golden trees close together between the road and the ridge",
+    "ids": [
+     13,
+     33,
+     38,
+     45,
+     47,
+     54,
+     55,
+     56,
+     109,
+     111,
+     117,
+     121,
+     126,
+     131,
+     192
+    ],
+    "tones": [
+     "straw",
+     "earth"
+    ],
+    "gap": [
+     2,
+     10
+    ],
+    "seed": 181,
+    "p": 1,
+    "area": [
+     1732,
+     998,
+     6332,
+     2348
+    ],
+    "open": 0.02,
+    "foot": {
+     "px": 400,
+     "boost": 0.03
+    },
+    "clumps": {
+     "n": 30,
+     "r": [
+      140,
+      320
+     ],
+     "boost": 0.06,
+     "seed": 61
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "the forest's russet undergrowth, in brakes between the trees",
+    "ids": [
+     140,
+     141,
+     142,
+     149,
+     153,
+     154,
+     160,
+     167,
+     187,
+     242
+    ],
+    "tones": [
+     "straw",
+     "earth"
+    ],
+    "gap": [
+     4,
+     16
+    ],
+    "seed": 184,
+    "p": 1,
+    "area": [
+     1732,
+     998,
+     6332,
+     2348
+    ],
+    "open": 0.002,
+    "clumps": {
+     "n": 26,
+     "r": [
+      90,
+      200
+     ],
+     "boost": 0.12,
+     "seed": 64
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "boulders under the hills",
+    "ids": [
+     34,
+     40,
+     41,
+     43,
+     61,
+     67,
+     112,
+     113,
+     119,
+     120,
+     190,
+     195,
+     197,
+     198
+    ],
+    "tones": [
+     "straw",
+     "earth"
+    ],
+    "gap": [
+     30,
+     80
+    ],
+    "seed": 182,
+    "p": 1,
+    "open": 8e-05,
+    "foot": {
+     "px": 220,
+     "boost": 0.015
+    },
+    "clumps": {
+     "n": 14,
+     "r": [
+      50,
+      110
+     ],
+     "boost": 0.012,
+     "seed": 62
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "trees in the Stonewain dale and on the hills' feet, in clumps, a few strays",
+    "ids": [
+     13,
+     33,
+     38,
+     45,
+     47,
+     54,
+     55,
+     56,
+     109,
+     111,
+     117,
+     121,
+     126,
+     131,
+     192
+    ],
+    "tones": [
+     "straw",
+     "earth"
+    ],
+    "gap": [
+     8,
+     30
+    ],
+    "seed": 183,
+    "p": 1,
+    "open": 0.0002,
+    "foot": {
+     "px": 260,
+     "boost": 0.02
+    },
+    "clumps": {
+     "n": 36,
+     "r": [
+      80,
+      190
+     ],
+     "boost": 0.12,
+     "seed": 63
+    }
+   }
+  ]
+ }
+}

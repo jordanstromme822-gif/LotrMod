@@ -1,0 +1,369 @@
+{
+ "name": "Druadan",
+ "why": "The Druadan Forest road as one region (Phase 3, 2026-12-18): the Great West Road from Anorien to the Pelennor under Amon Din and the Druadan Forest, with the Stonewain Valley's hidden road, grown from Mindolluin's levels' own tiles in level slot 118, which it shares with the Westfold.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 27,
+ "origin_px": [
+  56500,
+  26500
+ ],
+ "land_poly": [
+  [
+   56500,
+   27400
+  ],
+  [
+   57200,
+   27200
+  ],
+  [
+   58000,
+   27100
+  ],
+  [
+   58800,
+   27000
+  ],
+  [
+   59050,
+   27450
+  ],
+  [
+   59400,
+   27520
+  ],
+  [
+   59800,
+   27480
+  ],
+  [
+   60050,
+   27020
+  ],
+  [
+   60800,
+   26950
+  ],
+  [
+   61700,
+   27100
+  ],
+  [
+   62600,
+   27400
+  ],
+  [
+   63400,
+   27900
+  ],
+  [
+   64100,
+   28600
+  ],
+  [
+   64100,
+   29700
+  ],
+  [
+   63500,
+   30000
+  ],
+  [
+   62700,
+   30100
+  ],
+  [
+   61800,
+   30150
+  ],
+  [
+   60700,
+   30200
+  ],
+  [
+   59500,
+   30100
+  ],
+  [
+   58500,
+   29800
+  ],
+  [
+   57800,
+   29200
+  ],
+  [
+   57100,
+   28400
+  ],
+  [
+   56500,
+   28250
+  ]
+ ],
+ "why_poly": "the road's country between the beacon hills (west) and the Pelennor's slopes (east): Amon Din's spur from the north, the White Mountains' foothills along the south",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 218,
+ "blocks": [],
+ "source_levels": [
+  103,
+  100,
+  105,
+  107,
+  102
+ ],
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "ground_walkable": 1,
+ "pale_clean": 40,
+ "rim_erode": 4,
+ "tone_clean": 2,
+ "band_w": 8,
+ "band_sm": 6.0,
+ "void_polys": [
+  [
+   [
+    58800,
+    28550
+   ],
+   [
+    59600,
+    28900
+   ],
+   [
+    60600,
+    29100
+   ],
+   [
+    61500,
+    29050
+   ],
+   [
+    62100,
+    28850
+   ],
+   [
+    62150,
+    28970
+   ],
+   [
+    61550,
+    29200
+   ],
+   [
+    60600,
+    29280
+   ],
+   [
+    59550,
+    29100
+   ],
+   [
+    58750,
+    28700
+   ]
+  ]
+ ],
+ "why_void_polys": "the ridge between the forest and the Stonewain dale",
+ "tones": {
+  "straw": {
+   "levels": [
+    103,
+    100,
+    105,
+    107,
+    102
+   ],
+   "top": 20,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 185,
+    "red_hi": 44,
+    "n": 1
+   },
+   "gr": [
+    -48,
+    -22
+   ],
+   "lum": [
+    108,
+    160
+   ],
+   "why": "the levels' own dry straw grass"
+  },
+  "earth": {
+   "levels": [
+    103,
+    100,
+    105,
+    107,
+    102
+   ],
+   "top": 20,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 15,
+    "lum_hi": 185,
+    "red_hi": 44,
+    "n": 1
+   },
+   "gr": [
+    -26,
+    -8
+   ],
+   "lum": [
+    70,
+    108
+   ],
+   "warm": [
+    0,
+    50
+   ],
+   "blobs": [
+    3.5,
+    1.5
+   ],
+   "with": "straw",
+   "why": "the levels' brown earth in rounded patches (the forest floor)"
+  },
+  "track": {
+   "levels": [
+    103,
+    100,
+    105,
+    107,
+    102
+   ],
+   "top": 40,
+   "grass": 1,
+   "specks": {
+    "warm_lo": 0,
+    "lum_hi": 200,
+    "n": 6
+   },
+   "gr": [
+    -26,
+    -8
+   ],
+   "lum": [
+    70,
+    108
+   ],
+   "warm": [
+    0,
+    50
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       56500,
+       27800
+      ],
+      [
+       57300,
+       27780
+      ],
+      [
+       58000,
+       27750
+      ],
+      [
+       58800,
+       27750
+      ],
+      [
+       59400,
+       27830
+      ],
+      [
+       60000,
+       27760
+      ],
+      [
+       61000,
+       27900
+      ],
+      [
+       62000,
+       28250
+      ],
+      [
+       62600,
+       28550
+      ],
+      [
+       62950,
+       28850
+      ],
+      [
+       63500,
+       29100
+      ],
+      [
+       64100,
+       29200
+      ]
+     ],
+     "w": 88,
+     "wobble": 5,
+     "note": "the Great West Road, from Anorien's beacon hills (west) under Amon Din, along the forest's north eaves and down to the Pelennor (east)"
+    },
+    {
+     "pts": [
+      [
+       58000,
+       27750
+      ],
+      [
+       58200,
+       28300
+      ],
+      [
+       58700,
+       28950
+      ],
+      [
+       59500,
+       29450
+      ],
+      [
+       60500,
+       29700
+      ],
+      [
+       61500,
+       29650
+      ],
+      [
+       62300,
+       29350
+      ],
+      [
+       62950,
+       28850
+      ]
+     ],
+     "w": 60,
+     "wobble": 6,
+     "note": "the Stonewain Valley: Gondor's forgotten cart road through the hidden dale south of the forest"
+    }
+   ],
+   "why": "the roads: the levels' bare earth, trodden"
+  }
+ }
+}
