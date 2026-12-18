@@ -1,0 +1,372 @@
+{
+ "why": "the grass as the Rohan levels show it; nothing on the roads, the ford or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   170,
+   2032,
+   140
+  ],
+  [
+   2502,
+   190,
+   140
+  ],
+  [
+   7516,
+   1832,
+   140
+  ],
+  [
+   2332,
+   1992,
+   140
+  ],
+  [
+   6532,
+   1832,
+   140
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     32,
+     2032
+    ],
+    [
+     1232,
+     2082
+    ],
+    [
+     2332,
+     1992
+    ],
+    [
+     3532,
+     1932
+    ],
+    [
+     4832,
+     1982
+    ],
+    [
+     6032,
+     1882
+    ],
+    [
+     6532,
+     1832
+    ],
+    [
+     7632,
+     1832
+    ]
+   ],
+   "w": 136
+  },
+  {
+   "pts": [
+    [
+     2332,
+     1992
+    ],
+    [
+     2452,
+     1532
+    ],
+    [
+     2482,
+     932
+    ],
+    [
+     2502,
+     32
+    ]
+   ],
+   "w": 120
+  }
+ ],
+ "groves": {
+  "tones": [
+   "straw",
+   "earth"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the Firien Wood: trees close together under the mountains",
+    "ids": [
+     1,
+     10,
+     21,
+     43,
+     47,
+     51,
+     58,
+     66,
+     74
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     3,
+     16
+    ],
+    "seed": 141,
+    "p": 1,
+    "area": [
+     5332,
+     2232,
+     7032,
+     3632
+    ],
+    "open": 0.003,
+    "foot": {
+     "px": 500,
+     "boost": 0.04
+    },
+    "clumps": {
+     "n": 26,
+     "r": [
+      110,
+      260
+     ],
+     "boost": 0.12,
+     "seed": 51
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "haystacks round the farmsteads",
+    "ids": [
+     81,
+     82,
+     87
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     14,
+     40
+    ],
+    "seed": 142,
+    "p": 1,
+    "open": 0.0,
+    "clumps": {
+     "n": 0,
+     "r": [
+      0,
+      0
+     ],
+     "boost": 0,
+     "seed": 52
+    },
+    "farms": {
+     "at": [
+      [
+       1532,
+       2432
+      ],
+      [
+       3332,
+       2332
+      ],
+      [
+       4332,
+       2532
+      ],
+      [
+       3032,
+       1532
+      ],
+      [
+       1132,
+       1632
+      ]
+     ],
+     "r": 220,
+     "boost": 0.05
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "boulders, mostly under the mountains",
+    "ids": [
+     20,
+     30,
+     55
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     30,
+     80
+    ],
+    "seed": 143,
+    "p": 1,
+    "open": 6e-05,
+    "foot": {
+     "px": 200,
+     "boost": 0.012
+    },
+    "clumps": {
+     "n": 12,
+     "r": [
+      50,
+      110
+     ],
+     "boost": 0.012,
+     "seed": 53
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "trees and bushes in clumps (hedges and copses round the farms), a few strays",
+    "ids": [
+     1,
+     10,
+     21,
+     43,
+     47,
+     51,
+     58,
+     66,
+     74
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     8,
+     30
+    ],
+    "seed": 144,
+    "p": 1,
+    "open": 0.0001,
+    "foot": {
+     "px": 240,
+     "boost": 0.008
+    },
+    "water": {
+     "px": 200,
+     "boost": 0.02
+    },
+    "clumps": {
+     "n": 34,
+     "r": [
+      70,
+      170
+     ],
+     "boost": 0.15,
+     "seed": 54
+    },
+    "farms": {
+     "at": [
+      [
+       1532,
+       2432
+      ],
+      [
+       3332,
+       2332
+      ],
+      [
+       4332,
+       2532
+      ],
+      [
+       3032,
+       1532
+      ],
+      [
+       1132,
+       1632
+      ]
+     ],
+     "r": 380,
+     "boost": 0.03
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "stones, in scatters",
+    "ids": [
+     6,
+     14,
+     18,
+     19,
+     75
+    ],
+    "tones": [
+     "straw",
+     "earth"
+    ],
+    "gap": [
+     10,
+     40
+    ],
+    "seed": 145,
+    "p": 1,
+    "open": 0.0003,
+    "foot": {
+     "px": 200,
+     "boost": 0.015
+    },
+    "clumps": {
+     "n": 26,
+     "r": [
+      60,
+      150
+     ],
+     "boost": 0.02,
+     "seed": 55
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "reeds along the Mering Stream, grass tufts in patches elsewhere",
+    "ids": [
+     3,
+     8,
+     9,
+     23,
+     25,
+     40,
+     41,
+     42
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     6,
+     24
+    ],
+    "seed": 146,
+    "p": 1,
+    "open": 0.004,
+    "water": {
+     "px": 160,
+     "boost": 0.4
+    },
+    "clumps": {
+     "n": 50,
+     "r": [
+      120,
+      320
+     ],
+     "boost": 0.03,
+     "seed": 56
+    }
+   }
+  ]
+ }
+}

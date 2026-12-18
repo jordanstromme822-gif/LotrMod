@@ -280,7 +280,7 @@ for ti, tn in enumerate(tone_names[1:], 1):
 # 2026-12-04), only where the nearest block has the tone named in "with" (so each band keeps its own level's tiles)
 if any(SPECIAL(tn) for tn in CFG['tones']):
     from PIL import ImageDraw
-    near = np.argmin(dist_b, axis=0)
+    near = np.argmin(dist_b, axis=0) if len(blocks) else None   # (the Westfold 2026-12-17: no blocks, all ground grown)
     for ti, tn in enumerate(tone_names):
         t = CFG['tones'][tn]
         if 'outside' not in t: continue

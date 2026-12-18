@@ -245,6 +245,14 @@ if CFG.get('no_lone_rock'):     # (Dunharrow) a piece of rock standing on the la
 if CFG.get('min_piece'):        # crumbs of rock left by the open rects' wavy sides go
     lab_, n_ = ndimage.label(M); sz_ = ndimage.sum(M, lab_, range(1, n_ + 1))
     M &= ~np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if v < CFG['min_piece']])
+if CFG.get('rock_pockets'):     # (the Wold 2026-12-18) ground the hero can never reach (a sliver between the rock and a river's far
+    # bank, a pocket at the map's edge) is rock too: every walkable piece but the biggest, up to this many 8 px spots
+    _wk = np.array([[c is not None and (c & 7) == 0 for c in row] for row in GC])[:M.shape[0], :M.shape[1]] & ~M
+    lab_, n_ = ndimage.label(_wk)
+    if n_ > 1:
+        sz_ = ndimage.sum(_wk, lab_, range(1, n_ + 1)); big_ = int(np.argmax(sz_)) + 1
+        pk_ = np.isin(lab_, [i + 1 for i, v in enumerate(sz_) if i + 1 != big_ and v <= CFG['rock_pockets']])
+        M |= pk_; print('unreachable pockets made rock', int(pk_.sum()))
 if CFG.get('void_rock'):        # (Dimholt) every void spot the rock left (beside a stream's bank, a track's gap) is rock too: an empty
     _w8 = R['water8'] if R.get('water8') is not None else np.zeros_like(M)   # spot shows the backdrop (a black square) mid-map
     _o = np.zeros_like(void)

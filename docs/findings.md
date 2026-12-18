@@ -1196,3 +1196,64 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   hill's foot (`move_doors`). It stays shut with the test save (gated by the level's scripts, as in the game).
 - Tests: walkcheck ALL OK, 2P warps (ring, arches, gap, slope, foot), 1P at the gap, online pair at 121 in sync,
   update suite.
+
+## The Westfold (level slot 118, v332, 2026-12-17)
+
+- Rohan's grassland between Isengard (51), Helm's Deep (46) and Edoras (108), made from scratch by
+  `tools/region/westfold_gen.py` (writes the westfold.*.json configs) and wired into the page by
+  `tools/region/westfold_page.py`. Storage 0x1F04000, 258,020 bytes (banks.py: 2.52-2.76 MB, no walked-door overlap).
+- Doors: Helm's Deep's east pass -> 118 entry 1, Edoras' west pass -> 118 entry 2 (they no longer lead to each other),
+  Isengard's new Westfold road (south, east of the barricade) -> 118 entry 0; Isengard's door to Helm's Deep stays.
+  The Westfold leads back west (46/4), east (108/3) and north (51/5). The Fords of Isen stay inside Helm's Deep.
+- Level 118 has no blocks of its own: the ground is grown everywhere (region.py now allows zero blocks, and
+  pack_objects.py a level without a block). The east pass's mountain gap had to be 700 px deep to open the way.
+- Windows: build.py writes {step} paths with forward slashes so CFG JSON stays valid.
+- Tests: walkcheck ALL OK (every place reaches every other); the neighbours' new arrivals reach their regions.
+## The Westfold grown (v333, 2026-12-17, not live yet)
+
+- `westfold_gen.py` scales the first draft's design by 1.8 x 1.5: the region is now 8576 x 3872 px (268 x 121
+  cells), 523,168 bytes at 0x1F04000 (banks.py: 2.52-3.01 MB, no walked-door overlap), one tile zone (451 A + 147 B).
+- Groves placed: 70 boulders, 231 trees and bushes, 69 stones, 628 tufts, all from the Rohan levels' own pieces.
+- The north pass's mountain gap had to be opened 700 px deep, like the east one (the narrow neck filled with rock).
+- The 3D World picture is now drawn with the trees and stones (`w3d_over.py`: the forest pkl over the mountains
+  picture). Isengard's picture gets the Westfold road laid over the published one (`isengard_w3d_road.py`).
+- `westfold_page.py --update [--r51]` refreshes the screen size, exits and 3D World entry after a rebuild.
+- Tests: walkcheck ALL OK; region-banks PASS (run in a browser with a small require/vm shim, Node not installed).
+- Art pass (same day): the main road 88 px wide with a 5 px wobble (76 px north road), so it never thins to nothing; the
+  pieces go in clumps and strays (forest.py groves: "open" / "foot" / "clumps" scale each pass's chance by a density
+  map): 64 boulders, 411 trees and bushes, 81 stones, 255 tufts, thickest at the mountains' feet. 527,448 bytes.
+
+## The Wold and the Entwash vale (level slot 119, v334, 2026-12-18, not live yet)
+
+- `tools/region/wold_gen.py` writes the wold.*.json configs; `wold_page.py` wires the page. 7776 x 4096 px,
+  593,976 bytes at 0x1DB2000 (banks.py: 1.20-1.76 MB, clear of Fangorn 2.00-3.43 and Edoras 0-1.19), one tile zone.
+- The Entwash comes out of the west edge below Fangorn's door and winds south to the south edge west of the Edoras door,
+  so no road crosses it; its water is Edoras' (the mountains config's river_water; the page layer M119w.png is a copy of
+  the live M108w.png, which tools/region/water.py made from Isengard's M51w.png, not in the recipe).
+- Doors: west edge -> Fangorn entry 3 (its east eaves), south edge -> Edoras entry 4 (its Entwash pass). Fangorn's east
+  door and Edoras' Entwash pass now lead to the Wold (entries 0 and 1); entry 2 is kept for the Eastfold, whose road
+  already reaches the east edge.
+- Fangorn's region file is the live v305 one with its door's two bytes changed (entry 4 level 108 -> entry 0 level 119):
+  a rebuild with today's tools no longer matches v305 (961,756 bytes differ, 5.6 KB smaller). Edoras' rebuild matches
+  live except its door bytes.
+- Pieces: Fangorn's dark edge (Rohan trees, close, in the north-west), boulders, clumped trees, stones, reeds thick along
+  the Entwash (forest.py's "water" density). Bush 48 is left out everywhere: its cut carries grey earth round its crown.
+- Fixes (same day): the land outline now follows the Entwash's west bank, and mountains.py's new "rock_pockets" turns
+  every walkable piece but the biggest into rock (the far-bank slivers, pockets at the map's edge), so no ground is out of
+  reach; "no_lone_rock" took away a ring of rock standing alone near the south door. w3d_over.py shows the levels'
+  see-through water colours on a bank tile beside the rock as the river (cyan specks in the picture only). 574,208 bytes.
+
+## The Eastfold (slot 120, v335, 2026-12-18)
+
+- tools/region/eastfold_gen.py writes eastfold.*.json (EF_WORK names the work folder; build twice after an outline change).
+  Rohan's farmland under the White Mountains, 7776 x 3584 px, 546,248 bytes at 0x1ECB000 (2.29-2.81 MB, clear of Anorien,
+  Edoras and the Wold). The Great West Road runs from Edoras' east road (west edge, entry 0) east past the Firien Wood
+  (thick trees under the mountains, west of the stream) and fords the Mering Stream (two river reaches with a gap where the
+  road crosses) to Anorien's west road end (east edge, entry 2); a track runs north from the road to the Wold's east road
+  (north edge, entry 1). Haystacks (props 81, 82, 87) and copses round five farmsteads (forest.py's new "farms" density:
+  soft discs at set places).
+- Doors re-pointed: Edoras' east road (was Anorien entry 3) now into the Eastfold entry 0; Anorien's west road (was Edoras
+  entry 5) now into the Eastfold entry 2; the Wold gains an east door (to the Eastfold entry 1) and an arrival (entry 2).
+  Edoras' and Anorien's rebuilds differ from live only in those door bytes.
+- Page: tools/region/eastfold_page.py (as wold_page.py); wold_page.py --update now knows the Eastfold's 3D World screen.
+- Checks: walkcheck ALL OK (Eastfold, Wold); banks.py 0 walked-door overlaps; region-banks test PASS.

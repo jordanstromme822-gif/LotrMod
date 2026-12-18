@@ -101,17 +101,17 @@
    4130,
    24,
    100,
-   108,
-   3,
-   "the Westfold's east pass, east edge: on along the mountains' feet to Edoras (the heartland region's entry 3, its west pass); 4 stacked touch boxes, each under 128 px tall"
+   118,
+   1,
+   "the Westfold's east pass, east edge: out into the Westfold, Rohan's grassland between Helm's Deep, Isengard and Edoras (its entry 1, the west pass); 4 stacked touch boxes, each under 128 px tall"
   ],
   [
    5792,
    4230,
    24,
    100,
-   108,
-   3,
+   118,
+   1,
    "the same pass, box 2 of 4"
   ],
   [
@@ -119,8 +119,8 @@
    4330,
    24,
    100,
-   108,
-   3,
+   118,
+   1,
    "the same pass, box 3 of 4"
   ],
   [
@@ -128,8 +128,8 @@
    4430,
    24,
    80,
-   108,
-   3,
+   118,
+   1,
    "the same pass, box 4 of 4"
   ]
  ],
@@ -146,7 +146,7 @@
    4300,
    4,
    2,
-   "in from Edoras' west pass, at the Westfold's east pass, facing west"
+   "in from the Westfold's west pass, at the Deeping-coomb's east pass, facing west"
   ]
  ],
  "orc_bands": [

@@ -1,0 +1,304 @@
+{
+ "why": "the grass as the Rohan levels show it; nothing on the roads or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   170,
+   994,
+   140
+  ],
+  [
+   3032,
+   3896,
+   140
+  ],
+  [
+   3132,
+   2044,
+   140
+  ],
+  [
+   7576,
+   2194,
+   140
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     32,
+     994
+    ],
+    [
+     732,
+     1044
+    ],
+    [
+     1532,
+     1244
+    ],
+    [
+     2332,
+     1544
+    ],
+    [
+     3132,
+     2044
+    ]
+   ],
+   "w": 128
+  },
+  {
+   "pts": [
+    [
+     3132,
+     2044
+    ],
+    [
+     3082,
+     2644
+    ],
+    [
+     3032,
+     3244
+    ],
+    [
+     3032,
+     3944
+    ]
+   ],
+   "w": 128
+  },
+  {
+   "pts": [
+    [
+     3132,
+     2044
+    ],
+    [
+     4032,
+     2144
+    ],
+    [
+     5032,
+     2094
+    ],
+    [
+     6032,
+     2244
+    ],
+    [
+     7032,
+     2194
+    ],
+    [
+     7632,
+     2194
+    ]
+   ],
+   "w": 128
+  }
+ ],
+ "groves": {
+  "tones": [
+   "straw",
+   "earth"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "Fangorn's dark edge: trees close together in the north-west corner",
+    "ids": [
+     1,
+     10,
+     21,
+     43,
+     47,
+     51,
+     58,
+     66,
+     74
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     5,
+     22
+    ],
+    "seed": 131,
+    "p": 1,
+    "area": [
+     32,
+     0,
+     2332,
+     844
+    ],
+    "open": 0.0006,
+    "foot": {
+     "px": 400,
+     "boost": 0.03
+    },
+    "clumps": {
+     "n": 18,
+     "r": [
+      110,
+      260
+     ],
+     "boost": 0.06,
+     "seed": 41
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "boulders, mostly under the downs",
+    "ids": [
+     20,
+     30,
+     55
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     30,
+     80
+    ],
+    "seed": 132,
+    "p": 1,
+    "open": 8e-05,
+    "foot": {
+     "px": 200,
+     "boost": 0.012
+    },
+    "clumps": {
+     "n": 14,
+     "r": [
+      50,
+      110
+     ],
+     "boost": 0.012,
+     "seed": 42
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "trees and bushes in clumps, a few strays, more along the river",
+    "ids": [
+     1,
+     10,
+     21,
+     43,
+     47,
+     51,
+     58,
+     66,
+     74
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     8,
+     30
+    ],
+    "seed": 133,
+    "p": 1,
+    "open": 0.0001,
+    "foot": {
+     "px": 240,
+     "boost": 0.01
+    },
+    "water": {
+     "px": 200,
+     "boost": 0.02
+    },
+    "clumps": {
+     "n": 36,
+     "r": [
+      70,
+      170
+     ],
+     "boost": 0.15,
+     "seed": 43
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "stones, in scatters",
+    "ids": [
+     6,
+     14,
+     18,
+     19,
+     75
+    ],
+    "tones": [
+     "straw",
+     "earth"
+    ],
+    "gap": [
+     10,
+     40
+    ],
+    "seed": 134,
+    "p": 1,
+    "open": 0.0003,
+    "foot": {
+     "px": 200,
+     "boost": 0.015
+    },
+    "clumps": {
+     "n": 30,
+     "r": [
+      60,
+      150
+     ],
+     "boost": 0.02,
+     "seed": 44
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "reeds and rushes thick along the Entwash, grass tufts in patches elsewhere",
+    "ids": [
+     3,
+     8,
+     9,
+     23,
+     25,
+     40,
+     41,
+     42
+    ],
+    "tones": [
+     "straw"
+    ],
+    "gap": [
+     6,
+     24
+    ],
+    "seed": 135,
+    "p": 1,
+    "open": 0.004,
+    "water": {
+     "px": 160,
+     "boost": 0.4
+    },
+    "clumps": {
+     "n": 60,
+     "r": [
+      120,
+      320
+     ],
+     "boost": 0.03,
+     "seed": 45
+    }
+   }
+  ]
+ }
+}

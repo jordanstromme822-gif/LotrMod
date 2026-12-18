@@ -32,7 +32,7 @@ def fill(s, sid):
         if k == 'WORK': return work
         if k.startswith('CFG:'):
             src = k[4:]; txt = open(os.path.join(REPO, src)).read()
-            txt = re.sub(r'\{(\w+)\}', lambda n: os.path.join(work, n.group(1)) if n.group(1) in ids else n.group(0), txt)
+            txt = re.sub(r'\{(\w+)\}', lambda n: os.path.join(work, n.group(1)).replace('\\', '/') if n.group(1) in ids else n.group(0), txt)
             dst = os.path.join(work, sid, os.path.basename(src)); open(dst, 'w').write(txt); return dst
         assert k in ids, 'unknown token {%s} in step %s' % (k, sid)
         return os.path.join(work, k)

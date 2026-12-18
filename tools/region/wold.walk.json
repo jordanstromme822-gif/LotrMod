@@ -1,0 +1,30 @@
+{
+ "Fangorn arrival": [
+  170,
+  984
+ ],
+ "Edoras arrival": [
+  3020,
+  3896
+ ],
+ "junction": [
+  3132,
+  2044
+ ],
+ "mid Fangorn track": [
+  1532,
+  1244
+ ],
+ "mid south road": [
+  3062,
+  3044
+ ],
+ "mid east road": [
+  5032,
+  2094
+ ],
+ "east road end": [
+  7576,
+  2194
+ ]
+}

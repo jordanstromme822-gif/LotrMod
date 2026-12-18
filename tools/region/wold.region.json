@@ -1,0 +1,303 @@
+{
+ "name": "Wold",
+ "why": "The Wold and the Entwash vale as one region (Phase 3, 2026-12-18): Rohan's rolling grassland between Fangorn (north-west), Edoras (south) and the Eastfold (east, later), grown from the Rohan levels' own tiles in the empty level slot 119.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 25,
+ "origin_px": [
+  56500,
+  21500
+ ],
+ "land_poly": [
+  [
+   56500,
+   22100
+  ],
+  [
+   57300,
+   21950
+  ],
+  [
+   58100,
+   21850
+  ],
+  [
+   59100,
+   21800
+  ],
+  [
+   60300,
+   21850
+  ],
+  [
+   61500,
+   22100
+  ],
+  [
+   62700,
+   22400
+  ],
+  [
+   63500,
+   23000
+  ],
+  [
+   64100,
+   23600
+  ],
+  [
+   64100,
+   24300
+  ],
+  [
+   63600,
+   24500
+  ],
+  [
+   62900,
+   25000
+  ],
+  [
+   61700,
+   25200
+  ],
+  [
+   60700,
+   25450
+  ],
+  [
+   60200,
+   25650
+  ],
+  [
+   59900,
+   25700
+  ],
+  [
+   57460,
+   25700
+  ],
+  [
+   57370,
+   25000
+  ],
+  [
+   57170,
+   24350
+  ],
+  [
+   56820,
+   23750
+  ],
+  [
+   56500,
+   23560
+  ]
+ ],
+ "why_poly": "the wold: wide and rolling, open to Fangorn's eaves (west), Edoras (south) and the Eastfold (east)",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 119,
+ "blocks": [],
+ "source_levels": [
+  113,
+  114,
+  111,
+  112,
+  109,
+  110,
+  108
+ ],
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "tones": {
+  "straw": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    60,
+    100
+   ],
+   "why": "Rohan's straw-gold grass, the levels' own"
+  },
+  "earth": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "blobs": [
+    3.5,
+    1.5
+   ],
+   "with": "straw",
+   "why": "the levels' grey earth, as rounded patches through the grass"
+  },
+  "track": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       56500,
+       22750
+      ],
+      [
+       57200,
+       22800
+      ],
+      [
+       58000,
+       23000
+      ],
+      [
+       58800,
+       23300
+      ],
+      [
+       59600,
+       23800
+      ]
+     ],
+     "w": 80,
+     "wobble": 5,
+     "note": "the track down from Fangorn's eaves along the Entwash's north bank"
+    },
+    {
+     "pts": [
+      [
+       59600,
+       23800
+      ],
+      [
+       59550,
+       24400
+      ],
+      [
+       59500,
+       25000
+      ],
+      [
+       59500,
+       25700
+      ]
+     ],
+     "w": 80,
+     "wobble": 5,
+     "note": "the way south to Edoras"
+    },
+    {
+     "pts": [
+      [
+       59600,
+       23800
+      ],
+      [
+       60500,
+       23900
+      ],
+      [
+       61500,
+       23850
+      ],
+      [
+       62500,
+       24000
+      ],
+      [
+       63500,
+       23950
+      ],
+      [
+       64100,
+       23950
+      ]
+     ],
+     "w": 80,
+     "wobble": 5,
+     "note": "the road east across the Wold toward the Eastfold"
+    }
+   ],
+   "why": "the roads: the levels' bare earth, trodden"
+  }
+ },
+ "rivers": [
+  {
+   "pts": [
+    [
+     56440,
+     23400
+    ],
+    [
+     56950,
+     23750
+    ],
+    [
+     57300,
+     24350
+    ],
+    [
+     57500,
+     25000
+    ],
+    [
+     57600,
+     25760
+    ]
+   ],
+   "w": 200,
+   "wobble": 24,
+   "meander": [
+    60,
+    900
+   ],
+   "note": "the Entwash, out of Fangorn's eaves in the north-west, winding south-east to Edoras' north edge"
+  }
+ ],
+ "why_rivers": "the Entwash, as in Edoras (the same water, the levels' own ripples)",
+ "ground_walkable": 1
+}

@@ -84,10 +84,10 @@ pack = {
  "keep_types": [11, 22, 29, 34, 17, 8, 12],
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[0, HH]], "margin": 8, "first_zone": 0, "interiors": {},
- "doors": [[304, 1530, 32, 100, 108, 5, "the Great West Road, west edge: out to Rohan (Edoras' east road, its entry 5); 4 stacked touch boxes, each under 128 px tall"],
-           [304, 1630, 32, 100, 108, 5, "the same road, box 2 of 4"], [304, 1730, 32, 100, 108, 5, "the same road, box 3 of 4"], [304, 1830, 32, 40, 108, 5, "the same road, box 4 of 4"]] +
+ "doors": [[304, 1530, 32, 100, 120, 2, "the Great West Road, west edge: out to Rohan (the Eastfold's east edge, its entry 2; Edoras' east road before 2026-12-18); 4 stacked touch boxes, each under 128 px tall"],
+           [304, 1630, 32, 100, 120, 2, "the same road, box 2 of 4"], [304, 1730, 32, 100, 120, 2, "the same road, box 3 of 4"], [304, 1830, 32, 40, 120, 2, "the same road, box 4 of 4"]] +
           [[4752, 1480 + 100 * i, 32, 100 if i < 3 else 40, 103, 3, "the Great West Road, east edge: on to the Pelennor (the Mindolluin region's north road, its entry 3)" if i == 0 else f"the same road, box {i + 1} of 4"] for i in range(4)],
- "arrivals": [[420, 1692, 3, 1, "in from Rohan along the Great West Road, facing east"],
+ "arrivals": [[420, 1692, 3, 1, "in from Rohan (the Eastfold) along the Great West Road, facing east"],
               [4640, 1640, 4, 2, "in from the Pelennor (Mindolluin's north road) along the Great West Road, facing west"]], "orc_bands": [], "walk_mask": 7,
  "base": "0x1E80000",
  "why_base": "the second half of the region window (0x1E80000, up to 1.5 MB) with Fangorn, Helm's Deep and Dunharrow: Anorien will border Edoras (first half) along the Great West Road",

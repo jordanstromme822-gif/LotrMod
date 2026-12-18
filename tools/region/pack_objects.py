@@ -58,7 +58,10 @@ def arrivals(P, GA, GC):
 def merge_levels(P, R, blocks, obj_parts, split_part, move, build_groups, extra, GA, GC):
     lv = P['levels']; walked = set(P.get('walked', []))
     keep = set(P.get('keep_types', [0x0B, 0x16, 0x1D, 0x22, 0x11, 0x08, 0x0C]))
-    off = {e['level']: (blocks[e['block']]['x'] * 32 + e.get('at', [0, 0])[0], blocks[e['block']]['y'] * 32 + e.get('at', [0, 0])[1]) for e in lv}
+    # a level entry with no 'block' (the Westfold, 2026-12-17: slot 118, a level the game never loads, with empty groups and
+    # scripts) adds no ground: its objects stand at 'at' (default 0, 0); the region's own doors and arrivals fill it
+    bo = lambda e: (blocks[e['block']]['x'] * 32, blocks[e['block']]['y'] * 32) if 'block' in e else (0, 0)
+    off = {e['level']: (bo(e)[0] + e.get('at', [0, 0])[0], bo(e)[1] + e.get('at', [0, 0])[1]) for e in lv}
     # 'drop_off_land': records of these types whose spot is no longer ground (void, or under the mountains' key tile)
     # are left out (Helm's Deep: the Hornburg's torches and orcs in the opened sky and the Valley's cut forest strip)
     dtypes = set(P.get('drop_off_land', []))

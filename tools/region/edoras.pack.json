@@ -130,17 +130,17 @@
    4900,
    32,
    110,
-   46,
-   4,
-   "the Westfold pass, west edge of the heartland: out to Helm's Deep's east pass (its entry 4); 4 stacked touch boxes, each under 128 px tall (signed bytes); x 304-336 (v300: the 2-player hero stopped at x 320, the old box's edge)"
+   118,
+   2,
+   "the Westfold pass, west edge of the heartland: out into the Westfold (its entry 2, the east pass); 4 stacked touch boxes, each under 128 px tall (signed bytes); x 304-336 (v300: the 2-player hero stopped at x 320, the old box's edge)"
   ],
   [
    304,
    5010,
    32,
    100,
-   46,
-   4,
+   118,
+   2,
    "the same pass, box 2 of 4"
   ],
   [
@@ -148,8 +148,8 @@
    5110,
    32,
    100,
-   46,
-   4,
+   118,
+   2,
    "the same pass, box 3 of 4"
   ],
   [
@@ -157,8 +157,8 @@
    5210,
    32,
    100,
-   46,
-   4,
+   118,
+   2,
    "the same pass, box 4 of 4"
   ],
   [
@@ -166,17 +166,17 @@
    380,
    32,
    100,
-   37,
-   3,
-   "the Entwash pass, north-west corner: up the river into Fangorn (its east eaves, entry 3); 3 stacked touch boxes, each under 128 px tall"
+   119,
+   1,
+   "the Entwash pass, north-west corner: up the river into the Wold (its entry 1, the south edge); 3 stacked touch boxes, each under 128 px tall"
   ],
   [
    304,
    480,
    32,
    100,
-   37,
-   3,
+   119,
+   1,
    "the same pass, box 2 of 3"
   ],
   [
@@ -184,8 +184,8 @@
    580,
    32,
    60,
-   37,
-   3,
+   119,
+   1,
    "the same pass, box 3 of 3"
   ],
   [
@@ -193,17 +193,17 @@
    6260,
    32,
    100,
-   90,
-   3,
-   "the Great West Road, east edge: out to Anorien (its west road end, entry 3); 4 stacked touch boxes, each under 128 px tall"
+   120,
+   0,
+   "the Great West Road, east edge: out to the Eastfold (its entry 0, the west edge; Anorien's west road end before 2026-12-18); 4 stacked touch boxes"
   ],
   [
    4880,
    6360,
    32,
    100,
-   90,
-   3,
+   120,
+   0,
    "the same road, box 2 of 4"
   ],
   [
@@ -211,8 +211,8 @@
    6460,
    32,
    100,
-   90,
-   3,
+   120,
+   0,
    "the same road, box 3 of 4"
   ],
   [
@@ -220,8 +220,8 @@
    6560,
    32,
    60,
-   90,
-   3,
+   120,
+   0,
    "the same road, box 4 of 4"
   ]
  ],
@@ -231,21 +231,21 @@
    5110,
    3,
    1,
-   "in from Helm's Deep's east pass, facing east"
+   "in from the Westfold's east pass, facing east"
   ],
   [
    420,
    500,
    4,
    1,
-   "in from Fangorn's east eaves, at the Entwash pass, facing east"
+   "in from the Wold, at the Entwash pass, facing east"
   ],
   [
    4760,
    6450,
    5,
    2,
-   "in from Anorien along the Great West Road, facing west"
+   "in from the Eastfold along the Great West Road, facing west"
   ]
  ],
  "orc_bands": [],

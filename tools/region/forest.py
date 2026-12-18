@@ -156,7 +156,8 @@ def pack(passes, okA, okB, label):
         for y0 in range(-4, H8, dc.get('row', 1)):
             xs = list(range(-4, W8)); rnd.shuffle(xs)
             for x0 in xs:
-                if rnd.random() > dc.get('p', 1.0): continue     # "p" < 1: spots tried at random, so no rows show (Dimholt)
+                pd = dc.get('p', 1.0) * (dc['_dens'][min(max(y0, 0), H8 - 1), min(max(x0, 0), W8 - 1)] if '_dens' in dc else 1)
+                if rnd.random() > pd: continue     # "p" < 1: spots tried at random, so no rows show (Dimholt)
                 i = rnd.choice(ids_for(kind, y0, dc['ids'])); p = getp(i); h, w = len(p['A']), len(p['A'][0])
                 if y0 < 0 or x0 < 0 or y0 + h > H8 or x0 + w > W8: continue
                 mA, mB, mS = masks(i, p)
@@ -195,6 +196,30 @@ if C.get('groves'):
         if ps.get('area'):
             x0_, y0_, x1_, y1_ = [v // 8 for v in ps['area']]; a_ = np.zeros((H8, W8), bool); a_[y0_:y1_, x0_:x1_] = True; g = g & a_
         ps = dict(ps, seed=ps.get('seed', 1 + k))
+        if ps.get('open') is not None:
+            # (the Westfold 2026-12-17) clumps and strays, not an even spread: "p" is scaled by a density map: "open" on the
+            # open grass, + "foot": {"px", "boost"} near rock (the mountains' feet, falling off over px), + "clumps":
+            # {"n", "r": [min, max] px, "boost", "seed"} soft discs at random allowed spots
+            rock = np.asarray(R['mountains'], bool)[:H8, :W8] if 'mountains' in R else ~walk
+            D = np.full((H8, W8), float(ps['open']))
+            if ps.get('foot'):
+                dist = ndimage.distance_transform_edt(~rock)
+                D += ps['foot']['boost'] * np.exp(-dist / (ps['foot']['px'] / 8))
+            if ps.get('water') and 'water8' in R:   # (the Wold) and near open water: reeds and rushes along the river
+                wt = np.asarray(R['water8'], bool)[:H8, :W8]
+                if wt.any(): D += ps['water']['boost'] * np.exp(-ndimage.distance_transform_edt(~wt) / (ps['water']['px'] / 8))
+            if ps.get('farms'):    # (the Eastfold) soft discs at set places (region px): haystacks and hedges round farmsteads
+                fm = ps['farms']; yy_, xx_ = np.mgrid[0:H8, 0:W8]
+                for fx, fy in fm['at']:
+                    D += fm['boost'] * np.exp(-((xx_ - fx / 8) ** 2 + (yy_ - fy / 8) ** 2) / (2 * (fm['r'] / 8) ** 2))
+            if ps.get('clumps'):
+                cl = ps['clumps']; cr = random.Random(cl.get('seed', 7)); ys_, xs_ = np.nonzero(g); Cm = np.zeros((H8, W8))
+                yy_, xx_ = np.ogrid[:H8, :W8]
+                for _ in range(cl['n'] if len(ys_) else 0):
+                    j = cr.randrange(len(ys_)); rr = cr.uniform(*cl['r']) / 8
+                    Cm = np.maximum(Cm, np.exp(-((yy_ - ys_[j]) ** 2 + (xx_ - xs_[j]) ** 2) / (rr * rr)))
+                D += cl['boost'] * Cm
+            ps['_dens'] = D
         pack([ps], g, g & ~GBn, 'groves %d' % k)
 # the deep wood is a wall: every spot there is blocked
 nb = 0

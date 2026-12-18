@@ -61,9 +61,9 @@
    3040,
    48,
    120,
-   108,
-   4,
-   "the east eaves, where the Entwash leaves the wood: out to Rohan (Edoras' Entwash pass, entry 4)"
+   119,
+   0,
+   "the east eaves, where the Entwash leaves the wood: out into the Wold (its entry 0, Fangorn's eaves)"
   ]
  ],
  "arrivals": [
@@ -79,7 +79,7 @@
    3168,
    3,
    2,
-   "in from Rohan's Entwash pass, at the east eaves, facing west"
+   "in from the Wold, at the east eaves, facing west"
   ]
  ],
  "walk_mask": 7,

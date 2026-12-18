@@ -1,0 +1,266 @@
+{
+ "name": "Westfold",
+ "why": "The Westfold as one region (Phase 3, 2026-12-17): Rohan's grassland between Helm's Deep (west), Isengard (north) and Edoras (east), grown from the Rohan levels' own tiles in the empty level slot 118.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 24,
+ "origin_px": [
+  46000,
+  21500
+ ],
+ "land_poly": [
+  [
+   46000,
+   23570
+  ],
+  [
+   46468,
+   23270
+  ],
+  [
+   47476,
+   22850
+  ],
+  [
+   48700,
+   22460
+  ],
+  [
+   49312,
+   22070
+  ],
+  [
+   49348,
+   21500
+  ],
+  [
+   50032,
+   21500
+  ],
+  [
+   50140,
+   22070
+  ],
+  [
+   50860,
+   22430
+  ],
+  [
+   51940,
+   22730
+  ],
+  [
+   53020,
+   23150
+  ],
+  [
+   53740,
+   23660
+  ],
+  [
+   54460,
+   23840
+  ],
+  [
+   54460,
+   24440
+  ],
+  [
+   53740,
+   24620
+  ],
+  [
+   53020,
+   24920
+  ],
+  [
+   51760,
+   25130
+  ],
+  [
+   50320,
+   25220
+  ],
+  [
+   48700,
+   25160
+  ],
+  [
+   47440,
+   24950
+  ],
+  [
+   46540,
+   24680
+  ],
+  [
+   46000,
+   24470
+  ]
+ ],
+ "why_poly": "the vale: wide in the middle, open to the west (the Deeping-coomb), the east (Edoras) and a neck north toward the Isen",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 118,
+ "blocks": [],
+ "source_levels": [
+  113,
+  114,
+  111,
+  112,
+  109,
+  110,
+  108
+ ],
+ "fringe": "tone",
+ "bank_cols": true,
+ "band_noise": [
+  1.2,
+  0.5
+ ],
+ "tones": {
+  "straw": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    60,
+    100
+   ],
+   "why": "Rohan's straw-gold grass, the levels' own"
+  },
+  "earth": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "blobs": [
+    3.5,
+    1.5
+   ],
+   "with": "straw",
+   "why": "the levels' grey earth, as rounded patches through the grass"
+  },
+  "track": {
+   "levels": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "top": 60,
+   "grass": 1,
+   "warm": [
+    10,
+    45
+   ],
+   "with": "straw",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       46000,
+       23990
+      ],
+      [
+       46756,
+       24050
+      ],
+      [
+       47620,
+       24020
+      ],
+      [
+       48610,
+       23930
+      ],
+      [
+       49690,
+       23840
+      ],
+      [
+       50770,
+       23960
+      ],
+      [
+       51760,
+       24080
+      ],
+      [
+       52840,
+       24170
+      ],
+      [
+       53740,
+       24140
+      ],
+      [
+       54640,
+       24140
+      ]
+     ],
+     "w": 88,
+     "wobble": 5,
+     "note": "the road from the Fords of Isen (Helm's Deep's east pass) east across the Westfold to Edoras"
+    },
+    {
+     "pts": [
+      [
+       49690,
+       23840
+      ],
+      [
+       49798,
+       23300
+      ],
+      [
+       49654,
+       22730
+      ],
+      [
+       49744,
+       22130
+      ],
+      [
+       49690,
+       21500
+      ]
+     ],
+     "w": 76,
+     "wobble": 5,
+     "note": "the road north out of the Westfold toward the Isen and Isengard"
+    }
+   ],
+   "why": "the road: the levels' bare earth, trodden"
+  }
+ },
+ "ground_walkable": 1
+}
