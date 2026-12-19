@@ -1,0 +1,130 @@
+{
+ "slot": 119,
+ "tileset_level": 2,
+ "shared": true,
+ "file": "R119l",
+ "why_shared": "slot 119 also holds the Wold (arrivals 0-2); the page picks this region by the hero's arrival entry (3 from the Pelennor, 4 from the Anduin) and writes its level and object records (043 'tab')",
+ "levels": [
+  {
+   "level": 119
+  }
+ ],
+ "why_levels": "slot 119 (empty in the game: two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
+ "walked": [],
+ "aliases": [],
+ "zones": [
+  [
+   0,
+   143
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   4872,
+   48,
+   100,
+   32,
+   97,
+   6,
+   "the south road, north edge: up to the Pelennor (its south road end, entry 6)"
+  ],
+  [
+   4972,
+   48,
+   100,
+   32,
+   97,
+   6,
+   "the same pass, box 2"
+  ],
+  [
+   5072,
+   48,
+   100,
+   32,
+   97,
+   6,
+   "the same pass, box 3"
+  ],
+  [
+   5172,
+   48,
+   20,
+   32,
+   97,
+   6,
+   "the same pass, box 4"
+  ],
+  [
+   2472,
+   4528,
+   100,
+   32,
+   2,
+   3,
+   "the south road, south edge: down to the Anduin (the Corsair camps' north road, its entry 3)"
+  ],
+  [
+   2572,
+   4528,
+   100,
+   32,
+   2,
+   3,
+   "the same pass, box 2"
+  ],
+  [
+   2672,
+   4528,
+   100,
+   32,
+   2,
+   3,
+   "the same pass, box 3"
+  ],
+  [
+   2772,
+   4528,
+   20,
+   32,
+   2,
+   3,
+   "the same pass, box 4"
+  ]
+ ],
+ "arrivals": [
+  [
+   5032,
+   292,
+   3,
+   3,
+   "in from the Pelennor along the south road, at the north edge, facing south"
+  ],
+  [
+   2632,
+   4316,
+   4,
+   0,
+   "in from the Anduin along the road, at the south edge, facing north"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "entry_words": {
+  "15": "0x87fe504",
+  "16": "0x8289d90",
+  "17": "0x0",
+  "18": "0x4010000"
+ },
+ "why_entry_words": "the Anduin levels' own palette and the rest of their level entry (level 2's words 15-18)",
+ "base": "0x1D2C000",
+ "table_room": 32,
+ "why_base": "tools/region/banks.py: 0.67 MB into the window, clear of its neighbours the Anduin (0-0.67 MB) and the Pelennor (2.0-3.0 MB)",
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "split_far": 1,
+ "rim_swappable": 1
+}

@@ -1,0 +1,234 @@
+{
+ "why": "Lebennin's fields as the Anduin levels show them: green grass, the levels' tall trees in woods and stands, orange shrubs, a few pale boulders; nothing on the road, the fords or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   5032,
+   292,
+   160
+  ],
+  [
+   2632,
+   4172,
+   160
+  ],
+  [
+   4410,
+   1568,
+   160
+  ],
+  [
+   3236,
+   3182,
+   160
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     5032,
+     32
+    ],
+    [
+     4982,
+     632
+    ],
+    [
+     4632,
+     1282
+    ],
+    [
+     4282,
+     1732
+    ],
+    [
+     3832,
+     2332
+    ],
+    [
+     3382,
+     2932
+    ],
+    [
+     3032,
+     3532
+    ],
+    [
+     2732,
+     4032
+    ],
+    [
+     2632,
+     4432
+    ]
+   ],
+   "w": 120
+  }
+ ],
+ "groves": {
+  "tones": [
+   "grass",
+   "dark"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "woods on the mountains' feet (west) and the hills: the levels' tall trees close together",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "grass",
+     "dark"
+    ],
+    "gap": [
+     9,
+     20
+    ],
+    "flat": 0.7,
+    "seed": 191,
+    "p": 1,
+    "area": [
+     0,
+     0,
+     1632,
+     4432
+    ],
+    "open": 0.004,
+    "clumps": {
+     "n": 16,
+     "r": [
+      160,
+      340
+     ],
+     "boost": 0.06,
+     "seed": 91
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' tall trees in stands on the darker grass",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "dark"
+    ],
+    "gap": [
+     12,
+     26
+    ],
+    "flat": 0.7,
+    "seed": 192
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' orange shrubs under them",
+    "ids": [
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
+     88,
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
+    ],
+    "tones": [
+     "dark"
+    ],
+    "gap": [
+     7,
+     14
+    ],
+    "seed": 193
+   },
+   {
+    "kind": "grove",
+    "why": "a lone tall tree here and there on the open grass",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     45,
+     100
+    ],
+    "flat": 0.7,
+    "seed": 195
+   },
+   {
+    "kind": "grove",
+    "why": "a few lone shrubs on the open grass",
+    "ids": [
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
+     88,
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     45,
+     90
+    ],
+    "seed": 196
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' pale boulders, few",
+    "ids": [
+     34,
+     39
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     90,
+     170
+    ],
+    "seed": 197
+   }
+  ]
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   24,
+   28,
+   36
+  ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
+  "13": [
+   70,
+   72,
+   74
+  ],
+  "14": [
+   94,
+   96,
+   98
+  ],
+  "15": [
+   8,
+   8,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  11,
+  10
+ ],
+ "block_void": 0,
+ "open": [
+  [
+   4902,
+   -40,
+   5162,
+   732
+  ],
+  [
+   2502,
+   3876,
+   2762,
+   4616
+  ]
+ ],
+ "open_wobble": 5,
+ "min_piece": 400,
+ "water_tone": [
+  1.0,
+  1.0
+ ],
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    24,
+    99,
+    123
+   ],
+   [
+    115,
+    198,
+    189
+   ]
+  ],
+  "why": "the Anduin: the game's own water ripples (Isengard's maps/x/M51w.png) recoloured along the turquoise of the Banks' own river (the story map's level 0 picture: 3rd and 90th percentile of its open water)"
+ },
+ "under_tone": [
+  "grass"
+ ],
+ "border_wobble": 14,
+ "quiet_block_void": 1,
+ "bank_holes": 4000,
+ "no_lone_rock": 0,
+ "rock_pockets": 6000,
+ "why": "the hills of Lebennin round the river country, as round the Anduin; key colour palette 11 index 10 (no tile of the four levels shows it); the rivers' water as the Anduin's",
+ "why_open": "the two ways out: north to the Pelennor, south to the Anduin",
+ "why_rock_pockets": "ground cut off by the hills or the rivers turns to rock (no unreachable ground)"
+}

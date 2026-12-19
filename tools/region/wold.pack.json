@@ -157,5 +157,7 @@
  "walk_shape": "blocked",
  "slot_order": "search",
  "split_far": 1,
- "rim_swappable": 1
+ "rim_swappable": 1,
+ "shared": true,
+ "why_shared": "(v337) slot 119 also holds Lebennin (arrivals 3 and 4); the page picks the Wold by the hero's arrival entry (0, 1, 2) and writes its level and object records (043 'tab')"
 }

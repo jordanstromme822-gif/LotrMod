@@ -1,0 +1,351 @@
+{
+ "name": "Lebennin",
+ "why": "Lebennin and the Erui crossings as one region (Phase 3, 2026-12-19): the green fields south of the Pelennor, the road over the Erui and the Sirith down to the Anduin, grown from the Anduin levels' own tiles in level slot 119, which it shares with the Wold.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 28,
+ "origin_px": [
+  33000,
+  15500
+ ],
+ "land_poly": [
+  [
+   33300,
+   15900
+  ],
+  [
+   34500,
+   15750
+  ],
+  [
+   36000,
+   15830
+  ],
+  [
+   37300,
+   15680
+  ],
+  [
+   37850,
+   15500
+  ],
+  [
+   38150,
+   15500
+  ],
+  [
+   38700,
+   15720
+  ],
+  [
+   39800,
+   15950
+  ],
+  [
+   40450,
+   16700
+  ],
+  [
+   40600,
+   17900
+  ],
+  [
+   40450,
+   19000
+  ],
+  [
+   39500,
+   19650
+  ],
+  [
+   37800,
+   19800
+  ],
+  [
+   35750,
+   19900
+  ],
+  [
+   35450,
+   19900
+  ],
+  [
+   34700,
+   19600
+  ],
+  [
+   33700,
+   19150
+  ],
+  [
+   33150,
+   18100
+  ],
+  [
+   33000,
+   16900
+  ]
+ ],
+ "why_poly": "the river country between the White Mountains' feet (west) and the Anduin's hills (east), open to the Pelennor (north) and the Anduin (south)",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 219,
+ "blocks": [],
+ "source_levels": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "fringe": "tone",
+ "bank_cols": true,
+ "ground_walkable": 1,
+ "tone_clean": 2,
+ "shore_lum_hi": 215,
+ "why_shore_lum_hi": "the banks' lip pieces without bits of the levels' white boulders (as the Anduin)",
+ "void_polys": [
+  [
+   [
+    34100,
+    17200
+   ],
+   [
+    34700,
+    17050
+   ],
+   [
+    35200,
+    17300
+   ],
+   [
+    35000,
+    17650
+   ],
+   [
+    34300,
+    17700
+   ]
+  ],
+  [
+   [
+    38800,
+    18050
+   ],
+   [
+    39500,
+    17950
+   ],
+   [
+    39900,
+    18250
+   ],
+   [
+    39500,
+    18550
+   ],
+   [
+    38900,
+    18450
+   ]
+  ]
+ ],
+ "why_void_polys": "two of Lebennin's low hills, grey stone in the fields",
+ "rivers": [
+  {
+   "pts": [
+    [
+     32940,
+     16400
+    ],
+    [
+     34300,
+     16550
+    ],
+    [
+     35700,
+     16750
+    ],
+    [
+     37300,
+     17020
+    ],
+    [
+     38900,
+     17350
+    ],
+    [
+     40660,
+     17750
+    ]
+   ],
+   "w": 230,
+   "wobble": 24,
+   "meander": [
+    50,
+    900
+   ],
+   "fords": [
+    [
+     37378,
+     17036,
+     150
+    ]
+   ],
+   "note": "the Erui, from the mountains (west) to the Anduin (east); the road wades it at the Crossings of Erui"
+  },
+  {
+   "pts": [
+    [
+     32940,
+     17950
+    ],
+    [
+     34500,
+     18300
+    ],
+    [
+     36200,
+     18650
+    ],
+    [
+     37900,
+     18850
+    ],
+    [
+     39400,
+     19050
+    ],
+    [
+     40660,
+     19300
+    ]
+   ],
+   "w": 200,
+   "wobble": 24,
+   "meander": [
+    50,
+    900
+   ],
+   "fords": [
+    [
+     36204,
+     18650,
+     140
+    ]
+   ],
+   "note": "the Sirith, further south, with the road's second ford"
+  }
+ ],
+ "why_rivers": "two of Lebennin's rivers, the Anduin levels' own water, each with a ford where the road crosses",
+ "tones": {
+  "grass": {
+   "levels": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "top": 200,
+   "grass": 1,
+   "gr": [
+    8,
+    60
+   ],
+   "max_tiles": 48,
+   "why": "the levels' own green grass (the 48 tiles they use most)"
+  },
+  "dark": {
+   "levels": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "top": 200,
+   "grass": 1,
+   "gr": [
+    8,
+    60
+   ],
+   "lum": [
+    40,
+    95
+   ],
+   "max_tiles": 40,
+   "blobs": [
+    5,
+    1.3
+   ],
+   "with": "grass",
+   "why": "the levels' darker grass in ragged patches"
+  },
+  "track": {
+   "levels": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "top": 400,
+   "grass": 0,
+   "earth": 1,
+   "gr": [
+    -12,
+    8
+   ],
+   "with": "grass",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       38000,
+       15500
+      ],
+      [
+       37950,
+       16100
+      ],
+      [
+       37600,
+       16750
+      ],
+      [
+       37250,
+       17200
+      ],
+      [
+       36800,
+       17800
+      ],
+      [
+       36350,
+       18400
+      ],
+      [
+       36000,
+       19000
+      ],
+      [
+       35700,
+       19500
+      ],
+      [
+       35600,
+       19900
+      ]
+     ],
+     "w": 72,
+     "wobble": 8,
+     "note": "the south road from the Pelennor (north) over the Crossings of Erui and the Sirith ford, down to the Anduin at the Corsair camps (south)"
+    }
+   ],
+   "why": "the levels' own cobbled path: the road"
+  }
+ }
+}

@@ -261,16 +261,16 @@
    7544,
    100,
    32,
-   2,
+   119,
    3,
-   "(v317) the south road: down to the Anduin (the river region's north road end, entry 3)"
+   "(v337) the south road: down into Lebennin (slot 119's entry 3; the Anduin's north road end, entry 3, before v337)"
   ],
   [
    3206,
    7544,
    100,
    32,
-   2,
+   119,
    3,
    "the same road, box 2 of 3"
   ],
@@ -279,7 +279,7 @@
    7544,
    100,
    32,
-   2,
+   119,
    3,
    "the same road, box 3 of 3"
   ]

@@ -97,6 +97,8 @@ arrivals = [[170, FANG_Y - 10 + SY, 0, 1, "in from Fangorn's east eaves, at the 
             [WR - 260, EAST_Y - 10 + SY, 2, 2, "in from the Eastfold's north track, at the east edge, facing west"]]
 pack = {
  "slot": 119, "tileset_level": 108,
+ "shared": True,
+ "why_shared": "(v337) slot 119 also holds Lebennin (arrivals 3 and 4); the page picks the Wold by the hero's arrival entry (0, 1, 2) and writes its level and object records (043 'tab')",
  "levels": [{"level": 119}],
  "why_levels": "slot 119 (Amon Sul's Hills in the level list, empty: no map the game shows, two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
  "walked": [], "aliases": [],

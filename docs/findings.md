@@ -1323,3 +1323,22 @@ of a shared slot carry 'region' too (tools/page/mountains.py --region NAME --fil
 region is picked (the road's is M118d). The sky (014) takes a region's 'sky' in place of its slot's: the road has
 null, so it keeps its own palette's sky (Mindolluin's), not Rohan's. The light groups put 118 and 103 both in
 "Plains", so nothing changes there.
+
+## Lebennin and the Erui crossings (slot 119, shared with the Wold, v337, 2026-12-19, not live yet)
+
+The second region that shares a level slot (tools/region/lebennin_gen.py, lebennin_page.py; 7776 x 4576 px). The road
+south from the Pelennor (north edge, arrival entry 3) runs south-west through Lebennin's green fields, wades the Erui
+at its Crossings and the Sirith further south, and comes down to the Anduin at the Corsair camps (south edge, entry 4).
+Lore: RK V 9 and VI 4 (Aragorn's ride through Lebennin to Pelargir and the fight at the Crossings of Erui). It is grown
+from the Anduin levels' own tiles (level 2's tile set and palette): their green grass with darker patches, cobbled
+path, river water (the page's water layer is the Anduin's, M2w.png) and tall autumn trees with orange shrubs. Woods
+stand on the White Mountains' feet in the west; two low hills of grey stone stand in the fields.
+
+**Fords** (region.py rivers 'fords': [[x, y, r]], new): a river's water is left out within r px of the point, with an
+edge as ragged as its banks, so the road crosses on dry ground and the banks curve round the crossing. Walkcheck: every
+place reaches every other, and the rivers' water away from the fords is not walkable.
+
+The Pelennor's south road (was: to the Anduin, entry 3) and the Anduin's north road (was: to the Pelennor, entry 6) now
+lead into Lebennin (slot 119, entries 3 and 4); Lebennin's ends lead on to them by those same entries. Its screen is
+219 ("Crossings of Erui", banner "Lebennin"); the Wold's 3D World entry and mountain layer say region "Wold". Sky: null
+(level 2 has no sky entry of the page's, so the palette's own).
