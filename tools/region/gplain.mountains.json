@@ -10,9 +10,10 @@
  "rock_pal": 3,
  "ground_pal": 4,
  "region_levels": [
-  26,
-  29,
-  27
+  40,
+  42,
+  43,
+  41
  ],
  "band_out": 900,
  "band_in": 2,
@@ -59,7 +60,6 @@
   "stone"
  ],
  "rock_under_max": 15,
- "road_wobble": 16,
  "recolour": {
   "1": [
    24,

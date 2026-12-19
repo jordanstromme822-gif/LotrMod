@@ -1,6 +1,6 @@
 {
  "slot": 120,
- "tileset_level": 27,
+ "tileset_level": 40,
  "shared": true,
  "file": "R120g",
  "why_shared": "slot 120 is shared (its Rohan region keeps arrivals 0-2, the Gondor one 3-4); the page picks this region by the hero's arrival entry (5 or 6)",
@@ -96,12 +96,12 @@
  "orc_bands": [],
  "walk_mask": 7,
  "entry_words": {
-  "15": "0x889c544",
+  "15": "0x88f93b8",
   "16": "0x828adb0",
   "17": 0,
   "18": 0
  },
- "why_entry_words": "level 27's own palette (words 15-16); no back layer (as its region: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground)",
+ "why_entry_words": "level 40's own palette (words 15-16); no back layer (as its region: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground)",
  "base": "0x1CC5000",
  "table_room": 32,
  "why_base": "tools/region/banks.py: clear of its two neighbours",

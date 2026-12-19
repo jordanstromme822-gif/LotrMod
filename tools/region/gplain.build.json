@@ -3,7 +3,7 @@
  "steps": [
   {
    "id": "borders",
-   "why": "which region owns each 100 px square; Mount Doom draws its own outline (land_poly)",
+   "why": "which region owns each 100 px square; Gorgoroth draws its own outline (land_poly)",
    "run": [
     [
      "tools/region/borders.py",
@@ -14,11 +14,11 @@
   },
   {
    "id": "props",
-   "why": "the three levels' own pits, bones, banners and crags, each with its root shadow",
+   "why": "the four levels' own pits, bones, banners and crags, each with its root shadow",
    "env": {
     "CMASK": "7",
     "SHADOW": "1",
-    "LEVELS": "26,29,27"
+    "LEVELS": "40,42,43,41"
    },
    "run": [
     [
@@ -30,7 +30,7 @@
   },
   {
    "id": "ground",
-   "why": "the three Mount Doom levels in three bands of rows on the ash round the cone",
+   "why": "the four Gorgoroth levels in four bands of rows on a plain of ash",
    "run": [
     [
      "tools/region/region.py",
@@ -42,7 +42,7 @@
   },
   {
    "id": "mountains",
-   "why": "the cone of Orodruin round them",
+   "why": "the Ered Lithui and the Ephel Duath round the plain",
    "run": [
     [
      "tools/region/mountains.py",
@@ -68,7 +68,7 @@
   },
   {
    "id": "forest",
-   "why": "the levels' own pits and crags on the ash",
+   "why": "the levels' own pits and crags on the plain",
    "run": [
     [
      "tools/region/forest.py",
@@ -82,7 +82,7 @@
   },
   {
    "id": "pack",
-   "why": "the region file: three levels' objects and scripts in one",
+   "why": "the region file: four levels' objects and scripts in one",
    "run": [
     [
      "tools/region/pack.py",
@@ -95,11 +95,14 @@
   },
   {
    "id": "picture",
-   "why": "the 3D World picture (maps/x/R120g.webp)",
+   "why": "the 3D World picture (maps/x/R120g.webp) with the region's rocks, scrub and camps",
    "run": [
     [
-     "tools/region/w3d_preview.py",
+     "tools/region/w3d_over.py",
+     "{ROM}",
      "{mountains}",
+     "{forest}",
+     "40,42,43,41",
      "{OUT}/R120g.webp"
     ]
    ]

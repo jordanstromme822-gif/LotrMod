@@ -1429,3 +1429,18 @@ Two walks the game leaves to story doors (tools/region/mordor_gen.py morgai|gpla
   overlaps. Walkcheck ALL OK for all five; every door box stands on walkable ground (a check over all the new regions'
   doors, by the forest step's walk data). Mock test PASS.
 - Slots 119 and 120 now hold three regions each (Rohan 0-2, Gondor 3-4, Mordor 5-6).
+- Art pass (the coordinator's review: "fix the bareness"). Both regions are now on the Gorgoroth tile set (levels
+  40-43: the plain was first on Mount Doom's, whose scan has no standards, fire rings or bone pits).
+  - A trodden track of the levels' own darker ash (a 'paths' tone, lum 55-95) marks each way. A redrawn path's
+    'wobble' must stay well under half its width: the 8 px redraw drops every spot where noise x wobble > w/2, so
+    wobble 28 on a 56 px track broke it into pieces (now w 64, wobble 9).
+  - Morgai: a dry stream bed (a lighter 'bed' tone 200 px wide, lum 96-118) with a thin trickle of water down it,
+    south of the track (it never crosses the way); ragged outcrops (16-point blobs, not boxes); low dark scrub
+    (ids 116-118, 40, 90, 91) in 16 clumps with open stretches between; boulders thickest at the cliff foot; a few
+    great crags; a few orc standards near the Orc Road end.
+  - Plain: three orc camps by the way (standards and a fire ring), pits and bone burrows round them, fire vents
+    (the cones with lava, 132/133/153/158/174) in clumps towards the Mountain (east), slag heaps in clumps.
+  - Pass order matters: one zone's tile room is shared by every pass, so the big rare pieces (standards, crags)
+    go first; put after the scrub, they found no tile room and placed none.
+  - These pictures use w3d_over.py (ground plus the placed pieces), as the Westfold's do. Gorgoroth's and Mount
+    Doom's own pictures still use w3d_preview.py (ground only), which is why they looked bare on the map.

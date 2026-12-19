@@ -95,11 +95,14 @@
   },
   {
    "id": "picture",
-   "why": "the 3D World picture (maps/x/R119m.webp)",
+   "why": "the 3D World picture (maps/x/R119m.webp) with the region's rocks, scrub and camps",
    "run": [
     [
-     "tools/region/w3d_preview.py",
+     "tools/region/w3d_over.py",
+     "{ROM}",
      "{mountains}",
+     "{forest}",
+     "40,42,43,41",
      "{OUT}/R119m.webp"
     ]
    ]

@@ -127,6 +127,29 @@
    88
   ]
  },
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    44,
+    62,
+    78
+   ],
+   [
+    118,
+    134,
+    144
+   ]
+  ],
+  "why": "Rivers (Snowbourne, Entwash): the game's own water ripples (Isengard's maps/x/M51w.png, from level 60) recoloured toward the slate blue of Rohan's puddles (level 110, about (99,115,123)), darker for depth; no extra page greying (water_tone)."
+ },
+ "water_tone": [
+  1.0,
+  0.7
+ ],
  "rock_pockets": 6000,
  "why": "the ridges round the way, the levels' own rock as their region has it",
  "why_open": "the ways out",

@@ -55,16 +55,99 @@
  ],
  "groves": {
   "tones": [
-   "stone"
+   "stone",
+   "track",
+   "bed"
   ],
   "inset": 1,
   "walkable_only": 1,
   "passes": [
    {
     "kind": "grove",
-    "why": "the levels' own rocks and rubble along the trough's slopes, thicker than on the plain (the Morgai's stony ground)",
+    "why": "orc standards where the trough meets the Orc Road",
     "ids": [
-     1,
+     37,
+     47,
+     69,
+     77
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     30,
+     46
+    ],
+    "seed": 314,
+    "p": 1,
+    "open": 0.0,
+    "farms": {
+     "at": [
+      [
+       6632,
+       702
+      ]
+     ],
+     "r": 160,
+     "boost": 0.12
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "a few great crags in the trough",
+    "ids": [
+     122,
+     126,
+     147,
+     149,
+     154,
+     169
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     180,
+     400
+    ],
+    "seed": 313,
+    "p": 0.5
+   },
+   {
+    "kind": "grove",
+    "why": "the Morgai's dry brakes: the levels' low dark scrub of stones, in clumps along the trough with open stretches between",
+    "ids": [
+     116,
+     117,
+     118,
+     40,
+     90,
+     91
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     7,
+     14
+    ],
+    "seed": 311,
+    "p": 1,
+    "open": 0.002,
+    "clumps": {
+     "n": 16,
+     "r": [
+      140,
+      300
+     ],
+     "boost": 0.09,
+     "seed": 91
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "boulders and slag fallen under the cliffs: the levels' rocks, thick at the trough's sides",
+    "ids": [
      10,
      13,
      16,
@@ -91,74 +174,16 @@
      "stone"
     ],
     "gap": [
-     30,
-     90
-    ],
-    "seed": 311,
-    "p": 0.6
-   },
-   {
-    "kind": "grove",
-    "why": "their ash pits and small cones, few",
-    "ids": [
-     2,
-     3,
-     5,
-     15,
-     31,
-     43,
-     46,
-     56,
-     62,
-     80,
-     87,
-     88,
-     103,
-     104,
-     113,
-     114,
-     125,
-     132,
-     133,
-     147,
-     149,
-     153,
-     154,
-     158,
-     162
-    ],
-    "tones": [
-     "stone"
-    ],
-    "gap": [
-     160,
-     360
+     12,
+     26
     ],
     "seed": 312,
-    "p": 0.45
-   },
-   {
-    "kind": "grove",
-    "why": "a rare blue crystal",
-    "ids": [
-     37,
-     47,
-     69,
-     77,
-     78,
-     85,
-     156,
-     172
-    ],
-    "tones": [
-     "stone"
-    ],
-    "gap": [
-     400,
-     800
-    ],
-    "seed": 313,
-    "p": 0.4
+    "p": 1,
+    "open": 0.001,
+    "foot": {
+     "px": 260,
+     "boost": 0.08
+    }
    }
   ]
  }
