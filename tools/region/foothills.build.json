@@ -14,11 +14,11 @@
   },
   {
    "id": "props",
-   "why": "the White Mountains levels' own firs, snow trees, spires and boulders, each with its root shadow",
+   "why": "the Anduin levels' own trees, shrubs and boulders, each with its root shadow",
    "env": {
     "CMASK": "7",
     "SHADOW": "1",
-    "LEVELS": "123,128,126,122,125,129,124,127"
+    "LEVELS": "2,3,0,1"
    },
    "run": [
     [
@@ -30,7 +30,7 @@
   },
   {
    "id": "ground",
-   "why": "the olive meadows, the snow under the peaks, the road and the three streams with their fords",
+   "why": "the green grass, its darker fields, the cobbled road and the three streams with their fords",
    "run": [
     [
      "tools/region/region.py",
@@ -42,7 +42,7 @@
   },
   {
    "id": "mountains",
-   "why": "the White Mountains' southern face and the knolls, and the streams' water",
+   "why": "the hills round the vales and the knolls, and the streams' water",
    "run": [
     [
      "tools/region/mountains.py",
@@ -68,7 +68,7 @@
   },
   {
    "id": "forest",
-   "why": "firs in shelter woods, stands and alone on the meadows, snow trees and spires on the snow",
+   "why": "trees round the farmsteads, woods up the hillsides, shrubs and lone trees in the fields",
    "run": [
     [
      "tools/region/forest.py",
@@ -102,7 +102,7 @@
      "{ROM}",
      "{mountains}",
      "{forest}",
-     "123,128,126,122,125,129,124,127",
+     "2,3,0,1",
      "{OUT}/R120f.webp"
     ]
    ]

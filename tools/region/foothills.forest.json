@@ -1,5 +1,5 @@
 {
- "why": "the vales as the White Mountains levels show them: olive meadows with the levels' firs in shelter woods, stands and alone, snow trees and spires up on the snow; nothing on the road, the fords or the arrivals",
+ "why": "the vales as the Anduin levels show them: green grass and darker fields, the levels' tall trees round six farmsteads and in woods up towards the mountains, orange shrubs, a few pale boulders; nothing on the road, the fords or the arrivals",
  "keep_heights": 1,
  "deep": [],
  "keep_clear": [
@@ -75,29 +75,30 @@
  "groves": {
   "tones": [
    "grass",
-   "snow"
+   "dark"
   ],
   "inset": 1,
   "walkable_only": 1,
   "passes": [
    {
     "kind": "grove",
-    "why": "the farmsteads' shelter woods: firs close together round six spots in the vales",
+    "why": "the farmsteads' trees: the levels' tall trees close round six spots in the vales",
     "ids": [
-     50,
-     112,
-     113,
-     88,
-     177
+     29,
+     30,
+     87,
+     114,
+     121
     ],
     "tones": [
-     "grass"
+     "grass",
+     "dark"
     ],
     "gap": [
-     6,
-     12
+     9,
+     16
     ],
-    "flat": 0.6,
+    "flat": 0.7,
     "seed": 201,
     "p": 1,
     "open": 0.0,
@@ -128,120 +129,143 @@
        1948
       ]
      ],
-     "r": 260,
+     "r": 230,
      "boost": 0.05
     }
    },
    {
     "kind": "grove",
-    "why": "firs in stands on the meadows",
+    "why": "woods up the hillsides towards the mountains",
     "ids": [
-     50,
-     112,
-     113,
-     88,
-     177
+     29,
+     30,
+     87,
+     114,
+     121
     ],
     "tones": [
-     "grass"
+     "grass",
+     "dark"
     ],
     "gap": [
-     8,
-     16
+     9,
+     20
     ],
-    "flat": 0.6,
+    "flat": 0.7,
     "seed": 202,
     "p": 1,
-    "open": 0.001,
+    "area": [
+     32,
+     -352,
+     7632,
+     948
+    ],
+    "open": 0.003,
     "clumps": {
-     "n": 26,
+     "n": 18,
      "r": [
-      100,
-      240
+      140,
+      300
      ],
-     "boost": 0.05,
+     "boost": 0.06,
      "seed": 92
     }
    },
    {
     "kind": "grove",
-    "why": "a few lone firs out on the meadows",
+    "why": "orange shrubs along the fields",
     "ids": [
-     50,
-     112,
-     113,
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
      88,
-     177
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
     ],
     "tones": [
-     "grass"
+     "dark"
     ],
     "gap": [
-     40,
-     90
+     7,
+     14
     ],
     "seed": 203
    },
    {
     "kind": "grove",
-    "why": "the levels' snow-laden trees and firs on the snow",
+    "why": "a lone tall tree here and there",
     "ids": [
-     171,
-     88,
-     177,
-     178
+     29,
+     30,
+     87,
+     114,
+     121
     ],
     "tones": [
-     "snow"
-    ],
-    "gap": [
-     20,
-     50
-    ],
-    "flat": 0.7,
-    "seed": 204,
-    "p": 0.6
-   },
-   {
-    "kind": "grove",
-    "why": "the levels' rock spires standing out of the snow",
-    "ids": [
-     92,
-     93,
-     99,
-     119,
-     123,
-     139,
-     126,
-     142
-    ],
-    "tones": [
-     "snow"
-    ],
-    "gap": [
-     24,
-     60
-    ],
-    "seed": 205,
-    "p": 0.5
-   },
-   {
-    "kind": "grove",
-    "why": "the levels' snow-capped boulders, few",
-    "ids": [
-     101,
-     103
-    ],
-    "tones": [
-     "snow",
      "grass"
     ],
     "gap": [
-     40,
+     45,
      100
     ],
-    "seed": 206,
-    "p": 0.5
+    "flat": 0.7,
+    "seed": 204
+   },
+   {
+    "kind": "grove",
+    "why": "a few lone shrubs on the open grass",
+    "ids": [
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
+     88,
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     45,
+     90
+    ],
+    "seed": 205
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' pale boulders, few",
+    "ids": [
+     34,
+     39
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     90,
+     170
+    ],
+    "seed": 206
    }
   ]
  }

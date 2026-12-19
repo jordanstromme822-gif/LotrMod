@@ -5,7 +5,7 @@
 
 As tools/region/lebennin_page.py. Slot 120 is the Eastfold's; the foothills are picked when the hero arrives by entry
 3 (from the Pelennor) or 4 (from the White Mountains). Their screen is 220 (a number no level uses):
-  043  the region line (level 120, screen 220, sky 123: the White Mountains' own; file R120f)
+  043  the region line (level 120, screen 220, sky null: level 2 has no sky of the page's; file R120f)
   028  banner region ("Lossarnach") and name for screen 220, its picture size and exits (SZ, EE)
   041  the 3D World entry (at 220) with its doors; the Eastfold's entry says region "Eastfold"; the Pelennor's west road
        (by the Edge) and the White Mountains' east road re-pointed to it
@@ -43,7 +43,7 @@ if '--update' in sys.argv:
 # 043: the region line
 n = '043-regionsjs.html'; s = rd(n); assert 'name: "Foothills"' not in s
 wf = re.search(r'\n    \{ level: 120, name: "Eastfold".*\n', s).group(0)
-s = once(s, wf, wf + '    { level: 120, name: "Foothills", screen: %d, sky: 123, file: "maps/x/R120fdata.wasm?v=%s", at: 0x%X, size: %d },   // v%s: the southern foothills (shares slot 120 with the Eastfold, picked by arrival entries 3 and 4): the vales under the White Mountains\' southern face west of the Pelennor, towards Lossarnach, the road up from the Pelennor over three streams from the snows to the mountains; the White Mountains levels\' own tiles (tools/region/foothills_gen.py)\n'
+s = once(s, wf, wf + '    { level: 120, name: "Foothills", screen: %d, sky: null, file: "maps/x/R120fdata.wasm?v=%s", at: 0x%X, size: %d },   // v%s: the southern foothills (shares slot 120 with the Eastfold, picked by arrival entries 3 and 4): the vales under the White Mountains\' southern face west of the Pelennor, towards Lossarnach, the road up from the Pelennor over three streams from the snows to the mountains; the Anduin levels\' own tiles, the greenest set with a made road (tools/region/foothills_gen.py)\n'
          % (SCR, V, info['base'], info['size'], V), n)
 wr(n, s)
 # 028: banner region, name, screen size, exits

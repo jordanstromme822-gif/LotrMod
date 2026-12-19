@@ -1367,3 +1367,14 @@ and records. Screen 220 ("Southern Foothills", banner "Lossarnach").
 banks.py: a door between two shared slots (the Wold's into 120, the Eastfold's into 119) needs its arrival entry as a
 4th element in its 041 entry, or banks.py cannot tell which sharer it joins (the page itself picks by the game's
 arrival entry, so play was never affected).
+
+**Foothills, second build (same day): the Anduin set.** A snow road through olive meadows read wrong for Lossarnach's
+green, farmed vales. One region cannot join two tile sets (the lower vales on one set, the snowy heights on another):
+pack.py draws every tile from 'tileset_level's set, and the level entry gives the level one palette, loaded once; two
+sets would need their palettes merged into one and a per-zone tile source in pack.py, or the page swapping palettes at
+a zone line, none of which exists. The Pelennor's own set is no better here: it is the battlefield's trampled earth and
+straw. So the foothills are now grown from the Anduin levels' set, the greenest with a made road: green grass with
+darker fields, the cobbled road, the levels' tall autumn trees close round six farmsteads (they read as orchards),
+woods up towards the mountains, orange shrubs, four rocky knolls, the Anduin's water in the three streams, its hills
+round the vales. The snow country is the White Mountains region itself, through the west door. 444,448 bytes, 0.75-1.18
+MB; walkcheck ALL OK. The White Mountains try is kept in git history (5938917).

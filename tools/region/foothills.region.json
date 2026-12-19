@@ -1,6 +1,6 @@
 {
  "name": "Foothills",
- "why": "The southern foothills as one region (Phase 3, 2026-12-19): the green vales under the White Mountains' southern face west of the Pelennor, the road up from the Pelennor to the mountains over the streams from the snows, grown from the White Mountains levels' own tiles in level slot 120, which it shares with the Eastfold.",
+ "why": "The southern foothills as one region (Phase 3, 2026-12-19): the green vales under the White Mountains' southern face west of the Pelennor, the road up from the Pelennor to the mountains over the streams from the snows, grown from the Anduin levels' own tiles (the greenest set with a made road) in level slot 120, which it shares with the Eastfold.",
  "own": "{borders}/own.npy",
  "grid": [
   100,
@@ -93,14 +93,10 @@
  "seed": 220,
  "blocks": [],
  "source_levels": [
-  123,
-  128,
-  126,
-  122,
-  125,
-  129,
-  124,
-  127
+  2,
+  3,
+  0,
+  1
  ],
  "fringe": "tone",
  "bank_cols": true,
@@ -142,9 +138,45 @@
     26900,
     23700
    ]
+  ],
+  [
+   [
+    28600,
+    21900
+   ],
+   [
+    29100,
+    21800
+   ],
+   [
+    29300,
+    22150
+   ],
+   [
+    28800,
+    22300
+   ]
+  ],
+  [
+   [
+    32000,
+    22200
+   ],
+   [
+    32500,
+    22100
+   ],
+   [
+    32700,
+    22450
+   ],
+   [
+    32200,
+    22600
+   ]
   ]
  ],
- "why_void_polys": "two rocky knolls in the meadows",
+ "why_void_polys": "rocky knolls in the vales, more of them up towards the mountains",
  "rivers": [
   {
    "pts": [
@@ -182,7 +214,7 @@
      120
     ]
    ],
-   "note": "a stream down from the snows to the vales (1 of 3), with the road's ford"
+   "note": "a stream down from the mountains to the vales (1 of 3), with the road's ford"
   },
   {
    "pts": [
@@ -220,7 +252,7 @@
      120
     ]
    ],
-   "note": "a stream down from the snows to the vales (2 of 3), with the road's ford"
+   "note": "a stream down from the mountains to the vales (2 of 3), with the road's ford"
   },
   {
    "pts": [
@@ -258,114 +290,69 @@
      120
     ]
    ],
-   "note": "a stream down from the snows to the vales (3 of 3), with the road's ford"
+   "note": "a stream down from the mountains to the vales (3 of 3), with the road's ford"
   }
  ],
- "why_rivers": "streams from the snows, the page's water (as Rohan's), each forded where the road crosses",
+ "why_rivers": "streams from the mountains, the Anduin levels' own water, each forded where the road crosses",
+ "shore_lum_hi": 215,
  "tones": {
   "grass": {
    "levels": [
-    123,
-    128,
-    125
-   ],
-   "top": 60,
-   "grass": 1,
-   "gr": [
-    -6,
-    6
-   ],
-   "lum": [
-    100,
-    150
-   ],
-   "why": "the levels' own olive meadow grass (the Campsite, the Hidden Trail, the Foothills)"
-  },
-  "snow": {
-   "levels": [
-    123,
-    128,
-    126,
-    122,
-    125,
-    129,
-    124,
-    127
+    2,
+    3,
+    0,
+    1
    ],
    "top": 200,
-   "snow": 175,
+   "grass": 1,
+   "gr": [
+    8,
+    60
+   ],
+   "max_tiles": 48,
+   "why": "the levels' own green grass (the 48 tiles they use most)"
+  },
+  "dark": {
+   "levels": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "top": 200,
+   "grass": 1,
+   "gr": [
+    8,
+    60
+   ],
    "lum": [
-    214,
-    240
+    40,
+    95
+   ],
+   "max_tiles": 40,
+   "blobs": [
+    5,
+    1.3
    ],
    "with": "grass",
-   "wob": 0.8,
-   "inside": [
-    [
-     [
-      25800,
-      20800
-     ],
-     [
-      33800,
-      20800
-     ],
-     [
-      33800,
-      22700
-     ],
-     [
-      32600,
-      22450
-     ],
-     [
-      31600,
-      22200
-     ],
-     [
-      30400,
-      22100
-     ],
-     [
-      29200,
-      22050
-     ],
-     [
-      28000,
-      22200
-     ],
-     [
-      27100,
-      22380
-     ],
-     [
-      25800,
-      22300
-     ]
-    ]
-   ],
-   "why": "the levels' own snow along the north, under the peaks"
+   "why": "the levels' darker grass in patches: the vales' fields"
   },
   "track": {
    "levels": [
-    123,
-    128,
-    126,
-    122,
-    125,
-    129,
-    124,
-    127
+    2,
+    3,
+    0,
+    1
    ],
-   "top": 200,
-   "snow": 175,
-   "lum": [
-    200,
-    240
+   "top": 400,
+   "grass": 0,
+   "earth": 1,
+   "gr": [
+    -12,
+    8
    ],
    "with": "grass",
    "redraw": true,
-   "dry_own": true,
    "paths": [
     {
      "pts": [
@@ -411,7 +398,7 @@
      "note": "the road from the Pelennor's west end (east) up through the meadows to the White Mountains' east road (west)"
     }
    ],
-   "why": "the road: trodden old snow (March, RK V; the levels have no earth or cobbled paths, and their stony ground shows as specks in the grass)"
+   "why": "the levels' own cobbled path: the road"
   }
  }
 }

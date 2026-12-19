@@ -10,14 +10,10 @@
  "rock_pal": 3,
  "ground_pal": 4,
  "region_levels": [
-  123,
-  128,
-  126,
-  122,
-  125,
-  129,
-  124,
-  127
+  2,
+  3,
+  0,
+  1
  ],
  "band_out": 400,
  "band_in": 2,
@@ -30,103 +26,93 @@
  "shade": [
   8,
   40,
-  0.2
+  0.35
  ],
  "road_gap": 6,
- "block_gap": 0,
+ "block_gap": 2,
  "recolour": {
   "1": [
-   32,
-   32,
-   24
-  ],
-  "2": [
-   48,
-   48,
-   40
-  ],
-  "3": [
-   64,
-   64,
-   56
-  ],
-  "4": [
-   80,
-   80,
-   72
-  ],
-  "5": [
-   96,
-   98,
-   90
-  ],
-  "6": [
-   100,
-   108,
-   100
-  ],
-  "7": [
-   116,
-   124,
-   116
-  ],
-  "8": [
-   136,
-   144,
-   136
-  ],
-  "9": [
-   156,
-   164,
-   164
-  ],
-  "10": [
-   12,
-   12,
-   10
-  ],
-  "11": [
+   24,
    28,
-   28,
-   22
-  ],
-  "12": [
-   44,
-   44,
    36
   ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
   "13": [
+   70,
    72,
-   72,
-   64
+   74
   ],
   "14": [
    94,
-   98,
-   90
+   96,
+   98
   ],
   "15": [
-   12,
-   12,
-   10
+   8,
+   8,
+   12
   ]
  },
  "seed": 7,
  "key": [
-  7,
-  12
- ],
- "min_piece": 400,
- "under_tone": [
-  "snow"
- ],
- "border_wobble": 14,
- "terrace_rows": [
   11,
-  5,
-  14
+  10
  ],
- "rock_under": 1,
+ "block_void": 0,
  "open": [
   [
    7076,
@@ -142,11 +128,11 @@
   ]
  ],
  "open_wobble": 5,
- "open_land_only": 1,
- "open_keeps_block_void": 1,
- "no_lone_rock": 0,
- "fill_holes": 300,
- "quiet_block_void": 1,
+ "min_piece": 400,
+ "water_tone": [
+  1.0,
+  1.0
+ ],
  "river_water": {
   "tile": [
    0,
@@ -154,24 +140,27 @@
   ],
   "ramp": [
    [
-    44,
-    62,
-    78
+    24,
+    99,
+    123
    ],
    [
-    118,
-    134,
-    144
+    115,
+    198,
+    189
    ]
   ],
-  "why": "Rivers (Snowbourne, Entwash): the game's own water ripples (Isengard's maps/x/M51w.png, from level 60) recoloured toward the slate blue of Rohan's puddles (level 110, about (99,115,123)), darker for depth; no extra page greying (water_tone)."
+  "why": "the Anduin: the game's own water ripples (Isengard's maps/x/M51w.png) recoloured along the turquoise of the Banks' own river (the story map's level 0 picture: 3rd and 90th percentile of its open water)"
  },
- "water_tone": [
-  1.0,
-  0.7
+ "under_tone": [
+  "grass"
  ],
+ "border_wobble": 14,
+ "quiet_block_void": 1,
+ "bank_holes": 4000,
+ "no_lone_rock": 0,
  "rock_pockets": 6000,
- "why": "the White Mountains' southern face over the vales, their own rock and snow ledges (as the White Mountains region); key colour palette 7 index 12; the streams' water as Rohan's",
+ "why": "the hills round the vales, the White Mountains' feet (north and west), as round the Anduin; key colour palette 11 index 10; the streams' water as the Anduin's",
  "why_open": "the two ways out: east to the Pelennor, west to the White Mountains' east road",
  "why_rock_pockets": "ground cut off by the knolls or the streams turns to rock (no unreachable ground)"
 }
