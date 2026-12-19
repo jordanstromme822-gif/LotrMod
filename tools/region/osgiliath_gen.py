@@ -44,6 +44,13 @@ def cross(A, B):   # where two polylines meet (design px)
             u = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / den
             if 0 <= t <= 1 and 0 <= u <= 1: return (round(a[0] + t * (b[0] - a[0])), round(a[1] + t * (b[1] - a[1])))
 FB = cross(MAIN, ANDUIN)
+def along(P, x):   # the road's y at design x (MAIN runs west to east)
+    for a, b in zip(P[:-1], P[1:]):
+        if a[0] <= x <= b[0]: return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])
+# the broken great bridge: a causeway of fallen stone along the road over the river (a chain of small dry spots, not
+# one round ford), with the bridge's rubble piled along both its sides
+CAUSE = [(x, round(along(MAIN, x))) for x in range(FB[0] - 420, FB[0] + 421, 55)]
+CAUSE_POLY = [(CAUSE[0][0] - 60, CAUSE[0][1] - 130), (CAUSE[-1][0] + 60, CAUSE[-1][1] - 130), (CAUSE[-1][0] + 60, CAUSE[-1][1] + 130), (CAUSE[0][0] - 60, CAUSE[0][1] + 130)]
 RUINS = [[(1650, 1350), (1950, 1180), (2250, 1320), (2560, 1250), (2600, 1700), (2520, 2150), (2580, 2450), (2250, 2380),
           (1950, 2560), (1750, 2300), (1450, 2250), (1550, 1900), (1380, 1600)],
          [(2950, 1300), (3250, 1420), (3550, 1300), (3800, 1550), (3700, 1850), (3950, 2150), (3650, 2450), (3350, 2350),
@@ -62,13 +69,13 @@ region = {
  "fringe": "tone", "bank_cols": True,
  "ground_walkable": 1, "tone_clean": 2,
  "void_polys": [L(h) for h in HILLS], "why_void_polys": "rocky knolls in Ithilien's woods and one on the Pelennor side",
- "rivers": [dict(pts=L(ANDUIN), w=420, wobble=24, meander=[40, 900], fords=[list(L([FB])[0]) + [300]],
-                 note="the Anduin through Osgiliath; the road crosses where the great bridge stood (its broken stones a ford)")],
+ "rivers": [dict(pts=L(ANDUIN), w=420, wobble=24, meander=[40, 900], fords=[list(L([q])[0]) + [88] for q in CAUSE],
+                 note="the Anduin through Osgiliath; the road crosses on the fallen stones of the great bridge (a narrow causeway)")],
  "why_rivers": "the Anduin, the page's Anduin water, crossed at the broken bridge",
 }
 region["tones"] = {
  "grass": {"levels": [60], "top": 200, "grass": 1, "gr": [18, 60], "max_tiles": 40, "why": "Ithilien's green grass (the North's own)"},
- "olive": {"levels": [59], "top": 200, "grass": 1, "gr": [2, 16], "lum": [85, 125], "max_tiles": 40, "with": "grass", "wob": 0.8, "inside": [L(q) for q in RUINS],
+ "olive": {"levels": [59], "top": 200, "grass": 1, "gr": [2, 16], "lum": [85, 125], "max_tiles": 40, "with": "grass", "wob": 0.8, "inside": [L(q) for q in RUINS] + [L(CAUSE_POLY)],
            "why": "the ruins' trodden, burnt ground on both banks (the Black Road's own olive ground)"},
  "track": {"levels": [60], "top": 400, "grass": 0, "earth": 1, "gr": [-12, 8], "with": "grass", "redraw": True,
            "paths": [dict(q, pts=L(q['pts'])) for q in roads], "why": "the North's own grey path: the roads"},
@@ -144,7 +151,7 @@ pack = {
  "rim_swappable": 1,
 }
 open(T + 'osgiliath.pack.json', 'w').write(json.dumps(pack, indent=1))
-W = {"Pelennor arrival": arrivals[0][:2], "camps arrival": arrivals[1][:2], "Black Road arrival": arrivals[2][:2], "Morgul arrival": arrivals[3][:2],
+W = {"causeway west": r(*CAUSE[1]), "causeway east": r(*CAUSE[-2]), "Pelennor arrival": arrivals[0][:2], "camps arrival": arrivals[1][:2], "Black Road arrival": arrivals[2][:2], "Morgul arrival": arrivals[3][:2],
      "the ford": r(*FB), "west ruins": r(2000, 1900), "east ruins": r(3500, 2100), "Cross-roads": r(*FORK),
      "north woods": r(6000, 700), "south woods": r(4500, 3800), "Pelennor bank": r(900, 2500)}
 open(T + 'osgiliath.walk.json', 'w').write(json.dumps(W, indent=1))
@@ -153,12 +160,14 @@ BUSH = [24, 13, 41]
 HEAP = [68, 108, 55, 111]
 DEAD = [52, 60, 74, 85, 95]
 ROCK = [1, 29]
-keep = [(260, WY), (CX, H_ - 260), (W_ - 260, NEY), (W_ - 260, SEY), FB, FORK]
+keep = [(260, WY), (CX, H_ - 260), (W_ - 260, NEY), (W_ - 260, SEY), FORK]
 F = {"why": "Ithilien as its level shows it: green grass, big trees in woods and stands, flowering shrubs; the ruins' rubble heaps on both banks; nothing on the roads, the ford or the arrivals",
      "keep_heights": 1, "deep": [],
      "keep_clear": [r(x, y) + [160] for x, y in keep],
      "trails": [dict(pts=[r(x, y) for x, y in q['pts']], w=q['w'] + 48) for q in roads],
      "groves": {"tones": ["grass", "olive"], "inset": 1, "walkable_only": 1, "passes": [
+        {"kind": "grove", "why": "the broken bridge: its rubble piled close along both sides of the causeway (the road itself stays clear)", "ids": HEAP, "tones": ["olive", "grass"], "gap": [5, 10], "seed": 300,
+         "area": [CAUSE[0][0] - 80 + SX, CAUSE[0][1] - 200 + SY, CAUSE[-1][0] + 80 + SX, CAUSE[-1][1] + 200 + SY]},
         {"kind": "grove", "why": "the ruins of Osgiliath: the Black Road's rubble heaps close together on both banks", "ids": HEAP, "tones": ["olive"], "gap": [14, 30], "seed": 301},
         {"kind": "grove", "why": "dead, twisted trees among the ruins (the Black Road's own)", "ids": DEAD, "tones": ["olive"], "gap": [30, 60], "seed": 307},
         {"kind": "grove", "why": "Ithilien's woods east of the river: the level's big trees close together", "ids": TALL, "tones": ["grass"], "gap": [10, 22], "flat": 0.7, "seed": 302, "p": 1,

@@ -24,11 +24,6 @@
    160
   ],
   [
-   2720,
-   1861,
-   160
-  ],
-  [
    4932,
    2086,
    160
@@ -148,6 +143,31 @@
   "inset": 1,
   "walkable_only": 1,
   "passes": [
+   {
+    "kind": "grove",
+    "why": "the broken bridge: its rubble piled close along both sides of the causeway (the road itself stays clear)",
+    "ids": [
+     68,
+     108,
+     55,
+     111
+    ],
+    "tones": [
+     "olive",
+     "grass"
+    ],
+    "gap": [
+     5,
+     10
+    ],
+    "seed": 300,
+    "area": [
+     2220,
+     1609,
+     3205,
+     2094
+    ]
+   },
    {
     "kind": "grove",
     "why": "the ruins of Osgiliath: the Black Road's rubble heaps close together on both banks",

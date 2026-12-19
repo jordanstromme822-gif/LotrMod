@@ -1404,3 +1404,7 @@ road south from the west ruins leads to the Pelennor camps (south edge, entry 6)
   three boxes to Osgiliath (entry 8) and arrival 4. Walkcheck ALL OK for both (the Morgul arrival reaches the Vale's
   entry). The gens read their work folder from RG_WORK.
 - Forest: a grove pass's `area` must be clamped to the region (a negative y made the slice empty: no trees at all).
+- **The broken bridge** (coordinator's lore note: the Anduin at Osgiliath is too wide to ford): the crossing is now a
+  narrow causeway of fallen stone along the road, a chain of small dry spots (`fords` r = 88 every 55 px over 840 px)
+  instead of one round ford, the road's grey path across it, the bank lip stones along its sides and the rubble heaps
+  piled at both its ends. Walkcheck ALL OK. 700,888 bytes.

@@ -193,12 +193,87 @@
    ],
    "fords": [
     [
-     51688,
-     8925,
-     300
+     51268,
+     8873,
+     88
+    ],
+    [
+     51323,
+     8883,
+     88
+    ],
+    [
+     51378,
+     8889,
+     88
+    ],
+    [
+     51433,
+     8896,
+     88
+    ],
+    [
+     51488,
+     8902,
+     88
+    ],
+    [
+     51543,
+     8908,
+     88
+    ],
+    [
+     51598,
+     8915,
+     88
+    ],
+    [
+     51653,
+     8921,
+     88
+    ],
+    [
+     51708,
+     8928,
+     88
+    ],
+    [
+     51763,
+     8934,
+     88
+    ],
+    [
+     51818,
+     8940,
+     88
+    ],
+    [
+     51873,
+     8947,
+     88
+    ],
+    [
+     51928,
+     8951,
+     88
+    ],
+    [
+     51983,
+     8954,
+     88
+    ],
+    [
+     52038,
+     8956,
+     88
+    ],
+    [
+     52093,
+     8958,
+     88
     ]
    ],
-   "note": "the Anduin through Osgiliath; the road crosses where the great bridge stood (its broken stones a ford)"
+   "note": "the Anduin through Osgiliath; the road crosses on the fallen stones of the great bridge (a narrow causeway)"
   }
  ],
  "why_rivers": "the Anduin, the page's Anduin water, crossed at the broken bridge",
@@ -332,6 +407,24 @@
      [
       52000,
       8750
+     ]
+    ],
+    [
+     [
+      51208,
+      8743
+     ],
+     [
+      52153,
+      8828
+     ],
+     [
+      52153,
+      9088
+     ],
+     [
+      51208,
+      9003
      ]
     ]
    ],
