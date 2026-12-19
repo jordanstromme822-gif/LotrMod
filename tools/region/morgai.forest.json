@@ -1,0 +1,165 @@
+{
+ "why": "the levels' own rocks, pits and slag; nothing on the way or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   260,
+   1352,
+   160
+  ],
+  [
+   7516,
+   1252,
+   160
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     32,
+     1352
+    ],
+    [
+     932,
+     1402
+    ],
+    [
+     2032,
+     1152
+    ],
+    [
+     3232,
+     1452
+    ],
+    [
+     4532,
+     1602
+    ],
+    [
+     5832,
+     1302
+    ],
+    [
+     6932,
+     1252
+    ],
+    [
+     7632,
+     1252
+    ]
+   ],
+   "w": 104
+  }
+ ],
+ "groves": {
+  "tones": [
+   "stone"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the levels' own rocks and rubble along the trough's slopes, thicker than on the plain (the Morgai's stony ground)",
+    "ids": [
+     1,
+     10,
+     13,
+     16,
+     20,
+     25,
+     28,
+     30,
+     36,
+     44,
+     50,
+     51,
+     55,
+     61,
+     66,
+     70,
+     75,
+     81,
+     86,
+     89,
+     97,
+     99
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     30,
+     90
+    ],
+    "seed": 311,
+    "p": 0.6
+   },
+   {
+    "kind": "grove",
+    "why": "their ash pits and small cones, few",
+    "ids": [
+     2,
+     3,
+     5,
+     15,
+     31,
+     43,
+     46,
+     56,
+     62,
+     80,
+     87,
+     88,
+     103,
+     104,
+     113,
+     114,
+     125,
+     132,
+     133,
+     147,
+     149,
+     153,
+     154,
+     158,
+     162
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     160,
+     360
+    ],
+    "seed": 312,
+    "p": 0.45
+   },
+   {
+    "kind": "grove",
+    "why": "a rare blue crystal",
+    "ids": [
+     37,
+     47,
+     69,
+     77,
+     78,
+     85,
+     156,
+     172
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     400,
+     800
+    ],
+    "seed": 313,
+    "p": 0.4
+   }
+  ]
+ }
+}

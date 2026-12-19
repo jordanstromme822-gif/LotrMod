@@ -11,7 +11,7 @@ L = lambda pts: [[x + OX, y + OY] for x, y in pts]
 BL = {26: ("Campsite", (52, 4), (480, 480)), 29: ("Slopes", (3, 38), (1824, 864)), 27: ("Foot", (8, 83), (1024, 1248))}
 BAND = [[26], [29], [27]]
 LV = [26, 29, 27]
-pk = 'scratchpad/doom/ground/region.pkl'
+pk = os.environ.get('RG_WORK', 'scratchpad/doom') + '/ground/region.pkl'
 OC = pickle.load(open(pk, 'rb'))['origin_cell'] if os.path.exists(pk) else [0, 0]
 SX, SY = -OC[0] * 32, -OC[1] * 32
 bx = lambda k: BL[k][1][0] * 32; by = lambda k: BL[k][1][1] * 32
@@ -143,8 +143,8 @@ pack = {
  "keep_types": [11, 22, 29, 34, 17, 8, 12],
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(ZN)], "margin": 6, "why_margin": "6 rows (192 px) still covers the wide view (320 x 240, the hero 138 px from its top and 102 from its bottom); with 8 the Foot fits in no cut", "first_zone": zone_of[26], "interiors": {},
- "doors": [[W27[0] - 400 + 40 + SX, W27[1] - 150 + 100 * i + SY, 48, 100, 40, 3, "west across the ash back to the Gorgoroth Campsite (its east arrival, entry 3)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
- "arrivals": [],
+ "doors": [[W27[0] - 400 + 40 + SX, W27[1] - 150 + 100 * i + SY, 48, 100, 120, 6, "(v340) west across the ash onto the plain of Gorgoroth (slot 120, entry 6; the Gorgoroth Campsite lies beyond it)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
+ "arrivals": [[W27[0] - 200 + SX, W27[1] + SY, 4, 1, "(v340) in from the plain of Gorgoroth along the Foot's west way, facing east"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1C80000", "table_room": 32,
  "why_base": "the first half of the region window: Gorgoroth (its neighbour) is in the second",
@@ -159,7 +159,7 @@ pack = {
 open(T + 'doom.pack.json', 'w').write(json.dumps(pack, indent=1))
 W = {}
 for nm, q, (ux, uy) in [("Foot west", W27, (1, 0)), ("Foot top", N27, (0, 1)), ("Slopes foot", S29, (0, -1)),
-                        ("West door way", (W27[0] - 360, W27[1]), (0, 0)), ("Foot entry", E[27], (0, 0)), ("Slopes entry", E[29], (0, 0)),
+                        ("West door way", (W27[0] - 360, W27[1]), (0, 0)), ("plain arrival", (W27[0] - 200, W27[1]), (0, 0)), ("Foot entry", E[27], (0, 0)), ("Slopes entry", E[29], (0, 0)),
                         ("Sammath Naur door", d(29, 1790, 696), (0, 0)), ("Campsite entry", E[26], (0, 0)), ("Crack door", d(26, 430, 448), (0, 0)),
                         ("Campsite fire", d(26, 238, 377), (0, 0))]:
     W[nm] = [q[0] + 100 * ux + SX, q[1] + 100 * uy + SY]

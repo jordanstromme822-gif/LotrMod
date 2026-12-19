@@ -91,17 +91,17 @@
    978,
    32,
    100,
-   7,
-   3,
-   "west along the Orc Road back up to the Cirith Campsite (its west arrival, entry 3)"
+   119,
+   6,
+   "(v340) west along the Orc Road into the Morgai (slot 119, entry 6; Cirith Ungol lies beyond it)"
   ],
   [
    344,
    1078,
    32,
    100,
-   7,
-   3,
+   119,
+   6,
    "the same way, box 2 of 3"
   ],
   [
@@ -109,12 +109,53 @@
    1178,
    32,
    100,
-   7,
-   3,
+   119,
+   6,
+   "the same way, box 3 of 3"
+  ],
+  [
+   6756,
+   5308,
+   107,
+   32,
+   120,
+   5,
+   "(v340) the Campsite's south way, south edge: onto the plain of Gorgoroth (slot 120, entry 5)"
+  ],
+  [
+   6863,
+   5308,
+   107,
+   32,
+   120,
+   5,
+   "the same way, box 2 of 3"
+  ],
+  [
+   6970,
+   5308,
+   106,
+   32,
+   120,
+   5,
    "the same way, box 3 of 3"
   ]
  ],
  "arrivals": [
+  [
+   684,
+   1128,
+   4,
+   1,
+   "(v340) in from the Morgai along the Orc Road, at its west end, facing east"
+  ],
+  [
+   6916,
+   5048,
+   5,
+   0,
+   "(v340) in from the plain of Gorgoroth along the Campsite's south way, facing north"
+  ],
   [
    6986,
    4422,

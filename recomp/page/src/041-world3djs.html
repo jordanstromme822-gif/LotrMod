@@ -242,10 +242,10 @@
     { at: 123, src: "maps/x/R123.webp?v=319", w: 7104, h: 7616, of: { 123: [5888, 7008], 128: [256, 256], 126: [1696, 256], 122: [4640, 2080], 125: [256, 2080], 129: [1408, 3680], 124: [2816, 3680], 127: [4096, 5312] }, doors: [[6796, 7158, 220]] },
     // v320 the Morgul Vale: the Vale, the Crossroads, Minas Morgul, the Gate, the Bridge, the Valley and the Campsite (Frodo's way to the Stairs) in stony gorges under the Mountains of Shadow (tools/region/morgul.region.json)
     { at: 75, src: "maps/x/R75.webp?v=339", w: 7104, h: 7840, of: { 75: [5984, 7104], 79: [256, 2144], 76: [1280, 3936], 78: [1664, 5792], 77: [2656, 0], 74: [5120, 2144], 80: [3968, 6816] }, doors: [[6451, 7358, 7], [72, 2736, 221]] },
-    { at: 7, src: "maps/x/R7.webp?v=322", w: 6816, h: 9056, of: { 7: [4288, 1152], 12: [160, 7296], 8: [1440, 6048], 10: [2720, 4416], 13: [1184, 3360], 6: [4224, 2336], 9: [5856, 0] }, doors: [[320, 9000, 75], [4292, 1721, 40]] },
-    { at: 40, src: "maps/x/R40.webp?v=323", w: 7808, h: 5504, of: { 40: [6656, 4192], 42: [544, 448], 43: [2848, 2080], 41: [4032, 3264] }, doors: [[344, 1078, 7], [7121, 4432, 26]] },
+    { at: 7, src: "maps/x/R7.webp?v=340", w: 6816, h: 9056, of: { 7: [4288, 1152], 12: [160, 7296], 8: [1440, 6048], 10: [2720, 4416], 13: [1184, 3360], 6: [4224, 2336], 9: [5856, 0] }, doors: [[320, 9000, 75], [4292, 1721, 40], [7036, 1512, 222]] },
+    { at: 40, src: "maps/x/R40.webp?v=340", w: 7808, h: 5504, of: { 40: [6656, 4192], 42: [544, 448], 43: [2848, 2080], 41: [4032, 3264] }, doors: [[360, 1128, 222], [7121, 4432, 26], [6916, 5324, 223]] },
     // v323 Mount Doom: the Foot and the Slopes on the ash round the cone, the Campsite on its ledge above (tools/region/doom.region.json)
-    { at: 26, src: "maps/x/R26.webp?v=323", w: 3008, h: 4480, of: { 26: [2208, 256], 29: [640, 1344], 27: [800, 2784] }, doors: [[404, 3870, 40]] },
+    { at: 26, src: "maps/x/R26.webp?v=340", w: 3008, h: 4480, of: { 26: [2208, 256], 29: [640, 1344], 27: [800, 2784] }, doors: [[404, 3920, 223]] },
     // v324 the Black Road: North Ithilien (the Waterfall's woods) and the road north to the Black Gate under the Ephel Duath (tools/region/blackgate.region.json)
     { at: 60, src: "maps/x/R60.webp?v=339", w: 3392, h: 4672, of: { 60: [544, 3008], 59: [2048, 416] }, doors: [[140, 3366, 221]] },
     // v325 the Paths of the Dead: the Grey Vapors, the Dark Paths, the Black Chasm and the Campsite, joined by tunnels through the mountain's rock (tools/region/paths.region.json)
@@ -267,7 +267,11 @@
     // v338 the southern foothills: the road from the Pelennor up to the White Mountains under their southern face (slot 120, shared; tools/region/foothills.region.json)
     { at: 220, region: "Foothills", src: "maps/x/R120f.webp?v=338", w: 7776, h: 3584, of: { 220: [0, 0] }, doors: [[7744, 2248, 97], [32, 1148, 123]] },
     // v339 Osgiliath and South Ithilien: the ruins on the Anduin and Ithilien up to the Cross-roads (slot 118, shared; tools/region/osgiliath.region.json)
-    { at: 221, region: "Osgiliath", src: "maps/x/R118o.webp?v=339", w: 7776, h: 4480, of: { 221: [0, 0] }, doors: [[32, 1436, 97], [1132, 4448, 99], [7744, 836, 60], [7744, 3236, 75]] }];
+    { at: 221, region: "Osgiliath", src: "maps/x/R118o.webp?v=339", w: 7776, h: 4480, of: { 221: [0, 0] }, doors: [[32, 1436, 97], [1132, 4448, 99], [7744, 836, 60], [7744, 3236, 75]] },
+    // v340 The Morgai (slot 119, shared; tools/region/morgai.region.json)
+    { at: 222, region: "Morgai", src: "maps/x/R119m.webp?v=340", w: 7776, h: 2816, of: { 222: [0, 0] }, doors: [[32, 1352, 7], [7744, 1252, 40]] },
+    // v340 Plain of Gorgoroth (slot 120, shared; tools/region/gplain.region.json)
+    { at: 223, region: "Gorgoroth plain", src: "maps/x/R120g.webp?v=340", w: 7584, h: 3168, of: { 223: [0, 0] }, doors: [[840, 32, 40], [7552, 2032, 26]] }];
   // v310 the regions' own doors (tools/region/*.pack.json): door lines and hero paths between regions go door to door;
   // the old screen-to-screen links of two region screens are walked ground now and are not drawn.
   const regOf = (l) => W3R.find((r) => r.of[l]);

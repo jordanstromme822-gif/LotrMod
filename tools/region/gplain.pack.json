@@ -1,0 +1,112 @@
+{
+ "slot": 120,
+ "tileset_level": 27,
+ "shared": true,
+ "file": "R120g",
+ "why_shared": "slot 120 is shared (its Rohan region keeps arrivals 0-2, the Gondor one 3-4); the page picks this region by the hero's arrival entry (5 or 6)",
+ "levels": [
+  {
+   "level": 120
+  }
+ ],
+ "why_levels": "the slot's empty groups and scripts are the base, the region's doors fill group 0",
+ "walked": [],
+ "aliases": [],
+ "zones": [
+  [
+   0,
+   99
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   680,
+   16,
+   107,
+   32,
+   40,
+   5,
+   "the way's north end: up to the Gorgoroth Campsite (its south way, entry 5)"
+  ],
+  [
+   787,
+   16,
+   107,
+   32,
+   40,
+   5,
+   "the same way, box 2 of 3"
+  ],
+  [
+   894,
+   16,
+   106,
+   32,
+   40,
+   5,
+   "the same way, box 3 of 3"
+  ],
+  [
+   7536,
+   1872,
+   32,
+   107,
+   26,
+   4,
+   "the way's east end: on to the Foot of Mount Doom (its west way, entry 4)"
+  ],
+  [
+   7536,
+   1979,
+   32,
+   107,
+   26,
+   4,
+   "the same way, box 2 of 3"
+  ],
+  [
+   7536,
+   2086,
+   32,
+   106,
+   26,
+   4,
+   "the same way, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   840,
+   260,
+   5,
+   3,
+   "in from the Gorgoroth Campsite at the way's north end, facing south"
+  ],
+  [
+   7324,
+   2032,
+   6,
+   2,
+   "in from the Foot of Mount Doom at the way's east end, facing west"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "entry_words": {
+  "15": "0x889c544",
+  "16": "0x828adb0",
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "level 27's own palette (words 15-16); no back layer (as its region: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground)",
+ "base": "0x1CC5000",
+ "table_room": 32,
+ "why_base": "tools/region/banks.py: clear of its two neighbours",
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "split_far": 1,
+ "rim_swappable": 1
+}

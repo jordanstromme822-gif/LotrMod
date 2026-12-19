@@ -1,0 +1,170 @@
+{
+ "name": "Gorgoroth plain",
+ "why": "the plain of Gorgoroth as one region (Phase 3, 2026-12-19): the open ash between the Gorgoroth Campsite and the Mountain; grown from the Mount Doom levels' own ash in level slot 120, which it shares with the Eastfold and the southern foothills.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 32,
+ "origin_px": [
+  65000,
+  18300
+ ],
+ "land_poly": [
+  [
+   65500,
+   18300
+  ],
+  [
+   66500,
+   18300
+  ],
+  [
+   67600,
+   18550
+  ],
+  [
+   69200,
+   18600
+  ],
+  [
+   70800,
+   18800
+  ],
+  [
+   72000,
+   19100
+  ],
+  [
+   72600,
+   19600
+  ],
+  [
+   72600,
+   21000
+  ],
+  [
+   71600,
+   21300
+  ],
+  [
+   69600,
+   21200
+  ],
+  [
+   67800,
+   21250
+  ],
+  [
+   66200,
+   21000
+  ],
+  [
+   65300,
+   20300
+  ],
+  [
+   65200,
+   19100
+  ]
+ ],
+ "why_poly": "the open ground between the ridges, open where the way goes out",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 332,
+ "blocks": [],
+ "source_levels": [
+  26,
+  29,
+  27
+ ],
+ "ground_walkable": 1,
+ "tone_clean": 2,
+ "void_polys": [
+  [
+   [
+    67600,
+    18900
+   ],
+   [
+    68300,
+    18850
+   ],
+   [
+    68400,
+    19250
+   ],
+   [
+    67800,
+    19350
+   ]
+  ],
+  [
+   [
+    69700,
+    20600
+   ],
+   [
+    70300,
+    20650
+   ],
+   [
+    70200,
+    21000
+   ],
+   [
+    69600,
+    20950
+   ]
+  ],
+  [
+   [
+    65800,
+    20000
+   ],
+   [
+    66200,
+    19950
+   ],
+   [
+    66300,
+    20400
+   ],
+   [
+    65850,
+    20450
+   ]
+  ]
+ ],
+ "why_void_polys": "outcrops of rock in the ash",
+ "tones": {
+  "stone": {
+   "levels": [
+    26,
+    29,
+    27
+   ],
+   "top": 120,
+   "stone": [
+    108,
+    0.1
+   ],
+   "lum": [
+    100,
+    150
+   ],
+   "one_palette": 1,
+   "not_ids": [
+    855,
+    895,
+    902,
+    803
+   ],
+   "why_not_ids": "striped edge tiles (a ladder look in the open ash)",
+   "why": "the levels' own grey-brown ash (mid-light, few dark bits, no green, no water)"
+  }
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "slot": 119,
+ "tileset_level": 40,
+ "shared": true,
+ "file": "R119m",
+ "why_shared": "slot 119 is shared (its Rohan region keeps arrivals 0-2, the Gondor one 3-4); the page picks this region by the hero's arrival entry (5 or 6)",
+ "levels": [
+  {
+   "level": 119
+  }
+ ],
+ "why_levels": "the slot's empty groups and scripts are the base, the region's doors fill group 0",
+ "walked": [],
+ "aliases": [],
+ "zones": [
+  [
+   0,
+   88
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   16,
+   1192,
+   32,
+   107,
+   7,
+   4,
+   "the trough's west end: up to the Cirith Campsite (its east way, entry 4)"
+  ],
+  [
+   16,
+   1299,
+   32,
+   107,
+   7,
+   4,
+   "the same way, box 2 of 3"
+  ],
+  [
+   16,
+   1406,
+   32,
+   106,
+   7,
+   4,
+   "the same way, box 3 of 3"
+  ],
+  [
+   7728,
+   1092,
+   32,
+   107,
+   40,
+   4,
+   "the trough's east end: down to the Orc Road in Gorgoroth (its west end, entry 4)"
+  ],
+  [
+   7728,
+   1199,
+   32,
+   107,
+   40,
+   4,
+   "the same way, box 2 of 3"
+  ],
+  [
+   7728,
+   1306,
+   32,
+   106,
+   40,
+   4,
+   "the same way, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   260,
+   1352,
+   5,
+   1,
+   "in from Cirith Ungol at the trough's west end, facing east"
+  ],
+  [
+   7516,
+   1252,
+   6,
+   2,
+   "in from Gorgoroth at the trough's east end, facing west"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "entry_words": {
+  "15": "0x88f93b8",
+  "16": "0x828adb0",
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "level 40's own palette (words 15-16); no back layer (as its region: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground)",
+ "base": "0x1D5D000",
+ "table_room": 32,
+ "why_base": "tools/region/banks.py: clear of its two neighbours",
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "split_far": 1,
+ "rim_swappable": 1
+}

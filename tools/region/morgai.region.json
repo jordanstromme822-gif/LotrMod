@@ -1,0 +1,165 @@
+{
+ "name": "Morgai",
+ "why": "the Morgai as one region (Phase 3, 2026-12-19): the trough between the Ephel Duath and the Morgai's inner ridge, from the Cirith Campsite to the Orc Road; grown from the Gorgoroth levels' own ash in level slot 119, which it shares with the Wold and Lebennin.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 31,
+ "origin_px": [
+  57000,
+  5000
+ ],
+ "land_poly": [
+  [
+   57000,
+   6200
+  ],
+  [
+   57700,
+   5700
+  ],
+  [
+   59200,
+   5550
+  ],
+  [
+   60800,
+   5800
+  ],
+  [
+   62300,
+   5600
+  ],
+  [
+   63800,
+   5750
+  ],
+  [
+   64600,
+   6100
+  ],
+  [
+   64600,
+   7400
+  ],
+  [
+   63900,
+   7900
+  ],
+  [
+   62200,
+   8050
+  ],
+  [
+   60600,
+   7800
+  ],
+  [
+   59000,
+   8100
+  ],
+  [
+   57700,
+   7850
+  ],
+  [
+   57000,
+   7300
+  ]
+ ],
+ "why_poly": "the open ground between the ridges, open where the way goes out",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 331,
+ "blocks": [],
+ "source_levels": [
+  40,
+  42,
+  43,
+  41
+ ],
+ "ground_walkable": 1,
+ "tone_clean": 2,
+ "void_polys": [
+  [
+   [
+    58700,
+    7350
+   ],
+   [
+    59500,
+    7250
+   ],
+   [
+    59700,
+    7700
+   ],
+   [
+    58900,
+    7800
+   ]
+  ],
+  [
+   [
+    61000,
+    6000
+   ],
+   [
+    61800,
+    5950
+   ],
+   [
+    61900,
+    6350
+   ],
+   [
+    61200,
+    6400
+   ]
+  ],
+  [
+   [
+    62600,
+    7400
+   ],
+   [
+    63300,
+    7350
+   ],
+   [
+    63200,
+    7750
+   ],
+   [
+    62700,
+    7750
+   ]
+  ]
+ ],
+ "why_void_polys": "outcrops of rock in the ash",
+ "tones": {
+  "stone": {
+   "levels": [
+    40,
+    42,
+    43,
+    41
+   ],
+   "top": 120,
+   "stone": [
+    108,
+    0.1
+   ],
+   "lum": [
+    100,
+    150
+   ],
+   "one_palette": 1,
+   "why": "the levels' own grey-brown ash (mid-light, few dark bits, no green, no water)"
+  }
+ }
+}

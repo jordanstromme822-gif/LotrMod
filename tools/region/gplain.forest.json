@@ -1,0 +1,138 @@
+{
+ "why": "the levels' own rocks, pits and slag; nothing on the way or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   840,
+   260,
+   160
+  ],
+  [
+   7324,
+   2032,
+   160
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     840,
+     32
+    ],
+    [
+     940,
+     632
+    ],
+    [
+     1540,
+     1282
+    ],
+    [
+     2640,
+     1732
+    ],
+    [
+     4040,
+     1882
+    ],
+    [
+     5440,
+     2082
+    ],
+    [
+     6640,
+     2032
+    ],
+    [
+     7440,
+     2032
+    ]
+   ],
+   "w": 104
+  }
+ ],
+ "groves": {
+  "tones": [
+   "stone"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the levels' own ash pits, few and far apart",
+    "ids": [
+     19,
+     28,
+     35,
+     46
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     160,
+     360
+    ],
+    "seed": 321,
+    "p": 0.6
+   },
+   {
+    "kind": "grove",
+    "why": "the Slopes' small ash cones",
+    "ids": [
+     41,
+     43,
+     45
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     220,
+     480
+    ],
+    "seed": 322,
+    "p": 0.55
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' streaks of rubble and slag in the ash",
+    "ids": [
+     4,
+     9,
+     12,
+     14,
+     20,
+     26,
+     30,
+     33,
+     34,
+     39,
+     49,
+     52,
+     54,
+     61,
+     62,
+     66,
+     70,
+     75,
+     76,
+     78,
+     80
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     40,
+     110
+    ],
+    "seed": 323,
+    "p": 0.7
+   }
+  ]
+ }
+}

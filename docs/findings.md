@@ -1408,3 +1408,24 @@ road south from the west ruins leads to the Pelennor camps (south edge, entry 6)
   narrow causeway of fallen stone along the road, a chain of small dry spots (`fords` r = 88 every 55 px over 840 px)
   instead of one round ford, the road's grey path across it, the bank lip stones along its sides and the rubble heaps
   piled at both its ends. Walkcheck ALL OK. 700,888 bytes.
+
+## Mordor's links: the Morgai and the plain of Gorgoroth (slots 119 and 120, third sharers, v340, 2026-12-19, not live yet)
+
+Two walks the game leaves to story doors (tools/region/mordor_gen.py morgai|gplain, mordor_page.py):
+
+- **The Morgai** (RK VI 2; slot 119, entries 5-6, file R119m, 7776 x 2816 px, 253,476 bytes, 0.86-1.11 MB): the trough
+  between the Ephel Duath and the Morgai's inner ridge, the Gorgoroth levels' own ash, rocks, pits and a rare crystal,
+  rock outcrops. West end: Cirith Ungol's Campsite, which now opens on its east side (a way out to the region's edge,
+  door to the Morgai, arrival 4). East end: Gorgoroth's Orc Road west door (was: back to the Cirith Campsite) now leads
+  into the Morgai; Gorgoroth arrival 4 at the Orc Road's west end.
+- **The plain of Gorgoroth** (RK VI 3; slot 120, entries 5-6, file R120g, 7584 x 3168 px, 248,332 bytes, 0.27-0.51 MB):
+  the open ash from the Gorgoroth Campsite to the Mountain, the Mount Doom levels' own ash, pits, cones and slag. North
+  end: the Gorgoroth Campsite now opens on its south side (door to the plain, arrival 5). East end: Mount Doom's Foot
+  west door (was: back to the Gorgoroth Campsite) now leads onto the plain; Mount Doom arrival 4 by it.
+- The story doors stay as in the game (the Cirith Campsite's Orc Road door, 7 -> 42, and the Gorgoroth Campsite's door
+  to the Foot, 40 -> 27): the chapters still move on by them; the walked ways are a second route beside them.
+- Cirith Ungol, Gorgoroth and Mount Doom rebuild byte for byte as live, so they ship rebuilt with these doors. Cirith
+  Ungol grew to 901,936 bytes (0-0.86 MB): the Morgai's base moved to 0x1D5D000 to clear it. banks.py: 0 walked-door
+  overlaps. Walkcheck ALL OK for all five; every door box stands on walkable ground (a check over all the new regions'
+  doors, by the forest step's walk data). Mock test PASS.
+- Slots 119 and 120 now hold three regions each (Rohan 0-2, Gondor 3-4, Mordor 5-6).
