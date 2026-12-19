@@ -120,8 +120,8 @@ pack = {
  "zones": [[cuts[i], cuts[i + 1]] for i in range(6)], "margin": 8, "first_zone": 1, "interiors": {},
  "doors": [[200 + SX, Y(1830) + SY + 100 * i, 32, 100, 103, 4,
             "the west road: up to Mindolluin (its Footpath road end, entry 4)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
-          + [[6640 + SX, Y(1880) + SY + 100 * i, 32, 100, 99, 3,
-            "(v315) the east road: to the Pelennor camps (the Mumakil Attack's west road end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
+          + [[6640 + SX, Y(1880) + SY + 100 * i, 32, 100, 118, 5,
+            "(v339) the east road: to Osgiliath (slot 118, entry 5; was the Pelennor camps, now reached through Osgiliath)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
           + [[520 + 100 * i + SX, 760 + SY, 100, 32, 69, 3,
             "(v316) the gate road: up to Minas Tirith (the Great Gate road's south end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
           + [[-100 + SX, Y(3980) - 150 + 100 * i + SY, 32, 100, 120, 3,

@@ -10,7 +10,7 @@ L = lambda pts: [[x + OX, y + OY] for x, y in pts]
 # towards the Harlond where the Southrons landed.
 BL = {101: ("Theoden's Charge", (24, 0), (640, 1344)), 99: ("Mumakil Attack", (40, 59), (1440, 1344)),
       106: ("Mumakil Camp", (8, 118), (1920, 832)), 104: ("Haradrim Camp", (30, 161), (1600, 1600))}
-pk = 'scratchpad/camps/ground/region.pkl'
+pk = os.environ.get('RG_WORK', 'scratchpad/camps') + '/ground/region.pkl'
 OC = pickle.load(open(pk, 'rb'))['origin_cell'] if os.path.exists(pk) else [0, 0]
 SX, SY = -OC[0] * 32, -OC[1] * 32
 bx = lambda k: BL[k][1][0] * 32; by = lambda k: BL[k][1][1] * 32
@@ -91,8 +91,8 @@ pack = {
  "keep_types": [11, 22, 29, 34, 17, 8, 12],
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(4)], "margin": 8, "first_zone": 1, "interiors": {},
- "doors": [[100 + SX, 2580 + SY + 100 * i, 32, 100, 97, 4,
-            "the west road: to the Pelennor Fields (its east road end, entry 4)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)],
+ "doors": [[100 + SX, 2580 + SY + 100 * i, 32, 100, 118, 6,
+            "(v339) the west road: to Osgiliath (slot 118, entry 6; its river road leads on to the Pelennor Fields)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)],
  "arrivals": [[340 + SX, 2740 + SY, 3, 1, "in from the Pelennor Fields along the west road, facing east"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1C80000", "table_room": 32,

@@ -1,0 +1,169 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  60,
+  59
+ ],
+ "band_out": 900,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 60,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "min_piece": 400,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   -40,
+   1306,
+   732,
+   1566
+  ],
+  [
+   1002,
+   3780,
+   1262,
+   4520
+  ],
+  [
+   7076,
+   706,
+   7816,
+   966
+  ],
+  [
+   7076,
+   3106,
+   7816,
+   3366
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "no_lone_rock": 0,
+ "fill_holes": 300,
+ "under_tone": [
+  "grass"
+ ],
+ "rock_under_max": 15,
+ "road_wobble": 16,
+ "recolour": {
+  "1": [
+   24,
+   24,
+   16
+  ],
+  "2": [
+   48,
+   48,
+   40
+  ],
+  "3": [
+   56,
+   56,
+   48
+  ],
+  "4": [
+   72,
+   72,
+   64
+  ],
+  "5": [
+   88,
+   88,
+   80
+  ],
+  "6": [
+   120,
+   112,
+   104
+  ],
+  "7": [
+   128,
+   128,
+   112
+  ],
+  "8": [
+   160,
+   160,
+   136
+  ],
+  "9": [
+   200,
+   192,
+   168
+  ],
+  "11": [
+   24,
+   24,
+   16
+  ],
+  "12": [
+   40,
+   40,
+   32
+  ],
+  "13": [
+   64,
+   64,
+   56
+  ],
+  "14": [
+   88,
+   88,
+   72
+  ]
+ },
+ "under_dark": 0.3,
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    24,
+    99,
+    123
+   ],
+   [
+    115,
+    198,
+    189
+   ]
+  ],
+  "why": "the Anduin: the game's own water ripples (Isengard's maps/x/M51w.png) recoloured along the turquoise of the Banks' own river (the story map's level 0 picture: 3rd and 90th percentile of its open water)"
+ },
+ "water_tone": [
+  1.0,
+  1.0
+ ],
+ "rock_pockets": 6000,
+ "why": "the hills round the Anduin's valley: the Ephel Duath's feet (east), the Pelennor's downs (west), the Black Road's own dark rock; the Anduin's water",
+ "why_open": "the four ways out: west to the Pelennor, south to its camps, east to the Black Road and the Morgul Vale",
+ "why_rock_pockets": "ground cut off by the knolls or the river turns to rock (no unreachable ground)"
+}

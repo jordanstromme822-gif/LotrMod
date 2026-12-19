@@ -1,0 +1,470 @@
+{
+ "name": "Osgiliath",
+ "why": "Osgiliath and South Ithilien as one region (Phase 3, 2026-12-19): the ruined city on both banks of the Anduin and Ithilien's woods up to the Cross-roads, between the Pelennor, its camps, the Black Road and the Morgul Vale; grown from the Black Gate set's Ithilien level in level slot 118, which it shares with the Westfold and the Druadan Forest road.",
+ "own": "{borders}/own.npy",
+ "grid": [
+  100,
+  -2500,
+  -2500
+ ],
+ "index": 30,
+ "origin_px": [
+  49000,
+  7000
+ ],
+ "land_poly": [
+  [
+   49000,
+   7900
+  ],
+  [
+   49600,
+   7400
+  ],
+  [
+   50800,
+   7250
+  ],
+  [
+   52200,
+   7150
+  ],
+  [
+   53600,
+   7250
+  ],
+  [
+   55000,
+   7150
+  ],
+  [
+   56300,
+   7300
+  ],
+  [
+   56600,
+   7600
+  ],
+  [
+   56600,
+   10700
+  ],
+  [
+   56200,
+   11200
+  ],
+  [
+   54600,
+   11300
+  ],
+  [
+   53000,
+   11250
+  ],
+  [
+   51600,
+   11350
+  ],
+  [
+   50350,
+   11400
+  ],
+  [
+   49850,
+   11400
+  ],
+  [
+   49300,
+   10600
+  ],
+  [
+   49000,
+   9500
+  ]
+ ],
+ "why_poly": "the Anduin's valley at Osgiliath and Ithilien's slopes, open to the Pelennor (west), its camps (south), the Black Road and the Morgul Vale (east)",
+ "land_to_edge": 8,
+ "blend": 3,
+ "pool": 40,
+ "seed": 221,
+ "blocks": [],
+ "source_levels": [
+  60,
+  59
+ ],
+ "fringe": "tone",
+ "bank_cols": true,
+ "ground_walkable": 1,
+ "tone_clean": 2,
+ "void_polys": [
+  [
+   [
+    53300,
+    7600
+   ],
+   [
+    53900,
+    7450
+   ],
+   [
+    54200,
+    7900
+   ],
+   [
+    53700,
+    8250
+   ],
+   [
+    53300,
+    8050
+   ]
+  ],
+  [
+   [
+    54300,
+    10300
+   ],
+   [
+    55000,
+    10500
+   ],
+   [
+    54800,
+    10950
+   ],
+   [
+    54200,
+    10800
+   ]
+  ],
+  [
+   [
+    49600,
+    9900
+   ],
+   [
+    49900,
+    9800
+   ],
+   [
+    50000,
+    10300
+   ],
+   [
+    49650,
+    10350
+   ]
+  ]
+ ],
+ "why_void_polys": "rocky knolls in Ithilien's woods and one on the Pelennor side",
+ "rivers": [
+  {
+   "pts": [
+    [
+     51550,
+     6920
+    ],
+    [
+     51700,
+     7800
+    ],
+    [
+     51650,
+     8700
+    ],
+    [
+     51800,
+     9600
+    ],
+    [
+     51700,
+     10500
+    ],
+    [
+     51850,
+     11480
+    ]
+   ],
+   "w": 420,
+   "wobble": 24,
+   "meander": [
+    40,
+    900
+   ],
+   "fords": [
+    [
+     51688,
+     8925,
+     300
+    ]
+   ],
+   "note": "the Anduin through Osgiliath; the road crosses where the great bridge stood (its broken stones a ford)"
+  }
+ ],
+ "why_rivers": "the Anduin, the page's Anduin water, crossed at the broken bridge",
+ "tones": {
+  "grass": {
+   "levels": [
+    60
+   ],
+   "top": 200,
+   "grass": 1,
+   "gr": [
+    18,
+    60
+   ],
+   "max_tiles": 40,
+   "why": "Ithilien's green grass (the North's own)"
+  },
+  "olive": {
+   "levels": [
+    59
+   ],
+   "top": 200,
+   "grass": 1,
+   "gr": [
+    2,
+    16
+   ],
+   "lum": [
+    85,
+    125
+   ],
+   "max_tiles": 40,
+   "with": "grass",
+   "wob": 0.8,
+   "inside": [
+    [
+     [
+      50650,
+      8350
+     ],
+     [
+      50950,
+      8180
+     ],
+     [
+      51250,
+      8320
+     ],
+     [
+      51560,
+      8250
+     ],
+     [
+      51600,
+      8700
+     ],
+     [
+      51520,
+      9150
+     ],
+     [
+      51580,
+      9450
+     ],
+     [
+      51250,
+      9380
+     ],
+     [
+      50950,
+      9560
+     ],
+     [
+      50750,
+      9300
+     ],
+     [
+      50450,
+      9250
+     ],
+     [
+      50550,
+      8900
+     ],
+     [
+      50380,
+      8600
+     ]
+    ],
+    [
+     [
+      51950,
+      8300
+     ],
+     [
+      52250,
+      8420
+     ],
+     [
+      52550,
+      8300
+     ],
+     [
+      52800,
+      8550
+     ],
+     [
+      52700,
+      8850
+     ],
+     [
+      52950,
+      9150
+     ],
+     [
+      52650,
+      9450
+     ],
+     [
+      52350,
+      9350
+     ],
+     [
+      52050,
+      9600
+     ],
+     [
+      51950,
+      9200
+     ],
+     [
+      52000,
+      8750
+     ]
+    ]
+   ],
+   "why": "the ruins' trodden, burnt ground on both banks (the Black Road's own olive ground)"
+  },
+  "track": {
+   "levels": [
+    60
+   ],
+   "top": 400,
+   "grass": 0,
+   "earth": 1,
+   "gr": [
+    -12,
+    8
+   ],
+   "with": "grass",
+   "redraw": true,
+   "paths": [
+    {
+     "pts": [
+      [
+       49000,
+       8500
+      ],
+      [
+       49900,
+       8560
+      ],
+      [
+       50700,
+       8750
+      ],
+      [
+       51300,
+       8880
+      ],
+      [
+       51900,
+       8950
+      ],
+      [
+       52600,
+       8980
+      ],
+      [
+       53300,
+       9050
+      ],
+      [
+       53900,
+       9150
+      ]
+     ],
+     "w": 72,
+     "wobble": 8,
+     "note": "the Rammas' east road from the Pelennor (west) down through the ruins of Osgiliath, over the Anduin at the broken bridge, up into Ithilien to the Cross-roads"
+    },
+    {
+     "pts": [
+      [
+       50500,
+       8680
+      ],
+      [
+       50450,
+       9400
+      ],
+      [
+       50250,
+       10200
+      ],
+      [
+       50100,
+       11400
+      ]
+     ],
+     "w": 60,
+     "wobble": 10,
+     "note": "the river road south from the west ruins to the camps on the southern Pelennor"
+    },
+    {
+     "pts": [
+      [
+       53900,
+       9150
+      ],
+      [
+       54500,
+       8650
+      ],
+      [
+       55300,
+       8150
+      ],
+      [
+       56000,
+       7900
+      ],
+      [
+       56600,
+       7900
+      ]
+     ],
+     "w": 64,
+     "wobble": 10,
+     "note": "the Cross-roads' north road through Ithilien towards the Morannon (the Black Road)"
+    },
+    {
+     "pts": [
+      [
+       53900,
+       9150
+      ],
+      [
+       54700,
+       9650
+      ],
+      [
+       55500,
+       10150
+      ],
+      [
+       56600,
+       10300
+      ]
+     ],
+     "w": 64,
+     "wobble": 10,
+     "note": "the Cross-roads' east road up towards the Morgul Vale"
+    }
+   ],
+   "why": "the North's own grey path: the roads"
+  }
+ }
+}

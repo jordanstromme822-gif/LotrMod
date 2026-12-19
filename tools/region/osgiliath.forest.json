@@ -1,0 +1,303 @@
+{
+ "why": "Ithilien as its level shows it: green grass, big trees in woods and stands, flowering shrubs; the ruins' rubble heaps on both banks; nothing on the roads, the ford or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   292,
+   1436,
+   160
+  ],
+  [
+   1132,
+   4076,
+   160
+  ],
+  [
+   7372,
+   836,
+   160
+  ],
+  [
+   7372,
+   3236,
+   160
+  ],
+  [
+   2720,
+   1861,
+   160
+  ],
+  [
+   4932,
+   2086,
+   160
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     32,
+     1436
+    ],
+    [
+     932,
+     1496
+    ],
+    [
+     1732,
+     1686
+    ],
+    [
+     2332,
+     1816
+    ],
+    [
+     2932,
+     1886
+    ],
+    [
+     3632,
+     1916
+    ],
+    [
+     4332,
+     1986
+    ],
+    [
+     4932,
+     2086
+    ]
+   ],
+   "w": 120
+  },
+  {
+   "pts": [
+    [
+     1532,
+     1616
+    ],
+    [
+     1482,
+     2336
+    ],
+    [
+     1282,
+     3136
+    ],
+    [
+     1132,
+     4336
+    ]
+   ],
+   "w": 108
+  },
+  {
+   "pts": [
+    [
+     4932,
+     2086
+    ],
+    [
+     5532,
+     1586
+    ],
+    [
+     6332,
+     1086
+    ],
+    [
+     7032,
+     836
+    ],
+    [
+     7632,
+     836
+    ]
+   ],
+   "w": 112
+  },
+  {
+   "pts": [
+    [
+     4932,
+     2086
+    ],
+    [
+     5732,
+     2586
+    ],
+    [
+     6532,
+     3086
+    ],
+    [
+     7632,
+     3236
+    ]
+   ],
+   "w": 112
+  }
+ ],
+ "groves": {
+  "tones": [
+   "grass",
+   "olive"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the ruins of Osgiliath: the Black Road's rubble heaps close together on both banks",
+    "ids": [
+     68,
+     108,
+     55,
+     111
+    ],
+    "tones": [
+     "olive"
+    ],
+    "gap": [
+     14,
+     30
+    ],
+    "seed": 301
+   },
+   {
+    "kind": "grove",
+    "why": "dead, twisted trees among the ruins (the Black Road's own)",
+    "ids": [
+     52,
+     60,
+     74,
+     85,
+     95
+    ],
+    "tones": [
+     "olive"
+    ],
+    "gap": [
+     30,
+     60
+    ],
+    "seed": 307
+   },
+   {
+    "kind": "grove",
+    "why": "Ithilien's woods east of the river: the level's big trees close together",
+    "ids": [
+     9,
+     11,
+     22,
+     19,
+     38
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     10,
+     22
+    ],
+    "flat": 0.7,
+    "seed": 302,
+    "p": 1,
+    "area": [
+     3232,
+     0,
+     8032,
+     4736
+    ],
+    "open": 0.004,
+    "clumps": {
+     "n": 20,
+     "r": [
+      160,
+      360
+     ],
+     "boost": 0.06,
+     "seed": 93
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "Ithilien's flowering shrubs under them",
+    "ids": [
+     24,
+     13,
+     41
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     9,
+     18
+    ],
+    "seed": 303,
+    "area": [
+     3232,
+     0,
+     8032,
+     4736
+    ]
+   },
+   {
+    "kind": "grove",
+    "why": "a lone tree here and there on the Pelennor side",
+    "ids": [
+     9,
+     11,
+     22,
+     19,
+     38
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     50,
+     110
+    ],
+    "flat": 0.7,
+    "seed": 304
+   },
+   {
+    "kind": "grove",
+    "why": "a few lone shrubs",
+    "ids": [
+     24,
+     13,
+     41
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     45,
+     90
+    ],
+    "seed": 305
+   },
+   {
+    "kind": "grove",
+    "why": "the level's grey boulders, few",
+    "ids": [
+     1,
+     29
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     100,
+     190
+    ],
+    "seed": 306
+   }
+  ]
+ }
+}

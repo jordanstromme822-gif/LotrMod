@@ -1378,3 +1378,29 @@ darker fields, the cobbled road, the levels' tall autumn trees close round six f
 woods up towards the mountains, orange shrubs, four rocky knolls, the Anduin's water in the three streams, its hills
 round the vales. The snow country is the White Mountains region itself, through the west door. 444,448 bytes, 0.75-1.18
 MB; walkcheck ALL OK. The White Mountains try is kept in git history (5938917).
+
+## Osgiliath and South Ithilien (slot 118, third sharer, v339, 2026-12-19, not live yet)
+
+The walk the game skips between the Pelennor and the Ephel Duath (tools/region/osgiliath_gen.py, osgiliath_page.py;
+7776 x 4480 px, 702,480 bytes, 0.76-1.43 MB). The Rammas' east road comes in from the Pelennor (west edge, arrival 5),
+runs through the ruins of Osgiliath on both banks of the Anduin (the Black Road level's olive ground, its rubble heaps
+close together), crosses the river where the great bridge stood (a ford, r = 300 px, wider than the river's half
+width, or the dry spot is an island and turns to rock) and climbs east through Ithilien's woods (the North level's
+own green grass, grey path, trees and flowering shrubs) to the Cross-roads, where it splits: the north road to North
+Ithilien and the Black Road (east edge, entry 7), the east road up to the Morgul Vale (east edge, entry 8). The river
+road south from the west ruins leads to the Pelennor camps (south edge, entry 6). The Anduin is the page's Anduin water
+(M2w). Screen 221 ("Osgiliath", banner "Ithilien"); sky null (level 60's own palette).
+
+- **Slot 118 now holds three regions**: the Westfold (entries 0-2), the Druadan road (3-4) and Osgiliath (5-8). The
+  page's pick (043: the region whose `entries` hold the arrival) and banks.py's checks are generic; mock test PASS.
+- **The Pelennor and its camps now meet through Osgiliath.** The camps' live file can't be rebuilt as it is live (a
+  rebuild on this PC places 64 objects the live file keeps parked at (8, 8): 252 bytes differ), and its east side is
+  all rock, so no new door could go in by bytes alone. Instead the Pelennor's east road (was: to the camps, entry 3)
+  and the camps' west road (was: to the Pelennor, entry 4) are both re-pointed into Osgiliath (entries 5 and 6),
+  patched in the live files (18 and 12 door records); Osgiliath's doors lead on by those same entries.
+- **The Black Road and the Morgul Vale rebuild byte for byte as live**, so they ship rebuilt with their new west doors:
+  the North (60) opens on its west side (OPEN 'w' and a mountain `open` box along the way, or the rock band covers
+  it), a path to the edge, three boxes to Osgiliath (entry 7), arrival 3; the Vale of Morgul's existing way west gets
+  three boxes to Osgiliath (entry 8) and arrival 4. Walkcheck ALL OK for both (the Morgul arrival reaches the Vale's
+  entry). The gens read their work folder from RG_WORK.
+- Forest: a grove pass's `area` must be clamped to the region (a negative y made the slice empty: no trees at all).

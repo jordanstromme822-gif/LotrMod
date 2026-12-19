@@ -180,17 +180,17 @@
    2424,
    32,
    100,
-   99,
-   3,
-   "(v315) the east road: to the Pelennor camps (the Mumakil Attack's west road end, entry 3)"
+   118,
+   5,
+   "(v339) the east road: to Osgiliath (slot 118, entry 5; was the Pelennor camps, now reached through Osgiliath)"
   ],
   [
    6896,
    2524,
    32,
    100,
-   99,
-   3,
+   118,
+   5,
    "the same road, box 2 of 3"
   ],
   [
@@ -198,8 +198,8 @@
    2624,
    32,
    100,
-   99,
-   3,
+   118,
+   5,
    "the same road, box 3 of 3"
   ],
   [

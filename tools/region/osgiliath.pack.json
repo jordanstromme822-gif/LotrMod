@@ -1,0 +1,180 @@
+{
+ "slot": 118,
+ "tileset_level": 60,
+ "shared": true,
+ "file": "R118o",
+ "why_shared": "slot 118 also holds the Westfold (arrivals 0-2) and the Druadan Forest road (3-4); the page picks this region by the hero's arrival entry (5 from the Pelennor, 6 from its camps, 7 from the Black Road, 8 from the Morgul Vale) and writes its level and object records (043 'tab')",
+ "levels": [
+  {
+   "level": 118
+  }
+ ],
+ "why_levels": "slot 118 (empty in the game: two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
+ "walked": [],
+ "aliases": [],
+ "zones": [
+  [
+   0,
+   140
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   16,
+   1276,
+   32,
+   107,
+   97,
+   4,
+   "the Rammas' east road, west edge: back to the Pelennor (its east road end, entry 4)"
+  ],
+  [
+   16,
+   1383,
+   32,
+   107,
+   97,
+   4,
+   "the same pass, box 2"
+  ],
+  [
+   16,
+   1490,
+   32,
+   106,
+   97,
+   4,
+   "the same pass, box 3"
+  ],
+  [
+   972,
+   4432,
+   107,
+   32,
+   99,
+   3,
+   "the river road, south edge: to the Pelennor camps (their west road, entry 3)"
+  ],
+  [
+   1079,
+   4432,
+   107,
+   32,
+   99,
+   3,
+   "the same pass, box 2"
+  ],
+  [
+   1186,
+   4432,
+   106,
+   32,
+   99,
+   3,
+   "the same pass, box 3"
+  ],
+  [
+   7728,
+   676,
+   32,
+   107,
+   60,
+   3,
+   "the north road, east edge: on to North Ithilien and the Black Road (its west way, entry 3)"
+  ],
+  [
+   7728,
+   783,
+   32,
+   107,
+   60,
+   3,
+   "the same pass, box 2"
+  ],
+  [
+   7728,
+   890,
+   32,
+   106,
+   60,
+   3,
+   "the same pass, box 3"
+  ],
+  [
+   7728,
+   3076,
+   32,
+   107,
+   75,
+   4,
+   "the east road, east edge: up into the Morgul Vale (the vale's way west, entry 4)"
+  ],
+  [
+   7728,
+   3183,
+   32,
+   107,
+   75,
+   4,
+   "the same pass, box 2"
+  ],
+  [
+   7728,
+   3290,
+   32,
+   106,
+   75,
+   4,
+   "the same pass, box 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   292,
+   1436,
+   5,
+   1,
+   "in from the Pelennor along the Rammas' east road, at the west edge, facing east"
+  ],
+  [
+   1132,
+   4220,
+   6,
+   0,
+   "in from the camps along the river road, at the south edge, facing north"
+  ],
+  [
+   7516,
+   836,
+   7,
+   2,
+   "in from North Ithilien along the north road, at the east edge, facing west"
+  ],
+  [
+   7516,
+   3236,
+   8,
+   2,
+   "down from the Morgul Vale along the east road, at the east edge, facing west"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "entry_words": {
+  "15": "0x89833c4",
+  "16": "0x828bbcc",
+  "17": 0,
+  "18": 0
+ },
+ "why_entry_words": "the Ithilien level's own palette (level 60's words 15-16); no back layer (as the Black Road: the levels' sky layer is a 32 x 32 map over VRAM tile slots that hold the region's ground)",
+ "base": "0x1D42000",
+ "table_room": 32,
+ "why_base": "tools/region/banks.py: 0.76 MB into the window, clear of its neighbours the Pelennor camps (0-0.76 MB), the Black Road (0-0.31 MB), the Pelennor (2.0-3.0 MB) and the Morgul Vale (2.0-2.74 MB)",
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "split_far": 1,
+ "rim_swappable": 1
+}
