@@ -234,16 +234,16 @@
    4950,
    32,
    100,
-   123,
+   120,
    3,
-   "(v319) the Edge's west road: up into the White Mountains (their Campsite's east road end, entry 3)"
+   "(v338) the Edge's west road: into the southern foothills (slot 120's entry 3; the White Mountains' east road end, entry 3, before v338)"
   ],
   [
    156,
    5050,
    32,
    100,
-   123,
+   120,
    3,
    "the same road, box 2 of 3"
   ],
@@ -252,7 +252,7 @@
    5150,
    32,
    100,
-   123,
+   120,
    3,
    "the same road, box 3 of 3"
   ],

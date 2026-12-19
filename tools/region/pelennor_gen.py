@@ -124,8 +124,8 @@ pack = {
             "(v315) the east road: to the Pelennor camps (the Mumakil Attack's west road end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
           + [[520 + 100 * i + SX, 760 + SY, 100, 32, 69, 3,
             "(v316) the gate road: up to Minas Tirith (the Great Gate road's south end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
-          + [[-100 + SX, Y(3980) - 150 + 100 * i + SY, 32, 100, 123, 3,
-            "(v319) the Edge's west road: up into the White Mountains (their Campsite's east road end, entry 3)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
+          + [[-100 + SX, Y(3980) - 150 + 100 * i + SY, 32, 100, 120, 3,
+            "(v338) the Edge's west road: into the southern foothills (slot 120's entry 3; the White Mountains' east road end, entry 3, before v338)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)]
           + [[2850 + 100 * i + SX, Y(6000) - 152 + SY, 100, 32, 119, 3,
             "(v337) the south road: down into Lebennin (slot 119's entry 3; the Anduin's north road end, entry 3, before v337)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)],
  "arrivals": [[420 + SX, Y(1980) + SY, 3, 1, "in from Mindolluin along the west road, facing east"],

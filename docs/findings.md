@@ -1342,3 +1342,28 @@ The Pelennor's south road (was: to the Anduin, entry 3) and the Anduin's north r
 lead into Lebennin (slot 119, entries 3 and 4); Lebennin's ends lead on to them by those same entries. Its screen is
 219 ("Crossings of Erui", banner "Lebennin"); the Wold's 3D World entry and mountain layer say region "Wold". Sky: null
 (level 2 has no sky entry of the page's, so the palette's own).
+
+## The southern foothills (slot 120, shared with the Eastfold, v338, 2026-12-19, not live yet)
+
+The third region that shares a level slot (tools/region/foothills_gen.py, foothills_page.py; 7776 x 3584 px). The
+road from the Pelennor's west road by the Edge (east edge, arrival entry 3) climbs west through the olive meadows under
+the White Mountains' southern face, wades three streams that run down from the snows, and reaches the White Mountains'
+east road (west edge, entry 4). Lore: the vales of the mountains' southern feet towards Lossarnach (RK V 1). Snow lies
+along the north under the peaks, with the levels' snow-laden trees and spires; the meadows have the levels' firs in
+shelter woods round six farmstead spots, in stands and alone; two rocky knolls. Grown from the White Mountains levels'
+own tiles (level 123's tile set and palette, sky 123), with their own rock and snow ledges for the mountains and the
+Wold's water picture for the streams.
+
+The levels have no earth or cobbled path: their grey stony ground only shows as specks in the grass, so the road is
+trodden old snow (it is March in the story). A road tone that shares the snow tone's tiles needs 'dry_own' (region.py),
+or drying the road's edges turns all the snow back into grass.
+
+The Pelennor's west road (was: to the White Mountains, entry 3) and the White Mountains' east road (was: to the
+Pelennor, entry 7) now lead into the foothills (slot 120, entries 3 and 4). The White Mountains file rebuilt on this PC
+matches the live file but for those door bytes (24 bytes: 3 boxes x 4 copies); the Pelennor ships as the live file
+with both door changes patched in (Lebennin's south road and this west road, 18 bytes each), keeping its live size
+and records. Screen 220 ("Southern Foothills", banner "Lossarnach").
+
+banks.py: a door between two shared slots (the Wold's into 120, the Eastfold's into 119) needs its arrival entry as a
+4th element in its 041 entry, or banks.py cannot tell which sharer it joins (the page itself picks by the game's
+arrival entry, so play was never affected).

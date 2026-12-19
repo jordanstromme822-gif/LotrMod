@@ -1,0 +1,112 @@
+{
+ "name": "Foothills",
+ "steps": [
+  {
+   "id": "borders",
+   "why": "which region owns each 100 px square; the foothills draw their own outline (land_poly)",
+   "run": [
+    [
+     "tools/region/borders.py",
+     "tools/region/world-layout.json",
+     "{OUT}/own.npy"
+    ]
+   ]
+  },
+  {
+   "id": "props",
+   "why": "the White Mountains levels' own firs, snow trees, spires and boulders, each with its root shadow",
+   "env": {
+    "CMASK": "7",
+    "SHADOW": "1",
+    "LEVELS": "123,128,126,122,125,129,124,127"
+   },
+   "run": [
+    [
+     "tools/region/props_scan.py",
+     "{ROM}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "ground",
+   "why": "the olive meadows, the snow under the peaks, the road and the three streams with their fords",
+   "run": [
+    [
+     "tools/region/region.py",
+     "{ROM}",
+     "{CFG:tools/region/foothills.region.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "mountains",
+   "why": "the White Mountains' southern face and the knolls, and the streams' water",
+   "run": [
+    [
+     "tools/region/mountains.py",
+     "{ROM}",
+     "{ground}",
+     "{CFG:tools/region/foothills.mountains.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "zonefit",
+   "why": "the tile set fitted into VRAM: one zone",
+   "run": [
+    [
+     "tools/region/zonefit.py",
+     "{ROM}",
+     "{mountains}",
+     "{CFG:tools/region/foothills.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "forest",
+   "why": "firs in shelter woods, stands and alone on the meadows, snow trees and spires on the snow",
+   "run": [
+    [
+     "tools/region/forest.py",
+     "{props}/props.pkl",
+     "{zonefit}",
+     "{CFG:tools/region/foothills.pack.json}",
+     "tools/region/foothills.forest.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "pack",
+   "why": "the region file (shares slot 120): its doors to the Pelennor and the White Mountains and their arrivals (entries 3 and 4)",
+   "run": [
+    [
+     "tools/region/pack.py",
+     "{ROM}",
+     "{forest}",
+     "{CFG:tools/region/foothills.pack.json}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "picture",
+   "why": "the 3D World picture (maps/x/R120f.webp)",
+   "run": [
+    [
+     "tools/region/w3d_over.py",
+     "{ROM}",
+     "{mountains}",
+     "{forest}",
+     "123,128,126,122,125,129,124,127",
+     "{OUT}/R120f.webp"
+    ]
+   ]
+  }
+ ],
+ "check": {}
+}

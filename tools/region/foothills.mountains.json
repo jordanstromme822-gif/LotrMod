@@ -1,0 +1,177 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  123,
+  128,
+  126,
+  122,
+  125,
+  129,
+  124,
+  127
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "recolour": {
+  "1": [
+   32,
+   32,
+   24
+  ],
+  "2": [
+   48,
+   48,
+   40
+  ],
+  "3": [
+   64,
+   64,
+   56
+  ],
+  "4": [
+   80,
+   80,
+   72
+  ],
+  "5": [
+   96,
+   98,
+   90
+  ],
+  "6": [
+   100,
+   108,
+   100
+  ],
+  "7": [
+   116,
+   124,
+   116
+  ],
+  "8": [
+   136,
+   144,
+   136
+  ],
+  "9": [
+   156,
+   164,
+   164
+  ],
+  "10": [
+   12,
+   12,
+   10
+  ],
+  "11": [
+   28,
+   28,
+   22
+  ],
+  "12": [
+   44,
+   44,
+   36
+  ],
+  "13": [
+   72,
+   72,
+   64
+  ],
+  "14": [
+   94,
+   98,
+   90
+  ],
+  "15": [
+   12,
+   12,
+   10
+  ]
+ },
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "min_piece": 400,
+ "under_tone": [
+  "snow"
+ ],
+ "border_wobble": 14,
+ "terrace_rows": [
+  11,
+  5,
+  14
+ ],
+ "rock_under": 1,
+ "open": [
+  [
+   7076,
+   2118,
+   7816,
+   2378
+  ],
+  [
+   -40,
+   1018,
+   732,
+   1278
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "open_keeps_block_void": 1,
+ "no_lone_rock": 0,
+ "fill_holes": 300,
+ "quiet_block_void": 1,
+ "river_water": {
+  "tile": [
+   0,
+   0
+  ],
+  "ramp": [
+   [
+    44,
+    62,
+    78
+   ],
+   [
+    118,
+    134,
+    144
+   ]
+  ],
+  "why": "Rivers (Snowbourne, Entwash): the game's own water ripples (Isengard's maps/x/M51w.png, from level 60) recoloured toward the slate blue of Rohan's puddles (level 110, about (99,115,123)), darker for depth; no extra page greying (water_tone)."
+ },
+ "water_tone": [
+  1.0,
+  0.7
+ ],
+ "rock_pockets": 6000,
+ "why": "the White Mountains' southern face over the vales, their own rock and snow ledges (as the White Mountains region); key colour palette 7 index 12; the streams' water as Rohan's",
+ "why_open": "the two ways out: east to the Pelennor, west to the White Mountains' east road",
+ "why_rock_pockets": "ground cut off by the knolls or the streams turns to rock (no unreachable ground)"
+}
