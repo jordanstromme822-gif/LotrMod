@@ -1444,3 +1444,26 @@ Two walks the game leaves to story doors (tools/region/mordor_gen.py morgai|gpla
     go first; put after the scrub, they found no tile room and placed none.
   - These pictures use w3d_over.py (ground plus the placed pieces), as the Westfold's do. Gorgoroth's and Mount
     Doom's own pictures still use w3d_preview.py (ground only), which is why they looked bare on the map.
+
+## The town camp at the Firienfeld (Dunharrow, v341, 2026-12-20, not live yet)
+
+The plan's "town camp at Dunharrow", first (camp) stage, in the Dunharrow region round the game's own Camps level (30,
+the Firienfeld muster): tools/region/firienfeld_gen.py writes the build's new props and forest steps, the forest
+config, the waypoint's arrival and walk points; the layout is tools/region/firienfeld.ids.json.
+
+- Dunharrow rebuilt here (from the lore-palette ROM copy, kept beside the ROM) byte for byte as live, so it ships
+  rebuilt. File 654,316 bytes (was 652,376), 2.00-2.62 MB; banks.py 0 walked-door overlaps.
+- Pieces: the Camps level's own scan (LEVELS=30): white tents 9 and 18, stone fire rings 5 and 15, pine 29. The
+  level's banners, carts and crates are objects (sprites), not tiles: none are in the scan, so the camp has no wagon or
+  chest pieces yet. Its broad tree (7) scans broken (roots and scraps only): not used. Every piece is already loaded in
+  the Camps level's zone, so the camp costs no tile room.
+- Layout (region px): the gate where the track from the Stair enters the meadow (a pine each side, two guard fires);
+  the waypoint fire on the muster ground north of the old camp (3668, 3568), kept open round it; a market street of
+  four empty tents flanking the east track; the smithy's and the healer's tents with a fire each south of it; the
+  commander's tent (where the stash will be) and a supply tent with a fire on the west meadow beside the west track.
+  Pieces were checked off the track tone and on walkable ground before placing.
+- Waypoint: region arrival entry 4 by the fire (facing south); page 045 CAMPS "firienfeld" (levels 32 and 31, entry 4).
+  A CAMPS row may now carry a name and a place line (c[6], c[7]) so two fires in one region list apart ("Firienfeld /
+  Town camp" beside "Dunharrow" at the Dimholt).
+- The picture now uses w3d_over.py, so the placed pieces show on the 3D World map.
+- Walkcheck ALL OK (the gate, the waypoint, the market, smithy and healer, the commander's tent reach every old point).

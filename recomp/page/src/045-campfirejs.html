@@ -17,7 +17,7 @@
 // tools/region/pack.py entry 2). Page only. v275: online too (both games change level on the same frame, as through a
 // door); the 2-player online test is tools/test/online-pair.js.
 (() => {
-  // [id, level the fire is in, fire x, fire y, level to travel to, its entry]  (fires from the levels' 0x11 records)
+  // [id, level the fire is in, fire x, fire y, level to travel to, its entry, (v341) name, place line: for a second fire in one region]  (fires from the levels' 0x11 records)
   const CAMPS = [
     ["anduin", 2, 1237, 1177, 2, 2],           // v317: the Anduin region's fire, at the Campsite on the north bank (region px; slots 3 and 1 load the same region)
     ["anduin", 3, 1237, 1177, 2, 2],
@@ -32,6 +32,8 @@
     ["doom", 27, 2436, 667, 26, 2],
     ["dunharrow", 32, 4818, 5517, 32, 2],     // v306: the Dunharrow region's fire, at the Dimholt (the Campsite level, region px)
     ["dunharrow", 31, 4818, 5517, 32, 2],     // slot 31 loads the same region (the Hollow's doors)
+    ["firienfeld", 32, 3668, 3568, 32, 4, "Firienfeld", "Town camp"],   // v341: the town camp's waypoint fire on the Firienfeld (Dunharrow region px, entry 4: tools/region/firienfeld_gen.py)
+    ["firienfeld", 31, 3668, 3568, 32, 4, "Firienfeld", "Town camp"],
     ["entwood", 37, 6876, 762, 37, 2],         // v296: the Fangorn region's Campsite (region px)
     ["entwood", 36, 60, 378, 37, 2],           // the old Entwood Campsite map, if a door still leads there
     ["gorgoroth", 40, 6722, 4422, 40, 2],         // v322: the Gorgoroth region's fire, at the Campsite before Mount Doom (region px; slot 42 loads the same region)
@@ -63,7 +65,8 @@
   const regionName = (l) => { try { const D = window.__smData; return (D && D.region && D.region(l)) || ""; } catch (e) { return ""; } };
   const placeName = (l) => { try { const D = window.__smData; return (D && D.NAMES && D.NAMES[l]) || "Campsite"; } catch (e) { return "Campsite"; } };
   const campOf = (id) => CAMPS.find((c) => c[0] === id);
-  const title = (c) => regionName(c[1]) || placeName(c[1]);
+  const title = (c) => c[6] || regionName(c[1]) || placeName(c[1]);
+  const subName = (c) => c[7] || placeName(c[1]);
 
   // ---- memory -----------------------------------------------------------------------------------------------------
   const mem = () => {
@@ -187,7 +190,7 @@
     sel = 0;
     list.forEach((c) => {
       const b = document.createElement("div"); const isHere = c[0] === here[0];
-      b.className = "pl" + (isHere ? " here" : ""); b.innerHTML = FLAME + "<span><b>" + esc(title(c)) + "</b>" + (c[0] === here[0] ? "You are here" : esc(placeName(c[1]))) + "</span>";
+      b.className = "pl" + (isHere ? " here" : ""); b.innerHTML = FLAME + "<span><b>" + esc(title(c)) + "</b>" + (c[0] === here[0] ? "You are here" : esc(subName(c))) + "</span>";
       if (!isHere) b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); go(c); });
       ls.appendChild(b);
     });
@@ -233,7 +236,7 @@
   function go(c) {
     close();
     const m = mem(); if (!m) return;
-    const tv = { to: c[4], name: title(c), sub: placeName(c[1]).toUpperCase(), go: () => { const m2 = mem(); if (m2) warp(m2, c); } };
+    const tv = { to: c[4], name: title(c), sub: subName(c).toUpperCase(), go: () => { const m2 = mem(); if (m2) warp(m2, c); } };
     try { (window.__wideLog || (window.__wideLog = [])).push("campfire: travel to " + c[0] + " (level " + c[4] + ")"); } catch (e) {}
     if (window.__seam && window.__seam.travel) window.__seam.travel(tv); else tv.go();
     arrive = m.linkOn && !m.online ? { lv: c[4], t: performance.now() } : null;   // online each game places its own player

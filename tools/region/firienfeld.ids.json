@@ -1,0 +1,119 @@
+{
+ "why": "pieces from the Camps level's own scan (props sheet, LEVELS=30): 9 and 18 the white tents, 5 the big stone fire ring, 15 the small one, 29 a pine. The level's banners, carts and crates are objects (sprites), not tiles, so none are in the scan.",
+ "place": [
+  [
+   5,
+   3640,
+   3540,
+   "the waypoint fire on the muster ground"
+  ],
+  [
+   29,
+   2930,
+   3380,
+   "the gate: a pine each side of the track from the Stair"
+  ],
+  [
+   29,
+   3190,
+   3380,
+   "the gate's east pine"
+  ],
+  [
+   15,
+   2990,
+   3500,
+   "the gate's west guard fire"
+  ],
+  [
+   15,
+   3140,
+   3500,
+   "the gate's east guard fire"
+  ],
+  [
+   18,
+   4140,
+   3740,
+   "the market street, west side: tent 1 of 4 (empty: merchants later)"
+  ],
+  [
+   18,
+   4140,
+   3880,
+   "the market street, west side: tent 2"
+  ],
+  [
+   18,
+   4380,
+   3740,
+   "the market street, east side: tent 3"
+  ],
+  [
+   18,
+   4380,
+   3880,
+   "the market street, east side: tent 4"
+  ],
+  [
+   9,
+   3990,
+   4060,
+   "the smithy's tent (the rescued smith, later)"
+  ],
+  [
+   15,
+   4090,
+   4170,
+   "the smithy's fire"
+  ],
+  [
+   9,
+   4390,
+   4040,
+   "the healer's tent (the freed healer, later)"
+  ],
+  [
+   15,
+   4410,
+   4170,
+   "the healer's fire"
+  ],
+  [
+   9,
+   2840,
+   3740,
+   "the commander's tent, where the stash will be"
+  ],
+  [
+   18,
+   2850,
+   3880,
+   "the supply tent below it"
+  ],
+  [
+   15,
+   2960,
+   3980,
+   "the commander's fire"
+  ]
+ ],
+ "walk": {
+  "market street": [
+   4290,
+   3850
+  ],
+  "smithy and healer": [
+   4220,
+   4260
+  ],
+  "commander's tent": [
+   2980,
+   3900
+  ],
+  "the gate": [
+   3070,
+   3470
+  ]
+ }
+}
