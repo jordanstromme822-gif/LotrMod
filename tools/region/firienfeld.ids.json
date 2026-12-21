@@ -115,5 +115,68 @@
    3070,
    3470
   ]
- }
+ },
+ "barrels_why": "the camp level's own barrels (object type 0x15, kinds 0-2, as found in the headless look at level 30, 2026-12-21): the level has no banner, cart or crate objects; its fires' flames (type 0x05) carry script links and are left alone",
+ "barrels": [
+  [
+   2950,
+   3770,
+   1,
+   "the stash: barrels by the commander's tent"
+  ],
+  [
+   2975,
+   3805,
+   2,
+   "the stash"
+  ],
+  [
+   2950,
+   3840,
+   0,
+   "the stash"
+  ],
+  [
+   2830,
+   3995,
+   1,
+   "supplies by the supply tent"
+  ],
+  [
+   2865,
+   4010,
+   2,
+   "supplies by the supply tent"
+  ],
+  [
+   4205,
+   3885,
+   1,
+   "the market: a barrel by the first stall"
+  ],
+  [
+   4330,
+   3885,
+   0,
+   "the market: by the third stall"
+  ],
+  [
+   4205,
+   4015,
+   2,
+   "the market: by the second stall"
+  ],
+  [
+   4070,
+   4195,
+   1,
+   "the smithy's barrel by its fire"
+  ],
+  [
+   4370,
+   4150,
+   2,
+   "the healer's barrel"
+  ]
+ ]
 }

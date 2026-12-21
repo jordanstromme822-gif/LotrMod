@@ -285,6 +285,12 @@ for x, y, n, mode in P.get('wolves', []):
 finds = []
 for x, y, kind in P.get('finds', []):
     bx, by = open_spot(x, y); finds.append(struct.pack('<4sHHBBBB', b'\x0a\0\0\0', bx, by, kind, 0, 0, 0))
+# scenery objects (PACK.json 'barrels': [[x, y, kind, "note"], ...] region px; the Firienfeld town camp, 2026-12-21):
+# the game's own barrel record (type 0x15, +8 kind 0-2, the three barrels; +10 a (group, script) that is 0 0 in all 468
+# of the game's, so these run nothing), each on the nearest open, walkable spot off the roads within 96 px
+for x, y, kind, *_ in P.get('barrels', []):
+    assert kind in (0, 1, 2), ('barrel kind 0-2', kind)
+    bx, by = open_spot(x, y); finds.append(struct.pack('<4sHHBBBB', b'\x15\0\0\0', bx, by, kind, 0, 0, 0))
 # region-to-region doors and their arrival spots (PACK.json 'doors', 'arrivals'; Isengard <-> Fangorn, 2026-12-04)
 from pack_objects import door_records, arrivals
 finds += door_records(P)

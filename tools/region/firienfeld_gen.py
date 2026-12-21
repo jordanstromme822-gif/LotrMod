@@ -43,6 +43,7 @@ F = {"why": "the town camp at the Firienfeld: the Camps level's own pieces place
 if ids.get('groves'): F["groves"] = ids['groves']
 open(T + 'dunharrow.forest.json', 'w').write(json.dumps(F, indent=1))
 P = json.load(open(T + 'dunharrow.pack.json'))
+P['barrels'] = ids.get('barrels', [])
 P['arrivals'] = [a for a in P['arrivals'] if a[2] != 4] + [[FIRE[0], FIRE[1] + 90, 4, 3, "the Firienfeld waypoint: campfire travel lands here, by the town camp's fire, facing south"]]
 open(T + 'dunharrow.pack.json', 'w').write(json.dumps(P, indent=1))
 W = json.load(open(T + 'dunharrow.walk.json'))

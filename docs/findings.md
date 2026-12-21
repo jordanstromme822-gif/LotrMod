@@ -1467,3 +1467,20 @@ config, the waypoint's arrival and walk points; the layout is tools/region/firie
   Town camp" beside "Dunharrow" at the Dimholt).
 - The picture now uses w3d_over.py, so the placed pieces show on the 3D World map.
 - Walkcheck ALL OK (the gate, the waypoint, the market, smithy and healer, the commander's tent reach every old point).
+- v341 went live 2026-12-21 (Jordan's go).
+
+### Camp objects: barrels (v342, 2026-12-21, not live yet)
+- Headless look at level 30 (Playwright on this PC; the page's classic view with the mGBA core, fed the local ROM;
+  the wide engine's 13.8 MB wasm halves can't be fetched from the artifact, so the region itself can't be seen
+  headless; the classic view shows the plain levels only; script C:/Users/jorda/lotrmod-work/pw/look30.js):
+  - type 0x15 = barrels (kinds 0-2). Its (group, script) at +10 is 0 0 in all 468 of the game's: they run nothing.
+  - type 0x05 by the camp's fire rings shows a flame. Its +13 is a (group, script) link in most of the game's 0x05
+    records, so I left them out.
+  - type 0x14 (118, 725) showed nothing on screen.
+  - The camp has no banner, cart or crate objects. The standard-bearer figures are tiles (already in the camp).
+- pack.py 'barrels': [[x, y, kind, note], ...] places the game's barrel record on the nearest open spot, into the base's
+  group 0, as the 'finds' are. Firienfeld: 10 barrels (stash by the commander's tent, supplies, the market stalls,
+  the smithy's and the healer's). Group-0 additions 22 -> 32 records, runtime bytes 3738 -> 3958.
+- Dunharrow 655,084 bytes; walkcheck ALL OK; banks.py 0 walked-door overlaps; mock PASS.
+- To check in play: the barrels stand and can be broken as in the levels (the game's own behaviour), and the camp's
+  object count stays smooth.

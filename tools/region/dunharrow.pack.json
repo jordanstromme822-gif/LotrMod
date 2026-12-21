@@ -212,5 +212,67 @@
  "why_scripts": "every merged level keeps its groups, scripts and paths (tools/region/level_scripts.py); each starts when a hero first walks onto it (Aragorn's and Eowyn's second chapters run 32, 34, 30, 31)",
  "rim_swappable": 1,
  "why_rim_swappable": "the levels' rims redrawn with straw lips (region.py fringe) added upper tiles past the 512 a zone holds; those redrawn spots may take a close tile the zone already loads",
- "why_arrivals": "arrival 3 is the Dimholt region's pass door's target (tools/region/dimholt.pack.json)"
+ "why_arrivals": "arrival 3 is the Dimholt region's pass door's target (tools/region/dimholt.pack.json)",
+ "barrels": [
+  [
+   2950,
+   3770,
+   1,
+   "the stash: barrels by the commander's tent"
+  ],
+  [
+   2975,
+   3805,
+   2,
+   "the stash"
+  ],
+  [
+   2950,
+   3840,
+   0,
+   "the stash"
+  ],
+  [
+   2830,
+   3995,
+   1,
+   "supplies by the supply tent"
+  ],
+  [
+   2865,
+   4010,
+   2,
+   "supplies by the supply tent"
+  ],
+  [
+   4205,
+   3885,
+   1,
+   "the market: a barrel by the first stall"
+  ],
+  [
+   4330,
+   3885,
+   0,
+   "the market: by the third stall"
+  ],
+  [
+   4205,
+   4015,
+   2,
+   "the market: by the second stall"
+  ],
+  [
+   4070,
+   4195,
+   1,
+   "the smithy's barrel by its fire"
+  ],
+  [
+   4370,
+   4150,
+   2,
+   "the healer's barrel"
+  ]
+ ]
 }
