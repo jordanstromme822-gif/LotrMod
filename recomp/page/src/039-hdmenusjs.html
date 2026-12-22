@@ -464,7 +464,7 @@
       let tx;
       if (sl.used) {
         const hero = HERO[sl.hero]; let place = ["", ""]; try { place = window.__lvName ? window.__lvName(sl.scr) : place; } catch (e) {}
-        if (sl.hero === 7) place = ["Bonus Maps", ""];   // Smeagol plays the Bonus Maps only (see rosterTap)
+        if (sl.hero >= 6) place = ["Bonus Maps", ""];   // Sam and Smeagol play the Bonus Maps only (see rosterTap)
         let wn = ""; try { if ((sl.wpn & 15) !== 15 && window.__itemNameOf) wn = window.__itemNameOf(sl.wpn) || ""; } catch (e) {}
         let wc = "#5a3d1e"; try { if (wn && window.__itemTierColor) wc = { "#ece6d8": "#5a3d1e", "#7f93ff": "#2f4fb8", "#f3e45a": "#8a6a00", "#d9b25e": "#8a5a10", "#4fd16a": "#1f7a32" }[window.__itemTierColor(sl.wpn)] || wc; } catch (e) {}
         tx = '<span class="nm" style="color:' + hero[1] + '">' + esc(hero[0]) + '</span><br><span class="lv">Level ' + sl.lv + "</span><br>" + esc([place[0], place[1]].filter(Boolean).join(" \u00b7 ")) +
@@ -481,10 +481,11 @@
     // (Select Hero, then the game saves into a slot from the pause menu), so back out to the title and take New Game
     const sl = rosterData(v).slots[n];
     if (!sl || sl.unknown) return;
-    // Smeagol (hero 7) is a Bonus Maps hero: the game's Load Game won't start him (no story path; tested 2026-12-22 with
-    // Jordan's slot, also with a story level written into a copy), while Bonus Maps plays him. His card goes there:
-    // back to the title, Bonus Maps (the slot screen in mode 4), his page, his slot; then Choose Your Path as usual.
-    if (sl.hero === 7) {
+    // Sam (6) and Smeagol (7) are Bonus Maps heroes: the game's Load Game won't start them (no story path; tested
+    // 2026-12-22 with Jordan's slots, also with a story level written into a copy of Smeagol's), while Bonus Maps plays
+    // them. Their cards go there: back to the title, Bonus Maps (the slot screen in mode 4), the page, the slot; then
+    // Choose Your Path as usual.
+    if (sl.hero >= 6) {
       for (let t = 0; t < 8; t++) { v = view(); if (!v) return; if (v.H[v.iw + ST] === 5) break; await tap(0); await new Promise((r) => setTimeout(r, 400)); }
       skipHold = performance.now() + 4000;
       await new Promise((r) => setTimeout(r, 700));

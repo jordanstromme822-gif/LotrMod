@@ -1512,10 +1512,12 @@ config, the waypoint's arrival and walk points; the layout is tools/region/firie
   - Bonus Maps -> his slot -> Choose Your Path -> Moria plays him (Hall Top, 82, a fresh Cloth Shirt in his pack).
   - Saving from a bonus map writes level screen 0 again (the game keeps no story place for a bonus run).
   - Load Game won't start him: not with his own slot, and not with a story screen (6) written into a copy either.
-    The game has no story path for hero 7. Sam (6) does load from Load Game.
-- So no save data changed. The fix is in the roster instead: Smeagol's card reads "Bonus Maps", and a tap backs out
-  to the title, opens Bonus Maps on his page and slot, and lands on Choose Your Path. Tested headless with Jordan's
-  save (card 8 -> state 24 with page 2 shown).
+    The game has no story path for hero 7.
+  - Correction (same day, v345): Sam (6) doesn't load from the game's own Load screen either (it writes level 6 and
+    stays on the slot screen); I had wrongly read his load as working. Both are Bonus Maps heroes.
+- So no save data changed. The fix is in the roster instead: Sam's and Smeagol's cards read "Bonus Maps", and a tap
+  backs out to the title, opens Bonus Maps on that page and slot, and lands on Choose Your Path. Tested headless with
+  Jordan's save (cards 7 and 8 -> state 24 with page 2 shown).
 
 ### The hub (front end piece 2, design, 2026-12-22)
 Like Diablo 2's main menu, the setup screen offers three ways in, instead of the single Play button:
