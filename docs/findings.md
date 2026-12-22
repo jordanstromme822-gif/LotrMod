@@ -1502,3 +1502,17 @@ config, the waypoint's arrival and walk points; the layout is tools/region/firie
   footwear, amulet). Checked in the game: after a load, 0x03003C3C (hero + 0x3C) holds the slot's 8 words as they
   are. Each card now shows its weapon (word 2) by name (window.__itemNameOf), in its tier colour darkened for the
   card's paper.
+- v343 went live 2026-12-22 (Jordan's go): 1797979753-66c2.
+
+### Smeagol's slot (v344, 2026-12-22, not live yet)
+- Backups of the save docs before any change: C:/Users/jorda/lotrmod-work/save-backups/*.20261222T2250Z.json (and .bin).
+- Jordan's Smeagol (page 2, slot 4) is a Bonus Maps hero, and his slot is valid (checksum 0, hero 7). Smeagol can't be
+  picked in New Game (its ring is the 6 story heroes); the slot screen's Select Hero for Bonus Maps makes him.
+  Tested on a copy, headless:
+  - Bonus Maps -> his slot -> Choose Your Path -> Moria plays him (Hall Top, 82, a fresh Cloth Shirt in his pack).
+  - Saving from a bonus map writes level screen 0 again (the game keeps no story place for a bonus run).
+  - Load Game won't start him: not with his own slot, and not with a story screen (6) written into a copy either.
+    The game has no story path for hero 7. Sam (6) does load from Load Game.
+- So no save data changed. The fix is in the roster instead: Smeagol's card reads "Bonus Maps", and a tap backs out
+  to the title, opens Bonus Maps on his page and slot, and lands on Choose Your Path. Tested headless with Jordan's
+  save (card 8 -> state 24 with page 2 shown).

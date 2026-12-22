@@ -464,6 +464,7 @@
       let tx;
       if (sl.used) {
         const hero = HERO[sl.hero]; let place = ["", ""]; try { place = window.__lvName ? window.__lvName(sl.scr) : place; } catch (e) {}
+        if (sl.hero === 7) place = ["Bonus Maps", ""];   // Smeagol plays the Bonus Maps only (see rosterTap)
         let wn = ""; try { if ((sl.wpn & 15) !== 15 && window.__itemNameOf) wn = window.__itemNameOf(sl.wpn) || ""; } catch (e) {}
         let wc = "#5a3d1e"; try { if (wn && window.__itemTierColor) wc = { "#ece6d8": "#5a3d1e", "#7f93ff": "#2f4fb8", "#f3e45a": "#8a6a00", "#d9b25e": "#8a5a10", "#4fd16a": "#1f7a32" }[window.__itemTierColor(sl.wpn)] || wc; } catch (e) {}
         tx = '<span class="nm" style="color:' + hero[1] + '">' + esc(hero[0]) + '</span><br><span class="lv">Level ' + sl.lv + "</span><br>" + esc([place[0], place[1]].filter(Boolean).join(" \u00b7 ")) +
@@ -480,6 +481,24 @@
     // (Select Hero, then the game saves into a slot from the pause menu), so back out to the title and take New Game
     const sl = rosterData(v).slots[n];
     if (!sl || sl.unknown) return;
+    // Smeagol (hero 7) is a Bonus Maps hero: the game's Load Game won't start him (no story path; tested 2026-12-22 with
+    // Jordan's slot, also with a story level written into a copy), while Bonus Maps plays him. His card goes there:
+    // back to the title, Bonus Maps (the slot screen in mode 4), his page, his slot; then Choose Your Path as usual.
+    if (sl.hero === 7) {
+      for (let t = 0; t < 8; t++) { v = view(); if (!v) return; if (v.H[v.iw + ST] === 5) break; await tap(0); await new Promise((r) => setTimeout(r, 400)); }
+      skipHold = performance.now() + 4000;
+      await new Promise((r) => setTimeout(r, 700));
+      for (let t = 0; t < 10; t++) { v = view(); if (!v || v.H[v.iw + ST] !== 5) return; const c = v.H[v.iw + CUR]; if (c === 5) break; await tap(c < 5 ? 5 : 4); }
+      for (let t = 0; t < 3; t++) { await tap(8); for (let u = 0; u < 10; u++) { await new Promise((r) => setTimeout(r, 150)); v = view(); if (v && v.H[v.iw + ST] === 9) break; } if (v && v.H[v.iw + ST] === 9) break; }
+      v = view(); if (!v || v.H[v.iw + ST] !== 9 || v.H[v.iw + 0x41B4] !== 4) return;
+      if ((v.H[ewa(v, PAGE)] & 1) !== want) {
+        v.H[ewa(v, FLIPREQ)] = 1;
+        for (let t = 0; t < 40; t++) { await new Promise((r) => setTimeout(r, 50)); v = view(); if (!v || v.H[v.iw + ST] !== 9) return; if ((v.H[ewa(v, PAGE)] & 1) === want && !v.H[ewa(v, FLIPREQ)]) break; }
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      await slotTap(k);
+      return;
+    }
     if (!sl.used) {
       for (let t = 0; t < 8; t++) { v = view(); if (!v) return; if (v.H[v.iw + ST] === 5) break; await tap(0); await new Promise((r) => setTimeout(r, 400)); }
       skipHold = performance.now() + 3000;   // the title's own cursor fix-ups wait
