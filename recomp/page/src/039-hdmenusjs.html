@@ -463,7 +463,7 @@
       const sel = sl.pg === pg && sl.k === cur;
       let tx;
       if (sl.used) {
-        const hero = HERO[sl.hero]; let place = ["", ""]; try { place = window.__lvName ? window.__lvName(sl.scr) : place; } catch (e) {}
+        const hero = HERO[sl.hero]; let place = ["", ""]; try { const jl = window.__journeyOf ? window.__journeyOf("p" + sl.pg + "s" + sl.k) : 0; place = window.__lvName ? window.__lvName(jl || sl.scr) : place; } catch (e) {}   // v346: the journey level when known
         if (sl.hero >= 6) place = ["Bonus Maps", ""];   // Sam and Smeagol play the Bonus Maps only (see rosterTap)
         let wn = ""; try { if ((sl.wpn & 15) !== 15 && window.__itemNameOf) wn = window.__itemNameOf(sl.wpn) || ""; } catch (e) {}
         let wc = "#5a3d1e"; try { if (wn && window.__itemTierColor) wc = { "#ece6d8": "#5a3d1e", "#7f93ff": "#2f4fb8", "#f3e45a": "#8a6a00", "#d9b25e": "#8a5a10", "#4fd16a": "#1f7a32" }[window.__itemTierColor(sl.wpn)] || wc; } catch (e) {}

@@ -2,8 +2,8 @@
 <!--@ feature: Campfire travel (plan Phase 2: "Campsites unlock when you enter their area after its quest, then act as fast-travel -->
 <!--@ from: v295 page lines 12443-12743 -->
 <!--@ iwram: 0x3C00 0x3C01 0x3C02 0x3C03 0x3F68 0x3F69 0x41F8 -->
-<!--@ sets: __campfire __wideLog -->
-<!--@ reads: __mp __regionLevels __seam __smData -->
+<!--@ sets: __campfire __journeyOf __wideLog -->
+<!--@ reads: __mp __regionLevels __seam __smData __townOff -->
 <!--@ elements: cfCss -->
 <script id="campfireJs">
 // Campfire travel (plan Phase 2: "Campsites unlock when you enter their area after its quest, then act as fast-travel
@@ -91,13 +91,14 @@
 
   // ---- lit campfires, per saved hero (this device + the account; lighting only adds, so copies merge) ---------------
   // last[hero] = the campfire that hero last came to: where they wake after falling (plan Phase 2 QoL)
-  let lit = {}, last = {}, at = 0, cloud = null;
+  // story[hero] = (v346) the hero's journey level: where their story is (see "Load into town" below)
+  let lit = {}, last = {}, story = {}, at = 0, cloud = null;
   const merge = (o) => { if (!o) return false; let ch = false; for (const k in o) for (const id of o[k] || []) { const a = lit[k] || (lit[k] = []); if (!a.includes(id)) { a.push(id); ch = true; } } return ch; };
-  try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && j.lit) { merge(j.lit); at = j.at || 0; if (j.last) last = j.last; } } catch (e) {}
+  try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && j.lit) { merge(j.lit); at = j.at || 0; if (j.last) last = j.last; if (j.story) story = j.story; } } catch (e) {}
   const keep = () => {
     at = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify({ lit, last, at })); } catch (e) {}
-    try { if (cloud) cloud.set({ lit: JSON.stringify(lit), last: JSON.stringify(last), at }).catch(() => {}); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ lit, last, story, at })); } catch (e) {}
+    try { if (cloud) cloud.set({ lit: JSON.stringify(lit), last: JSON.stringify(last), story: JSON.stringify(story), at }).catch(() => {}); } catch (e) {}
   };
   (async () => {
     try {
@@ -111,6 +112,8 @@
           cloud = doc;
           let ch = merge(d && d.lit ? JSON.parse(d.lit) : null) || !d;
           if (d && d.last && (d.at || 0) > at) { try { last = Object.assign({}, last, JSON.parse(d.last)); ch = true; } catch (e) {} }   // the newer copy's
+          if (d && d.story && (d.at || 0) > at) { try { story = Object.assign({}, story, JSON.parse(d.story)); ch = true; } catch (e) {} }
+          else if (d && !d.story && Object.keys(story).length) ch = true;   // an older doc: give it this device's journeys
           if (ch) keep();
           return;
         } catch (e) { await new Promise((r) => setTimeout(r, 3000)); }
@@ -135,7 +138,7 @@
       "background:radial-gradient(ellipse at 40% 40%,#fbf1d4,#ecd9a8 60%,#cfae72);box-shadow:inset 0 0 18px rgba(120,80,30,.5),0 2px 6px rgba(0,0,0,.6);font:italic 500 14px/1.2 'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}" +
     "#cfMenu .pl b{display:block;font:700 16px/1.15 Cinzel,'Trajan Pro',Georgia,serif;font-style:normal;letter-spacing:.04em}" +
     "#cfMenu .pl svg{flex:0 0 auto;width:24px;height:24px}#cfMenu .pl.sel{border-color:#ffe08a;box-shadow:inset 0 0 18px rgba(120,80,30,.4),0 0 0 2px #f6c45a,0 0 14px rgba(255,190,80,.85)}" +
-    "#cfMenu .pl.here{opacity:.6;cursor:default}#cfMenu .nt{color:#d9c9a8;font:italic 13px/1.3 'Iowan Old Style',Palatino,Georgia,serif;text-align:center}" +
+    "#cfMenu .pl.jr{background:radial-gradient(ellipse at 40% 40%,#fff6dc,#f3dca0 60%,#d9b060);border-color:#e0a840}#cfMenu .pl.here{opacity:.6;cursor:default}#cfMenu .nt{color:#d9c9a8;font:italic 13px/1.3 'Iowan Old Style',Palatino,Georgia,serif;text-align:center}" +
     "@media (max-height:520px) and (min-width:560px){#cfMenu .bx{width:min(92%,620px)}#cfMenu .ls{display:grid;grid-template-columns:1fr 1fr}}" +
     "#cfMenu .x{align-self:center;padding:6px 22px;border:1.5px solid #c99a46;border-radius:999px;background:linear-gradient(#1c1a1f,#0d0c10);color:#f3d27a;font:700 14px/1 Cinzel,Georgia,serif;cursor:pointer}" +
     "#cfLit{position:fixed;left:0;right:0;top:24%;z-index:23;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s;font-family:Cinzel,'Trajan Pro',Georgia,serif;color:#ffe08a;text-shadow:0 2px 6px #000,0 0 18px rgba(216,162,64,.35)}" +
@@ -183,6 +186,9 @@
     const seen = new Set(), list = [];
     CAMPS.forEach((c) => { if (ids.includes(c[0]) && !seen.has(c[0])) { seen.add(c[0]); list.push(c); } });
     list.sort((a, b) => (b[0] === here[0]) - (a[0] === here[0]));   // where you are first
+    // v346: at the town camp, the hero's journey comes first (see "Load into town")
+    const jl = here[0] === TOWN[0] && k ? story[k] : 0;
+    if (jl > 0 && !TOWN_LV.has(jl)) list.splice(1, 0, ["journey", jl, 0, 0, jl, 0, "Your journey", [regionName(jl), placeName(jl)].filter(Boolean).join(" \u00b7 ")]);
     menu.innerHTML = '<div class="bx"><div class="hd">Campfires</div><div class="rl"></div><div class="ls"></div><div class="nt"></div><button type="button" class="x">Stay</button></div>';
     const ls = menu.querySelector(".ls"), nt = menu.querySelector(".nt");
     const others = list.filter((c) => c[0] !== here[0]);
@@ -190,7 +196,7 @@
     sel = 0;
     list.forEach((c) => {
       const b = document.createElement("div"); const isHere = c[0] === here[0];
-      b.className = "pl" + (isHere ? " here" : ""); b.innerHTML = FLAME + "<span><b>" + esc(title(c)) + "</b>" + (c[0] === here[0] ? "You are here" : esc(subName(c))) + "</span>";
+      b.className = "pl" + (isHere ? " here" : "") + (c[0] === "journey" ? " jr" : ""); b.innerHTML = FLAME + "<span><b>" + esc(title(c)) + "</b>" + (c[0] === here[0] ? "You are here" : esc(subName(c))) + "</span>";
       if (!isHere) b.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); go(c); });
       ls.appendChild(b);
     });
@@ -328,7 +334,48 @@
     if (menu && !menu.hidden) return;
     if (btn.hidden !== !near) btn.hidden = !near;
   }, 250);
+  // ---- v346 load into town (plan "Diablo 2 style front end", piece 3; design in docs/findings.md "Load into town") ----
+  // A Load Game load asks for its level change in state 9 (0x030041F0 = 0x81, mode 0x030041F4 = 5, the slot's level in
+  // 0x030041F8, for about 0.3 s). Caught there, it goes to the Firienfeld town camp (Dunharrow region 32, arrival 4,
+  // mode 0 as a door or campfire travel). The level it was heading to becomes the hero's journey level, which the
+  // camp's Travel list offers first; after that the journey follows every level the hero plays in outside the camp's
+  // region. Bonus Maps runs (Choose Your Path seen since the load) leave the journey alone.
+  const TOWN = CAMPS.find((c) => c[0] === "firienfeld"), TOWN_LV = new Set([31, 32]);
+  let townSeen = 0, bonusRun = false;
+  const townWatch = () => {
+    requestAnimationFrame(townWatch);
+    const m = mem(); if (!m) return;
+    try {
+      const st = m.r8(0x030041B0);
+      if (st === 24) bonusRun = true;
+      const pend = m.r32(0x030041F0), mode = m.r32(0x030041F4), to = m.r32(0x030041F8);
+      if (st !== 9 || pend !== 0x81 || mode !== 5) { townSeen = 0; return; }
+      if (townSeen || window.__townOff || !TOWN) return;
+      townSeen = 1; bonusRun = false;
+      const sl = m.r8(0x03005834), k = sl < 4 ? "p" + (m.r8(0x0203F000) & 1) + "s" + sl : null;   // the page shown on the slot screen (the session's page is set later)
+      if (k && to > 0 && to < 256 && !TOWN_LV.has(to) && story[k] !== to) { story[k] = to; keep(); }
+      if (m.online && m.me !== 0) return;   // online the host's page writes both games
+      const bases = m.online && m.M._rotk_link_iwram ? [0, 1].map((g) => m.M._rotk_link_iwram(g)) : [m.iw];
+      for (const iw of bases) {
+        const w32 = (o, v) => { for (let i = 0; i < 4; i++) m.H8[iw + o + i] = (v >>> (8 * i)) & 255; };
+        m.H8[iw + 0x3F68] = TOWN[5]; m.H8[iw + 0x3F69] = TOWN[5]; w32(0x41F8, TOWN[4]); w32(0x41F4, 0);
+      }
+      if (m.linkOn && !m.online) arrive = { lv: TOWN[4], t: performance.now() };
+      try { (window.__wideLog || (window.__wideLog = [])).push("town: load of " + k + " (level " + to + ") wakes at the Firienfeld camp"); } catch (e) {}
+    } catch (e) {}
+  };
+  requestAnimationFrame(townWatch);
+  setInterval(() => {   // the journey follows the hero (outside the camp's region, not in Bonus Maps runs)
+    const m = mem(); if (!m || bonusRun) return;
+    try {
+      const st = m.r8(0x030041B0), lv = m.r8(0x03004174);
+      if (st !== 1 || lv !== m.r8(0x030041F8) || TOWN_LV.has(lv) || m.r8(0x030041F0) & 0x80) return;
+      const k = heroKey(m); if (!k || story[k] === lv) return;
+      story[k] = lv; keep();
+    } catch (e) {}
+  }, 1000);
+  window.__journeyOf = (k) => story[k] || 0;
   window.__campfire = { lit: () => JSON.parse(JSON.stringify(lit)), camps: CAMPS, open: () => open(), go: (id) => { const c = campOf(id); if (c) go(c); },
-    light: (id) => { const m = mem(), k = m && heroKey(m); if (k && light(k, id)) keep(); }, last: () => Object.assign({}, last) };   // tests: light a campfire for the hero being played
+    light: (id) => { const m = mem(), k = m && heroKey(m); if (k && light(k, id)) keep(); }, last: () => Object.assign({}, last), story: () => Object.assign({}, story) };   // tests: light a campfire for the hero being played
 })();
 </script>

@@ -1547,3 +1547,46 @@ Like Diablo 2's main menu, the setup screen offers three ways in, instead of the
     lobby presence {host: {room, at, level: 69}}, then "Waiting for a friend to join".
   - Play offline starts the game (the classic view in the test).
   - Not tested here: two real players linking up (that part is the existing online code, unchanged).
+
+### Load into town (front end piece 3, design, 2026-12-22)
+Every hero who loads a saved game wakes at the Firienfeld town camp (the waypoint fire, Dunharrow region 32,
+arrival entry 4). The story goes on from there through the campfires.
+- **How the game loads:** (measured headless) A on a slot in Load Game loads the hero data, then asks for the level
+  change: 0x030041F0 = 0x81 (pending), 0x030041F4 = 5 (a save's load), 0x030041F8 = the slot's level (byte 0x68),
+  arrival 0x03003F68 = 0, LASTSLOT 0x03005834 = the slot. This lasts about 0.3 s in state 9 before state 1. The page
+  catches that pending change and sends it to level 32 with arrival 4 and mode 0 (the door and campfire mode). Tested:
+  the hero (gear, slot) arrives intact.
+- **The story rule:** a hero's story position is the level they are in (the save keeps just that level, byte 0x68;
+  each level's doors lead on). Camp mustn't lose it:
+  - The page keeps each saved hero's **journey** level (story[hero], with the lit campfires: this device plus the
+    account doc `campfires`, field `story`). It is set from the level a load was heading to, and after that from
+    every level the hero plays in, except the camp's own region (32, and 31, which loads it). A save made in camp
+    writes 32 into the slot as the game always does, but the journey level stays as it was.
+  - At the camp fire, the Travel list opens with **"Your journey: <region> · <place>"**. It takes the hero to that
+    level's start, the same way campfire travel does (the seam's black screen with the place name). Lit campfires
+    follow under it, as before. Story progress itself doesn't change; the hero walks on from where they were.
+  - Heroes whose journey is in Dunharrow (Aragorn's, Eowyn's chapters there) wake in camp, which is in their own region.
+  - If no journey level is known (another device without the account doc, and a slot saved in camp), only the lit
+    campfires are offered.
+- **New heroes:** New Game is not a load, so a new hero's opening plays as the game has it. Camp starts from their
+  first load after that.
+- **Bonus Maps heroes (Sam, Smeagol):** their cards go to Bonus Maps (v345), which is not a Load Game load, so this
+  leaves them alone. Bonus Maps' own runs (mode 4 slot screen) aren't touched either.
+- **2 players:** P2 on one page: the game places the hero being played at the camp fire, and the campfire module's
+  "put P2 beside you" places P2 (as campfire travel does). Online: the change is written into both games on the same
+  frame (as campfire travel and the wake-at-campfire do), so both heroes land at the fire. Online games started on
+  a picked level (Host -> a mission) are a warp in play, not a load, and go to that level as picked.
+- **Saving:** save on exit and the pause menu save the slot the hero was loaded from (unchanged). In camp the slot
+  records level 32. The next load wakes in camp anyway, and the journey level is the page's.
+- **Character select:** the roster's place line shows the journey level when the page knows it.
+- `window.__townOff = 1` turns it off (loads go to the saved level as before).
+- Built (v346, in 045 with the campfires; the roster's place line in 039). Tested headless (roster.js with a stand-in
+  for the 2-player handle, so the campfire module runs over the classic core):
+  - Eowyn (page 1, slot 3, level 113): the load goes to level 32 with arrival 4 and mode 0 and plays. Her journey
+    is p0s2 = 113. Gear is intact (checked before for the same change).
+  - Gandalf (page 2, slot 2, level 17): he wakes at the camp, and his journey is p1s1 = 17. Fixed: the key comes from
+    the slot screen's page (the session page is set only after the load). A level change to 51 then moves his
+    journey to 51.
+  - Smeagol through Bonus Maps -> Moria (82): no camp, and no journey written.
+  - Not tested here (needs the Wide engine and regions): the arrival spot at the waypoint fire in the region, the
+    Travel list's "Your journey" entry, P2 placed beside, online.
