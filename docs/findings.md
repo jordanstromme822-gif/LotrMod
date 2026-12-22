@@ -1484,3 +1484,21 @@ config, the waypoint's arrival and walk points; the layout is tools/region/firie
 - Dunharrow 655,084 bytes; walkcheck ALL OK; banks.py 0 walked-door overlaps; mock PASS.
 - To check in play: the barrels stand and can be broken as in the levels (the game's own behaviour), and the camp's
   object count stays smooth.
+- v342 went live 2026-12-22 (Jordan's go): 1797975280-802e.
+
+### Character select roster, tested (v343, 2026-12-22, not live yet)
+- Headless test on this PC (C:/Users/jorda/lotrmod-work/pw/roster.js): the classic view, with a mock account db that
+  serves a local copy of Jordan's save (nothing is written), and a stand-in for the wide engine's handle so the HD menus
+  run over the classic core. Jordan's 8 heroes, from the game itself: page 1 Aragorn 9, Legolas 5, Eowyn 5, Frodo 8;
+  page 2 Aragorn 9, Gandalf 51, Sam 1, Smeagol 1.
+- The 8 cards show the right hero, level and place. A tap on a page-1 card (Legolas, Eowyn) and on a page-2 card
+  (Aragorn, Gandalf) loads that hero into their level.
+- Fixed: an empty card did nothing (Load Game's A does nothing on an empty slot). It now backs out to the title and
+  takes New Game (Select Hero, state 8): tested with a copy of the save with slot 4 cleared. "+ New hero" no longer
+  runs off the card.
+- Smeagol (page 2, slot 4) doesn't load from the game's own Load screen either: his slot has no gear and level
+  screen 0. That's the save's data; it was the same before the roster.
+- Gear: a slot header's first 8 words are the worn gear in hero order (body, weapon, off hand, helmet, cape, gloves,
+  footwear, amulet). Checked in the game: after a load, 0x03003C3C (hero + 0x3C) holds the slot's 8 words as they
+  are. Each card now shows its weapon (word 2) by name (window.__itemNameOf), in its tier colour darkened for the
+  card's paper.

@@ -326,6 +326,7 @@
       '#hdMenu .card .nm{display:inline-block;margin-bottom:.2em;font-family:var(--display,Georgia,serif);font-weight:700;font-style:normal;font-size:var(--t1);white-space:nowrap}' +
       '#hdMenu .card .lv{display:inline-block;margin-top:.2em;font-weight:700;font-size:var(--t3);white-space:nowrap}' +
       '#hdMenu .card.empty{color:#7a6448;font-style:normal}' +
+      '#hdMenu .card .wp{display:inline-block;margin-top:.3em;font-weight:700;font-style:normal}' +
       '#hdMenu .book.roster{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:calc(var(--fs)*0.45) calc(var(--fs)*0.6)}#hdMenu.tall .book.roster{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}' +
       '#hdMenu .card .tr{position:absolute;right:4%;bottom:6%;height:55%;width:auto;max-width:40%;color:rgba(120,85,40,0.2)}' +
       '#hdMenu .act{display:flex;align-items:center;gap:calc(var(--fs)*0.5);flex:0 0 auto;padding:calc(var(--fs)*0.25) calc(var(--fs)*1.2);border:1.5px solid #c99a46;border-radius:999px;background:linear-gradient(#1c1a1f,#0d0c10);color:#f3d27a;font:700 calc(var(--fs)*0.95)/1 var(--display,Georgia,serif);cursor:pointer}' +
@@ -448,7 +449,10 @@
     [p1, p2].forEach((b, p) => { for (let k = 0; k < 4; k++) {
       if (!b) { out.push({ pg: p, k, used: false, unknown: true }); continue; }
       const o = k * 0x70; let used = false; for (let i = 0; i < 0x68; i++) { const x = b[o + i]; if (x !== 0 && x !== 0xff) { used = true; break; } }
-      out.push({ pg: p, k, used, hero: (b[o + 0x65] >> 4) & 7, lv: b[o + 0x5C] + 1, scr: b[o + 0x68] });
+      // v343 gear: the slot's first 8 words are the worn gear, hero + 0x3C on (body, weapon, off hand, helmet, cape,
+      // gloves, footwear, amulet; checked headless: a loaded hero's 0x03003C3C holds the slot's 8 words as they are)
+      const wpn = (b[o + 4] | b[o + 5] << 8 | b[o + 6] << 16 | b[o + 7] << 24) >>> 0;
+      out.push({ pg: p, k, used, hero: (b[o + 0x65] >> 4) & 7, lv: b[o + 0x5C] + 1, scr: b[o + 0x68], wpn });
     } });
     return { pg, slots: out };
   };
@@ -460,8 +464,11 @@
       let tx;
       if (sl.used) {
         const hero = HERO[sl.hero]; let place = ["", ""]; try { place = window.__lvName ? window.__lvName(sl.scr) : place; } catch (e) {}
-        tx = '<span class="nm" style="color:' + hero[1] + '">' + esc(hero[0]) + '</span><br><span class="lv">Level ' + sl.lv + "</span><br>" + esc([place[0], place[1]].filter(Boolean).join(" \u00b7 "));
-      } else tx = '<span class="nm" style="color:#8a6a3a">' + (sl.unknown ? "\u2026" : "\uff0b New hero") + "</span>";
+        let wn = ""; try { if ((sl.wpn & 15) !== 15 && window.__itemNameOf) wn = window.__itemNameOf(sl.wpn) || ""; } catch (e) {}
+        let wc = "#5a3d1e"; try { if (wn && window.__itemTierColor) wc = { "#ece6d8": "#5a3d1e", "#7f93ff": "#2f4fb8", "#f3e45a": "#8a6a00", "#d9b25e": "#8a5a10", "#4fd16a": "#1f7a32" }[window.__itemTierColor(sl.wpn)] || wc; } catch (e) {}
+        tx = '<span class="nm" style="color:' + hero[1] + '">' + esc(hero[0]) + '</span><br><span class="lv">Level ' + sl.lv + "</span><br>" + esc([place[0], place[1]].filter(Boolean).join(" \u00b7 ")) +
+          (wn ? '<br><span class="wp" style="color:' + wc + '">\u2694\ufe0e ' + esc(wn) + "</span>" : "");
+      } else tx = '<span class="nm" style="color:#8a6a3a;white-space:normal">' + (sl.unknown ? "\u2026" : "\uff0b New hero") + "</span>";
       cards += '<div class="card' + (sel ? " sel" : "") + (sl.used ? "" : " empty") + '" data-ro="' + (4 * sl.pg + sl.k) + '">' + TREE + '<div class="tx">' + tx + "</div></div>";
     }
     return '<div class="orn"></div><div class="hd">Choose Your Hero</div><div class="book roster">' + cards + '</div><div class="act"><i>A</i>Play</div>';
@@ -469,6 +476,20 @@
   async function rosterTap(n) {
     const want = n >> 2, k = n & 3;
     let v = view(); if (!v || v.H[v.iw + ST] !== 9) return;
+    // an empty card: Load Game's A does nothing on an empty slot, and the game makes a hero from the title's New Game
+    // (Select Hero, then the game saves into a slot from the pause menu), so back out to the title and take New Game
+    const sl = rosterData(v).slots[n];
+    if (!sl || sl.unknown) return;
+    if (!sl.used) {
+      for (let t = 0; t < 8; t++) { v = view(); if (!v) return; if (v.H[v.iw + ST] === 5) break; await tap(0); await new Promise((r) => setTimeout(r, 400)); }
+      skipHold = performance.now() + 3000;   // the title's own cursor fix-ups wait
+      await new Promise((r) => setTimeout(r, 700));   // the title menu settles before it takes keys
+      for (let t = 0; t < 8; t++) { v = view(); if (!v || v.H[v.iw + ST] !== 5) return; const c = v.H[v.iw + CUR]; if (c === 0) break; await tap(4); }
+      await tap(8);
+      for (let t = 0; t < 10; t++) { await new Promise((r) => setTimeout(r, 150)); v = view(); if (!v || v.H[v.iw + ST] !== 5) return; }
+      await tap(8);   // the first A can land while the title is still drawing
+      return;
+    }
     if ((v.H[ewa(v, PAGE)] & 1) !== want) {
       v.H[ewa(v, FLIPREQ)] = 1;
       for (let t = 0; t < 40; t++) { await new Promise((r) => setTimeout(r, 50)); v = view(); if (!v || v.H[v.iw + ST] !== 9) return; if ((v.H[ewa(v, PAGE)] & 1) === want && !v.H[ewa(v, FLIPREQ)]) break; }
