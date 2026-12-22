@@ -1516,3 +1516,32 @@ config, the waypoint's arrival and walk points; the layout is tools/region/firie
 - So no save data changed. The fix is in the roster instead: Smeagol's card reads "Bonus Maps", and a tap backs out
   to the title, opens Bonus Maps on his page and slot, and lands on Choose Your Path. Tested headless with Jordan's
   save (card 8 -> state 24 with page 2 shown).
+
+### The hub (front end piece 2, design, 2026-12-22)
+Like Diablo 2's main menu, the setup screen offers three ways in, instead of the single Play button:
+- **Play offline**: the Play button's own start (solo, your saves). It is also the default.
+- **Host a game**: opens a level pick on the same screen ("Story, pick on the path screen" plus the mission list
+  the in-game Multiplayer menu uses: LEVELS in 011). The pick hosts right there through `__onlineStart({host, level})`.
+  No reload is needed, since the game hasn't started yet. While waiting, the existing status line and Cancel show.
+- **Join a game**: the open games, live from the Play Room's shared room (`lobby.peers()`, the same `presence.host`
+  that the in-game list reads). Each row shows the host's name, what they picked ("Story" or the level name),
+  and how long they've been waiting, plus a Join button: `__onlineStart({join: room})`. With no games:
+  "No open games right now". The list updates on `onPeers` and every 20 s, so the waiting times stay current.
+- The host's lobby presence gains `level` (old pages ignore it; rows from old hosts read "Story").
+- Without the shared room (not signed in, no room API), Host and Join stay disabled with a note. Until the game
+  file is ready, all three wait, as the Play button does.
+- An online pick made from the in-game Multiplayer menu (the reload path with sessionStorage "rotk-online") keeps
+  the old single button, which already says what it will do. Cancel goes back to the hub.
+- `#play` stays in the page (hidden behind the hub); `window.__hubOff = 1` shows the old screen.
+- Look: the Play Room's stone, ember and gold. Three tall slabs with the Cinzel display font, each with a line
+  underneath saying what it does; the open-games list sits in a parchment-dark panel under Join.
+- Built (v345, in 010): tested headless (C:/Users/jorda/lotrmod-work/pw/hubtest.js) with a mock account whose room
+  serves 2 open games, plus one of this tab and one with a bad room name (both left out), and records every call:
+  - Signed out: Play offline works; Host and Join are disabled with the note.
+  - Join: the list shows "Ana's game, Minas Tirith, waiting 3 minutes" and "Bo's game, Story, waiting just now".
+    Join calls lobby.join("rotk-abc12345") and shows "Joining…". Cancel leaves the room, clears the host flag and
+    shows the hub again. With no hosts, the list shows the empty line.
+  - Host: 26 level buttons. Minas Tirith hosts: the game room's presence (role, cfg, crc, sav, level), then the
+    lobby presence {host: {room, at, level: 69}}, then "Waiting for a friend to join".
+  - Play offline starts the game (the classic view in the test).
+  - Not tested here: two real players linking up (that part is the existing online code, unchanged).
