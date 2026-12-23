@@ -71,7 +71,8 @@ const check = (name, ok, info) => { results.push([name, ok ? 'PASS' : 'FAIL', in
     const s0 = await load(p, card);
     const info = async () => p.evaluate(() => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram; const r32 = (o) => (H[iw+o]|H[iw+o+1]<<8|H[iw+o+2]<<16|H[iw+o+3]<<24)>>>0; const hp = r32(0x3C00); return { st: H[iw+0x41B0], lv: H[iw+0x4174], variant: H[iw+0x3240], slot: H[iw+0x5834], hdr: H[iw+0x5630+0x70*H[iw+0x5834]+0x65]>>4&7 }; });
     console.log('card', card, 'loaded', JSON.stringify(s0), JSON.stringify(await info()));
-    await p.evaluate((lv) => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram; const w32 = (o, v) => { for (let i = 0; i < 4; i++) H[iw + o + i] = (v >>> (8 * i)) & 255; }; H[iw + 0x3F68] = 0; w32(0x41F8, lv); w32(0x41F4, 0); w32(0x41F0, 0x81); }, +(process.env.LV || 53));
+    await p.evaluate(([v, e]) => { window.__variant = v; window.__entry = e; }, [process.env.VARIANT == null ? null : +process.env.VARIANT, +(process.env.ENTRY || 0)]);
+    await p.evaluate((lv) => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram; const w32 = (o, v) => { for (let i = 0; i < 4; i++) H[iw + o + i] = (v >>> (8 * i)) & 255; }; H[iw + 0x3F68] = +(window.__entry || 0); if (window.__variant != null) H[iw + 0x3240] = window.__variant; w32(0x41F8, lv); w32(0x41F4, 0); w32(0x41F0, 0x81); }, +(process.env.LV || 53));
     for (let t = 0; t < 30; t++) { await p.waitForTimeout(1000); const s = await info(); if (s.st === 1 && s.lv === +(process.env.LV || 53)) break; }
     await p.waitForTimeout(+(process.env.HOLD || 8000));
 
@@ -90,6 +91,15 @@ const check = (name, ok, info) => { results.push([name, ok ? 'PASS' : 'FAIL', in
     const [tx, ty] = (process.env.TO || '560,300').split(',').map(Number);
     await p.evaluate(([x, y]) => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram; const r32 = (o) => (H[iw+o]|H[iw+o+1]<<8|H[iw+o+2]<<16|H[iw+o+3]<<24)>>>0; const hp = r32(0x3C00); const ew = iw - 0x40000; const base = hp >= 0x03000000 ? iw + hp - 0x03000000 : ew + hp - 0x02000000; const w32 = (a, v) => { for (let i = 0; i < 4; i++) H[a + i] = (v >>> (8 * i)) & 255; }; w32(base + 0xAC, x << 16); w32(base + 0xB0, y << 16); }, [tx, ty]);
     for (let i = 0; i < 5; i++) { await p.waitForTimeout(4000); await kd(8, 150); await p.screenshot({ path: out + '/card' + card + '-s' + i + '.png' }); console.log('card', card, 'shot', i, JSON.stringify(await recs())); }
+    if (process.env.HOPS) {
+      for (const hop of process.env.HOPS.split(';')) {
+        const [x, y] = hop.split(',').map(Number);
+        await p.evaluate(([x, y]) => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram, ew = iw - 0x40000; const r32 = (o) => (H[iw+o]|H[iw+o+1]<<8|H[iw+o+2]<<16|H[iw+o+3]<<24)>>>0; const hp = r32(0x3C00); const b = hp >= 0x03000000 ? iw + hp - 0x03000000 : ew + hp - 0x02000000; const w32 = (o, v) => { for (let i = 0; i < 4; i++) H[b + o + i] = (v >>> (8 * i)) & 255; }; w32(0xAC, x << 16); w32(0xB0, y << 16); }, [x, y]);
+        for (let t = 0; t < 8; t++) { await p.waitForTimeout(1000); const s = await info(); console.log('card', card, 'hop', hop, t, JSON.stringify(s)); }
+        await p.screenshot({ path: out + '/card' + card + '-hop-' + hop.replace(',', '_') + '.png' });
+      }
+      const r = await recs(); console.log('card', card, 'after hops', JSON.stringify(r).slice(0, 1500));
+    }
     if (process.env.FIGHT) {
       const prog = () => p.evaluate(() => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram; return Array.from(H.slice(iw + 0x3238, iw + 0x3240)).concat([H[iw+0x3240], H[iw+0x41B0], H[iw+0x4174], H[iw+0x41F8], H[iw+0x41BC], H[iw+0x41BD], H[iw+0x41F0], H[iw+0x41F4]]); });
       console.log('card', card, 'herodump', JSON.stringify(await p.evaluate(() => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram, ew = iw - 0x40000; const r32 = (o) => (H[iw+o]|H[iw+o+1]<<8|H[iw+o+2]<<16|H[iw+o+3]<<24)>>>0; const hp = r32(0x3C00); const base = hp >= 0x03000000 ? iw + hp - 0x03000000 : ew + hp - 0x02000000; const o = []; for (let j = 0; j < 0x200; j += 2) o.push(H[base+j] | H[base+j+1] << 8); return { hp: hp.toString(16), o }; })));
@@ -102,6 +112,18 @@ const check = (name, ok, info) => { results.push([name, ok ? 'PASS' : 'FAIL', in
         for (let pass = 0; pass < 6; pass++) for (const sx of stones) { for (const [dx, dy, key] of [[-22, 0, 7], [22, 0, 6], [0, -16, 5], [0, 16, 4], [-30, -8, 7], [30, 8, 6], [-14, 0, 7], [14, 0, 6]]) { const a = (await recs()).recs.find((r) => r[0] === sx[0] && r[1] === sx[1]); if (!a || a[5] !== 74) break; await tp(sx[3] + dx, sx[4] + dy); await p.waitForTimeout(120); await kd(key, 60); for (let k = 0; k < 4; k++) await kd(8, 150); } }
         const st1 = await recs(); console.log('card', card, 'stones left', JSON.stringify(st1.recs.filter((x) => x[2] === '2d' && x[5] === 74).map((x) => [x[3], x[4]])), 'of', stones.length, JSON.stringify(await prog()));
         await p.screenshot({ path: out + '/card' + card + '-stones.png' });
+      }
+      if (process.env.WALKFIGHT) {
+        const st = () => p.evaluate(() => { const H = window.EJS_emulator.Module.HEAPU8, iw = window.__iwram, ew = iw - 0x40000; const at = (a) => a >= 0x03000000 ? iw + a - 0x03000000 : ew + a - 0x02000000; const r16 = (a) => H[at(a)] | H[at(a)+1] << 8, r32 = (a) => (r16(a) | r16(a+2) << 16) >>> 0; H[iw + 0x3D7C] = H[iw + 0x3CD0]; H[iw + 0x3D7D] = H[iw + 0x3CD1]; const hp = r32(0x03003C00); const p = r32(0x03003234), G = r16(p); for (let g = 0; g < G; g++) { const gb = p + r16(p + 2 + 2*g), m = H[at(gb)]; for (let k = 0; k < m; k++) { const ra = gb + r16(gb + 2 + 2*k); if (H[at(ra+8)] === 0x26) { const o = r32(ra); if (o >> 24 !== 2 && o >> 24 !== 3) return null; return { hx: r32(hp+0xAC)>>16, hy: r32(hp+0xB0)>>16, sx: r32(o+0xAC)>>16, sy: r32(o+0xB0)>>16, hp: r16(o+0x5A), e8: r32(o+0xE8).toString(16), s62: H[at(o+0x62)], s69: H[at(o+0x69)], s63: H[at(o+0x63)] }; } } } return null; });
+        const seen = new Set();
+        for (let i = 0; i < +process.env.WALKFIGHT; i++) {
+          const s = await st(); if (!s) { console.log('card', card, 'walk', i, 'gone'); break; }
+          const key = s.e8 + '/' + s.s62 + '/' + s.s69 + '/' + s.s63; if (!seen.has(key) || i % 25 === 0) { seen.add(key); console.log('card', card, 'walk', i, JSON.stringify(s)); }
+          const dx = s.sx - s.hx, dy = s.sy - s.hy;
+          if (Math.abs(dx) > 30 || Math.abs(dy) > 26) { const k = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 7 : 6) : (dy > 0 ? 5 : 4); await kd(k, 180); }
+          else { await kd(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 7 : 6) : (dy > 0 ? 5 : 4), 40); await kd(8, 120); await kd(8, 120); }
+        }
+        await p.screenshot({ path: out + '/card' + card + '-walkfight.png' });
       }
       for (let i = 0; i < +process.env.FIGHT; i++) {
         const r = await recs(); const sar = r.recs.find((x) => x[2] === '26');

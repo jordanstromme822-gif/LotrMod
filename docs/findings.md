@@ -1755,3 +1755,25 @@ Saruman:
       reach.
   - Next step, by the same method: read 0x08014E08 / 0x08010094 (the swing's target search before 0x080151B8), and
     log his +0xE8, +0x62 and +0x69 every frame while a hero walks up to him normally instead of being moved.
+
+### Orthanc build, part 2: the interior region (2026-12-23, up to the engine wall; not on the page)
+- Layout (b), chosen by the coordinator: Orthanc's hall (53) at the region's origin, Tower Levels (57) as one strip at
+  (0, 768), in slot 57 (tools/region/orthanc_in_gen.py, orthanc_in.pack.json). The outside right of the hall is the
+  hall's own plain stone redrawn tile by tile (gravel8), taken only from its pure edges (a wider pick put bits of wall
+  in). Packed: 867 layer A / 468 B tiles in one zone, base 0x1E80000 (Isengard is in the first half).
+  Later option (a): stack the four rooms vertically for the 3D World view; needs per-room offsets in pack.py.
+- Checked in the classic view: Aragorn's line reaches the hall with story variant 2 (warped into 57 with variant 2,
+  through the door at 2101,306: the hall loads with variant 2, so its part 1).
+- Op 52's operands, decoded from its handler: [5] is the comparison (0 <, 1 <=, 2 ==, 3 >=, 4 >), [6] the value
+  (docs/level-scripts.md had them the other way round).
+- Defeat guard (pack_objects 'script_patches'): the hall's runtime script 13 (variant 3, then script 3: the slides and
+  Tower Base's north entry) becomes `op 52: variant == 2 ? the original two : op 19 to level 55 entry 1`. Part 2
+  (variants 6, 7: Sam and Smeagol's part) already goes down to the Campsite (op 19, 50 entry 1), unchanged.
+- Every hero gets Tower Levels' three stairs and the door up (pack_objects 'borrow_base', their marker scripts cleared).
+  Alias slot 53 opens the region at the hall's entry 0 (237, 264). Stone records (0x2D) carry no references.
+- Window bands (tools/region/orthanc_windows.py): per floor, that floor's own south-wall windows, cut unscaled and
+  unmirrored, one per horn at five heights (room 1 at the bottom, the hall at the top), each window used once; checked
+  side by side with the walls at 2x. windows.json keeps each floor's region rectangle for the page. The page part
+  (glow while the party is on a floor, lit once cleared) needs the wide view, so it waits for the engine.
+- Saruman still takes no damage in the classic view, even walked up to normally (about 300 swings logged with his
+  +0xE8 / +0x62 / +0x69: never the 0x40 immune bit). Next: the swing's target search (0x08014E08, 0x08010094).

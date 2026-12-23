@@ -31,8 +31,9 @@ Script ops, offsets from the command start: obj = (group, item), gs = (group, sc
 1, 2, 3, 4, 13, 16, 35, 36, 37, 39, 41, 42, 43: obj [4] · 5: text u16 [4], gs [6] · 12: timer u16 [4], gs [6] ·
 18: obj [4], gs [6] · 19: level change, level [4], entry [5] · 21: gs [8] · 28: story slides + level change [4] ·
 30: obj [4], obj [6] · 31: obj [4], gs [6], path [8] · 32: xy [4], obj [8] · 33: xy [4], obj [8], gs [10] ·
-34: obj [4], path [10] · 48-51: group [4] (51 switches a group off) · 52: counter [4] (0 = the story variant 0x03003240),
-gs [7] if true, [9] if false · 62: variable [4], gs [7] / [9] · 63: variable [4] · 68: gs [4] in a 2-player game,
+34: obj [4], path [10] · 48-51: group [4] (51 switches a group off) · 52: counter [4] (0 = the story variant 0x03003240;
+the pointer table 0x082826F8), compared by [5] (0 <, 1 <=, 2 ==, 3 >=, 4 >) with the value [6], gs [7] if true, [9] if
+false (handler 0x0801820C, decoded 2026-12-23) · 62: variable [4], gs [7] / [9] · 63: variable [4] · 68: gs [4] in a 2-player game,
 else gs [6] · 24: xy [4] (a hero walks to it) · 38: obj [4] · 57: counter [4] (0x03003238 + n) compared with [5] by [6], gs [7]
 if true, [9] if false. No references: 0, 6, 7, 9, 15, 22, 25, 26, 45, 58 / 59 (set / add to a counter), 67 (a sound).
 Op n's handler is entry n of the table at 0x08050838 (Dunharrow 2026-12-05: checked against ops 5, 62, 63).

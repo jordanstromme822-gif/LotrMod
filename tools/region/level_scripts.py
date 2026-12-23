@@ -59,7 +59,7 @@ RECS = {
     0x24: [('gs', 9)],  # (Cirith Ungol 2026-12-12) 6 in the game (6, 116, 117): x, y, a kind at byte 8, bytes 9-10 0 0 or a (group, script) in range (6 part 2: 2, 18 of 18), as in 0x25
     0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }
-SAFE_RECS = {0x01, 0x08, 0x11, 0x26, 0x2F, 0x2B, 0x2E}   # 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references
+SAFE_RECS = {0x01, 0x08, 0x11, 0x26, 0x2F, 0x2B, 0x2E, 0x2D}   # 0x2D (Orthanc 2026-12-23): Saruman's 14 purple stones in the hall (53), 8-byte records, x and y only. 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references
 NOOP = struct.pack('<I4B', 68, 0, 0, 0, 0)       # op 68 with (0, 0) both ways: runs nothing (same length as 19 / 28)
 OFF_MAP = (8, 8)                                  # where a record that must go (a door into a walked level) is put
 
