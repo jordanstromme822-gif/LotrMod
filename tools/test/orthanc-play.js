@@ -43,12 +43,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const put = (o, x, y) => { for (const b of [0xac, 0xb4, 0xcc]) { w8(o+b+2, x & 255); w8(o+b+3, x >> 8); w8(o+b+6, y & 255); w8(o+b+7, y >> 8); } };
     const pos = (o) => o ? [r16(o+0xae), r16(o+0xb2)] : null;`;
   const heroes = () => p.evaluate(new Function(R + 'return [pos(hero(me)), pos(hero(me ^ 1))];'));
-  const warp = (x, y) => p.evaluate(new Function('xy', R + `const [x, y] = xy; put(hero(me), x, y); const o2 = hero(me ^ 1); if (o2) put(o2, x + (${'xy[2]'} || 0), y + (xy[3] || 0));
+  // 2 players: a warp goes into both games (see travel)
+  const warp = async (x, y) => { if (!P2) return warp1(x, y); for (const c of [1, 0]) { await p.evaluate((c) => { window.__core = c; }, c); await warp1(x, y); } await p.evaluate(() => { window.__core = null; }); };
+  const warp1 = (x, y) => p.evaluate(new Function('xy', R + `const [x, y] = xy; put(hero(0), x, y); const o2 = hero(1); if (o2) put(o2, x + (${'xy[2]'} || 0), y + (xy[3] || 0));
       // a warp leaves an object 90 px in front of the hero that blocks walking (test only): move it away
       const hx = x, hy = y; for (let a = 0x02000000; a < 0x02040000 - 0xb4; a += 4) { if (a === hero(0) || a === hero(1)) continue; const dx = r16(a+0xae) - hx, dy = r16(a+0xb2) - hy;
         if ((dx === 0 && Math.abs(dy) === 90) || (dy === 0 && Math.abs(dx) === 90)) { const y2 = hy - 2 * dy, x2 = hx - 2 * dx; w8(a+0xae, x2 & 255); w8(a+0xaf, x2 >> 8); w8(a+0xb2, y2 & 255); w8(a+0xb3, y2 >> 8); } }`), [x, y, 0, 0]);
-  const travel = (lv, entry) => p.evaluate(([lv, entry]) => { const M = window.__wideM, H8 = M.HEAPU8, iw = M._rotk_iwram(); const w32 = (o, v) => { for (let i = 0; i < 4; i++) H8[iw + o + i] = (v >>> (8 * i)) & 255; };
-    H8[iw + 0x3F68] = entry; H8[iw + 0x3F69] = entry; w32(0x41F8, lv); w32(0x41F4, 0); w32(0x41F0, 0x81); }, [lv, entry]);
+  // 2 players: the link engine runs two games (one per player), and a door moves both; a level change written into one
+  // only leaves the other behind (it froze Saruman's defeat in the test, which waits for the other game)
+  const travel = (lv, entry) => p.evaluate(([lv, entry, two]) => { const M = window.__wideM, H8 = M.HEAPU8; for (const iw of (two && M._rotk_link_iwram ? [M._rotk_link_iwram(0), M._rotk_link_iwram(1)] : [M._rotk_iwram()])) { const w32 = (o, v) => { for (let i = 0; i < 4; i++) H8[iw + o + i] = (v >>> (8 * i)) & 255; };
+    H8[iw + 0x3F68] = entry; H8[iw + 0x3F69] = entry; w32(0x41F8, lv); w32(0x41F4, 0); w32(0x41F0, 0x81); } }, [lv, entry, !!P2]);
   const settle = async (lv, ms) => { const t0 = Date.now(); let s; while (Date.now() - t0 < ms) { s = await S(); if (s.st === 1 && s.lv === lv && s.nx === lv && !s.load && !s.held) { await sleep(2500); return s; } await sleep(500); } return s; };
   const picks = () => p.evaluate(() => { try { return JSON.parse(localStorage.getItem('rotk-slot-pick') || '{}'); } catch (e) { return {}; } });
   // hold the key until the game heads for another level (or ms pass)
@@ -86,7 +90,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       kinds.push(r8(ra + 8).toString(16) + '@' + (r32(ra) >>> 0).toString(16));
       if (r8(ra + 8) === 0x26) { const o = r32(ra); if (o >>> 24 === 2 || o >>> 24 === 3) { if (!window.__sarFind) { w8(o + 0x5A, 0); w8(o + 0x5B, 0); } if (window.__sarDie) { w8(o + 0x62, 6); w8(o + 0x64, r8(o + 0x64) | 2); } n++;   /* as 0x08011330 does at 0 HP */ } } } } return n || [q.toString(16), G, kinds.join(' ')];`));
   const variant = () => p.evaluate(new Function(R + 'return r8(0x03003240);'));
-  const run = (lv, frames) => p.evaluate(([lv, n]) => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); for (let k = 0; k < n; k++) { window.__toff += 16.743; M._rotk_bg_tick(); if (H[iw + 0x41F8] !== lv) return k; } return -1; }, [lv, frames]);
+  const run = (lv, frames) => p.evaluate(([lv, n]) => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); const T = window.__msgT || (window.__msgT = {});
+    for (let k = 0; k < n; k++) { window.__toff += 16.743; M._rotk_bg_tick(); if (window.__msgOn) { const t = H[iw + 0x6D14].toString(16) + '/' + H[iw + 0x6D16].toString(16); T[t] = (T[t] || 0) + 1; } if (H[iw + 0x41F8] !== lv) return k; } return -1; }, [lv, frames]);
+  const msgs = async (on) => p.evaluate((on) => { const r = window.__msgT; window.__msgT = {}; window.__msgOn = on; return r; }, on);
   const defeat = async (name, want) => {
     await p.evaluate(() => { window.__sarFind = 1; }); const v0 = await variant(); let n = await kill();
     // he comes out when a hero crosses the trigger zone at 372, 599-667 (record 0x05, group 5): walk across it from the west
@@ -95,14 +101,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       n = await kill(); }
     if (process.env.DBG) for (let t = 0; t < 5; t++) { await run(53, 60); log('  alive ' + JSON.stringify(await p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q), o = [];
         for (let g = 0; g < G; g++) { const gb = q + r16(q + 2 + 2 * g), m = r8(gb); for (let j = 0; j < m; j++) { const ra = gb + r16(gb + 2 + 2 * j);
-          if (r8(ra + 8) === 0x26) { const b = r32(ra); o.push(b ? [r16(b + 0x5A), r8(b + 0x62), r16(b + 0xAE), r16(b + 0xB2), r32(b).toString(16), r32(b + 4).toString(16), r32(b + 0xE8).toString(16)] : null); } } }
+          if (r8(ra + 8) === 0x26) { const b = r32(ra); o.push(b ? [r16(b + 0x5A), r8(b + 0x62), r16(b + 0xAE), r16(b + 0xB2), r32(b + 0x14).toString(16), r32(b + 0x18).toString(16), r32(b + 0xE8).toString(16)] : null); } } }
         return { o, me: pos(hero(me)), p2: pos(hero(me ^ 1)) };`)))); }
     await p.evaluate(() => { window.__sarFind = 0; }); if (n > 0 && n < 99) n = await kill();
-    if (!(n > 0 && n < 99)) log('saruman not out ' + JSON.stringify(n).slice(-300)); await p.evaluate(() => { window.__sarDie = 1; }); await kill(); await p.evaluate(() => { window.__sarDie = 0; }); let k = -1; for (let t = 0; t < 15 && k < 0; t++) { const r = await run(53, 120); if (r >= 0) k = t * 120 + r;
-      if (process.env.DBG) log('  sar ' + JSON.stringify(await p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q), o = [];
+    if (process.env.MSG) { await msgs(1); await run(53, 300); log('  msgs alive ' + JSON.stringify(await msgs(1))); }
+    if (!(n > 0 && n < 99)) log('saruman not out ' + JSON.stringify(n).slice(-300)); await p.evaluate(() => { window.__sarDie = 1; }); await kill(); await p.evaluate(() => { window.__sarDie = 0; }); if (process.env.MSG) await msgs(1); let k = -1; for (let t = 0; t < 15 && k < 0; t++) { const r = await run(53, 120); if (r >= 0) k = t * 120 + r;
+      if (process.env.DBG) for (const c of (P2 ? [0, 1] : [null])) { await p.evaluate((c) => { window.__core = c; }, c); log('  sar core ' + c + ' ' + JSON.stringify(await p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q), o = [];
         for (let g = 0; g < G; g++) { const gb = q + r16(q + 2 + 2 * g), m = r8(gb); for (let j = 0; j < m; j++) { const ra = gb + r16(gb + 2 + 2 * j);
           if (r8(ra + 8) === 0x26) { const b = r32(ra); o.push([g, j, b.toString(16), b ? [r16(b + 0x5A), r8(b + 0x62), r8(b + 0x64), r8(b + 0x61), r16(b + 0xAE), r16(b + 0xB2)] : null, [r8(ra + 9), r8(ra + 10)]]); } } }
-        return { o, nx: r8(0x030041F8), st: r8(0x030041B0) };`)))); } s = await settle(55, 90000);
+        return { o, nx: r8(0x030041F8), st: r8(0x030041B0), f: r32(0x03000000 + 0x4194) };`)))); } await p.evaluate(() => { window.__core = null; }); } if (process.env.MSG) log('  msgs dying ' + JSON.stringify(await msgs(0))); s = await settle(55, 90000);
     const v1 = await variant(); const arr = await p.evaluate(() => window.__wideM.HEAPU8[window.__wideM._rotk_iwram() + 0x3F68]);
     check(name, n > 0 && n < 99 && k >= 0 && s && s.lv === 55 && v1 === want(v0), { killed: n, frames: k, s, v0, v1, arrival: arr }); await shot('55-' + name.replace(/\W+/g, '-'));
   };
