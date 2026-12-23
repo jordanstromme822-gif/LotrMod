@@ -1781,3 +1781,22 @@ Saruman:
   the hit path (0x08014F38) when a+0xF0 == 0 and b+0xE8 & 0x10040400. Logged: the hero's +0xF0 is 0, Saruman's +0xF0 is
   0x26 and his +0xE8 0xD800D21D (0x800 clear, 0x10000000 set), so every check passes. The check is therefore never
   called for the pair: the next place is its caller's object pairing (who gets tested against the sword's box).
+
+### Wide engine on Windows, door walks, the Westfold's width (2026-12-23, Stromme)
+- The wide engine rebuilds on Windows (README "Windows build box", recomp/link/one/regen-win.sh). With CONFIG = the
+  live game-link.txt the link config is byte-identical to live; the .wasm is ~55 KB smaller and rotk-link.js differs only
+  in emscripten's main-loop code (newer emsdk). Region rebuilds on this PC: Paths, Moria, Harlond, Pelargir and Amon Sul
+  come out byte-identical to the live files; Dimholt and Minas Tirith differ.
+- tools/test/door-walk.js walks every door between regions in the real page (door-plan.py picks each start). The test
+  runs the game's frames itself (the engine's tick with a virtual clock), so a slow headless browser walks as far as a
+  real one. It falls back to a side-step round rocks, then to a start inside the box, which counts as a FAIL. CHAIN=1
+  starts each door from the last door's arrival. 1 player on v347: all 57 doors land at the exact arrival spot; 55 are
+  walked (Black Gate and Morgul Vale to Osgiliath need a side-step round rocks).
+- **The game keeps a level's width in 32 px cells in one byte, 0x03005878** (Isengard 0xE7 = 231 cells; the height is
+  16-bit at 0x03005864). The v333 Westfold was 268 cells (8576 px), which read as 12. It drew no ground (plain backdrop
+  with the page's rock layer), and its west arrival froze the hero. That was live since v333, never seen in the wide view.
+  Limit: **255 cells, 8160 px**; pack.py now refuses a wider region.
+- Westfold v348: KX 1.8 -> 1.7 (253 cells, 8096 px), the doors and arrivals follow from westfold_gen.py. Its west pass
+  was also walled in: the mountains' opening there was 200 px deep (the other two 700), so the arrival stood in a pocket.
+  walkcheck.py printed "reaches nothing else" yet "ALL OK"; it now fails a place cut off from all the others. The six
+  Westfold doors, in and out, walk in the wide view.

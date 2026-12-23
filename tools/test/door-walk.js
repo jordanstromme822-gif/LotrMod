@@ -67,9 +67,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.keyboard.up(key); return r >= 0; };
   const results = [];
   for (const d of doors) {
-    const t0 = Date.now(); const res = { door: d.from + '->' + (d.to || d.level), slot: d.slot, level: d.level, entry: d.entry };
+    const t0 = Date.now(); const res = { to: d.to, door: d.from + '->' + (d.to || d.level), slot: d.slot, level: d.level, entry: d.entry };
     try {
-      await travel(d.slot, d.via); let s = await settle(d.slot, 60000);
+      // CHAIN=1: when the last door led into this door's region, start from where it left the hero (no level change of ours)
+      const chained = process.env.CHAIN && results.length && results[results.length - 1].result.startsWith('PASS') && results[results.length - 1].to === d.from;
+      if (!chained) await travel(d.slot, d.via); let s = await settle(d.slot, 60000); res.chained = !!chained;
       if (!s || s.lv !== d.slot || s.st !== 1) { res.result = 'FAIL could not get into ' + d.from + ' ' + JSON.stringify(s); throw 0; }
       res.pickFrom = (await picks())[d.slot];
       const [bx, by, bw, bh] = d.door, cx = bx + bw / 2 | 0, cy = by + bh / 2 | 0;
@@ -77,7 +79,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const back = (xy, gap) => { const [x, y] = xy; return d.key === 'ArrowLeft' ? [Math.max(x, bx + bw + gap), y] : d.key === 'ArrowRight' ? [Math.min(x, bx - gap), y] : d.key === 'ArrowUp' ? [x, Math.max(y, by + bh + gap)] : [x, Math.min(y, by - gap)]; };
       const near = (gap) => back(d.key === 'ArrowLeft' || d.key === 'ArrowRight' ? [d.key === 'ArrowLeft' ? 0 : 1e9, cy] : [cx, d.key === 'ArrowUp' ? 0 : 1e9], gap);
       let how = null;
-      for (const [m, at, ms] of [...(d.moves || process.env.MOVES ? [['moves', () => d.start, 0]] : []), ['walk', (g) => back(d.start, g), 12000], ['near', near, 6000], ['diag', () => d.arr ? [d.arr[0], d.arr[1]] : d.start, 12000], ...['detour1', 'detour2', 'detour3', 'detour4'].map((m) => [m, () => d.start, 10000]), ['in', () => [cx, cy], 1500]]) {
+      if (chained) { const from = (await heroes())[0]; if (await hold(d.key, d.slot, 12000)) { how = 'chain'; res.walkedFrom = from; } else res.stuck_chain = [from, (await heroes())[0]]; }
+      if (!how) for (const [m, at, ms] of [...(d.moves || process.env.MOVES ? [['moves', () => d.start, 0]] : []), ['walk', (g) => back(d.start, g), 12000], ['near', near, 6000], ['diag', () => d.arr ? [d.arr[0], d.arr[1]] : d.start, 12000], ...['detour1', 'detour2', 'detour3', 'detour4'].map((m) => [m, () => d.start, 10000]), ['in', () => [cx, cy], 1500]]) {
         let xy, s1;
         for (const g of m === 'in' || m === 'diag' || m === 'moves' || m.startsWith('detour') ? [0] : [40, 80, 140]) {   // a warp that already sets the door off: start further back
           xy = at(g); await warp(xy[0], xy[1]); await sleep(700); s1 = await S();
@@ -115,6 +118,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       if (P2 && d.arrive && (!hs[1] || far(hs[1]) > 96)) bad.push('P2 ' + (hs[1] ? far(hs[1]) + ' px from the arrival' : 'missing'));
       if (how === 'in') bad.push('only from inside the box');
       res.result = bad.length ? 'FAIL ' + bad.join('; ') : how === 'walk' ? 'PASS' : 'PASS (' + how + ')';
+      if (process.env.PROBE) res.probe = await p.evaluate(fs.readFileSync(process.env.PROBE, 'utf8'));
       if (process.env.SHOTS) await p.screenshot({ path: path.join(out, d.from + '-' + d.level + '-' + d.entry + '.png') });
     } catch (e) { if (e !== 0) res.result = 'FAIL ' + (e && e.message || e); }
     log(res.result.padEnd(6).slice(0, 60), JSON.stringify(res));

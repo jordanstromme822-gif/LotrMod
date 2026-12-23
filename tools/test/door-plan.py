@@ -33,7 +33,10 @@ for r in rows:
     cands = []
     for a in arr[:3]:
         ax, ay = a[0], a[1]
-        for horiz in (abs(ax - cx) - bw // 2 > abs(ay - cy) - bh // 2, not (abs(ax - cx) - bw // 2 > abs(ay - cy) - bh // 2)):
+        h0 = abs(ax - cx) - bw // 2 > abs(ay - cy) - bh // 2
+        # a long thin box is walked into across its long side (a 840 x 40 pass is entered going up or down)
+        ways = (True,) if bh >= 2 * bw else (False,) if bw >= 2 * bh else (h0, not h0)
+        for horiz in ways:
             if horiz:   # walk left/right: line y up inside the box
                 sy = min(max(ay, by + 8), by + bh - 8); sx = ax
                 if bx <= sx <= bx + bw: continue
@@ -45,8 +48,11 @@ for r in rows:
             if walk_ok(n, sx, sy):
                 cands.append((0 if path_ok(n, (sx, sy), tgt) else 1, abs(sx - cx) + abs(sy - cy), [sx, sy], key, a[2]))
     if not cands:   # no arrival near (a one-way door): 48 px outside the box, on the side toward the region's middle
-        for (sx, sy, key) in ((bx + bw + 48, cy, 'ArrowLeft'), (bx - 48, cy, 'ArrowRight'), (cx, by + bh + 48, 'ArrowUp'), (cx, by - 48, 'ArrowDown')):
+        sides = [(bx + bw + 48, cy, 'ArrowLeft'), (bx - 48, cy, 'ArrowRight'), (cx, by + bh + 48, 'ArrowUp'), (cx, by - 48, 'ArrowDown')]
+        sides = sides[:2] if bh >= 2 * bw else sides[2:] if bw >= 2 * bh else sides
+        for (sx, sy, key) in sides:
             if walk_ok(n, sx, sy): cands.append((0 if path_ok(n, (sx, sy), (cx, cy)) else 1, 999, [sx, sy], key, (arr[0][2] if arr else 0)))
+        if not cands: cands = [(1, 999, [sx, sy], key, (arr[0][2] if arr else 0)) for (sx, sy, key) in sides[:1]]   # the grid here may be stale: try it anyway
     cands.sort(key=lambda c: (c[0], c[1]))
     if arr: r['arr'] = [arr[0][0], arr[0][1], arr[0][2]]   # the nearest arrival: door-walk.js's last walk is from there, diagonally
     if cands:

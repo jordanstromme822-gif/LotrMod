@@ -37,6 +37,9 @@ BLANK = 0
 R = Rom(rom_path)
 reg = pickle.load(open(os.path.join(rdir, 'region.pkl'), 'rb'))
 GA, GB, GC, W, H = reg['GA'], reg['GB'], reg['GC'], reg['W'], reg['H']
+# v348: the game keeps a level's width in 32 px cells in one byte (0x03005878; the height at 0x03005864 is 16-bit), so a
+# region wider than 255 cells (8160 px) wraps: the v333 Westfold, 268 cells, drew no ground and froze the hero
+assert W <= 255, 'region is %d cells (%d px) wide: the game holds at most 255 cells (8160 px)' % (W, W * 32)
 blocks = {b['name']: b for b in reg['blocks']}
 # PACK.json 'unblock': [[x0, y0, x1, y1] px, ...] spots of real ground there that are blocked become walkable (a mountain
 # pass opened for a door into the next region; mountains and stamped pieces, the 'key' tile, stay blocked)

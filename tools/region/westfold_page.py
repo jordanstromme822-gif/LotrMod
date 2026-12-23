@@ -37,8 +37,8 @@ if '--update' in sys.argv:   # v333: the Westfold rebuilt (grown): its screen si
     s = re.sub(r'"118":\[\d+,\d+\],', '"118":[%d,%d],' % (W, H), s, count=1)
     s = re.sub(r'const EE = \{"118":\[.*?\]\],', 'const EE = {"118":%s,' % json.dumps(ee, separators=(',', ':')), s, count=1); wr(n, s)
     n = '041-world3djs.html'; s = rd(n)
-    s, c = re.subn(r'\{ at: 118, src: "maps/x/R118\.webp\?v=\d+", w: \d+, h: \d+, of: \{ 118: \[0, 0\] \}, doors: \[.*?\] \}',
-                   '{ at: 118, src: "maps/x/R118.webp?v=%s", w: %d, h: %d, of: { 118: [0, 0] }, doors: [%s] }' % (V, W, H, wdoors), s); assert c == 1
+    s, c = re.subn(r'\{ at: 118, (?:region: "Westfold", )?src: "maps/x/R118\.webp\?v=\d+", w: \d+, h: \d+, of: \{ 118: \[0, 0\] \}, doors: \[.*?\] \}',
+                   '{ at: 118, region: "Westfold", src: "maps/x/R118.webp?v=%s", w: %d, h: %d, of: { 118: [0, 0] }, doors: [%s] }' % (V, W, H, wdoors), s); assert c == 1
     if '--r51' in sys.argv: s, c = re.subn(r'maps/x/R51\.webp\?v=\d+', 'maps/x/R51.webp?v=%s' % V, s); assert c == 1   # Isengard's picture with the Westfold road
     wr(n, s); print('updated W', W, 'H', H, 'doors', mid, 'EE', ee); sys.exit()
 

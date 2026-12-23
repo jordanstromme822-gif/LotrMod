@@ -11,7 +11,7 @@ L = lambda pts: [[x + OX, y + OY] for x, y in pts]
 # (TT III 7-8): the Westfold's farms and the road that runs from the Fords of Isen east to Edoras; the White Mountains'
 # northern spurs close it in the south. No level of the game is this country: level slot 118 (an empty Amon Sul level the
 # game never loads) holds it, all of its ground grown from the Rohan levels' own tiles.
-KX, KY = 1.8, 1.5                     # v333: grown from the 4400 x 2600 draft to ~7900 x 3900 (the walk from pass to pass)
+KX, KY = 1.7, 1.5                     # v333: grown from the 4400 x 2600 draft (1.8 x, v348: 1.7 so the map stays under the game's 255-cell = 8160 px width, a byte at 0x03005878)
 S = lambda x, y: (round(x * KX), round(y * KY))
 W_, H_ = S(4400, 2600)                # design size
 POLY = [(0, 1380), (260, 1180), (820, 900), (1500, 640), (1840, 380), (1860, 0), (2240, 0), (2300, 380), (2700, 620),
@@ -57,7 +57,8 @@ open(T + 'westfold.region.json', 'w').write(json.dumps(region, indent=1))
 m = json.load(open(T + 'edoras.mountains.json'))
 for k in [k for k in m if k.startswith('why')] + ['river_water', 'water_tone']: m.pop(k, None)
 PASS = 260
-m.update({"open": [r(-40, WEST_Y - PASS // 2) + r(200, WEST_Y + PASS // 2), [WR - 700, EAST_Y - PASS // 2 + SY, WR + 40, EAST_Y + PASS // 2 + SY],
+m.update({"open": [r(-40, WEST_Y - PASS // 2) + r(700, WEST_Y + PASS // 2),   # v348: 700 deep as the other two (200 left the west arrival walled in)
+                   [WR - 700, EAST_Y - PASS // 2 + SY, WR + 40, EAST_Y + PASS // 2 + SY],
                    r(NORTH_X - PASS // 2, -40) + r(NORTH_X + PASS // 2, 700)],
           "why": "The White Mountains' northern spurs round the vale, grey limestone as at Helm's Deep and Edoras; key colour palette 7 index 8 (no Rohan tile uses it; row 14 is the sky bank the day cycle rewrites)",
           "why_open": "the three passes where the roads leave: west to Helm's Deep, east to Edoras, north to Isengard"})
