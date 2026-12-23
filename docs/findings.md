@@ -1590,3 +1590,27 @@ arrival entry 4). The story goes on from there through the campfires.
   - Smeagol through Bonus Maps -> Moria (82): no camp, and no journey written.
   - Not tested here (needs the Wide engine and regions): the arrival spot at the waypoint fire in the region, the
     Travel list's "Your journey" entry, P2 placed beside, online.
+
+### The journey can't be overwritten (v347, 2026-12-22)
+- v346 went live 2026-12-22 (Jordan's go): 1797982974-077a.
+- Fixed:
+  - **The account copy could be wiped.** A device that wrote its campfire memory before reading the account copy (a
+    fresh device lighting the camp fire) skipped the account's journeys because its own copy looked newer, and then
+    wrote its empty journeys back. Journeys are now [level, time] per hero and merge per hero by time. The page writes
+    the account copy back only when it has newer journeys.
+  - **P2's journey:** P2 plays in P1's level, and P2's slot is saved with P1's level. P2's saved hero now gets the same
+    journey (set at the load and followed after it, as for P1).
+  - **The camp region** is 30, 31, 32 and 34 (Dunharrow's merged Camps, Campsite, Hills and Plateau; 31 is also the
+    alias slot). v346 left out 30 and 34.
+- tools/test/camp-journey.js (headless, a copy of Jordan's save, a mock account that keeps what the page writes):
+  17 checks, all pass:
+  - Eowyn loads into camp with journey 113.
+  - Save on exit in camp runs (ASRES 1, the slot records 32) and the journey stays 113.
+  - The pause menu's Save Game in camp writes the slot (32) and the journey stays 113. The account copy holds 113.
+  - Reload on the same device: camp, journey 113.
+  - Another device (no localStorage, account copy only), with the account's answer held back until after the page
+    has written its own campfire memory: 0 before the read, 113 after it, and the account still holds 113.
+  - In play, levels 30, 31, 34 and 32 leave the journey alone (51 before, 51 after), while a story level (51) does
+    become the journey. The classic view has no regions, and warping into 31/34 stops its core, so these are checked
+    through the level bytes the page reads.
+  - Not covered headless: P2 itself (needs the link engine). The P2 path is the same code with P2's slot key.
