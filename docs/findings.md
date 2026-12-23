@@ -1614,3 +1614,18 @@ arrival entry 4). The story goes on from there through the campfires.
     become the journey. The classic view has no regions, and warping into 31/34 stops its core, so these are checked
     through the level bytes the page reads.
   - Not covered headless: P2 itself (needs the link engine). The P2 path is the same code with P2's slot key.
+
+### Door graph between regions (2026-12-22, Phase 2 Step 4, part 1)
+- tools/test/door-graph.py checks every door in tools/region/*.pack.json, statically. For each door it checks:
+  - the door's (level, entry) picks a region; shared slots 118/119/120 pick theirs by the arrival entries, as the
+    page's 'entries' do;
+  - that region has an arrival for the entry;
+  - the way back exists.
+- Result: 57 passes, all lead to a region with a matching arrival, 0 fails. These are one way, all by design:
+  - Dunharrow's north pass goes to Edoras entry 0, Edoras' own start.
+  - Pelargir goes to the Anduin entry 0.
+  - The Cirith Ungol pass goes to the Morgul Vale entry 3; the Morgul Vale has no door back to Cirith.
+- pack.py asserts, when it builds a region, that both players' arrival spots are walkable. The running game
+  (region swap, arrival, slot sharer pick, picture) still needs the Wide engine. Its files (wide/rotk-link-0/1/2.wasm,
+  13.9 MB each) can't come out of the artifact here: read_file serves up to 4 MB. Building it needs emsdk and
+  gbarecomp (github.com/mstan/gbarecomp), neither on this PC.
