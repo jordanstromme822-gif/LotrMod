@@ -36,7 +36,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // boot: 1P through the title menu (Enter: Load Game, first slot); 2P starts linked in its level
   for (let t0 = Date.now(); Date.now() - t0 < 240000;) { const s = await S(); if (s.st === 1 && !s.load) break; if (!P2 && s.st !== 1) await p.keyboard.press('Enter'); await sleep(2500); }
   log('booted', JSON.stringify(await S()));
-  const R = `const M = window.__wideM, iw = M._rotk_iwram(), ew = M._rotk_ewram(), H = M.HEAPU8;
+  const R = `const M = window.__wideM, lk = window.__core != null && M._rotk_link_iwram, iw = lk ? M._rotk_link_iwram(window.__core) : M._rotk_iwram(), ew = lk ? M._rotk_link_ewram(window.__core) : M._rotk_ewram(), H = M.HEAPU8;
     const r8 = a => a >= 0x03000000 ? H[iw + a - 0x03000000] : H[ew + a - 0x02000000]; const w8 = (a, v) => { if (a >= 0x03000000) H[iw + a - 0x03000000] = v; else H[ew + a - 0x02000000] = v; };
     const r16 = a => r8(a) | r8(a+1) << 8; const r32 = a => (r8(a) | r8(a+1) << 8 | r8(a+2) << 16 | r8(a+3) << 24) >>> 0;
     const me = r8(0x03003f59) & 1; const hero = (i) => { const o = r32(0x03003c00 + i * 0x1ac); return o >>> 24 === 2 ? o : 0; };
@@ -79,28 +79,39 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   }
   // 4 Saruman's defeat (his HP written to 0, as orthanc-look.js SARHP): the defeat guard (the hall's script 13) keeps the
   // story for every hero but Aragorn's part (variant 2): op 19 down to level 55 entry 1, the variant as it was; the hall lights
-  const kill = () => p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q); let n = 0; const kinds = [];
+  const onCores = async (f) => { if (!P2) return f(); let r; for (const c of [1, 0]) { await p.evaluate((c) => { window.__core = c; }, c); r = await f(); } await p.evaluate(() => { window.__core = null; }); return r; };
+  const kill = () => onCores(() => kill1());
+  const kill1 = () => p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q); let n = 0; const kinds = [];
     for (let g = 0; g < G; g++) { const gb = q + r16(q + 2 + 2 * g), m = r8(gb); for (let k = 0; k < m; k++) { const ra = gb + r16(gb + 2 + 2 * k);
       kinds.push(r8(ra + 8).toString(16) + '@' + (r32(ra) >>> 0).toString(16));
-      if (r8(ra + 8) === 0x26) { const o = r32(ra); if (o >>> 24 === 2 || o >>> 24 === 3) { w8(o + 0x5A, 0); w8(o + 0x5B, 0); if (window.__sarDie) { w8(o + 0x62, 6); w8(o + 0x64, r8(o + 0x64) | 2); } n++;   /* as 0x08011330 does at 0 HP */ } } } } return n || [q.toString(16), G, kinds.join(' ')];`));
+      if (r8(ra + 8) === 0x26) { const o = r32(ra); if (o >>> 24 === 2 || o >>> 24 === 3) { if (!window.__sarFind) { w8(o + 0x5A, 0); w8(o + 0x5B, 0); } if (window.__sarDie) { w8(o + 0x62, 6); w8(o + 0x64, r8(o + 0x64) | 2); } n++;   /* as 0x08011330 does at 0 HP */ } } } } return n || [q.toString(16), G, kinds.join(' ')];`));
   const variant = () => p.evaluate(new Function(R + 'return r8(0x03003240);'));
   const run = (lv, frames) => p.evaluate(([lv, n]) => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); for (let k = 0; k < n; k++) { window.__toff += 16.743; M._rotk_bg_tick(); if (H[iw + 0x41F8] !== lv) return k; } return -1; }, [lv, frames]);
   const defeat = async (name, want) => {
-    const v0 = await variant(); let n = await kill();
+    await p.evaluate(() => { window.__sarFind = 1; }); const v0 = await variant(); let n = await kill();
     // he comes out when a hero crosses the trigger zone at 372, 599-667 (record 0x05, group 5): walk across it from the west
     for (let t = 0; t < 3 && !(n > 0 && n < 99); t++) { await warp(320, 630 + 10 * t); await hold('ArrowRight', 53, 1500);
       for (let w = 0; w < 20 && (await S()).st !== 1; w++) await run(53, 120);   // a talk scene: let it play
       n = await kill(); }
-    if (!(n > 0 && n < 99)) log('saruman not out ' + JSON.stringify(n).slice(-300)); await p.evaluate(() => { window.__sarDie = 1; }); await kill(); await p.evaluate(() => { window.__sarDie = 0; }); const k = await run(53, 1800); s = await settle(55, 90000);
+    if (process.env.DBG) for (let t = 0; t < 5; t++) { await run(53, 60); log('  alive ' + JSON.stringify(await p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q), o = [];
+        for (let g = 0; g < G; g++) { const gb = q + r16(q + 2 + 2 * g), m = r8(gb); for (let j = 0; j < m; j++) { const ra = gb + r16(gb + 2 + 2 * j);
+          if (r8(ra + 8) === 0x26) { const b = r32(ra); o.push(b ? [r16(b + 0x5A), r8(b + 0x62), r16(b + 0xAE), r16(b + 0xB2), r32(b).toString(16), r32(b + 4).toString(16), r32(b + 0xE8).toString(16)] : null); } } }
+        return { o, me: pos(hero(me)), p2: pos(hero(me ^ 1)) };`)))); }
+    await p.evaluate(() => { window.__sarFind = 0; }); if (n > 0 && n < 99) n = await kill();
+    if (!(n > 0 && n < 99)) log('saruman not out ' + JSON.stringify(n).slice(-300)); await p.evaluate(() => { window.__sarDie = 1; }); await kill(); await p.evaluate(() => { window.__sarDie = 0; }); let k = -1; for (let t = 0; t < 15 && k < 0; t++) { const r = await run(53, 120); if (r >= 0) k = t * 120 + r;
+      if (process.env.DBG) log('  sar ' + JSON.stringify(await p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q), o = [];
+        for (let g = 0; g < G; g++) { const gb = q + r16(q + 2 + 2 * g), m = r8(gb); for (let j = 0; j < m; j++) { const ra = gb + r16(gb + 2 + 2 * j);
+          if (r8(ra + 8) === 0x26) { const b = r32(ra); o.push([g, j, b.toString(16), b ? [r16(b + 0x5A), r8(b + 0x62), r8(b + 0x64), r8(b + 0x61), r16(b + 0xAE), r16(b + 0xB2)] : null, [r8(ra + 9), r8(ra + 10)]]); } } }
+        return { o, nx: r8(0x030041F8), st: r8(0x030041B0) };`)))); } s = await settle(55, 90000);
     const v1 = await variant(); const arr = await p.evaluate(() => window.__wideM.HEAPU8[window.__wideM._rotk_iwram() + 0x3F68]);
     check(name, n > 0 && n < 99 && k >= 0 && s && s.lv === 55 && v1 === want(v0), { killed: n, frames: k, s, v0, v1, arrival: arr }); await shot('55-' + name.replace(/\W+/g, '-'));
   };
     // Eowyn's part 1 (variant 4) has him: the guard keeps variant 4
-  await p.evaluate(new Function(R + 'w8(0x03003240, 4);')); await travel(53, 0); s = await settle(53, 90000);
+  await onCores(() => p.evaluate(new Function(R + 'w8(0x03003240, 4);'))); await travel(53, 0); s = await settle(53, 90000);
   await defeat('defeat keeps the story (variant 4)', (v0) => v0);
   check('hall lit', ((await lit()) & 16) === 16, await lit());
   // Aragorn's part: variant 2 gets the game's own ending (variant 3)
-  await p.evaluate(new Function(R + 'w8(0x03003240, 2);')); await travel(53, 0); s = await settle(53, 90000);
+  await onCores(() => p.evaluate(new Function(R + 'w8(0x03003240, 2);'))); await travel(53, 0); s = await settle(53, 90000);
   check('hall as Aragorn (variant 2)', s && s.lv === 53 && (await variant()) === 2, { s, v: await variant() });
   await defeat('defeat in Aragorn part runs the ending', () => 3);
   // 5 Isengard, in front of the tower: the lit bands on it

@@ -1812,3 +1812,11 @@ Saruman:
   heroes' HP up before each door.
 - Online pair (tools/test/online-pair.js, ROM=..., the backup save): hosted at Isengard (51) and in the Dunharrow camp
   (32), with the host walking. Both games stay in sync (same hashes before and after).
+- v347 went live 2026-12-23 09:46Z (Jordan's go): 1798019176-5953 (the journey fix only).
+- v348 build (Westfold + Orthanc) in lotrmod-work/site-v348: index.html, maps/x/R118data.wasm, R118.webp,
+  M118data.wasm, M118g.png, M118r.png and R57data.wasm.
+- Old 2-player issues, both also on live v347, so not caused by v348:
+  - Saruman's death written from the test (HP 0, dying state; on both link cores) freezes him in state 6 in 2
+    players, on live's own hall too. In 1 player the same write ends the level. Not yet tried with real hits.
+  - A long 2-player door run (20+ level changes by test travel) ends in a wasm "unreachable" trap around
+    Morgul/Morgai/Gorgoroth, on live too. Each of those doors passes on its own.
