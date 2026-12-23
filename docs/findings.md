@@ -1695,3 +1695,44 @@ sizes and tile sets from tools/join/cells.py, and headless runs with Jordan's sa
    - Tile budget: two tower levels of one set fit one region's 1,019 tiles; still to measure.
 - Open: trace Saruman's trigger (above) before building, and check that the stones (0x2D) and the 0x26 record work
   outside their own level's block.
+
+### Orthanc build, part 1: Saruman traced (2026-12-23, classic view, Jordan's save copy)
+tools/test/orthanc-look.js loads heroes from the save copy and changes level. Options:
+- LV, HOLD: the level and how long to wait in it.
+- TO=x,y: move the hero there.
+- FIGHT=n: stay next to Saruman and swing.
+- STONES: break the 14 stones from every side.
+- SARHP=v: write Saruman's HP.
+- SAVEDIFF: save after the fight and write the file.
+- It also logs every record with its live object (kind, position).
+
+Hero memory: current HP is at 0x03003D7C (0x3C00 + 0x17C, as the page's HUD reads it); max HP is at 0x03003CD0.
+
+Saruman:
+- **Trigger:** the trigger zone at 372,599 (record 0x05, 1 x 68 px; byte 13 = group 5, script 6) spawns group 5.
+  Group 5 is the record 0x26, an object of kind 62: Saruman, 100 HP, 450 XP. His HP is the object's +0x5A.
+- **Who gets him:** he appears in both parts: Éowyn (variant 4, part 1) and Frodo (variant 6, part 2). His art is
+  the game's own, a white robe.
+- **Not yet found: how he is beaten in play.**
+  - Swinging next to him for 100 rounds, with Éowyn (level 5) and with Aragorn (level 9) at full HP, leaves him at
+    100 HP.
+  - The 14 stones (0x2D, kind 74, 1 HP) break to sword hits from the right side. Breaking all 14 changes nothing on
+    his HP. Setting the stones' HP field to 0 doesn't break them (a hit does).
+  - His object shows no field that changes from intact stones to broken ones, apart from position and animation.
+  - Next step: read the code. That needs a disassembler (capstone, a pip download), so it waits for the owner's OK.
+- **His defeat (SARHP=0) runs the game's own ending, whatever the hero:**
+  - variant -> 3;
+  - level change to 55 Tower Base (mode 4), where part 3 (Gandalf's parley) ends with op 19 -> 50 Campsite.
+  - For Éowyn, the save then differs from the copy in her slot only. Bytes:
+    - 0x67 variant 4 -> 3;
+    - 0x68 level 113 -> 50;
+    - 0x6C 1 -> 0;
+    - 0x40-41 +450 (his experience);
+    - 0x4C (HP);
+    - 0x52 +1;
+    - the checksum.
+  - The file header (story progress) and every other slot are unchanged.
+  - So the story fields at risk are the variant and the level (and the arrival). The guard (only variant 2 gets the
+    ending) covers both. The experience and the +1 counter are a normal kill's.
+- Approved for the build: the guard, and Orthanc's hall at the region's origin (0,0) with Tower Levels' floors
+  stacked below it, so Saruman's absolute roaming spots stay valid.
