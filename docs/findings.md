@@ -1800,3 +1800,15 @@ Saruman:
   was also walled in: the mountains' opening there was 200 px deep (the other two 700), so the arrival stood in a pocket.
   walkcheck.py printed "reaches nothing else" yet "ALL OK"; it now fails a place cut off from all the others. The six
   Westfold doors, in and out, walk in the wide view.
+- **Saruman's defeat in the Orthanc region (found and fixed before going live).** His record (0x26, in 53 and 55) names
+  the script his defeat runs at bytes 9-10 (group, script), as the Witch King's 0x28 does: 53 part 1 runs 14, part 2
+  runs 2, and 55's are 0 0. level_scripts.py counted 0x26 as having no references, so the merged hall kept the raw 14
+  and ran the region's own script 14: his defeat ended nothing. RECS now reads 0x26 as ('gs', 9). Isengard is
+  unchanged (55's are zero). tools/test/orthanc-play.js tests it in the wide view. It walks across his trigger at
+  372,599, writes his HP 0 and sets him dying as 0x08011330 does, then waits for the level change.
+  - Live v347 (the game's own hall): variant 4 -> 3 and level 55, which is the story overwrite the guard is for.
+  - v348 region: variant 4 stays 4, level 55 entry 1, and the hall lights; Aragorn's variant 2 -> 3 (his ending).
+- 2 players: door-walk.js runs the page's own P2 follower (012's loop) after each test-driven frame, and tops both
+  heroes' HP up before each door.
+- Online pair (tools/test/online-pair.js, ROM=..., the backup save): hosted at Isengard (51) and in the Dunharrow camp
+  (32), with the host walking. Both games stay in sync (same hashes before and after).

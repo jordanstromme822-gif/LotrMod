@@ -75,6 +75,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.keyboard.up(key); return r >= 0; };
   const results = [];
   for (const d of doors) {
+    // test only: both heroes at full HP before each door (a long run through enemy land otherwise ends in a game over)
+    await p.evaluate(() => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); for (let i = 0; i < 2; i++) { const b = iw + 0x3C00 + i * 0x1AC; H[b + 0x17C] = H[b + 0xD0]; H[b + 0x17D] = H[b + 0xD1]; } }).catch(() => {});
     const t0 = Date.now(); const res = { to: d.to, door: d.from + '->' + (d.to || d.level), slot: d.slot, level: d.level, entry: d.entry };
     try {
       // CHAIN=1: when the last door led into this door's region, start from where it left the hero (no level change of ours)

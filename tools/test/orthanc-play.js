@@ -60,8 +60,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const shot = (n) => p.screenshot({ path: path.join(out, n + '.png') });
   const lit = () => p.evaluate(() => window.__orthancLit ? window.__orthancLit() : null);
   const check = (name, ok, info) => log((ok ? 'PASS ' : 'FAIL ') + name + ' ' + JSON.stringify(info || ''));
+  let s, hs; if (!process.env.DEFEATONLY) {
   // 1 the Tower Levels at the Tower Door arrival (entry 0)
-  await travel(57, 0); let s = await settle(57, 90000); let hs = await heroes();
+  await travel(57, 0); s = await settle(57, 90000); hs = await heroes();
   check('tower levels load', s && s.lv === 57 && s.st === 1, { s, hs }); await shot('57-room1');
   const h0 = hs[0]; await hold('ArrowRight', 57, 1500); const h1 = (await heroes())[0];
   check('hero walks in room 1', h1 && h0 && (h1[0] !== h0[0] || h1[1] !== h0[1]), { h0, h1 });
@@ -75,8 +76,33 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('hall loads', s && s.lv === 53 && s.st === 1, { s, hs, variant: await p.evaluate(() => window.__wideM.HEAPU8[window.__wideM._rotk_iwram() + 0x3240]) }); await shot('53-hall');
   const g0 = hs[0]; await hold('ArrowDown', 53, 1500); const g1 = (await heroes())[0]; check('hero walks in the hall', g1 && (g1[0] !== g0[0] || g1[1] !== g0[1]), { g0, g1 });
   check('hall still dark', ((await lit()) & 16) === 0, await lit());
-  // 4 the way down after Saruman (the defeat guard's op 19 to level 55): the hall lights
-  await travel(55, 1); s = await settle(55, 90000); check('down to level 55', s && s.lv === 55, s); check('hall lit', ((await lit()) & 16) === 16, await lit()); await shot('55');
+  }
+  // 4 Saruman's defeat (his HP written to 0, as orthanc-look.js SARHP): the defeat guard (the hall's script 13) keeps the
+  // story for every hero but Aragorn's part (variant 2): op 19 down to level 55 entry 1, the variant as it was; the hall lights
+  const kill = () => p.evaluate(new Function(R + `const q = r32(0x03003234), G = r16(q); let n = 0; const kinds = [];
+    for (let g = 0; g < G; g++) { const gb = q + r16(q + 2 + 2 * g), m = r8(gb); for (let k = 0; k < m; k++) { const ra = gb + r16(gb + 2 + 2 * k);
+      kinds.push(r8(ra + 8).toString(16) + '@' + (r32(ra) >>> 0).toString(16));
+      if (r8(ra + 8) === 0x26) { const o = r32(ra); if (o >>> 24 === 2 || o >>> 24 === 3) { w8(o + 0x5A, 0); w8(o + 0x5B, 0); if (window.__sarDie) { w8(o + 0x62, 6); w8(o + 0x64, r8(o + 0x64) | 2); } n++;   /* as 0x08011330 does at 0 HP */ } } } } return n || [q.toString(16), G, kinds.join(' ')];`));
+  const variant = () => p.evaluate(new Function(R + 'return r8(0x03003240);'));
+  const run = (lv, frames) => p.evaluate(([lv, n]) => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); for (let k = 0; k < n; k++) { window.__toff += 16.743; M._rotk_bg_tick(); if (H[iw + 0x41F8] !== lv) return k; } return -1; }, [lv, frames]);
+  const defeat = async (name, want) => {
+    const v0 = await variant(); let n = await kill();
+    // he comes out when a hero crosses the trigger zone at 372, 599-667 (record 0x05, group 5): walk across it from the west
+    for (let t = 0; t < 3 && !(n > 0 && n < 99); t++) { await warp(320, 630 + 10 * t); await hold('ArrowRight', 53, 1500);
+      for (let w = 0; w < 20 && (await S()).st !== 1; w++) await run(53, 120);   // a talk scene: let it play
+      n = await kill(); }
+    if (!(n > 0 && n < 99)) log('saruman not out ' + JSON.stringify(n).slice(-300)); await p.evaluate(() => { window.__sarDie = 1; }); await kill(); await p.evaluate(() => { window.__sarDie = 0; }); const k = await run(53, 1800); s = await settle(55, 90000);
+    const v1 = await variant(); const arr = await p.evaluate(() => window.__wideM.HEAPU8[window.__wideM._rotk_iwram() + 0x3F68]);
+    check(name, n > 0 && n < 99 && k >= 0 && s && s.lv === 55 && v1 === want(v0), { killed: n, frames: k, s, v0, v1, arrival: arr }); await shot('55-' + name.replace(/\W+/g, '-'));
+  };
+    // Eowyn's part 1 (variant 4) has him: the guard keeps variant 4
+  await p.evaluate(new Function(R + 'w8(0x03003240, 4);')); await travel(53, 0); s = await settle(53, 90000);
+  await defeat('defeat keeps the story (variant 4)', (v0) => v0);
+  check('hall lit', ((await lit()) & 16) === 16, await lit());
+  // Aragorn's part: variant 2 gets the game's own ending (variant 3)
+  await p.evaluate(new Function(R + 'w8(0x03003240, 2);')); await travel(53, 0); s = await settle(53, 90000);
+  check('hall as Aragorn (variant 2)', s && s.lv === 53 && (await variant()) === 2, { s, v: await variant() });
+  await defeat('defeat in Aragorn part runs the ending', () => 3);
   // 5 Isengard, in front of the tower: the lit bands on it
   await travel(51, 4); s = await settle(51, 90000); check('isengard', s && s.lv === 51, s);
   for (const y of [10150, 9950, 9800]) { await warp(5736, y); await sleep(3000);   // the camera on the tower (the horns layer, 656 x 576 from 5408, 9696)
