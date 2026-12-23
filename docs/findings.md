@@ -1777,3 +1777,7 @@ Saruman:
   (glow while the party is on a floor, lit once cleared) needs the wide view, so it waits for the engine.
 - Saruman still takes no damage in the classic view, even walked up to normally (about 300 swings logged with his
   +0xE8 / +0x62 / +0x69: never the 0x40 immune bit). Next: the swing's target search (0x08014E08, 0x08010094).
+- The swing's contact check 0x08014E08(a, b) read further: it skips b when b+0xE8 & 0x800, or b+0xF0 == 0x14, then takes
+  the hit path (0x08014F38) when a+0xF0 == 0 and b+0xE8 & 0x10040400. Logged: the hero's +0xF0 is 0, Saruman's +0xF0 is
+  0x26 and his +0xE8 0xD800D21D (0x800 clear, 0x10000000 set), so every check passes. The check is therefore never
+  called for the pair: the next place is its caller's object pairing (who gets tested against the sword's box).
