@@ -1,0 +1,85 @@
+// node tools/test/orthanc-play.js <siteDir> <rom> <saveJson> <outDir>  -- the Orthanc interior region in the wide view,
+// headless (v348, 2026-12-23): the Tower Levels and the hall load (slot 57, alias 53) and can be walked in, the window
+// bands' watcher lights the floors the party has climbed past and the hall on the way down to level 55, and Isengard's
+// tower shows them (pictures). P2=a,b for 2 players. Same page set-up as door-walk.js; nothing leaves this PC.
+const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const [dir, rom, saveF, out] = process.argv.slice(2);
+fs.mkdirSync(out, { recursive: true });
+const mime = f => f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : f.endsWith('.wasm') ? 'application/wasm' : f.endsWith('.png') ? 'image/png' : f.endsWith('.json') ? 'application/json' : f.endsWith('.webp') ? 'image/webp' : f.endsWith('.css') ? 'text/css' : 'text/plain';
+const log = (...a) => { const t = a.join(' '); console.log(t); fs.appendFileSync(path.join(out, 'log.txt'), t + '\n'); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+  const ctx = await b.newContext({ viewport: { width: 844, height: 390 } });
+  await ctx.route('**/*', async r => { const u = new URL(r.request().url()); if (u.hostname !== 'site.test') return r.abort();
+    let f = path.join(dir, decodeURIComponent(u.pathname)); if (u.pathname === '/') f = path.join(dir, 'index.html');
+    try { await r.fulfill({ status: 200, body: fs.readFileSync(f), headers: { 'content-type': mime(f) } }); } catch (e) { await r.fulfill({ status: 404, body: '' }); } });
+  const sv = JSON.parse(fs.readFileSync(saveF)); const save = typeof sv.data === 'string' ? JSON.parse(sv.data) : sv.data || sv;
+  const P2 = process.env.P2;
+  await ctx.addInitScript(([save, p2]) => {
+    if (location.hostname !== 'site.test') return;
+    try { if (!sessionStorage.getItem('__init')) { localStorage.setItem('rotk-wide-sav', JSON.stringify(save)); if (p2) { const [a, c] = p2.split(','); sessionStorage.setItem('rotk-p2', JSON.stringify({ p1: +a, p2: +c, level: 51 })); } sessionStorage.setItem('__init', '1'); } } catch (e) {}
+    const db = { doc: () => ({ get: async () => ({ exists: false, data: () => null }), set: async () => {}, update: async () => {} }), collection: () => ({ get: async () => ({ docs: [] }) }) };
+    window.claude = { use: async (n) => n === 'db' ? db : n === 'user' ? { id: async () => 'u_test', name: async () => 'Test' } : null };
+  }, [save, P2 || '']);
+  const p = await ctx.newPage(); await p.addInitScript(() => { const pn = performance.now.bind(performance); window.__toff = 0; performance.now = () => pn() + window.__toff; });
+  p.on('response', r => { if (r.status() === 404) log('404', r.url().slice(0, 120)); });
+  p.on('pageerror', e => log('pageerror', e.message));
+  p.on('console', m => { const t = m.text(); if (/error|fail|couldn/i.test(t) && !/GL Driver|GPU stall|Failed to load resource/.test(t)) log('console', t.slice(0, 200)); });
+  await p.goto('https://site.test/');
+  await p.setInputFiles('#rom', rom);
+  await p.waitForFunction(() => !document.getElementById('play').disabled || (document.querySelector('#hub [data-h="off"]') && !document.querySelector('#hub [data-h="off"]').disabled), null, { timeout: 180000 });
+  if (await p.$('#hub:not([hidden])')) await p.click('#hub [data-h="off"]'); else await p.click('#play');
+  await p.waitForFunction(() => window.__wideM && window.GbrHost && GbrHost.frames > 30, null, { timeout: 240000 });
+  const S = () => p.evaluate(() => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); const el = document.getElementById('p2Load'); const rs = window.__regionsState;
+    return { st: H[iw + 0x41B0], lv: H[iw + 0x4174], nx: H[iw + 0x41F8], load: !!(el && !el.hidden), held: !!(rs && rs.held), link: !!(M._rotk_link_on && M._rotk_link_on()) }; });
+  // boot: 1P through the title menu (Enter: Load Game, first slot); 2P starts linked in its level
+  for (let t0 = Date.now(); Date.now() - t0 < 240000;) { const s = await S(); if (s.st === 1 && !s.load) break; if (!P2 && s.st !== 1) await p.keyboard.press('Enter'); await sleep(2500); }
+  log('booted', JSON.stringify(await S()));
+  const R = `const M = window.__wideM, iw = M._rotk_iwram(), ew = M._rotk_ewram(), H = M.HEAPU8;
+    const r8 = a => a >= 0x03000000 ? H[iw + a - 0x03000000] : H[ew + a - 0x02000000]; const w8 = (a, v) => { if (a >= 0x03000000) H[iw + a - 0x03000000] = v; else H[ew + a - 0x02000000] = v; };
+    const r16 = a => r8(a) | r8(a+1) << 8; const r32 = a => (r8(a) | r8(a+1) << 8 | r8(a+2) << 16 | r8(a+3) << 24) >>> 0;
+    const me = r8(0x03003f59) & 1; const hero = (i) => { const o = r32(0x03003c00 + i * 0x1ac); return o >>> 24 === 2 ? o : 0; };
+    const put = (o, x, y) => { for (const b of [0xac, 0xb4, 0xcc]) { w8(o+b+2, x & 255); w8(o+b+3, x >> 8); w8(o+b+6, y & 255); w8(o+b+7, y >> 8); } };
+    const pos = (o) => o ? [r16(o+0xae), r16(o+0xb2)] : null;`;
+  const heroes = () => p.evaluate(new Function(R + 'return [pos(hero(me)), pos(hero(me ^ 1))];'));
+  const warp = (x, y) => p.evaluate(new Function('xy', R + `const [x, y] = xy; put(hero(me), x, y); const o2 = hero(me ^ 1); if (o2) put(o2, x + (${'xy[2]'} || 0), y + (xy[3] || 0));
+      // a warp leaves an object 90 px in front of the hero that blocks walking (test only): move it away
+      const hx = x, hy = y; for (let a = 0x02000000; a < 0x02040000 - 0xb4; a += 4) { if (a === hero(0) || a === hero(1)) continue; const dx = r16(a+0xae) - hx, dy = r16(a+0xb2) - hy;
+        if ((dx === 0 && Math.abs(dy) === 90) || (dy === 0 && Math.abs(dx) === 90)) { const y2 = hy - 2 * dy, x2 = hx - 2 * dx; w8(a+0xae, x2 & 255); w8(a+0xaf, x2 >> 8); w8(a+0xb2, y2 & 255); w8(a+0xb3, y2 >> 8); } }`), [x, y, 0, 0]);
+  const travel = (lv, entry) => p.evaluate(([lv, entry]) => { const M = window.__wideM, H8 = M.HEAPU8, iw = M._rotk_iwram(); const w32 = (o, v) => { for (let i = 0; i < 4; i++) H8[iw + o + i] = (v >>> (8 * i)) & 255; };
+    H8[iw + 0x3F68] = entry; H8[iw + 0x3F69] = entry; w32(0x41F8, lv); w32(0x41F4, 0); w32(0x41F0, 0x81); }, [lv, entry]);
+  const settle = async (lv, ms) => { const t0 = Date.now(); let s; while (Date.now() - t0 < ms) { s = await S(); if (s.st === 1 && s.lv === lv && s.nx === lv && !s.load && !s.held) { await sleep(2500); return s; } await sleep(500); } return s; };
+  const picks = () => p.evaluate(() => { try { return JSON.parse(localStorage.getItem('rotk-slot-pick') || '{}'); } catch (e) { return {}; } });
+  // hold the key until the game heads for another level (or ms pass)
+  // hold the key until the game heads for another level, or ms of game time pass: the game's frames are run from here
+  // (the engine's own tick, as region-walk.js TURBO does), so a slow headless browser walks as far as a real one
+  const hold = async (key, lv, ms) => { await p.keyboard.down(key); await sleep(150);
+    const r = await p.evaluate(([lv, n]) => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); for (let k = 0; k < n; k++) { window.__toff += 16.743; M._rotk_bg_tick(); if (H[iw + 0x41F8] !== lv || H[iw + 0x41B0] !== 1) return k; } return -1; }, [lv, Math.round(ms * 0.06)]);
+    await p.keyboard.up(key); return r >= 0; };
+  const shot = (n) => p.screenshot({ path: path.join(out, n + '.png') });
+  const lit = () => p.evaluate(() => window.__orthancLit ? window.__orthancLit() : null);
+  const check = (name, ok, info) => log((ok ? 'PASS ' : 'FAIL ') + name + ' ' + JSON.stringify(info || ''));
+  // 1 the Tower Levels at the Tower Door arrival (entry 0)
+  await travel(57, 0); let s = await settle(57, 90000); let hs = await heroes();
+  check('tower levels load', s && s.lv === 57 && s.st === 1, { s, hs }); await shot('57-room1');
+  const h0 = hs[0]; await hold('ArrowRight', 57, 1500); const h1 = (await heroes())[0];
+  check('hero walks in room 1', h1 && h0 && (h1[0] !== h0[0] || h1[1] !== h0[1]), { h0, h1 });
+  if (P2) check('P2 in room 1', hs[1] && Math.abs(hs[1][0] - h0[0]) + Math.abs(hs[1][1] - h0[1]) < 200, hs);
+  check('nothing lit yet', (await lit()) === 0, await lit());
+  // 2 the watcher: a hero in room 2 clears room 1, in room 4 clears 1-3
+  await warp(700, h0[1]); await sleep(1500); check('room 1 lit from room 2', (await lit()) === 1, await lit());
+  await warp(1800, h0[1]); await sleep(1500); check('rooms 1-3 lit from room 4', (await lit()) === 7, await lit()); await shot('57-room4');
+  // 3 the hall (alias slot 53, its entry 0)
+  await travel(53, 0); s = await settle(53, 90000); hs = await heroes();
+  check('hall loads', s && s.lv === 53 && s.st === 1, { s, hs, variant: await p.evaluate(() => window.__wideM.HEAPU8[window.__wideM._rotk_iwram() + 0x3240]) }); await shot('53-hall');
+  const g0 = hs[0]; await hold('ArrowDown', 53, 1500); const g1 = (await heroes())[0]; check('hero walks in the hall', g1 && (g1[0] !== g0[0] || g1[1] !== g0[1]), { g0, g1 });
+  check('hall still dark', ((await lit()) & 16) === 0, await lit());
+  // 4 the way down after Saruman (the defeat guard's op 19 to level 55): the hall lights
+  await travel(55, 1); s = await settle(55, 90000); check('down to level 55', s && s.lv === 55, s); check('hall lit', ((await lit()) & 16) === 16, await lit()); await shot('55');
+  // 5 Isengard, in front of the tower: the lit bands on it
+  await travel(51, 4); s = await settle(51, 90000); await warp(5736, 10420); await sleep(3000);
+  check('isengard', s && s.lv === 51, { s, dbg: await p.evaluate(() => window.__orthancDbg && window.__orthancDbg.info()) }); await shot('51-tower');
+  await warp(5736, 10600); await sleep(3000); await shot('51-tower-b');
+  log('done'); await b.close();
+})();

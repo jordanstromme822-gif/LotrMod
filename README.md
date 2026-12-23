@@ -24,6 +24,23 @@ sudo apt-get install libmgba-dev python3 python3-pil
 gcc -O2 -o tools/run tools/run.c -lmgba
 ```
 
+## Windows build box (the wide engine without Linux, 2026-12-23)
+
+The wide engine (rotk-link) can be rebuilt on Windows with Git Bash, node and Python 3.12, in a toolchain folder outside
+the repo (`TC`, default `C:/Users/jorda/lotrmod-work/toolchain`):
+- emsdk (latest) with its own cmake and ninja; `$TC/env.sh` puts them on PATH.
+- gbarecomp at 351572f with its submodules, copied to `$TC/gbr` and patched in the order the Linux build uses (pc-and-web,
+  link, smooth, engine-speed-v116, multiplayer-slice-speed, cpu-speed, obj-ext, oam-ext, the skin's PPU and web host
+  parts, link-speed, link-alu-yield, one-game-partner, engine-speed-v236).
+- gba_recompile built for node (emcmake, `-DGBARECOMP_WEB_HOST=ON`, `-sNODERAWFS`), the recompiled BIOS (`cobios_gen`)
+  and the web runtime libraries (`weblinkrt`, plus `rtmix` with runtime.cpp built without wasm exceptions).
+- The page ROM: `node tools/test/dump-rom.js SITE ROM page.gba` (it stays on the PC, never in the repo).
+- Then `CONFIG=<a published wide/game-link.txt> bash recomp/link/one/regen-win.sh page.gba <tag>`. emsdk's LLVM has no
+  ARM target, so the hook entries come from a published game-link.txt instead of the entry scripts.
+
+Headless checks against a local copy of the site: `tools/test/door-walk.js` (every door between regions, 1 or 2
+players; the door list from `door-graph.py --json` and `door-plan.py`) and `tools/test/orthanc-play.js`.
+
 ## Examples
 
 ```sh
