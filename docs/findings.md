@@ -1736,3 +1736,22 @@ Saruman:
     ending) covers both. The experience and the +1 counter are a normal kill's.
 - Approved for the build: the guard, and Orthanc's hall at the region's origin (0,0) with Tower Levels' floors
   stacked below it, so Saruman's absolute roaming spots stay valid.
+- **The damage path, read with tools/thumb/thumb.py** (a Thumb-1 decoder written here; `--calls` lists BL callers):
+  - **0x08011330(obj, dmg)** is the enemy damage routine. It returns without damage when:
+    - 0x08011B20 says dodge: obj+0x69 bit 0x08, then a 15% roll;
+    - obj+0xE8 bit 0x40 is set.
+    Otherwise it takes away the row's +0x0C (defence; Saruman's is 2) with a minimum of 1, and subtracts the result
+    from obj+0x5A. At 0 or below it sets +0x62 = 6 (dying) and +0x64 |= 2.
+  - Its callers check the same rules first:
+    - 0x08011908(attacker, target): target+0xE8 & 0x40 means immune; then the hit roll 0x08011AC0, a chance of
+      accuracy + 50 - evasion, clamped to 10-95%.
+    - 0x08011988(attacker, target, ...): the same checks.
+  - Melee and projectile callers (0x080151D6, 0x08015870, 0x080163D0 …) also need the target's +0xE8 & 0x10040400.
+    Saruman's +0xE8 reads 0xD800D29D: bit 0x40 clear, bit 0x10000000 set. By these rules he is hittable while I
+    watched, and the 10% minimum hit chance should have landed in 100 rounds.
+  - So my hits never reached 0x08011908 for him. Two possible causes:
+    - something in the swing's own collision skips him;
+    - he is only "solid" in some phase that my position writes (moving the hero next to him every round) never
+      reach.
+  - Next step, by the same method: read 0x08014E08 / 0x08010094 (the swing's target search before 0x080151B8), and
+    log his +0xE8, +0x62 and +0x69 every frame while a hero walks up to him normally instead of being moved.
