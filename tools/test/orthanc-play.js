@@ -78,8 +78,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // 4 the way down after Saruman (the defeat guard's op 19 to level 55): the hall lights
   await travel(55, 1); s = await settle(55, 90000); check('down to level 55', s && s.lv === 55, s); check('hall lit', ((await lit()) & 16) === 16, await lit()); await shot('55');
   // 5 Isengard, in front of the tower: the lit bands on it
-  await travel(51, 4); s = await settle(51, 90000); await warp(5736, 10420); await sleep(3000);
-  check('isengard', s && s.lv === 51, { s, dbg: await p.evaluate(() => window.__orthancDbg && window.__orthancDbg.info()) }); await shot('51-tower');
-  await warp(5736, 10600); await sleep(3000); await shot('51-tower-b');
+  await travel(51, 4); s = await settle(51, 90000); check('isengard', s && s.lv === 51, s);
+  for (const y of [10150, 9950, 9800]) { await warp(5736, y); await sleep(3000);   // the camera on the tower (the horns layer, 656 x 576 from 5408, 9696)
+    log('tower at y ' + y + ' ' + JSON.stringify(await p.evaluate(() => window.__orthancDbg && window.__orthancDbg.info()))); await shot('51-tower-' + y); }
   log('done'); await b.close();
 })();

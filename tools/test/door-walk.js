@@ -42,7 +42,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const S = () => p.evaluate(() => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); const el = document.getElementById('p2Load'); const rs = window.__regionsState;
     return { st: H[iw + 0x41B0], lv: H[iw + 0x4174], nx: H[iw + 0x41F8], load: !!(el && !el.hidden), held: !!(rs && rs.held), link: !!(M._rotk_link_on && M._rotk_link_on()) }; });
   // boot: 1P through the title menu (Enter: Load Game, first slot); 2P starts linked in its level
-  for (let t0 = Date.now(); Date.now() - t0 < 240000;) { const s = await S(); if (s.st === 1 && !s.load) break; if (!P2 && s.st !== 1) await p.keyboard.press('Enter'); await sleep(2500); }
+  for (let t0 = Date.now(); Date.now() - t0 < (P2 ? 480000 : 240000);) { const s = await S(); if (s.st === 1 && !s.load && (!P2 || s.link)) break; if (!P2 && s.st !== 1) await p.keyboard.press('Enter'); await sleep(2500); }
   log('booted', JSON.stringify(await S()));
   const R = `const M = window.__wideM, iw = M._rotk_iwram(), ew = M._rotk_ewram(), H = M.HEAPU8;
     const r8 = a => a >= 0x03000000 ? H[iw + a - 0x03000000] : H[ew + a - 0x02000000]; const w8 = (a, v) => { if (a >= 0x03000000) H[iw + a - 0x03000000] = v; else H[ew + a - 0x02000000] = v; };
@@ -62,8 +62,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // hold the key until the game heads for another level (or ms pass)
   // hold the key until the game heads for another level, or ms of game time pass: the game's frames are run from here
   // (the engine's own tick, as region-walk.js TURBO does), so a slow headless browser walks as far as a real one
+  let held2 = 0;   // P2's bits for keys held around a hold (diagonals and moves)
   const hold = async (key, lv, ms) => { await p.keyboard.down(key); await sleep(150);
-    const r = await p.evaluate(([lv, n]) => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(); for (let k = 0; k < n; k++) { window.__toff += 16.743; M._rotk_bg_tick(); if (H[iw + 0x41F8] !== lv || H[iw + 0x41B0] !== 1) return k; } return -1; }, [lv, Math.round(ms * 0.06)]);
+    // 2 players: P2 is the page's own follower (012's loop, every 8 ms in play). The test runs the frames itself, so it
+    // runs the follower after each frame too (window.__p2Tick runs it while the page reads as hidden).
+    const r = await p.evaluate(([lv, n, two]) => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram();
+      const vd = Object.getOwnPropertyDescriptor(Document.prototype, 'visibilityState');
+      if (two) Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+      try { for (let k = 0; k < n; k++) { window.__toff += 16.743; M._rotk_bg_tick(); if (two && window.__p2Tick) window.__p2Tick();
+        if (H[iw + 0x41F8] !== lv || H[iw + 0x41B0] !== 1) return k; } return -1; }
+      finally { if (two) delete document.visibilityState; } }, [lv, Math.round(ms * 0.06), !!P2]);
     await p.keyboard.up(key); return r >= 0; };
   const results = [];
   for (const d of doors) {
@@ -91,7 +99,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const before = (await heroes())[0];
         if (m === 'moves') {   // a route from the arrival: "Key[+Key]:ms;..." (the door's 'moves' in the plan, or env MOVES)
           await travel(d.slot, d.arr ? d.arr[2] : d.via); await settle(d.slot, 60000); const from = (await heroes())[0]; let ok = false; const trail = [from];
-          for (const st of (d.moves || process.env.MOVES).split(';')) { const [ks, t] = st.split(':'); const keys = ks.split('+'); for (const k of keys.slice(1)) await p.keyboard.down(k); ok = await hold(keys[0], d.slot, +t); for (const k of keys.slice(1)) await p.keyboard.up(k); if (ok) break; trail.push((await heroes())[0]); }
+          for (const st of (d.moves || process.env.MOVES).split(';')) { const [ks, t] = st.split(':'); const keys = ks.split('+'); for (const k of keys.slice(1)) await p.keyboard.down(k); held2 = keys.slice(1).reduce((b, k) => b | { ArrowUp: 64, ArrowDown: 128, ArrowRight: 256, ArrowLeft: 512 }[k], 0); ok = await hold(keys[0], d.slot, +t); held2 = 0; for (const k of keys.slice(1)) await p.keyboard.up(k); if (ok) break; trail.push((await heroes())[0]); }
           if (ok) { how = m; res.walkedFrom = from; res.trail = trail; break; } res.stuck_moves = trail; await p.screenshot({ path: path.join(out, 'stuck-' + d.from + '-' + d.level + '-' + d.entry + '-moves.png') }); continue; }
         if (m.startsWith('detour')) {   // round something in the way: from the arrival, a step to one side, then on to the door
           const n = +m.slice(6), side = (d.key === 'ArrowLeft' || d.key === 'ArrowRight' ? ['ArrowDown', 'ArrowUp'] : ['ArrowRight', 'ArrowLeft'])[(n - 1) % 2], step = n <= 2 ? 1200 : 2600;
@@ -100,10 +108,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           if (ok) { how = m; res.walkedFrom = from; break; } res['stuck_' + m] = [from, (await heroes())[0]]; continue; }
         if (m === 'diag') { if (d.arr) { await travel(d.slot, d.arr[2]); await settle(d.slot, 60000); } const [hx, hy] = (await heroes())[0];   // from the arrival itself, both keys toward the box
           const keys = []; if (Math.abs(cx - hx) > bw / 2) keys.push(cx > hx ? 'ArrowRight' : 'ArrowLeft'); if (Math.abs(cy - hy) > bh / 2) keys.push(cy > hy ? 'ArrowDown' : 'ArrowUp');
-          for (const k of keys.slice(1)) await p.keyboard.down(k); const ok = keys.length && await hold(keys[0], d.slot, ms); for (const k of keys.slice(1)) await p.keyboard.up(k);
+          for (const k of keys.slice(1)) await p.keyboard.down(k); held2 = keys.slice(1).reduce((b, k) => b | { ArrowUp: 64, ArrowDown: 128, ArrowRight: 256, ArrowLeft: 512 }[k], 0); const ok = keys.length && await hold(keys[0], d.slot, ms); held2 = 0; for (const k of keys.slice(1)) await p.keyboard.up(k);
           if (ok) { how = m; res.walkedFrom = [hx, hy]; break; } res.stuck_diag = [[hx, hy], (await heroes())[0]]; await p.screenshot({ path: path.join(out, 'stuck-' + d.from + '-' + d.level + '-' + d.entry + '-diag.png') }); continue; }
         if (await hold(d.key, d.slot, ms)) { how = m; res.walkedFrom = before; break; }
-        res['stuck_' + m] = [before, (await heroes())[0]]; await p.screenshot({ path: path.join(out, 'stuck-' + d.from + '-' + d.level + '-' + d.entry + '-' + m + '.png') });
+        res['stuck_' + m] = [before, ...(await heroes())]; await p.screenshot({ path: path.join(out, 'stuck-' + d.from + '-' + d.level + '-' + d.entry + '-' + m + '.png') });
         const s2 = await S(); if (s2.lv !== d.slot) { await travel(d.slot, d.via); await settle(d.slot, 60000); }
       }
       if (!how) { res.result = 'FAIL no level change'; throw 0; }

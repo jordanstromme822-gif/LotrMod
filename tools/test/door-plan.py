@@ -27,6 +27,8 @@ def path_ok(n, a, b):
     k = max(abs(b[0] - a[0]), abs(b[1] - a[1])) // 4 + 1
     return all(walk_ok(n, a[0] + (b[0] - a[0]) * i // k, a[1] + (b[1] - a[1]) * i // k) for i in range(k + 1))
 rows = json.load(open(src))
+# starts the grids here can't find (checked in play): (from, level, entry) -> start, key
+FIXED = {('dunharrow', 108, 0): ([600, 470], 'ArrowUp')}   # the north pass, from the ground below its middle (the planner's pick stood in water)
 for r in rows:
     n = r['from']; P = packs[n]; bx, by, bw, bh = r['door']; cx, cy = bx + bw // 2, by + bh // 2
     arr = sorted(P.get('arrivals', []), key=lambda a: abs(a[0] - cx) + abs(a[1] - cy))
@@ -57,5 +59,6 @@ for r in rows:
     if arr: r['arr'] = [arr[0][0], arr[0][1], arr[0][2]]   # the nearest arrival: door-walk.js's last walk is from there, diagonally
     if cands:
         c = cands[0]; r['start'], r['key'], r['via'], r['clear'] = c[2], c[3], c[4], c[0] == 0
+    if (n, r['level'], r['entry']) in FIXED: r['start'], r['key'] = FIXED[(n, r['level'], r['entry'])]; r['clear'] = True
     print('%-10s -> %-10s start %-12s %-10s via %s %s' % (n, r['to'], r.get('start'), r.get('key'), r.get('via'), '' if r.get('clear') else 'PATH?'))
 json.dump(rows, open(out, 'w'), indent=1)

@@ -24,8 +24,9 @@
     const cut = () => {   // opaque runs per row of the layer, with the lit bands' windows on it
       const d = new Uint8ClampedArray(raw), lit = WB ? window.__orthancLit() : 0;
       bands.forEach((B, i) => { if (!B || !(lit >> i & 1)) return;
-        for (let k = 0; k < B.length; k += 4) { if (B[k + 3] < 128) continue;   // the window, warmed and brighter
-          d[k] = Math.min(255, B[k] * 1.2 + 48); d[k + 1] = Math.min(255, B[k + 1] * 1.05 + 26); d[k + 2] = B[k + 2] * 0.8; d[k + 3] = 255; }
+        for (let k = 0; k < B.length; k += 4) { if (B[k + 3] < 128) continue;   // the window lit from inside: its own lead and panes, toward lamp amber
+          const l = Math.min(1, (B[k] * 0.3 + B[k + 1] * 0.55 + B[k + 2] * 0.15) / 170);
+          d[k] = B[k] * 0.2 + 204 * (0.3 + 0.75 * l); d[k + 1] = B[k + 1] * 0.2 + 172 * (0.15 + 0.85 * l); d[k + 2] = B[k + 2] * 0.2 + 96 * l * l; d[k + 3] = 255; }
         for (let y = 1; y < O.h - 1; y++) for (let x = 1; x < O.w - 1; x++) { const k = (y * O.w + x) * 4; if (B[k + 3] >= 128 || raw[k + 3] < 128) continue;   // a 1 px glow round it on the stone
           if (B[k + 3 - 4] >= 128 || B[k + 3 + 4] >= 128 || B[k + 3 - O.w * 4] >= 128 || B[k + 3 + O.w * 4] >= 128) { d[k] = d[k] * 0.55 + 255 * 0.45; d[k + 1] = d[k + 1] * 0.6 + 160 * 0.4; d[k + 2] = d[k + 2] * 0.7 + 70 * 0.3; } } });
       const rows = [], rgb = new Uint8Array(O.w * O.h * 3); let n = 0;

@@ -5,10 +5,11 @@
 // Env: SAVE=<save json> (default the 2026-11-20 backup), LEVEL, SHOT=<png prefix>, LAG=<ms one way, default 40>,
 // GPROBE=<js file evaluated in the guest page at the same time>, WAIT=<ms after the probe, default 30000>,
 // INIT_JS=<init script for both pages>, ENDPROBE=<js file evaluated in both pages at the end, logged as 'end A|B'>.
-// ROM: /tmp/rc/perf/orig.gba.
+// ROM: env ROM (default /tmp/rc/perf/orig.gba).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [dir] = process.argv.slice(2);
-const SAVE = JSON.parse(fs.readFileSync(process.env.SAVE || '/mnt/project-files/save-backups/save-backup-202611201056-before-gandalf-gear.json'));
+let SAVE = JSON.parse(fs.readFileSync(process.env.SAVE || '/mnt/project-files/save-backups/save-backup-202611201056-before-gandalf-gear.json'));
+if (SAVE.data && typeof SAVE.data === 'object') SAVE = SAVE.data;   // a backup of the db doc ({data: {data, size}}) as well as the bare save
 const LEVEL = +(process.env.LEVEL || 51), LAG = +(process.env.LAG || 40), SHOT = process.env.SHOT || '/tmp/online';
 const mime = f => f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : f.endsWith('.wasm') ? 'application/wasm' : f.endsWith('.png') ? 'image/png' : f.endsWith('.json') ? 'application/json' : f.endsWith('.webp') ? 'image/webp' : 'text/plain';
 const STUB = ([who, save]) => {
@@ -58,7 +59,7 @@ const STUB = ([who, save]) => {
     await p.goto('https://site.test/');
     await p.evaluate((o) => sessionStorage.setItem('rotk-online', JSON.stringify(o)), pick);
     await p.reload();
-    await p.setInputFiles('#rom', '/tmp/rc/perf/orig.gba');
+    await p.setInputFiles('#rom', process.env.ROM || '/tmp/rc/perf/orig.gba');
     await p.waitForFunction(() => !document.getElementById('play').disabled, null, { timeout: 120000 });
     await p.click('#play');
   };
