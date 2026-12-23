@@ -1820,3 +1820,12 @@ Saruman:
     players, on live's own hall too. In 1 player the same write ends the level. Not yet tried with real hits.
   - A long 2-player door run (20+ level changes by test travel) ends in a wasm "unreachable" trap around
     Morgul/Morgai/Gorgoroth, on live too. Each of those doors passes on its own.
+- Update to the two 2-player issues above (2026-12-23):
+  - **The long-run engine trap was a test fault.** The test's level change and warps wrote only the first game's
+    memory; door-walk.js and orthanc-play.js now write both link games. With that, the 23 doors that broke in the long
+    run all pass in one run on v348, with no trap. Together with the first run's 34, all 57 doors pass in 2 players.
+  - **Saruman's 2-player freeze is real, but only tested with the memory kill**, on live v347 and on v348 alike. Both
+    games were moved this time, and the link traffic around his death is only button messages (type 0x13), so no
+    link message is waiting. His update is the generic enemy routine 0x0801B9D0, which checks 0x03003BAC and so takes
+    a 2-player branch. In 1 player the same write ends the level. A real-hit test can't be done yet: the hero's swings
+    never reach him in either mode (the contact check 0x08014E08 is never called for him).
