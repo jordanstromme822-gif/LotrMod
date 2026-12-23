@@ -1629,3 +1629,69 @@ arrival entry 4). The story goes on from there through the campfires.
   (region swap, arrival, slot sharer pick, picture) still needs the Wide engine. Its files (wide/rotk-link-0/1/2.wasm,
   13.9 MB each) can't come out of the artifact here: read_file serves up to 4 MB. Building it needs emsdk and
   gbarecomp (github.com/mstan/gbarecomp), neither on this PC.
+
+## Phase 4, item 1: Orthanc's floors inside the tower (design and survey, 2026-12-22, nothing built)
+
+Asked: Orthanc's interior floors stacked inside the tower, made from Tower Door, Tower Levels and Orthanc (the top);
+how the outside shows the floors; a Saruman fight for every hero, from game art if level 53 has none.
+Survey: tools/story/parts.py (per level: the part each story variant gets, every record group, every script), level
+sizes and tile sets from tools/join/cells.py, and headless runs with Jordan's save copy (classic view).
+
+### What the game has
+| level | size px | tile set | parts (variant -> part) | doors and story records |
+|---|---|---|---|---|
+| 55 Tower Base | 800 x 640 | outdoor (0x8939…) | Aragorn 1; Frodo, Eowyn, Gimli, Sam, Smeagol 2; Gandalf 3; Legolas 4 | part 1: door -> 57 Tower Levels; part 2: door -> 54 Orthanc Tunnel; parts 3 and 4: script op 19 -> 50 Campsite. A record 0x26 in every part (372,98, or 482,13 for Gandalf and Legolas: the parley at the tower top) |
+| 54 Orthanc Tunnel | 736 x 832 | underground (0x894F…) | all 1 | door -> 52 |
+| 52 Uruk Hatchery | 896 x 1824 | underground | all 1 | door -> 56 |
+| 56 Tower Door | 448 x 448 | underground | all 1 | door -> 57 entry 3 |
+| 57 Tower Levels | 2240 x 480 | tower (0x895B…) | Aragorn 2; Gimli, Sam 3; the rest 1 | part 2 only: 3 stair records 0x0F (53,306 -> 593,289; 947,302 -> 1488,295; 1154,295 -> 1755,294), door -> 53 at 2101,306, spirit shrine. Part 3: door and op 19 -> 50 Campsite. Part 1: op 28 (story slides) -> 55 |
+| 53 Orthanc | 1248 x 768 | tower | variants 0-5 (all six story heroes) 1; Sam, Smeagol 2 | 14 records 0x2D (the purple stones on the floor), the Saruman record 0x26 (620,270), trigger zones (0x05), an Artifact (kind 2 at 493,169), forge. Part 1: exit door -> 50 Campsite, script 2 = op 28 (Aragorn's end-of-chapter slides). Part 2 has no exit door and ends with op 19 -> 50 |
+
+- **The original paths.** The variant is set at a chapter's start; in Isengard it is the hero's number. They are
+  Gandalf 3, Legolas 1, Aragorn 2, Gimli 5:
+  - Aragorn: Tower Base -> Tower Levels (stairs) -> Orthanc (the fight).
+  - Gimli: tunnel -> hatchery -> Tower Door -> Tower Levels part 3 -> Campsite.
+  - Gandalf and Legolas: Tower Base (Saruman speaks from the top) -> Campsite.
+  - So in the game only Aragorn fights Saruman. (The Story map module's chapter lists show 57 > 53 for Gandalf as
+    well; the ROM's parts say otherwise.)
+- **Level 53 already holds the fight for every hero.** Part 1 serves variants 0-5 and part 2 serves 6/7, with the same
+  Saruman record, stones and trigger scripts. No new boss art is needed.
+- **Headless check:** I loaded four heroes from the save copy and changed level to 53. Aragorn (variant 0), Legolas,
+  Éowyn (4) and Frodo (6) all wake in Orthanc's lower hall and fight its orcs. Moved to the hall with the stones (560,300), the
+  stairs and stones show. Not yet seen: Saruman himself. Standing at 300,560 started nothing in 20 s, so his entry
+  needs the trigger traced (zones 05 at 294,542 -> group 3 script 4, and 372,599 -> script 5).
+
+### Design
+1. **One interior region in slot 57 (Tower Levels), with 53 merged and walked.** Both use the tower tile set; a region
+   can't mix sets, so Tower Door (underground) stays its own level. Tower Levels' strip is four floor rooms joined by
+   the three stair records. The region cuts the strip at the stairs and **stacks the rooms bottom to top**: floor 1 is
+   the Tower Door arrival room, then floors 2-4, then Orthanc's hall on top. That is about 1248 px wide and
+   4 x 480 + 768 = 2688 px tall. Each 0x0F stair keeps its jump; its target xy moves with its block, as
+   level_scripts already does for 0x0F's xy.
+2. **Every hero gets the way up** (`borrow_doors`, as v302 did for the tower door). This covers Aragorn's stairs,
+   the door to 53 and the shrine. The story rule stays: Gimli's part-3 exit to the Campsite and the part-1 slides keep
+   their own triggers, so each line ends where it did.
+3. **Doors:**
+   - Isengard's Orthanc door (5745,10450, -> 57 now) arrives on floor 1, and so does Tower Door's door.
+   - The top's exit (53 -> 50 Campsite) becomes the way back down and out to the Isengard region at the tower's foot,
+     not the Campsite (the Campsite is walked in the Isengard region now).
+   - Alias slot 53 opens the region at the top, for saves made there.
+4. **Saruman for every hero.** 53's part 1 already runs the fight for variants 0-5. Two changes:
+   - Part 2 (Sam, Sméagol in Bonus Maps) gets part 1's exit.
+   - Its op 28, Aragorn's end-of-chapter slides and level change, runs only for a hero whose chapter is Isengard and
+     not yet done. For anyone else it becomes a plain return to the tower's foot, so beating Saruman can't run
+     Aragorn's slides or change another hero's story. The Artifact keeps its own save bit, so it is picked up once.
+5. **The outside shows the floors.** The Orthanc landmark layer (recomp/page/src/026, 656 x 576 px at 5408,9696)
+   gets five window bands at the floors' heights, bottom to top.
+   - A band glows while the party is on that floor: the page reads the hero's y in the interior region, so both
+     players' floors can glow in 2P.
+   - A band stays lit once that floor is cleared (kept with the save, like the campfires).
+   - The top band shows a flicker while Saruman is alive, and goes dark once he's beaten.
+   - Seen from the Isengard region, the tower shows how far up the party has been.
+6. **Checks when built:**
+   - door-walk.js: Orthanc door -> floor 1, stairs up and down, top -> foot, 1P/2P and online.
+   - Saruman fight to the end for each story hero.
+   - Aragorn's chapter still ends with his slides; Gimli's still exits to the Campsite.
+   - Tile budget: two tower levels of one set fit one region's 1,019 tiles; still to measure.
+- Open: trace Saruman's trigger (above) before building, and check that the stones (0x2D) and the 0x26 record work
+  outside their own level's block.
