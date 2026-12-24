@@ -659,9 +659,10 @@ static void frame() {
             // only while it still has its kind's own hit points (a fresh spawn)
             if (o && !(o == boosted[g][i] && loads[g] == boosted_at[g][i]) && !(o == dead[g][i] && loads[g] == dead_at[g][i])) {
                 const std::uint8_t* e = ew + (o & 0x3ffff); const unsigned kind = e[0x61];
-                if (kind < 83 && R && r16(ew, (o & 0x3ffff) + 0x5A) == r16(R, 0x57518 + kind * 20 + 6)) {
-                    const unsigned base = r16(R, 0x57518 + kind * 20 + 6);
-                    unsigned hp = base * 4; if (hp < d.min_hp) hp = d.min_hp; if (hp > 1000) hp = 1000;
+                // fresh: its kind's hit points, or up to twice them (2-player games give foes half as many again)
+                const unsigned base = kind < 83 && R ? r16(R, 0x57518 + kind * 20 + 6) : 0, now = r16(ew, (o & 0x3ffff) + 0x5A);
+                if (base && now >= base && now <= base * 2) {
+                    unsigned hp = now * 4; if (hp < d.min_hp) hp = d.min_hp; if (hp > 1500) hp = 1500;
                     ew[(o & 0x3ffff) + 0x5A] = hp & 255; ew[(o & 0x3ffff) + 0x5B] = hp >> 8;
                     boosted[g][i] = o; boosted_at[g][i] = loads[g];
                 }

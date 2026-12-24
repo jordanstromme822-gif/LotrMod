@@ -108,6 +108,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       // MEMKILL=1: the game's own dying path (hit points 0, state 6, +0x64 bit 1, killed by player 0), as the Saruman test
       const k = await p.evaluate(new Function('a', R + `const [c, rec, o] = a; w8(o + 0x5A, ${process.env.MEMKILL ? 0 : 1}); w8(o + 0x5B, 0);
         if (${!!process.env.MEMKILL}) { w8(o + 0x62, 6); w8(o + 0x64, r8(o + 0x64) | 2); w8(o + 0x65, 0); }
+        // 2 players: the other game gets the same writes (both games run the same world)
+        if (${!!process.env.P2} && M._rotk_link_on && M._rotk_link_on()) { const e1 = M._rotk_link_ewram(1), o1 = e1 + (o & 0x3ffff);
+          H[o1 + 0x5A] = ${process.env.MEMKILL ? 0 : 1}; H[o1 + 0x5B] = 0; if (${!!process.env.MEMKILL}) { H[o1 + 0x62] = 6; H[o1 + 0x64] |= 2; H[o1 + 0x65] = 0; } }
         const h = hero(0); let f = 0, ev = 0;
         for (; f < 900; f++) {
           const ox = r16(o + 0xae), oy = r16(o + 0xb2); put(h, ox + 26, oy); w8(h + 0x17C, r8(h + 0xD0)); w8(h + 0x17D, r8(h + 0xD1));

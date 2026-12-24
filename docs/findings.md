@@ -1932,3 +1932,56 @@ and a sure reward. Each one stands once per save.
 - **Build order:** the engine hook and the save bits first; then one region at a time, starting with Cirith Ungol
   (Gorbag and Shagrat: lore names, small regions to test). Each one is tested in 1P, 2P and online, with the reward
   checked on the ground.
+
+### Champions built: v350 draft (2026-12-24, Stromme)
+**Changed design (coordinator, from Jordan's farming plan):**
+- Champions come back like the camps: their records are the region's own, so they refill when the region loads again.
+- The first kill is kept and gives the bigger reward; later kills give the normal champion reward.
+
+**Engine** (recomp/link/link_main.cpp, namespace champ; recomp/link/champpatch.py; regen-win.sh runs it after
+genpatch.py). The v350 engine is the v347 generated code with the two patched shards and link_main recompiled
+(toolchain/build350.sh, relink350.sh). The page loads it as ?v=350.
+- **Finding the champion:** each frame, every running game looks up the champion's record by type, group and
+  position in the level's record table (0x03003234). Link games run this after each frame; 1-player games run it
+  from the picture callback.
+- **Toughness:** when the record's object first shows fresh hit points (its kind's, or up to twice that in
+  2-player games), they become 4x, at least 300 and at most 1500. That happens once per object per visit. A visit
+  starts when the game is in play with no level change pending (0x41F0 bit 7).
+- **Drop:** the drop routine's entry calls rotk_champ_drop_enter(enemy). For a champion it writes the champion row
+  into the kind's drop row: always drops (45), always equipment (70), always magic (100). The row goes back on the
+  next drop or frame.
+  - The record lets go of its object frames before the drop, so the champion stays known until the region changes
+    or the record holds another object. The kind is checked too.
+- **First kill:** the bit isn't yet set in 0x0203FFB0, so it sets the bit, and the magic roll's rand(1,100) at
+  0x0803AC1E becomes 100, the higher table entry.
+- **For the page:** 0x0203FFB4 = id + 1, | 0x80 on a first kill. 0x0203FFB5 = the champion in view. 0x0203FFB6 =
+  the visit count, for tests.
+
+**Page** (048-championsjs.html):
+- The title banner shows when a champion comes in view, and "Champion defeated" ("First victory") when one falls.
+- First kills are kept in localStorage "rotk-champions" (this device) and ORed back into 0x0203FFB0 in both games.
+
+**Champions:**
+- Gorbag of Minas Morgul (kind 32, record 1a/1 at 710, 7645 on the Stairs) and Shagrat, Captain of the Tower
+  (kind 19, record 19/4 at 512, 566 in the Top Room).
+- Gorbag's record spawns only after the Stairs' groups wake. A real walk up the Stairs does that; the test sweeps
+  the nearby records first (PRESWEEP=1).
+- The Pass record first picked (19/5) never spawns, and region 7 has no 1d/2 records.
+
+**Tests** (tools/test/champion-test.js; MEMKILL=1 fells the foe through the game's dying path: hit points 0,
+state 6, +0x64 bit 1):
+- 1 player: both pass.
+  - Shagrat: 800 HP, his title shown, first kill 0x82, a magic drop (blue name). On the next visit: 800 HP again,
+    kill 0x02.
+  - Gorbag: 300 HP, a magic shield on his first kill.
+- 2 players: 4 of 4 kills pass (Gorbag 300, Shagrat 1200 from his 2-player 300).
+- Online (online-pair.js, LEVEL=7, PROBE champion-online-probe.js):
+  - Gorbag spawns with 300 HP and his title in both games, and both pages' hash checks match before and after.
+  - The kill couldn't be driven online: the memory kill stays in state 6 with no drop, and the test's swings don't
+    land (as in the 1-player key test). The drop code is the same engine path the 2-player link games pass.
+- In 2 players both games run the drop (the game's own rule), each in its own game with the rolls kept in step.
+
+**Not done yet:**
+- Experience x3.
+- The 3D World mark.
+- First kills kept in the cloud save rather than on this device.
