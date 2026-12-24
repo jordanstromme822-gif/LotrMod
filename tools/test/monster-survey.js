@@ -82,7 +82,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // pointer gives the object; its kind is at +0x61 (as tools/storymap/kinds.py read it under mGBA).
   const ROMB = fs.readFileSync(rom); const stats = []; for (let k = 0; k < 83; k++) { const o = 0x57518 + k * 20; stats.push([ROMB.readUInt16LE(o + 6), ROMB.readUInt16LE(o + 8)]); }
   await p.evaluate((st) => { window.__romStats = st; }, stats);
-  const res = {};
+  const res = {}, shot = {};
   for (const lv of LEVELS) {
     await travel(lv, 0); const s = await settle(lv, 90000);
     if (!s || s.lv !== lv) { log('level', lv, 'did not load', JSON.stringify(s)); continue; }
@@ -101,7 +101,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           const kd = r8(b + 0x61); if (kd >= 83 || !RS[kd] || !RS[kd][1]) continue; const hp = r16(b + 0x5A); if (hp < 1 || hp > RS[kd][0]) continue;
           const bx = r16(b + 0xae), by = r16(b + 0xb2); if (Math.abs(bx - x) > 400 || Math.abs(by - y) > 400) continue; seen.push([b, kd]); }
         return [o >>> 24 === 2 ? r8(o + 0x61) : -1, seen];`), [a, x, y]);
-      const [k0, seen] = k; for (const [b, kd] of seen) live[b + ':' + kd] = kd;
+      const [k0, seen] = k; for (const [b, kd] of seen) { live[b + ':' + kd] = kd;
+        // SHOTS=1: one picture per kind, the first time it is seen (to tell the kinds apart)
+        if (process.env.SHOTS && !shot[kd]) { shot[kd] = 1; await p.screenshot({ path: path.join(out, 'kind-' + kd + '-L' + lv + '.png') }); } }
       n++; if (k0 >= 0) { const key = t.toString(16) + '/' + g16; (kinds[key] = kinds[key] || {}); kinds[key][k0] = (kinds[key][k0] || 0) + 1; }
     }
     const lk = {}; for (const kd of Object.values(live)) lk[kd] = (lk[kd] || 0) + 1;

@@ -1854,3 +1854,81 @@ Saruman:
   three small regions, one per tile set (Court of Kings 63, Steward's Tomb 67, Denethor Fall 68), each with its
   doors; then item 4 (caves). The Hornburg's and Barad-dur gate's insides are new rooms from the game's own art at the
   full art bar, as later items after the caves.
+
+### Phase 4 item 3: special monsters per region, design (2026-12-24, Stromme)
+**How the game drops things** (read from gbarecomp's listing of the original code, toolchain/gen347; `dis.sh` in
+lotrmod-work/survey prints a range):
+- The drop routine 0x0803A6E8(enemy) runs for player 0/1 kills. It drops when rand(1,100) + row byte 0 (signed) > 45,
+  so 45 means always. The row is at 0x08057F78 + kind * 8, read for kinds up to 0x52.
+- Then the item roll 0x0803A77C(&item, player, find, kind) picks r = rand(byte 1 + 1, byte 2 + 100), with bytes 1
+  and 2 signed:
+  - r <= 45: gold or gems (0x0803ADF8);
+  - 46-70: a potion or other plain thing (0x0803AE48);
+  - 71-100: equipment (0x0803AE8C);
+  - over 100: nothing.
+  - So byte 2 = 0xE1 (-31) caps r at 69: never equipment. That's every beast's row (wargs 48/49, rats 55/56,
+    spiders 44/59). Byte 1 = 70 means always equipment (the bosses' 2d46...).
+- Equipment is magic when rand(1,100) <= row byte 3 + [0x0300415C] + a find bonus (0x0803ABB8-0x0803AC0A), capped at
+  100. Then rand <= 10 takes the lower table entry and > 95 the higher one (per-level tables).
+- LotrMod's Orc Head stub already sits at 0x0803A6EC (drop_stub), so the routine has a hook.
+
+**Which kinds each region spawns:** tools/test/monster-survey.js puts the hero on every record of a level in the wide
+build and reads the kinds of the enemies that come alive. Results are in lotrmod-work/survey/kinds-per-level.json, 44
+levels. Kinds 0 and 1 also catch objects that aren't enemies, so they're left out.
+- Most kinds come from one record (type, group r[16]) that always rolls that kind. For example 1a/1 is always 32,
+  22/1 always 49, 1d/2 always 2, 20/1 always 51.
+- Groups 19/1 roll 10-13 (Mordor orcs).
+- Not read: 97, 103, 84 (timed out); 69 (Minas Tirith's region traps when the test puts the hero on its records); the
+  shared slots 118-120 (no records found from the test's start).
+
+**Design: one champion per region.** A champion is a kind the region already has, made stronger, with a lore title
+and a sure reward. Each one stands once per save.
+- **Placement:** a new record of the (type, group) that always rolls the chosen kind, at a lore spot in the region
+  (pack.py option `champions`, records added like the arrivals). Nothing new is drawn: the kind's own sprite.
+- **Strength:** when its object first comes alive, the page sets its hit points (+0x5A) to 4x the kind's (at most
+  1000) and sets a champion mark in the object. The mark is a byte to be picked from the object's unused ones, checked
+  across all kinds. In 2 players the page writes both link games.
+- **Reward:** the drop hook sees the mark and uses a champion row instead of the kind's: always drops (45), always
+  equipment (byte 1 = 70) and always magic (byte 3 = 100). Then two plain rolls with the kind's own row (gold, gems,
+  potions). This goes in the engine (drop_stub), the same in every mode.
+- **Experience:** 3x the kind's, through the same kill path.
+- **Once per save:** beaten champions are kept as bits in the save doc ("champions", one bit per region). A beaten
+  champion's record isn't spawned again.
+- **Title:** shown like the region name banner when the champion first comes on screen, e.g. "Gorbag of Minas Morgul".
+
+**Per region** (kind: hit points from the stats table; the record that rolls it; the champion's hit points):
+| Region | Kind (HP) | Record | Champion | Title (lore) |
+|---|---|---|---|---|
+| Isengard | 49 (250) | 22/1 | 1000 | Warg-chief of Isengard (the wolf-riders) |
+| Fangorn | 30 (220) | 19/15 | 880 | Tree-feller of Isengard, at the forest's edge |
+| Helm's Deep | 34 (40) | 1a/3 | 160 | Uruk standard-bearer of the Deeping Wall |
+| Edoras | 33 (13) -> 32 (45) | 1a/1 | 180 | Orc raid-captain of the Westemnet |
+| Dunharrow | 4 (56) | 1d/4 | 224 | Hillman chieftain under the Dwimorberg |
+| Dimholt | 2 (72) | 1d/2 | 288 | The Dead Captain at the Door |
+| Anorien | 38 (95) | 1c/1 | 380 | Beacon-breaker of Amon Din |
+| Pelennor Camps | 51 (144) | 20/1 | 576 | Chieftain of the Black Serpent (the Haradrim lord Theoden slew) |
+| Pelennor | 50 (44) | 20/0 | 176 | Southron standard-bearer |
+| Minas Tirith | 39 (350) | 16/0 | 1000 | Troll of Grond, at the Gate |
+| Anduin | 46 (170) | 1e/1 | 680 | Corsair captain of Umbar |
+| Pelargir | 45 (45) | 1e/0 | 180 | Ship-master of the Corsair fleet |
+| Harlond | 72 (250) | 2f/7 | 1000 | Southron beast-master of the quays |
+| White Mountains | 40 (250) | 16/1 | 1000 | Hill-troll of the Ered Nimrais |
+| Morgul Vale | 32 (45) | 1a/1 | 180 | Orc-captain of the Morgul host |
+| Cirith Ungol | 2 (72) | 1d/2 | 288 | Gorbag of Minas Morgul |
+| Cirith Ungol Tower | 19 (200) | 19/4 | 800 | Shagrat, Captain of the Tower |
+| Gorgoroth | 19 (200) | 19/4 | 800 | Uruk overseer of the Orc Road |
+| Mount Doom | 27 (150) | 19/12 | 600 | Slave-driver of Orodruin |
+| Black Road | 40 (250) | 16/1 | 1000 | Troll of the Morannon |
+| Paths of the Dead | 49 (250) | 22/1 | 1000 | Grey hound of the Paths |
+| Mines of Moria | 42 (74) | 21/1 | 296 | Goblin chief of the Dwarrowdelf |
+| Orthanc | 32 (45) | 1a/1 | 180 | Captain of Orthanc's guard |
+| Westfold, Wold, Eastfold | 32 / 34 | 1a/1, 1a/3 | 180 / 160 | Dunland raider-chiefs (after a survey of these slots) |
+- Regions with a story boss (Amon Sul's wraiths, Shelob, the Witch-king, the Steward's Tomb) keep only their boss.
+- **Open, to check at build time:**
+  - each champion kind's sprite, with a picture of the champion alone (the survey's pictures show the whole screen);
+  - the unused object byte for the mark;
+  - that 4x hit points stay under the kind's 16-bit cap and the HUD's boss bar;
+  - online play: the mark and hit points written in both games before the first hit.
+- **Build order:** the engine hook and the save bits first; then one region at a time, starting with Cirith Ungol
+  (Gorbag and Shagrat: lore names, small regions to test). Each one is tested in 1P, 2P and online, with the reward
+  checked on the ground.
