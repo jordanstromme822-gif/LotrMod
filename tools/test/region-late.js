@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const dir = process.argv[2], SHOT = process.argv[3];
 const mime = f => f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : f.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream';
-const SAVE = JSON.parse(fs.readFileSync('/mnt/project-files/save-backups/save-backup-202611201056-before-gandalf-gear.json'));
+let SAVE = JSON.parse(fs.readFileSync(process.env.SAVE || '/mnt/project-files/save-backups/save-backup-202611201056-before-gandalf-gear.json')); if (SAVE.data && typeof SAVE.data === 'object') SAVE = SAVE.data;
 (async () => {
 let T0 = Date.now();
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
@@ -14,8 +14,9 @@ let T0 = Date.now();
   await p.addInitScript((sv) => { if (location.hostname !== 'site.test') return; if (!sessionStorage.getItem('__init')) { localStorage.setItem('rotk-wide-sav', JSON.stringify(Object.assign({}, sv, { at: Date.now() }))); sessionStorage.setItem('__init', '1'); } }, SAVE);
   p.on('pageerror', e => console.log('pageerror', e.message));
   const boot = async () => {
-  await p.goto('https://site.test/'); await p.setInputFiles('#rom', '/tmp/rc/perf/orig.gba');
-  await p.waitForFunction(() => !document.getElementById('play').disabled, null, { timeout: 120000 }); await p.click('#play');
+  await p.goto('https://site.test/'); await p.setInputFiles('#rom', process.env.ROM || '/tmp/rc/perf/orig.gba');
+  await p.waitForFunction(() => !document.getElementById('play').disabled || (document.querySelector('#hub [data-h="off"]') && !document.querySelector('#hub [data-h="off"]').disabled), null, { timeout: 180000 });
+  if (await p.$('#hub:not([hidden])')) await p.click('#hub [data-h="off"]'); else await p.click('#play');   // v345 hub: Play offline
   await p.waitForFunction(() => window.__wideM && window.GbrHost && GbrHost.frames > 30, null, { timeout: 180000 });
   const S = () => p.evaluate(() => { const M = window.__wideM, H = M.HEAPU8, iw = M._rotk_iwram(), ew = M._rotk_ewram(); return { pend: H[iw + 0x41F0], st: H[iw + 0x41B0], sub: H[iw + 0x41C0], cur: H[iw + 0x41B8], lv: H[iw + 0x4174], lock: H[ew + 0x3FFF0], calls: [H[ew + 0x3F3E5], H[ew + 0x3F3E6], H[ew + 0x3F3E7]], as: [H[ew + 0x3F3E1], H[ew + 0x3F3E2], H[ew + 0x3F3E3]] }; });
   const tap = async (k) => { await p.keyboard.down(k); await p.waitForTimeout(400); await p.keyboard.up(k); };
