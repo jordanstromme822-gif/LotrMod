@@ -1981,7 +1981,35 @@ state 6, +0x64 bit 1):
     land (as in the 1-player key test). The drop code is the same engine path the 2-player link games pass.
 - In 2 players both games run the drop (the game's own rule), each in its own game with the rolls kept in step.
 
+**Added after the coordinator's v350 review (2026-12-24):**
+- **Experience x3:** champpatch.py also calls rotk_champ_xp(enemy r3, xp r0) before the two calls that give a kill's
+  experience (0x08011A58, 0x08011A7C). The line goes before the call's label, so a yield and resume can't apply it
+  twice. Test: Shagrat's 185 became 555, on every kill (engine counter 0x0203FFB7, last base 0x0203FFB8, for tests).
+- **First kills per hero in the account copy:** 045-campfirejs.html keeps champ[hero] = [bits, time] beside the
+  campfires and journeys, in localStorage "rotk-campfires" and the account doc campfires (field champ). Copies merge
+  by OR per hero. The page sets 0x0203FFB0 to player 1's hero's bits when the hero changes, and only adds bits
+  otherwise. Online the pages only add, so they meet at the union. A kill adds the bit for every hero on the page
+  (both in local 2 players). Tested in 1 player: champ {"p0s0": [3, ...]} after both kills.
+
+**v350 as an engine update (Stromme's emsdk; v347's engine was built in the cloud):**
+- Champions: 1P 4/4 and 2P 4/4; door-walk 12/12; camp-journey 17/17 (camp load, journey, save on exit, menu save,
+  account copy).
+- Campfire travel (tools/test/campfire-travel.js; online with campfire-online-probe.js): 1P 3/3, 2P 3/3 (both
+  heroes by the fire), and online both games at the Cirith camp with matching hashes.
+- update-tests.sh on this PC: walk-1p, cards, online sync and the 1P doors pass.
+  - Its 2-player walk (region-walk.js P2) doesn't start since the v345 hub, on v347's engine as well. 2-player
+    starts are covered by champion-test, campfire-travel and engine-speed, which go through the hub.
+  - Its save-load expects level 51 after the reload. Since v346 a load wakes in the camp (32), on v347's engine too.
+  - The tests now take ROM and SAVE from env and press the hub's Play offline.
+- hubtest.js: the same screens and page errors (Failed to fetch, WakeLock) on v347's and v350's builds.
+- **Frame time** (tools/test/engine-speed.js: the engine's own tick, 600 frames x 3, best):
+
+  | Mode | Levels | v347 engine (ms) | v350 engine (ms) |
+  |---|---|---|---|
+  | 1P | 51, 7, 5, 32, 71 | 6.10, 5.74, 3.56, 8.69, 7.16 | 6.12, 5.65, 3.49, 8.58, 7.10 |
+  | 2P | 51, 7, 32 | 5.45, 5.51, 7.91 | 5.48, 5.50, 8.03 |
+
+  The difference is within 1.5% everywhere (noise on this PC). No regression.
+
 **Not done yet:**
-- Experience x3.
-- The 3D World mark.
-- First kills kept in the cloud save rather than on this device.
+- The 3D World mark for first kills.
