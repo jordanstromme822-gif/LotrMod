@@ -120,7 +120,35 @@
  "margin": 8,
  "first_zone": 4,
  "interiors": {},
- "doors": [],
+ "doors": [
+  [
+   56,
+   2576,
+   32,
+   107,
+   118,
+   8,
+   "(v339) the vale's way west, west edge: out to Osgiliath and Ithilien (slot 118, entry 8)"
+  ],
+  [
+   56,
+   2683,
+   32,
+   107,
+   118,
+   8,
+   "the same way, box 2 of 3"
+  ],
+  [
+   56,
+   2790,
+   32,
+   106,
+   118,
+   8,
+   "the same way, box 3 of 3"
+  ]
+ ],
  "arrivals": [
   [
    6314,
@@ -128,6 +156,13 @@
    3,
    2,
    "(v321) down the Stairs of Cirith Ungol: in from the Campsite's east opening, facing west (the Stairs door's touch box stays clear)"
+  ],
+  [
+   356,
+   2736,
+   4,
+   1,
+   "(v339) in from Osgiliath and Ithilien up the vale's way, at the west edge, facing east"
   ]
  ],
  "orc_bands": [],

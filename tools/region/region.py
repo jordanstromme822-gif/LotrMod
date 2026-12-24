@@ -577,6 +577,9 @@ for k_, rv in enumerate(CFG.get('rivers', [])):
     nz = ndimage.gaussian_filter(np.random.default_rng(CFG.get('seed', 3) + 71 + k_).normal(0, 1, ((Y1_ - Y0_) // 8 + 2, (X1_ - X0_) // 8 + 2)), 6)
     nz /= nz.std() or 1
     nz = np.kron(nz, np.ones((8, 8)))[:Y1_ - Y0_, :X1_ - X0_]
+    for fx, fy, fr in rv.get('fords', []):     # (Lebennin, 2026-12-19) [x, y, r] layout px: dry ground across the river (a ford:
+        ex, ey = fx - RX - bx0 * 32, fy - RY - by0 * 32   # the road wades over), its edge as ragged as the banks
+        d = np.where(np.hypot(xx_ - ex, yy_ - ey) + nz * rv.get('wobble', 20) * 0.6 < fr, 1e9, d)
     if 'margin' in rv:                        # (Dunharrow) this river's own margin off the levels' dry ground (0: right up to it)
         RVm.setdefault(rv['margin'], np.zeros_like(DW))[Y0_:Y1_, X0_:X1_] |= d + nz * rv.get('wobble', 20) < rv['w'] / 2
     else: RV[Y0_:Y1_, X0_:X1_] |= d + nz * rv.get('wobble', 20) < rv['w'] / 2

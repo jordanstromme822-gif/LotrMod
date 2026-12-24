@@ -333,7 +333,7 @@
   // v273 (plan Phase 2 step 3): a door into another region is the one black screen left, and it says where you are
   // going: the screen dims, the region's name comes up in the menus' gold letters, and it fades away as you arrive
   const INTERIORS = new Set(window.__interiorLevels || [54, 57]);
-  const regionName = (l) => { try { const D = window.__smData; return (D && D.region && D.region(l)) || ""; } catch (e) { return ""; } };
+  const regionName = (l) => { try { const D = window.__smData; if (window.__screenOf) l = window.__screenOf(l); return (D && D.region && D.region(l)) || ""; } catch (e) { return ""; } };   // v336: a shared slot by its picked region's screen
   const regionChange = (from, to) => !INTERIORS.has(to) && !INTERIORS.has(from) && regionName(from) !== regionName(to) && !!regionName(to);
   // The hero on screen (CSS px): the middle of the game's picture, ROW_Y down, a little up to the body (a big region's
   // camera is not the small maps' one, so this does not go through origin())

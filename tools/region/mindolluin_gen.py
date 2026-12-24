@@ -97,8 +97,8 @@ pack = {
  "campfire_level": 100, "campfire_entry": 5,
  "why_campfire_entry": "the Fork (base) has its own entries 0-2 (2: the East Beacon's door) and 3 is the road from Anorien",
  "zones": [[0, z1], [z1, z2], [z2, z3], [z3, HH]], "margin": 8, "first_zone": 1, "interiors": {},
- "doors": [[4140 + SX + 100 * i, 280 + SY, 100 if i < 2 else 80, 32, 90, 4,
-            "the Great West Road, north edge: up to Anorien (its east road end, entry 4)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)] + [
+ "doors": [[4140 + SX + 100 * i, 280 + SY, 100 if i < 2 else 80, 32, 118, 4,
+            "the Great West Road, north edge: up into the Druadan Forest road (slot 118's entry 4; Anorien's east road end before v336)" if i == 0 else f"the same road, box {i + 1} of 3"] for i in range(3)] + [
            [3090 + SX, 6630 + SY + 100 * i, 40, 100, 97, 3,
             "the Footpath's road end: down to the Pelennor (its west road, entry 3)" if i == 0 else "the same road end, box 2 of 2"] for i in range(2)],
  "arrivals": [[4260 + SX, 420 + SY, 3, 3, "in from Anorien along the Great West Road, facing south"],

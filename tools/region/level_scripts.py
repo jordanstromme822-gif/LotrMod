@@ -51,6 +51,7 @@ RECS = {
     0x1C: [('gs', 10)], 0x20: [('gs', 10)],   # (Anorien 2026-12-07) the beacons' 12-byte records: x, y, two params, then (group, script) like 0x1D/0x21 (0x20's script 29 in West Beacon)
     0x18: [('gs', 9)],  # (Mindolluin 2026-12-10) in 58, 121, 99, 105: bytes 8-11 00, g?, s?, ff (byte 10 0x37/0x36/0x0B/0x06/0); read as (group, script) at 9, a guess; 105's is all zero
     0x2A: [('xy', 8), ('gs', 16)],   # (Pelennor camps 2026-12-11) 20-byte records in 99 (3) and 106 (7): x, y, a second point at 8 (its target), a kind at 12, then (group, script) at 16 (99: scripts 10, 12, 11 of its 14; 106: 0)
+    0x26: [('gs', 9)],  # (Orthanc 2026-12-23) the boss in 53 and 55: x, y, a kind 4 at byte 8, then (group, script) at 9 as 0x28: the script his defeat runs (53 part 1: 14, part 2: 2; 55: 0 0). Read as no references before, so the region ran its own script 14 and his defeat ended nothing
     0x28: [('gs', 9)],  # (Pelennor 2026-12-10) only in 98 Witch King (the boss): bytes 8-11 04 05 0d ff = kind 4, group 5 (the exit door's group), script 13 (the level's last), so (group, script) at 9
     0x1E: [('gs', 10)],  # (Anduin 2026-12-11) 12-byte records, 77 in the game (0, 2, 3, 14, 24, ...): x, y, then bytes 8-11; bytes 10-11 are 0 or a (group, script) in range (0: 6/29 of 56, 2: 0/9 of 23, 14: 3/3 and 0/3 of 4), as in 0x1D
     0x1B: [('gs', 9)],  # (Gorgoroth 2026-12-12) 99 in the game (16, 18, 27, 29, 42, 81, 84-88, 115-117): x, y, a kind at byte 8, bytes 9-10 0 0 or a (group, script) in range (18: 15/27, 16/28 of 31; 84: 0/39 of 39), as 0x24
@@ -59,7 +60,7 @@ RECS = {
     0x24: [('gs', 9)],  # (Cirith Ungol 2026-12-12) 6 in the game (6, 116, 117): x, y, a kind at byte 8, bytes 9-10 0 0 or a (group, script) in range (6 part 2: 2, 18 of 18), as in 0x25
     0x23: [('s', 9)],   # (Mindolluin 2026-12-10) 4 in the game (92, 72, 98, 105): bytes 8-11 n, ?, 00, ff; byte 9 is 0 except 7 in 98, read as a script (a guess; 105's is 0, so nothing changes there)
 }
-SAFE_RECS = {0x01, 0x08, 0x11, 0x26, 0x2F, 0x2B, 0x2E}   # 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references
+SAFE_RECS = {0x01, 0x08, 0x11, 0x2F, 0x2B, 0x2E, 0x2D}   # 0x2D (Orthanc 2026-12-23): Saruman's 14 purple stones in the hall (53), 8-byte records, x and y only. 0x2F (Pelennor 2026-12-10): 10 in the game (25, 92, 93, 99): x, y, a kind at byte 8 (1/4/6/7), bytes 9-10 always 0: no references
 NOOP = struct.pack('<I4B', 68, 0, 0, 0, 0)       # op 68 with (0, 0) both ways: runs nothing (same length as 19 / 28)
 OFF_MAP = (8, 8)                                  # where a record that must go (a door into a walked level) is put
 
@@ -130,6 +131,10 @@ class Renumber:
         if g == 0 and i >= 0xFE: return         # the players
         b[o] = self.gmap[g]
 
+    def identity(self):
+        same = lambda m: all(k == v for k, v in (m.items() if hasattr(m, 'items') else enumerate(m)))
+        return self.dx == 0 and self.dy == 0 and same(self.gmap) and same(self.smap) and same(self.pmap)
+
     def xy(self, b, o):
         x, y = struct.unpack('<HH', b[o:o + 4])
         struct.pack_into('<HH', b, o, x + self.dx, y + self.dy)
@@ -138,7 +143,9 @@ class Renumber:
         it = bytearray(it)
         t = it[0]
         if t not in RECS:
-            assert t in SAFE_RECS, ('record type with unknown references: 0x%02X' % t)
+            # (citadel 2026-12-24) a record whose references aren't known passes unchanged when nothing is renumbered
+            # or moved: a level alone in its region at the origin (Denethor Fall's and the Steward's Tomb's 0x27)
+            assert t in SAFE_RECS or self.identity(), ('record type with unknown references: 0x%02X' % t)
             return it
         for kind, o in RECS[t]:
             if o >= len(it): continue

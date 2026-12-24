@@ -1,0 +1,134 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  40,
+  42,
+  43,
+  41
+ ],
+ "band_out": 900,
+ "band_in": 2,
+ "edge_wobble": 5,
+ "border": 40,
+ "terrace": [
+  12,
+  7
+ ],
+ "shade": [
+  8,
+  40,
+  0.2
+ ],
+ "road_gap": 6,
+ "block_gap": 0,
+ "seed": 7,
+ "key": [
+  7,
+  12
+ ],
+ "min_piece": 400,
+ "border_wobble": 14,
+ "rock_under": 1,
+ "open": [
+  [
+   700,
+   -40,
+   980,
+   732
+  ],
+  [
+   6884,
+   1892,
+   7624,
+   2172
+  ]
+ ],
+ "open_wobble": 5,
+ "open_land_only": 1,
+ "no_lone_rock": 0,
+ "fill_holes": 300,
+ "under_tone": [
+  "stone"
+ ],
+ "rock_under_max": 15,
+ "recolour": {
+  "1": [
+   24,
+   24,
+   24
+  ],
+  "2": [
+   56,
+   48,
+   48
+  ],
+  "3": [
+   72,
+   64,
+   56
+  ],
+  "4": [
+   88,
+   80,
+   72
+  ],
+  "5": [
+   112,
+   96,
+   88
+  ],
+  "6": [
+   144,
+   128,
+   112
+  ],
+  "7": [
+   160,
+   144,
+   128
+  ],
+  "8": [
+   192,
+   176,
+   160
+  ],
+  "9": [
+   240,
+   216,
+   192
+  ],
+  "11": [
+   24,
+   24,
+   24
+  ],
+  "12": [
+   48,
+   40,
+   40
+  ],
+  "13": [
+   80,
+   72,
+   64
+  ],
+  "14": [
+   104,
+   96,
+   88
+  ]
+ },
+ "rock_pockets": 6000,
+ "why": "the ridges round the way, the levels' own rock as their region has it",
+ "why_open": "the ways out",
+ "why_rock_pockets": "ground cut off by the outcrops turns to rock (no unreachable ground)"
+}

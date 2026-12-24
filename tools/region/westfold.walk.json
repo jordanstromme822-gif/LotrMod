@@ -1,6 +1,6 @@
 {
  "north arrival": [
-  3710,
+  3505,
   190
  ],
  "west arrival": [
@@ -8,23 +8,23 @@
   2512
  ],
  "east arrival": [
-  8316,
+  7836,
   2662
  ],
  "junction": [
-  3722,
+  3517,
   2372
  ],
  "mid north road": [
-  3758,
+  3551,
   1382
  ],
  "mid west road": [
-  1652,
+  1562,
   2552
  ],
  "mid east road": [
-  5792,
+  5472,
   2612
  ]
 }

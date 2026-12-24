@@ -66,13 +66,43 @@
    ]
   },
   {
+   "id": "props",
+   "why": "the Firienfeld camp level's own tents, banners, fires, carts and crates",
+   "env": {
+    "CMASK": "7",
+    "SHADOW": "1",
+    "LEVELS": "30"
+   },
+   "run": [
+    [
+     "tools/region/props_scan.py",
+     "{ROM}",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
+   "id": "forest",
+   "why": "the town camp at the Firienfeld laid with those pieces (tools/region/firienfeld_gen.py)",
+   "run": [
+    [
+     "tools/region/forest.py",
+     "{props}/props.pkl",
+     "{zonefit}",
+     "{CFG:tools/region/dunharrow.pack.json}",
+     "tools/region/dunharrow.forest.json",
+     "{OUT}"
+    ]
+   ]
+  },
+  {
    "id": "pack",
    "why": "the region file: the four levels' objects and scripts in one, the north pass door to Edoras, the campfire at the Dimholt (Campsite)",
    "run": [
     [
      "tools/region/pack.py",
      "{ROM}",
-     "{zonefit}",
+     "{forest}",
      "{CFG:tools/region/dunharrow.pack.json}",
      "{OUT}"
     ]
@@ -80,11 +110,14 @@
   },
   {
    "id": "picture",
-   "why": "the 3D World picture (maps/x/R32.webp)",
+   "why": "the 3D World picture (maps/x/R32.webp) with the town camp's pieces",
    "run": [
     [
-     "tools/region/w3d_preview.py",
+     "tools/region/w3d_over.py",
+     "{ROM}",
      "{mountains}",
+     "{forest}",
+     "32,34,30,31",
      "{OUT}/R32.webp"
     ]
    ]

@@ -104,16 +104,16 @@
    1480,
    32,
    100,
-   103,
+   118,
    3,
-   "the Great West Road, east edge: on to the Pelennor (the Mindolluin region's north road, its entry 3)"
+   "the Great West Road, east edge: on to the Pelennor (the Druadan Forest road, slot 118's entry 3)"
   ],
   [
    4752,
    1580,
    32,
    100,
-   103,
+   118,
    3,
    "the same road, box 2 of 4"
   ],
@@ -122,7 +122,7 @@
    1680,
    32,
    100,
-   103,
+   118,
    3,
    "the same road, box 3 of 4"
   ],
@@ -131,7 +131,7 @@
    1780,
    32,
    40,
-   103,
+   118,
    3,
    "the same road, box 4 of 4"
   ]
@@ -154,8 +154,8 @@
  ],
  "orc_bands": [],
  "walk_mask": 7,
- "base": "0x1E80000",
- "why_base": "the second half of the region window (0x1E80000, up to 1.5 MB) with Fangorn, Helm's Deep and Dunharrow: Anorien will border Edoras (first half) along the Great West Road",
+ "base": "0x1F81000",
+ "why_base": "(v336) 3.0 MB into the window, past the Pelennor's end (0x1F800D8): Anorien's story doors lead to the Pelennor (2.0-3.0 MB), and its walked doors to the Eastfold (2.29-2.81 MB) and Mindolluin (0-0.94 MB); tools/region/banks.py",
  "max_a": 1020,
  "walk_shape": "blocked",
  "scripts": true,

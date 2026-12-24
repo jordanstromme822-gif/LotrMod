@@ -42,5 +42,29 @@
  "east road to the Dimholt": [
   5150,
   5720
+ ],
+ "Firienfeld waypoint": [
+  3668,
+  3648
+ ],
+ "market row": [
+  4200,
+  3900
+ ],
+ "smithy and healer": [
+  4220,
+  4260
+ ],
+ "commander's tent": [
+  2980,
+  3900
+ ],
+ "the gate": [
+  3070,
+  3470
+ ],
+ "market street": [
+  4290,
+  3850
  ]
 }

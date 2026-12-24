@@ -13,6 +13,11 @@ Neighbours come from the Story map's exits (028 EE: every level's own doors, sto
 walked doors (041 W3R doors); a level belongs to the region whose W3R entry lists it (W3R 'of').
 A new region is given the lowest free range that clears all its neighbours (and the zone table room at the window's
 start, 8 + 32 * 32 bytes).
+
+v336, slot sharing: regions that load as the same level slot each list their arrival entries (043 'entries'); their
+3D World entries name them ('region': the 043 name) and a door into one gives the arrival as a 4th number ([x, y, at,
+entry]). Two regions of one slot must never be joined by a door (the page rewrites the slot's level records only while
+the game loads another of them), and their entries must not repeat.
 """
 import json, re, sys, os
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
@@ -42,26 +47,61 @@ def load():
     ee = json.loads(re.search(r'const EE = (\{.*?\});', s28).group(1))
     return regs, w3r, ee
 
+def shared_levels(regs):
+    cnt = {}
+    for r in regs:
+        for l in r['levels']: cnt[l] = cnt.get(l, 0) + 1
+    return {l for l, n in cnt.items() if n > 1}
+
 def graph(regs, w3r, ee):
-    region_of = {}   # level -> index in regs
+    region_of = {}   # level -> index in regs (a shared slot's levels: none, see by_entry)
+    sh = shared_levels(regs)
+    by_entry = {}    # (shared level, arrival entry) -> index
     for i, r in enumerate(regs):
-        w = next((x for x in w3r if any(int(l) in r['levels'] for l in x['of'])), None)
+        for l in r['levels']:
+            if l in sh:
+                for e in r.get('entries', []): by_entry[(l, e)] = i
+    for i, r in enumerate(regs):
+        if r.get('entries') and any(l in sh for l in r['levels']):
+            w = next((x for x in w3r if x.get('region') == r['name']), None)
+        else:
+            w = next((x for x in w3r if not x.get('region') and any(int(l) in r['levels'] for l in x['of'])), None)
         lv = set(r['levels']) | ({int(l) for l in w['of']} | {w['at']} if w else set())
         r['all'] = sorted(lv); r['w3r'] = w
-        for l in lv: region_of.setdefault(l, i)
+        for l in lv:
+            if l not in sh: region_of.setdefault(l, i)
     nb = {i: {} for i in range(len(regs))}   # i -> {j: 'walk' or 'story'}
-    def link(i, t, kind):
-        j = region_of.get(t)
+    def link(i, t, kind, entry=None):
+        j = by_entry.get((t, entry)) if t in sh else region_of.get(t)
         if j is None or j == i: return
         for a, b in ((i, j), (j, i)):
             if nb[a].get(b) != 'walk': nb[a][b] = kind
     for i, r in enumerate(regs):
         # the game's own exits; exits to level 0 go to its story screens (chapter ends), not into the Anduin region
         for l in r['all']:
+            if l in sh: continue   # a shared slot's game exits are its first region's (the Westfold's); a sharer's walked doors and screen (e.g. 218) say the rest
             for e in ee.get(str(l), []):
                 if e[0] == 1 and e[3] != 0: link(i, e[3], 'story')
-        for d in (r['w3r'] or {}).get('doors', []): link(i, d[2], 'walk')
+        for d in (r['w3r'] or {}).get('doors', []): link(i, d[2], 'walk', d[3] if len(d) > 3 else None)
     return region_of, nb
+
+def check_shared(regs, nb):
+    """regions sharing a slot: distinct entries, no door between them, a door into the slot names an entry"""
+    bad = 0; sh = shared_levels(regs)
+    for l in sorted(sh):
+        idx = [i for i, r in enumerate(regs) if l in r['levels']]
+        seen = {}
+        for i in idx:
+            r = regs[i]
+            if not r.get('entries'): print('  slot %d: %s lists no arrival entries' % (l, r['name'])); bad += 1
+            if not r.get('tab'): print('  slot %d: %s has no slot records (tab)' % (l, r['name'])); bad += 1
+            for e in r.get('entries', []):
+                if e in seen: print('  slot %d: entry %d is both %s and %s' % (l, e, seen[e], r['name'])); bad += 1
+                seen[e] = r['name']
+            for j in idx:
+                if j != i and j in nb[i]: print('  slot %d: %s and %s share it and are joined by a door' % (l, r['name'], regs[j]['name'])); bad += 1
+        print('slot %d shared by %s' % (l, ', '.join('%s %s' % (regs[i]['name'], regs[i].get('entries')) for i in idx)))
+    return bad
 
 def rng(r): return (r['at'], r['at'] + r['size'])
 def clash(a, b): return a[0] < b[1] and b[0] < a[1]
@@ -77,7 +117,7 @@ def place(size, taken):
 def main():
     regs, w3r, ee = load()
     region_of, nb = graph(regs, w3r, ee)
-    bad = warn = 0
+    bad = check_shared(regs, nb); warn = 0
     for i, r in enumerate(regs):
         a, b = rng(r)
         names = sorted(regs[j]['name'] + ('' if k == 'walk' else '*') for j, k in nb[i].items())

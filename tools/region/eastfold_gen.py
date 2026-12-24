@@ -101,6 +101,8 @@ arrivals = [[170, WEST_Y - 10 + SY, 0, 1, "in from Edoras' east road, at the wes
             [WR - 260, EAST_Y - 10 + SY, 2, 2, "in from Anorien along the Great West Road, at the east edge, facing west"]]
 pack = {
  "slot": 120, "tileset_level": 108,
+ "shared": True,
+ "why_shared": "(v338) slot 120 also holds the southern foothills (arrivals 3 and 4); the page picks the Eastfold by the hero's arrival entry (0, 1, 2) and writes its level and object records (043 'tab')",
  "levels": [{"level": 120}],
  "why_levels": "slot 120 (Amon Sul's Marsh in the level list, empty: no map the game shows, two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
  "walked": [], "aliases": [],

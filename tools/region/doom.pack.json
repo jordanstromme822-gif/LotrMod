@@ -86,17 +86,17 @@
    3770,
    48,
    100,
-   40,
-   3,
-   "west across the ash back to the Gorgoroth Campsite (its east arrival, entry 3)"
+   120,
+   6,
+   "(v340) west across the ash onto the plain of Gorgoroth (slot 120, entry 6; the Gorgoroth Campsite lies beyond it)"
   ],
   [
    380,
    3870,
    48,
    100,
-   40,
-   3,
+   120,
+   6,
    "the same way, box 2 of 3"
   ],
   [
@@ -104,12 +104,20 @@
    3970,
    48,
    100,
-   40,
-   3,
+   120,
+   6,
    "the same way, box 3 of 3"
   ]
  ],
- "arrivals": [],
+ "arrivals": [
+  [
+   540,
+   3920,
+   4,
+   1,
+   "(v340) in from the plain of Gorgoroth along the Foot's west way, facing east"
+  ]
+ ],
  "orc_bands": [],
  "walk_mask": 7,
  "base": "0x1C80000",

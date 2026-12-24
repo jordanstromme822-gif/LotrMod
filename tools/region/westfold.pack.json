@@ -1,6 +1,8 @@
 {
  "slot": 118,
  "tileset_level": 108,
+ "shared": true,
+ "why_shared": "(v336) slot 118 also holds the Druadan Forest road (arrivals 3 and 4); the page picks the Westfold by the hero's arrival entry (0 Isengard, 1 Helm's Deep, 2 Edoras) and writes its level and object records (043 'tab')",
  "levels": [
   {
    "level": 118
@@ -56,7 +58,7 @@
    "the same pass, box 4"
   ],
   [
-   8528,
+   8048,
    2512,
    32,
    100,
@@ -65,7 +67,7 @@
    "the east pass: on along the mountains' feet to Edoras (its entry 3, the west pass)"
   ],
   [
-   8528,
+   8048,
    2612,
    32,
    100,
@@ -74,7 +76,7 @@
    "the same pass, box 2"
   ],
   [
-   8528,
+   8048,
    2712,
    32,
    100,
@@ -83,7 +85,7 @@
    "the same pass, box 3"
   ],
   [
-   8528,
+   8048,
    2812,
    32,
    20,
@@ -92,7 +94,7 @@
    "the same pass, box 4"
   ],
   [
-   3572,
+   3367,
    16,
    100,
    32,
@@ -101,7 +103,7 @@
    "the north road: up to Isengard's south road (its entry 5)"
   ],
   [
-   3672,
+   3467,
    16,
    100,
    32,
@@ -110,7 +112,7 @@
    "the same pass, box 2"
   ],
   [
-   3772,
+   3567,
    16,
    100,
    32,
@@ -121,7 +123,7 @@
  ],
  "arrivals": [
   [
-   3710,
+   3505,
    190,
    0,
    3,
@@ -135,7 +137,7 @@
    "in from Helm's Deep's east pass, at the west pass, facing east"
   ],
   [
-   8316,
+   7836,
    2662,
    2,
    2,

@@ -15,7 +15,7 @@ BL = {9: ("Parapet", (178, 0), (960, 896)), 7: ("Cirith Campsite", (129, 36), (9
       12: ("Stairs", (0, 228), (640, 1440))}
 BAND = [[9], [7], [6], [13], [10], [8], [12]]
 LV = [7, 12, 8, 10, 13, 6, 9]
-pk = 'scratchpad/cirith/ground/region.pkl'
+pk = os.environ.get('RG_WORK', 'scratchpad/cirith') + '/ground/region.pkl'
 OC = pickle.load(open(pk, 'rb'))['origin_cell'] if os.path.exists(pk) else [0, 0]
 SX, SY = -OC[0] * 32, -OC[1] * 32
 bx = lambda k: BL[k][1][0] * 32; by = lambda k: BL[k][1][1] * 32
@@ -36,11 +36,13 @@ roads = [
  dict(pts=[X6, (X6[0], gy(7, 6)), (X6[0], N9[1]), N9], w=56, wobble=8, note="the Ambush's stair on up to the Tower's gate"),
  dict(pts=[(X6[0], gy(7, 6)), (N7[0], gy(7, 6)), N7], w=56, wobble=8, note="a fork west to the Campsite under the Tower"),
 ]
+MY = by(7) + 360   # (v340) the way east from the Campsite into the Morgai
+roads.append(dict(pts=[d(7, 960, 360), (6900, MY)], w=56, wobble=10, note="(v340) the Campsite's east way out to the region's edge: into the Morgai"))
 for r in roads: print(r['note'][:30], [tuple(map(int, q)) for q in r['pts']])
 box = L([(-200, -200), (6900, -200), (6900, 8950), (-200, 8950)])
 OPEN = {12: {'e': [(32, 136)], 's': [(8, 416)]}, 8: {'w': [(776, 848)], 'e': [(152, 336)]}, 10: {'w': [(1120, 1240)], 'e': [(8, 96)]},
         13: {'s': [(136, 296)], 'e': [(56, 264)]}, 6: {'w': [(248, 376)], 'n': [(1320, 1400)]}, 9: {'w': [(696, 824)]},
-        7: {'s': [(80, 288)], 'w': [(536, 656)]}}
+        7: {'s': [(80, 288)], 'w': [(536, 656)], 'e': [(300, 420)]}}   # (v340) the Campsite's east side opens for the way into the Morgai
 STRIP, POCKET, PAD = 160, 224, 40
 voids, pockets, mouths = [], [], []
 _rr = _random.Random(14)
@@ -122,6 +124,7 @@ ry = gy(13, 10) + 64
 mouths.append([N13[0] + SX, ry - 56 + SY, X10[0] + 400 + SX, ry + 56 + SY])   # the Winding Stair's ledge under the Summit: the corner of the Summit's strips grew a rock spur across it
 HH0 = pickle.load(open(pk, "rb"))["H"] if os.path.exists(pk) else 400
 mouths.append([E[12][0] + SX - 140, HH0 * 32 - 440, E[12][0] + SX + 140, HH0 * 32])   # the Stairs' foot runs out the map's bottom border (always rock) to the Morgul door
+mouths.append([bx(7) + 900 + SX, MY - 130 + SY, 6900 + SX + 60, MY + 130 + SY])   # (v340) the way east to the Morgai: no rock across it
 m['open'] = mouths; m['why_open'] = "the mouths of the levels' openings: no rock closes them"
 open(T + 'cirith.mountains.json', 'w').write(json.dumps(m, indent=1))
 
@@ -157,8 +160,8 @@ pack = {
  "keep_types": [11, 22, 29, 34, 17, 8, 12],
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(len(BAND))], "margin": 8, "first_zone": zone_of[7], "interiors": {},
- "doors": [[E[12][0] + SX - 130 + 100 * i, HH * 32 - 72, 100, 32, 75, 3, "down the Stairs' foot to the Morgul Campsite (its east arrival, entry 3)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
- "arrivals": [o(7, 110, 596) + [3, 1, "(v322) up the Orc Road from Gorgoroth: in at the Campsite's west side, facing east (the Orc Road door's box stays clear)"]],
+ "doors": [[E[12][0] + SX - 130 + 100 * i, HH * 32 - 72, 100, 32, 75, 3, "down the Stairs' foot to the Morgul Campsite (its east arrival, entry 3)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)] + [[6900 + SX - 40, MY - 160 + SY + 107 * i, 32, 107 if i < 2 else 106, 119, 5, "(v340) the Campsite's east way, east edge: into the Morgai (slot 119, entry 5)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
+ "arrivals": [[6900 + SX - 300, MY + SY, 4, 2, "(v340) in from the Morgai along the Campsite's east way, at the east edge, facing west"], o(7, 110, 596) + [3, 1, "(v322) up the Orc Road from Gorgoroth: in at the Campsite's west side, facing east (the Orc Road door's box stays clear)"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1C80000", "table_room": 32,
  "why_base": "the first half of the region window: the Morgul Vale (its neighbour down the Stairs) is in the second",
@@ -176,7 +179,7 @@ W = {}
 for nm, q, (ux, uy) in [("Stairs east", X12, (-1, 0)), ("Ledge west", N8, (1, 0)), ("Ledge east", X8, (-1, 0)),
                         ("Pass west", N10, (1, 0)), ("Pass east", X10, (-1, 0)), ("Summit south", N13, (0, -1)),
                         ("Summit east", X13, (-1, 0)), ("Ambush west", N6, (1, 0)), ("Ambush north", X6, (0, -1)),
-                        ("Parapet west", N9, (1, 0)), ("Campsite south", N7, (0, -1))]:
+                        ("Parapet west", N9, (1, 0)), ("Campsite south", N7, (0, -1)), ("Morgai arrival", (6900 - 300, MY), (0, 0)), ("Campsite entry", E[7], (0, 0))]:
     W[nm] = [q[0] + 100 * ux + SX, q[1] + 100 * uy + SY]
 open(T + 'cirith.walk.json', 'w').write(json.dumps(W, indent=1))
 print('origin cell', OC, 'H', HH, 'zones', pack['zones'])

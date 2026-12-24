@@ -55,8 +55,44 @@
  "margin": 6,
  "why_margin": "as Mount Doom: 192 px covers the wide view",
  "first_zone": 1,
- "doors": [],
- "arrivals": [],
+ "doors": [
+  [
+   124,
+   3206,
+   32,
+   107,
+   118,
+   7,
+   "(v339) the North's way west, west edge: down to Osgiliath and South Ithilien (slot 118, entry 7)"
+  ],
+  [
+   124,
+   3313,
+   32,
+   107,
+   118,
+   7,
+   "the same way, box 2 of 3"
+  ],
+  [
+   124,
+   3420,
+   32,
+   106,
+   118,
+   7,
+   "the same way, box 3 of 3"
+  ]
+ ],
+ "arrivals": [
+  [
+   384,
+   3366,
+   3,
+   1,
+   "(v339) in from Osgiliath along the North's way west, at the west edge, facing east"
+  ]
+ ],
  "orc_bands": [],
  "walk_mask": 7,
  "base": "0x1C80000",

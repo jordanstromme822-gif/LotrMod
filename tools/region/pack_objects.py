@@ -29,6 +29,13 @@ With "scripts": true (merge_scripted) also:
   "campfire_first": entries in the order base, entries_from, campfire, arrivals (Isengard's, as before v302).
   "borrow_doors": [[55, 1, 57], ...]: every hero whose part of level 55 has no door into 57 gets part 1's (and the 0x12
       marker beside it): Isengard's tower and tunnel doors stay open to every hero, as they were before v302.
+  "borrow_base": [{"part": 2, "types": [15], "doors_to": [53]}] (Orthanc 2026-12-23): every hero part of the BASE level
+      with no record of those types (no door into those levels) gets that part's, with their (group, script) cleared
+      (they named that part's scripts): Tower Levels' stairs and its door up to the hall, which only Aragorn's had.
+  "script_patches": [{"level": 53, "part": 1, "script": 13, "was": hex, "commands": [hex, ...], "new": {"T": [hex,
+      ...]}}] (Orthanc 2026-12-23): a merged level's script (runtime numbering) replaced, checked against its bytes
+      ("was"), and new scripts added after the level's own; "{T}" in a command is that new script's number. Saruman's
+      defeat: only the story variant that reached the hall in the game keeps the chapter's ending.
 """
 import collections, struct
 
@@ -215,7 +222,7 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
         return out
 
     ident = {i: i for i in range(256)}
-    dropped, pruned, moved_doors = [], [], []
+    dropped, pruned, moved_doors, patched, borrowed = [], [], [], [], []
     # the base: part 0 and its hero parts, moved to its block (records, their coordinates, paths and script commands)
     rnB = LS.Renumber(ident, ident, ident, {**ident, **vslots[B]}, bx, by, walked)
     bsub, bents, bparts = data[B]
@@ -252,6 +259,19 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
         paths = move_paths(pB, bx, by)
         scripts = [[rnB.command(c) for c in s] for s in sB]
         groups[0]['items'] += list(extra)
+        for bb in P.get('borrow_base', []):
+            if bb['part'] == kb: continue
+            mine = [it for g in gB for it in g['items']]
+            take = [it for g in sections(bparts[bb['part']])[0] for it in g['items']
+                    if (it[0] in bb.get('types', []) and not any(m[0] == it[0] for m in mine))
+                    or (it[0] == 3 and it[0xB] in bb.get('doors_to', []) and not any(m[0] == 3 and m[0xB] == it[0xB] for m in mine))]
+            for it in take:
+                it = bytearray(it)
+                for kind, o in LS.RECS.get(it[0], []):
+                    if kind == 'gs' and o + 1 < len(it): it[o] = it[o + 1] = 0
+                    elif kind == 's' and o < len(it): it[o] = 0
+                groups[0]['items'].append(bytes(rnB.record(move(bytes(it), bx, by))))
+            borrowed.append((kb, bb['part'], len(take)))
         if ci == 0: print('base', B, 'records', sum(len(g['items']) for g in groups), 'runtime bytes', sum(len(it) + 10 for g in groups for it in g['items']), 'extra', len(extra), sum(len(it) + 10 for it in extra), 'by type', sorted(__import__('collections').Counter(it[0] for it in extra).items()))
         starts = []                                  # (level, rect px, part-0 group, script, first group, start script)
         for e, km in zip(lv[1:], combo[1:]):
@@ -260,6 +280,19 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
             gA, pA, sA, _, _ = sections(mparts[0]); gP, pP, sP, _, _ = sections(mparts[km])
             mg, mp, ms = gA[:1] + gP, pA + pP, sA[:1] + sP     # the level's runtime numbering (the loader takes part 0's
             q0g, q0p, q0s = len(groups), len(paths), len(scripts)   # first group, first script and all its paths)
+            for sp in P.get('script_patches', []):
+                if sp['level'] != L or sp['part'] != km: continue
+                names = {k: len(ms) + i for i, k in enumerate(sp.get('new', {}))}
+                def fill(h):
+                    c = bytearray.fromhex(''.join('%02x' % names[t[1:-1]] if t.startswith('{') else t for t in h.split()))
+                    op = struct.unpack('<I', c[:4])[0]
+                    assert len(c) == LS.oplen(rom, op), ('script_patches: command length', h, LS.oplen(rom, op))
+                    return c
+                was = b''.join(bytes(c) for c in ms[sp['script']]).hex()
+                assert was == sp['was'].replace(' ', ''), ('script_patches: script changed', L, km, sp['script'], was)
+                ms = ms + [[fill(c) for c in cmds] for cmds in sp.get('new', {}).values()]
+                ms[sp['script']] = [fill(c) for c in sp['commands']]
+                patched.append((L, km, sp['script'], names))
             pmap = {p: n0p + q0p + p for p in range(len(mp))}
             # only the scripts something can run (one copy of scripts with the same bytes), only the groups they or a
             # record can name
@@ -341,5 +374,5 @@ def merge_scripted(P, R, blocks, obj_parts, split_part, move, build_groups, extr
     if P.get('campfire_first'): ents += arrivals(P, GA, GC)
     import collections as C_
     info = dict(level_px={str(L): list(o) for L, o in off.items()}, scripts=info_levels, hero_parts=heromap,
-                level_vars={str(k): v for k, v in vslots.items() if v}, scripts_kept=[list(x) for x in pruned], _rom_scripts=rom_scripts, off_map={'%d/0x%X' % k: n for k, n in C_.Counter(dropped).items()}, **({'moved_doors': ['%d->%d' % k for k in moved_doors]} if moved_doors else {}))
+                level_vars={str(k): v for k, v in vslots.items() if v}, scripts_kept=[list(x) for x in pruned], _rom_scripts=rom_scripts, script_patches=[[L_, k_, s_, n_] for L_, k_, s_, n_ in patched], borrowed=borrowed, off_map={'%d/0x%X' % k: n for k, n in C_.Counter(dropped).items()}, **({'moved_doors': ['%d->%d' % k for k in moved_doors]} if moved_doors else {}))
     return newparts, ents, sub, FX, FY, info

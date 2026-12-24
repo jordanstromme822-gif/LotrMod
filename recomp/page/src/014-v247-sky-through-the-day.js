@@ -26,7 +26,8 @@
         const mp = window.__mp, link = !!(M._rotk_link_on && M._rotk_link_on()), on = !!(mp && mp.online && mp.ewram);
         const H = M.HEAPU8, b = on ? mp.iwram() : M._rotk_iwram(), ew0 = on ? mp.ewram() : M._rotk_ewram(), st = H[b + 0x41B0], lv = H[b + 0x41F8];
         if (lv !== lastLv) { last = null; lastLv = lv; }
-        const s = st === 1 ? get(lv) : null; if (!s) return;
+        let sk = lv; try { const rg = window.__regionOf && window.__regionOf(lv); if (rg && "sky" in rg) sk = rg.sky; } catch (e) {}   // v336: a shared slot's region may keep its own palette's sky (null)
+        const s = st === 1 && sk != null ? get(sk) : null; if (!s) return;
         const w = LIGHT_LOOKS.phaseW(), tgt = [];
         for (let i = 0; i < 15; i++) { let r = 0, g = 0, bl = 0; for (let k = 0; k < 4; k++) { const c = s.keys[k][i]; r += c[0] * w[k]; g += c[1] * w[k]; bl += c[2] * w[k]; }
           tgt.push(Math.round(r) | (Math.round(g) << 5) | (Math.round(bl) << 10)); }

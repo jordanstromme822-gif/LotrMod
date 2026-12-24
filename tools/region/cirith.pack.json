@@ -174,9 +174,43 @@
    75,
    3,
    "the same way, box 3 of 3"
+  ],
+  [
+   7020,
+   1352,
+   32,
+   107,
+   119,
+   5,
+   "(v340) the Campsite's east way, east edge: into the Morgai (slot 119, entry 5)"
+  ],
+  [
+   7020,
+   1459,
+   32,
+   107,
+   119,
+   5,
+   "the same way, box 2 of 3"
+  ],
+  [
+   7020,
+   1566,
+   32,
+   106,
+   119,
+   5,
+   "the same way, box 3 of 3"
   ]
  ],
  "arrivals": [
+  [
+   6760,
+   1512,
+   4,
+   2,
+   "(v340) in from the Morgai along the Campsite's east way, at the east edge, facing west"
+  ],
   [
    4398,
    1748,

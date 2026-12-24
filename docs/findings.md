@@ -1257,3 +1257,788 @@ the first); tools/page/landmarks.py writes the list. v295: update tests all PASS
   Edoras' and Anorien's rebuilds differ from live only in those door bytes.
 - Page: tools/region/eastfold_page.py (as wold_page.py); wold_page.py --update now knows the Eastfold's 3D World screen.
 - Checks: walkcheck ALL OK (Eastfold, Wold); banks.py 0 walked-door overlaps; region-banks test PASS.
+
+## Slot sharing: several regions in one level slot (v336, 2026-12-18)
+
+- The empty level slots are used up (118 Westfold, 119 Wold, 120 Eastfold), so a slot can now hold several regions. The
+  page (043-regionsjs.html) picks the region by where the game is heading: the next level (0x030041F8) and the hero's
+  **arrival entry, IWRAM 0x03003F68 + player** (not 0x030041F4: that is the load's mode, 0 for a door, a fall or campfire
+  travel, 5 for a save's load or the level select).
+- The arrival entry is kept in saves: the save header packer writes it at 0x0803CBA0 (`ldrb [0x03003F68 + player]`, next
+  to the level and 0x03003240), and the unpacker restores it at 0x0803C634 together with the level (0x03004174) before the
+  load, when [0x03004144] & 0x20 is clear and [0x03003C00 + 0x358] <= 1 (otherwise it clears it to 0). So a save made in
+  a shared-slot region loads back into it with no page-side record; the page's own memory of the last pick
+  (localStorage "rotk-slot-pick") is only a fallback (the level select keeps a stale arrival).
+- A fall reloads the level with arrival 0 and mode 0 (0x08033170(1, 0, level)); that keeps the region the hero fell in.
+  Campfire travel writes the campfire's arrival (045 warp), so a campfire in another region of the same slot switches.
+- Each sharing region's 043 line lists `entries` (its arrivals; no number in two regions of a slot) and `tab`: its slot's
+  level-table record (0x08069A58 + 0x4C * slot) and object-table record (0x0806C0F0 + 12 * slot), from pack.py
+  tables.bin. The page writes the picked region's records (and its data, and a zone table holding only its zones for that
+  slot) into the cartridge before the load, in the engine and in the page's cartridge copies (a P2 joining). 007 keeps
+  one region's records from the build; the page writes the picked one's anyway.
+- Regions sharing a slot must never be joined by a door: banks.py checks that (and distinct entries). 3D World entries
+  name a sharing region (`region: "<043 name>"`) and doors into one give the arrival as a 4th number `[x, y, at, entry]`.
+- Build: PACK.json `"shared": true` (and `"file"`, the region file's name, e.g. "R118b"); pack.py adds `shared`,
+  `own_entries` and `file` to region.json; tools/page/regions.py then writes `entries` and `tab` into the 043 line.
+- tools/test/region-banks.js "shared": two regions in slot 120, doors in by arrival 1 and 3, a fall, campfire travel, two
+  save loads and a joining P2's cartridge copy: PASS (run in a browser harness on this PC, no Node).
+- Not covered yet: 028's banner/story-map data (SZ, EE, names) and 041's 3D World are keyed by level; a sharing region
+  needs `window.__regionOf(level)` there (the first sharing region wires it).
+- Anorien moved to 0x1F81000 (3.00-3.29 MB, v336), past the Pelennor's end (0x1F800D8): the story door Anorien <->
+  Pelennor no longer swaps over the region the game is in. It still clears Edoras, the Eastfold and Mindolluin
+  (banks.py: 0 walked-door overlaps; one story-door overlap left, Mindolluin <-> Pelennor Camps).
+
+## Gondor's links: three wild areas planned, the Druadan Forest road built (v336, 2026-12-18, not live yet)
+
+The game has no empty level slots left, so Gondor's new country shares the Rohan slots (043 'entries', above). Each new
+area takes arrival entries 3 and 4 of a slot whose Rohan region keeps 0-2. tools/region/banks.py placed all three
+(plan file: an extra region per area with its size estimate and neighbours; room left after each in brackets):
+
+| area | lore | slot (shares with) | base | joins |
+| --- | --- | --- | --- | --- |
+| **Druadan Forest road** (built) | RK V 5: the Great West Road under Amon Din; the Rohirrim's camp in the forest; Ghan-buri-Ghan's Stonewain Valley | 118 (Westfold) | 0x1D71000 (0.94-1.54 MB) | Anorien (west), Mindolluin's north road (east) |
+| Lebennin and the Erui crossings | RK V 9 / VI 4: Aragorn's ride from the Paths of the Dead over the Erui to Pelargir; the green fields and seven rivers | 119 (Wold) | 0x1D2C000 (0.67-1.34 MB) | the Pelennor (the Footpath), the Anduin, Pelargir |
+| Southern foothills | the White Mountains' feet south of Minas Tirith; the road up from Lossarnach | 120 (Eastfold) | 0x1D41000 (0.75-1.37 MB) | the Pelennor (the Footpath), the White Mountains |
+
+No sharer may have a door into its own slot's partner (banks.py check_shared); none of these does.
+
+**The Druadan Forest road** (tools/region/druadan_gen.py, druadan_page.py; 7776 x 3488 px, 629,648 bytes): the Great
+West Road enters from Anorien's beacon hills at the west edge (arrival entry 3), runs under Amon Din's spur (a notch
+of rock from the north edge) and along the forest's north eaves, and goes down to the Pelennor at the east edge
+(Mindolluin's north road, entry 4). The dense golden forest (Mindolluin's levels' own autumn trees, about 800, with
+the Outpost's russet brakes between them) fills the land between the road and a long ridge; south of the ridge the
+Stonewain Valley's road leaves the Great West Road at a fork and rejoins it near the east end, the hidden way round.
+Ground: the levels' dry straw, rounded patches of brown earth, trodden roads. Walkcheck: every spot reaches every
+other. The Footpath's standing stones were tried as watch-stones along the Stonewain road and dropped: cut from their
+ground they show as thin grey lines.
+
+Anorien's east road (was: to Mindolluin entry 3) and Mindolluin's north road (was: to Anorien entry 4) now lead into
+the road (slot 118, entries 3 and 4); the road's ends lead on to them by those same entries.
+
+**A shared slot on the maps.** The 3D World, the Story map's banner and the sky are keyed by level number. A sharing
+region may name a 'screen' (the road: 218, which no level uses): window.__screenOf(lv) gives the picked region's
+screen, and __lvName (028, the menus' place name) and the region banner (044) go through it. The 3D World has the
+road as its own entry (at 218, region "Druadan"), and the Westfold's entry says region "Westfold". Mountain layers
+of a shared slot carry 'region' too (tools/page/mountains.py --region NAME --file TAG): a layer draws only while its
+region is picked (the road's is M118d). The sky (014) takes a region's 'sky' in place of its slot's: the road has
+null, so it keeps its own palette's sky (Mindolluin's), not Rohan's. The light groups put 118 and 103 both in
+"Plains", so nothing changes there.
+
+## Lebennin and the Erui crossings (slot 119, shared with the Wold, v337, 2026-12-19, not live yet)
+
+The second region that shares a level slot (tools/region/lebennin_gen.py, lebennin_page.py; 7776 x 4576 px). The road
+south from the Pelennor (north edge, arrival entry 3) runs south-west through Lebennin's green fields, wades the Erui
+at its Crossings and the Sirith further south, and comes down to the Anduin at the Corsair camps (south edge, entry 4).
+Lore: RK V 9 and VI 4 (Aragorn's ride through Lebennin to Pelargir and the fight at the Crossings of Erui). It is grown
+from the Anduin levels' own tiles (level 2's tile set and palette): their green grass with darker patches, cobbled
+path, river water (the page's water layer is the Anduin's, M2w.png) and tall autumn trees with orange shrubs. Woods
+stand on the White Mountains' feet in the west; two low hills of grey stone stand in the fields.
+
+**Fords** (region.py rivers 'fords': [[x, y, r]], new): a river's water is left out within r px of the point, with an
+edge as ragged as its banks, so the road crosses on dry ground and the banks curve round the crossing. Walkcheck: every
+place reaches every other, and the rivers' water away from the fords is not walkable.
+
+The Pelennor's south road (was: to the Anduin, entry 3) and the Anduin's north road (was: to the Pelennor, entry 6) now
+lead into Lebennin (slot 119, entries 3 and 4); Lebennin's ends lead on to them by those same entries. Its screen is
+219 ("Crossings of Erui", banner "Lebennin"); the Wold's 3D World entry and mountain layer say region "Wold". Sky: null
+(level 2 has no sky entry of the page's, so the palette's own).
+
+## The southern foothills (slot 120, shared with the Eastfold, v338, 2026-12-19, not live yet)
+
+The third region that shares a level slot (tools/region/foothills_gen.py, foothills_page.py; 7776 x 3584 px). The
+road from the Pelennor's west road by the Edge (east edge, arrival entry 3) climbs west through the olive meadows under
+the White Mountains' southern face, wades three streams that run down from the snows, and reaches the White Mountains'
+east road (west edge, entry 4). Lore: the vales of the mountains' southern feet towards Lossarnach (RK V 1). Snow lies
+along the north under the peaks, with the levels' snow-laden trees and spires; the meadows have the levels' firs in
+shelter woods round six farmstead spots, in stands and alone; two rocky knolls. Grown from the White Mountains levels'
+own tiles (level 123's tile set and palette, sky 123), with their own rock and snow ledges for the mountains and the
+Wold's water picture for the streams.
+
+The levels have no earth or cobbled path: their grey stony ground only shows as specks in the grass, so the road is
+trodden old snow (it is March in the story). A road tone that shares the snow tone's tiles needs 'dry_own' (region.py),
+or drying the road's edges turns all the snow back into grass.
+
+The Pelennor's west road (was: to the White Mountains, entry 3) and the White Mountains' east road (was: to the
+Pelennor, entry 7) now lead into the foothills (slot 120, entries 3 and 4). The White Mountains file rebuilt on this PC
+matches the live file but for those door bytes (24 bytes: 3 boxes x 4 copies); the Pelennor ships as the live file
+with both door changes patched in (Lebennin's south road and this west road, 18 bytes each), keeping its live size
+and records. Screen 220 ("Southern Foothills", banner "Lossarnach").
+
+banks.py: a door between two shared slots (the Wold's into 120, the Eastfold's into 119) needs its arrival entry as a
+4th element in its 041 entry, or banks.py cannot tell which sharer it joins (the page itself picks by the game's
+arrival entry, so play was never affected).
+
+**Foothills, second build (same day): the Anduin set.** A snow road through olive meadows read wrong for Lossarnach's
+green, farmed vales. One region cannot join two tile sets (the lower vales on one set, the snowy heights on another):
+pack.py draws every tile from 'tileset_level's set, and the level entry gives the level one palette, loaded once; two
+sets would need their palettes merged into one and a per-zone tile source in pack.py, or the page swapping palettes at
+a zone line, none of which exists. The Pelennor's own set is no better here: it is the battlefield's trampled earth and
+straw. So the foothills are now grown from the Anduin levels' set, the greenest with a made road: green grass with
+darker fields, the cobbled road, the levels' tall autumn trees close round six farmsteads (they read as orchards),
+woods up towards the mountains, orange shrubs, four rocky knolls, the Anduin's water in the three streams, its hills
+round the vales. The snow country is the White Mountains region itself, through the west door. 444,448 bytes, 0.75-1.18
+MB; walkcheck ALL OK. The White Mountains try is kept in git history (5938917).
+
+## Osgiliath and South Ithilien (slot 118, third sharer, v339, 2026-12-19, not live yet)
+
+The walk the game skips between the Pelennor and the Ephel Duath (tools/region/osgiliath_gen.py, osgiliath_page.py;
+7776 x 4480 px, 702,480 bytes, 0.76-1.43 MB). The Rammas' east road comes in from the Pelennor (west edge, arrival 5),
+runs through the ruins of Osgiliath on both banks of the Anduin (the Black Road level's olive ground, its rubble heaps
+close together), crosses the river where the great bridge stood (a ford, r = 300 px, wider than the river's half
+width, or the dry spot is an island and turns to rock) and climbs east through Ithilien's woods (the North level's
+own green grass, grey path, trees and flowering shrubs) to the Cross-roads, where it splits: the north road to North
+Ithilien and the Black Road (east edge, entry 7), the east road up to the Morgul Vale (east edge, entry 8). The river
+road south from the west ruins leads to the Pelennor camps (south edge, entry 6). The Anduin is the page's Anduin water
+(M2w). Screen 221 ("Osgiliath", banner "Ithilien"); sky null (level 60's own palette).
+
+- **Slot 118 now holds three regions**: the Westfold (entries 0-2), the Druadan road (3-4) and Osgiliath (5-8). The
+  page's pick (043: the region whose `entries` hold the arrival) and banks.py's checks are generic; mock test PASS.
+- **The Pelennor and its camps now meet through Osgiliath.** The camps' live file can't be rebuilt as it is live (a
+  rebuild on this PC places 64 objects the live file keeps parked at (8, 8): 252 bytes differ), and its east side is
+  all rock, so no new door could go in by bytes alone. Instead the Pelennor's east road (was: to the camps, entry 3)
+  and the camps' west road (was: to the Pelennor, entry 4) are both re-pointed into Osgiliath (entries 5 and 6),
+  patched in the live files (18 and 12 door records); Osgiliath's doors lead on by those same entries.
+- **The Black Road and the Morgul Vale rebuild byte for byte as live**, so they ship rebuilt with their new west doors:
+  the North (60) opens on its west side (OPEN 'w' and a mountain `open` box along the way, or the rock band covers
+  it), a path to the edge, three boxes to Osgiliath (entry 7), arrival 3; the Vale of Morgul's existing way west gets
+  three boxes to Osgiliath (entry 8) and arrival 4. Walkcheck ALL OK for both (the Morgul arrival reaches the Vale's
+  entry). The gens read their work folder from RG_WORK.
+- Forest: a grove pass's `area` must be clamped to the region (a negative y made the slice empty: no trees at all).
+- **The broken bridge** (coordinator's lore note: the Anduin at Osgiliath is too wide to ford): the crossing is now a
+  narrow causeway of fallen stone along the road, a chain of small dry spots (`fords` r = 88 every 55 px over 840 px)
+  instead of one round ford, the road's grey path across it, the bank lip stones along its sides and the rubble heaps
+  piled at both its ends. Walkcheck ALL OK. 700,888 bytes.
+
+## Mordor's links: the Morgai and the plain of Gorgoroth (slots 119 and 120, third sharers, v340, 2026-12-19, not live yet)
+
+Two walks the game leaves to story doors (tools/region/mordor_gen.py morgai|gplain, mordor_page.py):
+
+- **The Morgai** (RK VI 2; slot 119, entries 5-6, file R119m, 7776 x 2816 px, 253,476 bytes, 0.86-1.11 MB): the trough
+  between the Ephel Duath and the Morgai's inner ridge, the Gorgoroth levels' own ash, rocks, pits and a rare crystal,
+  rock outcrops. West end: Cirith Ungol's Campsite, which now opens on its east side (a way out to the region's edge,
+  door to the Morgai, arrival 4). East end: Gorgoroth's Orc Road west door (was: back to the Cirith Campsite) now leads
+  into the Morgai; Gorgoroth arrival 4 at the Orc Road's west end.
+- **The plain of Gorgoroth** (RK VI 3; slot 120, entries 5-6, file R120g, 7584 x 3168 px, 248,332 bytes, 0.27-0.51 MB):
+  the open ash from the Gorgoroth Campsite to the Mountain, the Mount Doom levels' own ash, pits, cones and slag. North
+  end: the Gorgoroth Campsite now opens on its south side (door to the plain, arrival 5). East end: Mount Doom's Foot
+  west door (was: back to the Gorgoroth Campsite) now leads onto the plain; Mount Doom arrival 4 by it.
+- The story doors stay as in the game (the Cirith Campsite's Orc Road door, 7 -> 42, and the Gorgoroth Campsite's door
+  to the Foot, 40 -> 27): the chapters still move on by them; the walked ways are a second route beside them.
+- Cirith Ungol, Gorgoroth and Mount Doom rebuild byte for byte as live, so they ship rebuilt with these doors. Cirith
+  Ungol grew to 901,936 bytes (0-0.86 MB): the Morgai's base moved to 0x1D5D000 to clear it. banks.py: 0 walked-door
+  overlaps. Walkcheck ALL OK for all five; every door box stands on walkable ground (a check over all the new regions'
+  doors, by the forest step's walk data). Mock test PASS.
+- Slots 119 and 120 now hold three regions each (Rohan 0-2, Gondor 3-4, Mordor 5-6).
+- Art pass (the coordinator's review: "fix the bareness"). Both regions are now on the Gorgoroth tile set (levels
+  40-43: the plain was first on Mount Doom's, whose scan has no standards, fire rings or bone pits).
+  - A trodden track of the levels' own darker ash (a 'paths' tone, lum 55-95) marks each way. A redrawn path's
+    'wobble' must stay well under half its width: the 8 px redraw drops every spot where noise x wobble > w/2, so
+    wobble 28 on a 56 px track broke it into pieces (now w 64, wobble 9).
+  - Morgai: a dry stream bed (a lighter 'bed' tone 200 px wide, lum 96-118) with a thin trickle of water down it,
+    south of the track (it never crosses the way); ragged outcrops (16-point blobs, not boxes); low dark scrub
+    (ids 116-118, 40, 90, 91) in 16 clumps with open stretches between; boulders thickest at the cliff foot; a few
+    great crags; a few orc standards near the Orc Road end.
+  - Plain: three orc camps by the way (standards and a fire ring), pits and bone burrows round them, fire vents
+    (the cones with lava, 132/133/153/158/174) in clumps towards the Mountain (east), slag heaps in clumps.
+  - Pass order matters: one zone's tile room is shared by every pass, so the big rare pieces (standards, crags)
+    go first; put after the scrub, they found no tile room and placed none.
+  - These pictures use w3d_over.py (ground plus the placed pieces), as the Westfold's do. Gorgoroth's and Mount
+    Doom's own pictures still use w3d_preview.py (ground only), which is why they looked bare on the map.
+
+## The town camp at the Firienfeld (Dunharrow, v341, 2026-12-20, not live yet)
+
+The plan's "town camp at Dunharrow", first (camp) stage, in the Dunharrow region round the game's own Camps level (30,
+the Firienfeld muster): tools/region/firienfeld_gen.py writes the build's new props and forest steps, the forest
+config, the waypoint's arrival and walk points; the layout is tools/region/firienfeld.ids.json.
+
+- Dunharrow rebuilt here (from the lore-palette ROM copy, kept beside the ROM) byte for byte as live, so it ships
+  rebuilt. File 654,316 bytes (was 652,376), 2.00-2.62 MB; banks.py 0 walked-door overlaps.
+- Pieces: the Camps level's own scan (LEVELS=30): white tents 9 and 18, stone fire rings 5 and 15, pine 29. The
+  level's banners, carts and crates are objects (sprites), not tiles: none are in the scan, so the camp has no wagon or
+  chest pieces yet. Its broad tree (7) scans broken (roots and scraps only): not used. Every piece is already loaded in
+  the Camps level's zone, so the camp costs no tile room.
+- Layout (region px): the gate where the track from the Stair enters the meadow (a pine each side, two guard fires);
+  the waypoint fire on the muster ground north of the old camp (3668, 3568), kept open round it; a market street of
+  four empty tents flanking the east track; the smithy's and the healer's tents with a fire each south of it; the
+  commander's tent (where the stash will be) and a supply tent with a fire on the west meadow beside the west track.
+  Pieces were checked off the track tone and on walkable ground before placing.
+- Waypoint: region arrival entry 4 by the fire (facing south); page 045 CAMPS "firienfeld" (levels 32 and 31, entry 4).
+  A CAMPS row may now carry a name and a place line (c[6], c[7]) so two fires in one region list apart ("Firienfeld /
+  Town camp" beside "Dunharrow" at the Dimholt).
+- The picture now uses w3d_over.py, so the placed pieces show on the 3D World map.
+- Walkcheck ALL OK (the gate, the waypoint, the market, smithy and healer, the commander's tent reach every old point).
+- v341 went live 2026-12-21 (Jordan's go).
+
+### Camp objects: barrels (v342, 2026-12-21, not live yet)
+- Headless look at level 30 (Playwright on this PC; the page's classic view with the mGBA core, fed the local ROM;
+  the wide engine's 13.8 MB wasm halves can't be fetched from the artifact, so the region itself can't be seen
+  headless; the classic view shows the plain levels only; script C:/Users/jorda/lotrmod-work/pw/look30.js):
+  - type 0x15 = barrels (kinds 0-2). Its (group, script) at +10 is 0 0 in all 468 of the game's: they run nothing.
+  - type 0x05 by the camp's fire rings shows a flame. Its +13 is a (group, script) link in most of the game's 0x05
+    records, so I left them out.
+  - type 0x14 (118, 725) showed nothing on screen.
+  - The camp has no banner, cart or crate objects. The standard-bearer figures are tiles (already in the camp).
+- pack.py 'barrels': [[x, y, kind, note], ...] places the game's barrel record on the nearest open spot, into the base's
+  group 0, as the 'finds' are. Firienfeld: 10 barrels (stash by the commander's tent, supplies, the market stalls,
+  the smithy's and the healer's). Group-0 additions 22 -> 32 records, runtime bytes 3738 -> 3958.
+- Dunharrow 655,084 bytes; walkcheck ALL OK; banks.py 0 walked-door overlaps; mock PASS.
+- To check in play: the barrels stand and can be broken as in the levels (the game's own behaviour), and the camp's
+  object count stays smooth.
+- v342 went live 2026-12-22 (Jordan's go): 1797975280-802e.
+
+### Character select roster, tested (v343, 2026-12-22, not live yet)
+- Headless test on this PC (C:/Users/jorda/lotrmod-work/pw/roster.js): the classic view, with a mock account db that
+  serves a local copy of Jordan's save (nothing is written), and a stand-in for the wide engine's handle so the HD menus
+  run over the classic core. Jordan's 8 heroes, from the game itself: page 1 Aragorn 9, Legolas 5, Eowyn 5, Frodo 8;
+  page 2 Aragorn 9, Gandalf 51, Sam 1, Smeagol 1.
+- The 8 cards show the right hero, level and place. A tap on a page-1 card (Legolas, Eowyn) and on a page-2 card
+  (Aragorn, Gandalf) loads that hero into their level.
+- Fixed: an empty card did nothing (Load Game's A does nothing on an empty slot). It now backs out to the title and
+  takes New Game (Select Hero, state 8): tested with a copy of the save with slot 4 cleared. "+ New hero" no longer
+  runs off the card.
+- Smeagol (page 2, slot 4) doesn't load from the game's own Load screen either: his slot has no gear and level
+  screen 0. That's the save's data; it was the same before the roster.
+- Gear: a slot header's first 8 words are the worn gear in hero order (body, weapon, off hand, helmet, cape, gloves,
+  footwear, amulet). Checked in the game: after a load, 0x03003C3C (hero + 0x3C) holds the slot's 8 words as they
+  are. Each card now shows its weapon (word 2) by name (window.__itemNameOf), in its tier colour darkened for the
+  card's paper.
+- v343 went live 2026-12-22 (Jordan's go): 1797979753-66c2.
+
+### Smeagol's slot (v344, 2026-12-22, not live yet)
+- Backups of the save docs before any change: C:/Users/jorda/lotrmod-work/save-backups/*.20261222T2250Z.json (and .bin).
+- Jordan's Smeagol (page 2, slot 4) is a Bonus Maps hero, and his slot is valid (checksum 0, hero 7). Smeagol can't be
+  picked in New Game (its ring is the 6 story heroes); the slot screen's Select Hero for Bonus Maps makes him.
+  Tested on a copy, headless:
+  - Bonus Maps -> his slot -> Choose Your Path -> Moria plays him (Hall Top, 82, a fresh Cloth Shirt in his pack).
+  - Saving from a bonus map writes level screen 0 again (the game keeps no story place for a bonus run).
+  - Load Game won't start him: not with his own slot, and not with a story screen (6) written into a copy either.
+    The game has no story path for hero 7.
+  - Correction (same day, v345): Sam (6) doesn't load from the game's own Load screen either (it writes level 6 and
+    stays on the slot screen); I had wrongly read his load as working. Both are Bonus Maps heroes.
+- So no save data changed. The fix is in the roster instead: Sam's and Smeagol's cards read "Bonus Maps", and a tap
+  backs out to the title, opens Bonus Maps on that page and slot, and lands on Choose Your Path. Tested headless with
+  Jordan's save (cards 7 and 8 -> state 24 with page 2 shown).
+
+### The hub (front end piece 2, design, 2026-12-22)
+Like Diablo 2's main menu, the setup screen offers three ways in, instead of the single Play button:
+- **Play offline**: the Play button's own start (solo, your saves). It is also the default.
+- **Host a game**: opens a level pick on the same screen ("Story, pick on the path screen" plus the mission list
+  the in-game Multiplayer menu uses: LEVELS in 011). The pick hosts right there through `__onlineStart({host, level})`.
+  No reload is needed, since the game hasn't started yet. While waiting, the existing status line and Cancel show.
+- **Join a game**: the open games, live from the Play Room's shared room (`lobby.peers()`, the same `presence.host`
+  that the in-game list reads). Each row shows the host's name, what they picked ("Story" or the level name),
+  and how long they've been waiting, plus a Join button: `__onlineStart({join: room})`. With no games:
+  "No open games right now". The list updates on `onPeers` and every 20 s, so the waiting times stay current.
+- The host's lobby presence gains `level` (old pages ignore it; rows from old hosts read "Story").
+- Without the shared room (not signed in, no room API), Host and Join stay disabled with a note. Until the game
+  file is ready, all three wait, as the Play button does.
+- An online pick made from the in-game Multiplayer menu (the reload path with sessionStorage "rotk-online") keeps
+  the old single button, which already says what it will do. Cancel goes back to the hub.
+- `#play` stays in the page (hidden behind the hub); `window.__hubOff = 1` shows the old screen.
+- Look: the Play Room's stone, ember and gold. Three tall slabs with the Cinzel display font, each with a line
+  underneath saying what it does; the open-games list sits in a parchment-dark panel under Join.
+- Built (v345, in 010): tested headless (C:/Users/jorda/lotrmod-work/pw/hubtest.js) with a mock account whose room
+  serves 2 open games, plus one of this tab and one with a bad room name (both left out), and records every call:
+  - Signed out: Play offline works; Host and Join are disabled with the note.
+  - Join: the list shows "Ana's game, Minas Tirith, waiting 3 minutes" and "Bo's game, Story, waiting just now".
+    Join calls lobby.join("rotk-abc12345") and shows "Joining…". Cancel leaves the room, clears the host flag and
+    shows the hub again. With no hosts, the list shows the empty line.
+  - Host: 26 level buttons. Minas Tirith hosts: the game room's presence (role, cfg, crc, sav, level), then the
+    lobby presence {host: {room, at, level: 69}}, then "Waiting for a friend to join".
+  - Play offline starts the game (the classic view in the test).
+  - Not tested here: two real players linking up (that part is the existing online code, unchanged).
+
+### Load into town (front end piece 3, design, 2026-12-22)
+Every hero who loads a saved game wakes at the Firienfeld town camp (the waypoint fire, Dunharrow region 32,
+arrival entry 4). The story goes on from there through the campfires.
+- **How the game loads:** (measured headless) A on a slot in Load Game loads the hero data, then asks for the level
+  change: 0x030041F0 = 0x81 (pending), 0x030041F4 = 5 (a save's load), 0x030041F8 = the slot's level (byte 0x68),
+  arrival 0x03003F68 = 0, LASTSLOT 0x03005834 = the slot. This lasts about 0.3 s in state 9 before state 1. The page
+  catches that pending change and sends it to level 32 with arrival 4 and mode 0 (the door and campfire mode). Tested:
+  the hero (gear, slot) arrives intact.
+- **The story rule:** a hero's story position is the level they are in (the save keeps just that level, byte 0x68;
+  each level's doors lead on). Camp mustn't lose it:
+  - The page keeps each saved hero's **journey** level (story[hero], with the lit campfires: this device plus the
+    account doc `campfires`, field `story`). It is set from the level a load was heading to, and after that from
+    every level the hero plays in, except the camp's own region (32, and 31, which loads it). A save made in camp
+    writes 32 into the slot as the game always does, but the journey level stays as it was.
+  - At the camp fire, the Travel list opens with **"Your journey: <region> · <place>"**. It takes the hero to that
+    level's start, the same way campfire travel does (the seam's black screen with the place name). Lit campfires
+    follow under it, as before. Story progress itself doesn't change; the hero walks on from where they were.
+  - Heroes whose journey is in Dunharrow (Aragorn's, Eowyn's chapters there) wake in camp, which is in their own region.
+  - If no journey level is known (another device without the account doc, and a slot saved in camp), only the lit
+    campfires are offered.
+- **New heroes:** New Game is not a load, so a new hero's opening plays as the game has it. Camp starts from their
+  first load after that.
+- **Bonus Maps heroes (Sam, Smeagol):** their cards go to Bonus Maps (v345), which is not a Load Game load, so this
+  leaves them alone. Bonus Maps' own runs (mode 4 slot screen) aren't touched either.
+- **2 players:** P2 on one page: the game places the hero being played at the camp fire, and the campfire module's
+  "put P2 beside you" places P2 (as campfire travel does). Online: the change is written into both games on the same
+  frame (as campfire travel and the wake-at-campfire do), so both heroes land at the fire. Online games started on
+  a picked level (Host -> a mission) are a warp in play, not a load, and go to that level as picked.
+- **Saving:** save on exit and the pause menu save the slot the hero was loaded from (unchanged). In camp the slot
+  records level 32. The next load wakes in camp anyway, and the journey level is the page's.
+- **Character select:** the roster's place line shows the journey level when the page knows it.
+- `window.__townOff = 1` turns it off (loads go to the saved level as before).
+- Built (v346, in 045 with the campfires; the roster's place line in 039). Tested headless (roster.js with a stand-in
+  for the 2-player handle, so the campfire module runs over the classic core):
+  - Eowyn (page 1, slot 3, level 113): the load goes to level 32 with arrival 4 and mode 0 and plays. Her journey
+    is p0s2 = 113. Gear is intact (checked before for the same change).
+  - Gandalf (page 2, slot 2, level 17): he wakes at the camp, and his journey is p1s1 = 17. Fixed: the key comes from
+    the slot screen's page (the session page is set only after the load). A level change to 51 then moves his
+    journey to 51.
+  - Smeagol through Bonus Maps -> Moria (82): no camp, and no journey written.
+  - Not tested here (needs the Wide engine and regions): the arrival spot at the waypoint fire in the region, the
+    Travel list's "Your journey" entry, P2 placed beside, online.
+
+### The journey can't be overwritten (v347, 2026-12-22)
+- v346 went live 2026-12-22 (Jordan's go): 1797982974-077a.
+- Fixed:
+  - **The account copy could be wiped.** A device that wrote its campfire memory before reading the account copy (a
+    fresh device lighting the camp fire) skipped the account's journeys because its own copy looked newer, and then
+    wrote its empty journeys back. Journeys are now [level, time] per hero and merge per hero by time. The page writes
+    the account copy back only when it has newer journeys.
+  - **P2's journey:** P2 plays in P1's level, and P2's slot is saved with P1's level. P2's saved hero now gets the same
+    journey (set at the load and followed after it, as for P1).
+  - **The camp region** is 30, 31, 32 and 34 (Dunharrow's merged Camps, Campsite, Hills and Plateau; 31 is also the
+    alias slot). v346 left out 30 and 34.
+- tools/test/camp-journey.js (headless, a copy of Jordan's save, a mock account that keeps what the page writes):
+  17 checks, all pass:
+  - Eowyn loads into camp with journey 113.
+  - Save on exit in camp runs (ASRES 1, the slot records 32) and the journey stays 113.
+  - The pause menu's Save Game in camp writes the slot (32) and the journey stays 113. The account copy holds 113.
+  - Reload on the same device: camp, journey 113.
+  - Another device (no localStorage, account copy only), with the account's answer held back until after the page
+    has written its own campfire memory: 0 before the read, 113 after it, and the account still holds 113.
+  - In play, levels 30, 31, 34 and 32 leave the journey alone (51 before, 51 after), while a story level (51) does
+    become the journey. The classic view has no regions, and warping into 31/34 stops its core, so these are checked
+    through the level bytes the page reads.
+  - Not covered headless: P2 itself (needs the link engine). The P2 path is the same code with P2's slot key.
+
+### Door graph between regions (2026-12-22, Phase 2 Step 4, part 1)
+- tools/test/door-graph.py checks every door in tools/region/*.pack.json, statically. For each door it checks:
+  - the door's (level, entry) picks a region; shared slots 118/119/120 pick theirs by the arrival entries, as the
+    page's 'entries' do;
+  - that region has an arrival for the entry;
+  - the way back exists.
+- Result: 57 passes, all lead to a region with a matching arrival, 0 fails. These are one way, all by design:
+  - Dunharrow's north pass goes to Edoras entry 0, Edoras' own start.
+  - Pelargir goes to the Anduin entry 0.
+  - The Cirith Ungol pass goes to the Morgul Vale entry 3; the Morgul Vale has no door back to Cirith.
+- pack.py asserts, when it builds a region, that both players' arrival spots are walkable. The running game
+  (region swap, arrival, slot sharer pick, picture) still needs the Wide engine. Its files (wide/rotk-link-0/1/2.wasm,
+  13.9 MB each) can't come out of the artifact here: read_file serves up to 4 MB. Building it needs emsdk and
+  gbarecomp (github.com/mstan/gbarecomp), neither on this PC.
+
+## Phase 4, item 1: Orthanc's floors inside the tower (design and survey, 2026-12-22, nothing built)
+
+Asked: Orthanc's interior floors stacked inside the tower, made from Tower Door, Tower Levels and Orthanc (the top);
+how the outside shows the floors; a Saruman fight for every hero, from game art if level 53 has none.
+Survey: tools/story/parts.py (per level: the part each story variant gets, every record group, every script), level
+sizes and tile sets from tools/join/cells.py, and headless runs with Jordan's save copy (classic view).
+
+### What the game has
+| level | size px | tile set | parts (variant -> part) | doors and story records |
+|---|---|---|---|---|
+| 55 Tower Base | 800 x 640 | outdoor (0x8939…) | Aragorn 1; Frodo, Eowyn, Gimli, Sam, Smeagol 2; Gandalf 3; Legolas 4 | part 1: door -> 57 Tower Levels; part 2: door -> 54 Orthanc Tunnel; parts 3 and 4: script op 19 -> 50 Campsite. A record 0x26 in every part (372,98, or 482,13 for Gandalf and Legolas: the parley at the tower top) |
+| 54 Orthanc Tunnel | 736 x 832 | underground (0x894F…) | all 1 | door -> 52 |
+| 52 Uruk Hatchery | 896 x 1824 | underground | all 1 | door -> 56 |
+| 56 Tower Door | 448 x 448 | underground | all 1 | door -> 57 entry 3 |
+| 57 Tower Levels | 2240 x 480 | tower (0x895B…) | Aragorn 2; Gimli, Sam 3; the rest 1 | part 2 only: 3 stair records 0x0F (53,306 -> 593,289; 947,302 -> 1488,295; 1154,295 -> 1755,294), door -> 53 at 2101,306, spirit shrine. Part 3: door and op 19 -> 50 Campsite. Part 1: op 28 (story slides) -> 55 |
+| 53 Orthanc | 1248 x 768 | tower | variants 0-5 (all six story heroes) 1; Sam, Smeagol 2 | 14 records 0x2D (the purple stones on the floor), the Saruman record 0x26 (620,270), trigger zones (0x05), an Artifact (kind 2 at 493,169), forge. Part 1: exit door -> 50 Campsite, script 2 = op 28 (Aragorn's end-of-chapter slides). Part 2 has no exit door and ends with op 19 -> 50 |
+
+- **The original paths.** The variant is set at a chapter's start; in Isengard it is the hero's number. They are
+  Gandalf 3, Legolas 1, Aragorn 2, Gimli 5:
+  - Aragorn: Tower Base -> Tower Levels (stairs) -> Orthanc (the fight).
+  - Gimli: tunnel -> hatchery -> Tower Door -> Tower Levels part 3 -> Campsite.
+  - Gandalf and Legolas: Tower Base (Saruman speaks from the top) -> Campsite.
+  - So in the game only Aragorn fights Saruman. (The Story map module's chapter lists show 57 > 53 for Gandalf as
+    well; the ROM's parts say otherwise.)
+- **Level 53 already holds the fight for every hero.** Part 1 serves variants 0-5 and part 2 serves 6/7, with the same
+  Saruman record, stones and trigger scripts. No new boss art is needed.
+- **Headless check:** I loaded four heroes from the save copy and changed level to 53. Aragorn (variant 0), Legolas,
+  Éowyn (4) and Frodo (6) all wake in Orthanc's lower hall and fight its orcs. Moved to the hall with the stones (560,300), the
+  stairs and stones show. Not yet seen: Saruman himself. Standing at 300,560 started nothing in 20 s, so his entry
+  needs the trigger traced (zones 05 at 294,542 -> group 3 script 4, and 372,599 -> script 5).
+
+### Design
+1. **One interior region in slot 57 (Tower Levels), with 53 merged and walked.** Both use the tower tile set; a region
+   can't mix sets, so Tower Door (underground) stays its own level. Tower Levels' strip is four floor rooms joined by
+   the three stair records. The region cuts the strip at the stairs and **stacks the rooms bottom to top**: floor 1 is
+   the Tower Door arrival room, then floors 2-4, then Orthanc's hall on top. That is about 1248 px wide and
+   4 x 480 + 768 = 2688 px tall. Each 0x0F stair keeps its jump; its target xy moves with its block, as
+   level_scripts already does for 0x0F's xy.
+2. **Every hero gets the way up** (`borrow_doors`, as v302 did for the tower door). This covers Aragorn's stairs,
+   the door to 53 and the shrine. The story rule stays: Gimli's part-3 exit to the Campsite and the part-1 slides keep
+   their own triggers, so each line ends where it did.
+3. **Doors:**
+   - Isengard's Orthanc door (5745,10450, -> 57 now) arrives on floor 1, and so does Tower Door's door.
+   - The top's exit (53 -> 50 Campsite) becomes the way back down and out to the Isengard region at the tower's foot,
+     not the Campsite (the Campsite is walked in the Isengard region now).
+   - Alias slot 53 opens the region at the top, for saves made there.
+4. **Saruman for every hero.** 53's part 1 already runs the fight for variants 0-5. Two changes:
+   - Part 2 (Sam, Sméagol in Bonus Maps) gets part 1's exit.
+   - Its op 28, Aragorn's end-of-chapter slides and level change, runs only for a hero whose chapter is Isengard and
+     not yet done. For anyone else it becomes a plain return to the tower's foot, so beating Saruman can't run
+     Aragorn's slides or change another hero's story. The Artifact keeps its own save bit, so it is picked up once.
+5. **The outside shows the floors.** The Orthanc landmark layer (recomp/page/src/026, 656 x 576 px at 5408,9696)
+   gets five window bands at the floors' heights, bottom to top.
+   - A band glows while the party is on that floor: the page reads the hero's y in the interior region, so both
+     players' floors can glow in 2P.
+   - A band stays lit once that floor is cleared (kept with the save, like the campfires).
+   - The top band shows a flicker while Saruman is alive, and goes dark once he's beaten.
+   - Seen from the Isengard region, the tower shows how far up the party has been.
+6. **Checks when built:**
+   - door-walk.js: Orthanc door -> floor 1, stairs up and down, top -> foot, 1P/2P and online.
+   - Saruman fight to the end for each story hero.
+   - Aragorn's chapter still ends with his slides; Gimli's still exits to the Campsite.
+   - Tile budget: two tower levels of one set fit one region's 1,019 tiles; still to measure.
+- Open: trace Saruman's trigger (above) before building, and check that the stones (0x2D) and the 0x26 record work
+  outside their own level's block.
+
+### Orthanc build, part 1: Saruman traced (2026-12-23, classic view, Jordan's save copy)
+tools/test/orthanc-look.js loads heroes from the save copy and changes level. Options:
+- LV, HOLD: the level and how long to wait in it.
+- TO=x,y: move the hero there.
+- FIGHT=n: stay next to Saruman and swing.
+- STONES: break the 14 stones from every side.
+- SARHP=v: write Saruman's HP.
+- SAVEDIFF: save after the fight and write the file.
+- It also logs every record with its live object (kind, position).
+
+Hero memory: current HP is at 0x03003D7C (0x3C00 + 0x17C, as the page's HUD reads it); max HP is at 0x03003CD0.
+
+Saruman:
+- **Trigger:** the trigger zone at 372,599 (record 0x05, 1 x 68 px; byte 13 = group 5, script 6) spawns group 5.
+  Group 5 is the record 0x26, an object of kind 62: Saruman, 100 HP, 450 XP. His HP is the object's +0x5A.
+- **Who gets him:** he appears in both parts: Éowyn (variant 4, part 1) and Frodo (variant 6, part 2). His art is
+  the game's own, a white robe.
+- **Not yet found: how he is beaten in play.**
+  - Swinging next to him for 100 rounds, with Éowyn (level 5) and with Aragorn (level 9) at full HP, leaves him at
+    100 HP.
+  - The 14 stones (0x2D, kind 74, 1 HP) break to sword hits from the right side. Breaking all 14 changes nothing on
+    his HP. Setting the stones' HP field to 0 doesn't break them (a hit does).
+  - His object shows no field that changes from intact stones to broken ones, apart from position and animation.
+  - Next step: read the code. That needs a disassembler (capstone, a pip download), so it waits for the owner's OK.
+- **His defeat (SARHP=0) runs the game's own ending, whatever the hero:**
+  - variant -> 3;
+  - level change to 55 Tower Base (mode 4), where part 3 (Gandalf's parley) ends with op 19 -> 50 Campsite.
+  - For Éowyn, the save then differs from the copy in her slot only. Bytes:
+    - 0x67 variant 4 -> 3;
+    - 0x68 level 113 -> 50;
+    - 0x6C 1 -> 0;
+    - 0x40-41 +450 (his experience);
+    - 0x4C (HP);
+    - 0x52 +1;
+    - the checksum.
+  - The file header (story progress) and every other slot are unchanged.
+  - So the story fields at risk are the variant and the level (and the arrival). The guard (only variant 2 gets the
+    ending) covers both. The experience and the +1 counter are a normal kill's.
+- Approved for the build: the guard, and Orthanc's hall at the region's origin (0,0) with Tower Levels' floors
+  stacked below it, so Saruman's absolute roaming spots stay valid.
+- **The damage path, read with tools/thumb/thumb.py** (a Thumb-1 decoder written here; `--calls` lists BL callers):
+  - **0x08011330(obj, dmg)** is the enemy damage routine. It returns without damage when:
+    - 0x08011B20 says dodge: obj+0x69 bit 0x08, then a 15% roll;
+    - obj+0xE8 bit 0x40 is set.
+    Otherwise it takes away the row's +0x0C (defence; Saruman's is 2) with a minimum of 1, and subtracts the result
+    from obj+0x5A. At 0 or below it sets +0x62 = 6 (dying) and +0x64 |= 2.
+  - Its callers check the same rules first:
+    - 0x08011908(attacker, target): target+0xE8 & 0x40 means immune; then the hit roll 0x08011AC0, a chance of
+      accuracy + 50 - evasion, clamped to 10-95%.
+    - 0x08011988(attacker, target, ...): the same checks.
+  - Melee and projectile callers (0x080151D6, 0x08015870, 0x080163D0 …) also need the target's +0xE8 & 0x10040400.
+    Saruman's +0xE8 reads 0xD800D29D: bit 0x40 clear, bit 0x10000000 set. By these rules he is hittable while I
+    watched, and the 10% minimum hit chance should have landed in 100 rounds.
+  - So my hits never reached 0x08011908 for him. Two possible causes:
+    - something in the swing's own collision skips him;
+    - he is only "solid" in some phase that my position writes (moving the hero next to him every round) never
+      reach.
+  - Next step, by the same method: read 0x08014E08 / 0x08010094 (the swing's target search before 0x080151B8), and
+    log his +0xE8, +0x62 and +0x69 every frame while a hero walks up to him normally instead of being moved.
+
+### Orthanc build, part 2: the interior region (2026-12-23, up to the engine wall; not on the page)
+- Layout (b), chosen by the coordinator: Orthanc's hall (53) at the region's origin, Tower Levels (57) as one strip at
+  (0, 768), in slot 57 (tools/region/orthanc_in_gen.py, orthanc_in.pack.json). The outside right of the hall is the
+  hall's own plain stone redrawn tile by tile (gravel8), taken only from its pure edges (a wider pick put bits of wall
+  in). Packed: 867 layer A / 468 B tiles in one zone, base 0x1E80000 (Isengard is in the first half).
+  Later option (a): stack the four rooms vertically for the 3D World view; needs per-room offsets in pack.py.
+- Checked in the classic view: Aragorn's line reaches the hall with story variant 2 (warped into 57 with variant 2,
+  through the door at 2101,306: the hall loads with variant 2, so its part 1).
+- Op 52's operands, decoded from its handler: [5] is the comparison (0 <, 1 <=, 2 ==, 3 >=, 4 >), [6] the value
+  (docs/level-scripts.md had them the other way round).
+- Defeat guard (pack_objects 'script_patches'): the hall's runtime script 13 (variant 3, then script 3: the slides and
+  Tower Base's north entry) becomes `op 52: variant == 2 ? the original two : op 19 to level 55 entry 1`. Part 2
+  (variants 6, 7: Sam and Smeagol's part) already goes down to the Campsite (op 19, 50 entry 1), unchanged.
+- Every hero gets Tower Levels' three stairs and the door up (pack_objects 'borrow_base', their marker scripts cleared).
+  Alias slot 53 opens the region at the hall's entry 0 (237, 264). Stone records (0x2D) carry no references.
+- Window bands (tools/region/orthanc_windows.py): per floor, that floor's own south-wall windows, cut unscaled and
+  unmirrored, one per horn at five heights (room 1 at the bottom, the hall at the top), each window used once; checked
+  side by side with the walls at 2x. windows.json keeps each floor's region rectangle for the page. The page part
+  (glow while the party is on a floor, lit once cleared) needs the wide view, so it waits for the engine.
+- Saruman still takes no damage in the classic view, even walked up to normally (about 300 swings logged with his
+  +0xE8 / +0x62 / +0x69: never the 0x40 immune bit). Next: the swing's target search (0x08014E08, 0x08010094).
+- The swing's contact check 0x08014E08(a, b) read further: it skips b when b+0xE8 & 0x800, or b+0xF0 == 0x14, then takes
+  the hit path (0x08014F38) when a+0xF0 == 0 and b+0xE8 & 0x10040400. Logged: the hero's +0xF0 is 0, Saruman's +0xF0 is
+  0x26 and his +0xE8 0xD800D21D (0x800 clear, 0x10000000 set), so every check passes. The check is therefore never
+  called for the pair: the next place is its caller's object pairing (who gets tested against the sword's box).
+
+### Wide engine on Windows, door walks, the Westfold's width (2026-12-23, Stromme)
+- The wide engine rebuilds on Windows (README "Windows build box", recomp/link/one/regen-win.sh). With CONFIG = the
+  live game-link.txt the link config is byte-identical to live; the .wasm is ~55 KB smaller and rotk-link.js differs only
+  in emscripten's main-loop code (newer emsdk). Region rebuilds on this PC: Paths, Moria, Harlond, Pelargir and Amon Sul
+  come out byte-identical to the live files; Dimholt and Minas Tirith differ.
+- tools/test/door-walk.js walks every door between regions in the real page (door-plan.py picks each start). The test
+  runs the game's frames itself (the engine's tick with a virtual clock), so a slow headless browser walks as far as a
+  real one. It falls back to a side-step round rocks, then to a start inside the box, which counts as a FAIL. CHAIN=1
+  starts each door from the last door's arrival. 1 player on v347: all 57 doors land at the exact arrival spot; 55 are
+  walked (Black Gate and Morgul Vale to Osgiliath need a side-step round rocks).
+- **The game keeps a level's width in 32 px cells in one byte, 0x03005878** (Isengard 0xE7 = 231 cells; the height is
+  16-bit at 0x03005864). The v333 Westfold was 268 cells (8576 px), which read as 12. It drew no ground (plain backdrop
+  with the page's rock layer), and its west arrival froze the hero. That was live since v333, never seen in the wide view.
+  Limit: **255 cells, 8160 px**; pack.py now refuses a wider region.
+- Westfold v348: KX 1.8 -> 1.7 (253 cells, 8096 px), the doors and arrivals follow from westfold_gen.py. Its west pass
+  was also walled in: the mountains' opening there was 200 px deep (the other two 700), so the arrival stood in a pocket.
+  walkcheck.py printed "reaches nothing else" yet "ALL OK"; it now fails a place cut off from all the others. The six
+  Westfold doors, in and out, walk in the wide view.
+- **Saruman's defeat in the Orthanc region (found and fixed before going live).** His record (0x26, in 53 and 55) names
+  the script his defeat runs at bytes 9-10 (group, script), as the Witch King's 0x28 does: 53 part 1 runs 14, part 2
+  runs 2, and 55's are 0 0. level_scripts.py counted 0x26 as having no references, so the merged hall kept the raw 14
+  and ran the region's own script 14: his defeat ended nothing. RECS now reads 0x26 as ('gs', 9). Isengard is
+  unchanged (55's are zero). tools/test/orthanc-play.js tests it in the wide view. It walks across his trigger at
+  372,599, writes his HP 0 and sets him dying as 0x08011330 does, then waits for the level change.
+  - Live v347 (the game's own hall): variant 4 -> 3 and level 55, which is the story overwrite the guard is for.
+  - v348 region: variant 4 stays 4, level 55 entry 1, and the hall lights; Aragorn's variant 2 -> 3 (his ending).
+- 2 players: door-walk.js runs the page's own P2 follower (012's loop) after each test-driven frame, and tops both
+  heroes' HP up before each door.
+- Online pair (tools/test/online-pair.js, ROM=..., the backup save): hosted at Isengard (51) and in the Dunharrow camp
+  (32), with the host walking. Both games stay in sync (same hashes before and after).
+- v347 went live 2026-12-23 09:46Z (Jordan's go): 1798019176-5953 (the journey fix only).
+- v348 build (Westfold + Orthanc) in lotrmod-work/site-v348: index.html, maps/x/R118data.wasm, R118.webp,
+  M118data.wasm, M118g.png, M118r.png and R57data.wasm.
+- Old 2-player issues, both also on live v347, so not caused by v348:
+  - Saruman's death written from the test (HP 0, dying state; on both link cores) freezes him in state 6 in 2
+    players, on live's own hall too. In 1 player the same write ends the level. Not yet tried with real hits.
+  - A long 2-player door run (20+ level changes by test travel) ends in a wasm "unreachable" trap around
+    Morgul/Morgai/Gorgoroth, on live too. Each of those doors passes on its own.
+- Update to the two 2-player issues above (2026-12-23):
+  - **The long-run engine trap was a test fault.** The test's level change and warps wrote only the first game's
+    memory; door-walk.js and orthanc-play.js now write both link games. With that, the 23 doors that broke in the long
+    run all pass in one run on v348, with no trap. Together with the first run's 34, all 57 doors pass in 2 players.
+  - **Saruman's 2-player freeze is real, but only tested with the memory kill**, on live v347 and on v348 alike. Both
+    games were moved this time, and the link traffic around his death is only button messages (type 0x13), so no
+    link message is waiting. His update is the generic enemy routine 0x0801B9D0, which checks 0x03003BAC and so takes
+    a 2-player branch. In 1 player the same write ends the level. A real-hit test can't be done yet: the hero's swings
+    never reach him in either mode (the contact check 0x08014E08 is never called for him).
+
+### Phase 4 item 2: interiors (2026-12-24, Stromme)
+- Survey of the four interiors (tile set per level, from tools/join/cells.Level):
+  - **Hornburg:** the game has no inside level. 44 (Campsite) and 45 (Caverns) are empty maps in the Fortress tile set.
+  - **Minas Tirith's citadel:** 63 Court of Kings, 67 Steward's Tomb and 68 Denethor Fall each use a tile set of
+    their own (0x89A35F4, 0x89C5818, 0x89C9B18), so no two can share one region. Each could be a region alone.
+  - **Barad-dur's gate:** no level in the game (58 Black Gate, 59 Black Road, 60 North are outside).
+  - **Cirith Ungol's tower:** 5 Tower (1024 x 960) and 4 Top Room (800 x 800) share the tower tile set 0x880C99C.
+    Sam's way: 6 Ambush -> 9 Parapet -> 5 Tower -> 4 Top Room -> 7 Cirith Campsite. 8 Ledge and 9 Parapet use the
+    Cirith Ungol tile set, as does the region (7, 12, 10, 13).
+- **Cirith Ungol Tower region (v349 draft):** tools/region/cirith_in_gen.py and cirith_in.pack.json, on Orthanc's
+  pattern. The Top Room is at the origin and the Tower below it at (0, 800), 32 x 55 cells, slot 5 with alias slot 4.
+  - It needs 1076 layer A tiles, more than one set holds, so it has two zones: rows 0-24 and 25-54.
+  - The alias start is at the Top Room's entry 1 spot (330, 212). Entry 0's own spot is on the stair edge, which the
+    8 px walk grid reads as blocked.
+  - 130108 bytes at 0x1E80000. banks: 0 walked-door overlaps.
+  - Walked in the wide view: Parapet -> Tower and Tower -> Top Room in 1 player; Tower -> Top Room in 2 players.
+  - The Top Room's way out to the Campsite is in a group the story spawns, so it isn't there on a plain visit. The
+    original level behaves the same.
+  - **Older issue:** the Parapet's door (9 -> 5) doesn't walk in 2 players from the test's start (266, 160), on
+    v348 too. The Parapet is a plain level this build doesn't change.
+- Plan order after the survey (coordinator, 2026-12-24): item 3 (special monsters design) next; then the citadel as
+  three small regions, one per tile set (Court of Kings 63, Steward's Tomb 67, Denethor Fall 68), each with its
+  doors; then item 4 (caves). The Hornburg's and Barad-dur gate's insides are new rooms from the game's own art at the
+  full art bar, as later items after the caves.
+
+### Phase 4 item 3: special monsters per region, design (2026-12-24, Stromme)
+**How the game drops things** (read from gbarecomp's listing of the original code, toolchain/gen347; `dis.sh` in
+lotrmod-work/survey prints a range):
+- The drop routine 0x0803A6E8(enemy) runs for player 0/1 kills. It drops when rand(1,100) + row byte 0 (signed) > 45,
+  so 45 means always. The row is at 0x08057F78 + kind * 8, read for kinds up to 0x52.
+- Then the item roll 0x0803A77C(&item, player, find, kind) picks r = rand(byte 1 + 1, byte 2 + 100), with bytes 1
+  and 2 signed:
+  - r <= 45: gold or gems (0x0803ADF8);
+  - 46-70: a potion or other plain thing (0x0803AE48);
+  - 71-100: equipment (0x0803AE8C);
+  - over 100: nothing.
+  - So byte 2 = 0xE1 (-31) caps r at 69: never equipment. That's every beast's row (wargs 48/49, rats 55/56,
+    spiders 44/59). Byte 1 = 70 means always equipment (the bosses' 2d46...).
+- Equipment is magic when rand(1,100) <= row byte 3 + [0x0300415C] + a find bonus (0x0803ABB8-0x0803AC0A), capped at
+  100. Then rand <= 10 takes the lower table entry and > 95 the higher one (per-level tables).
+- LotrMod's Orc Head stub already sits at 0x0803A6EC (drop_stub), so the routine has a hook.
+
+**Which kinds each region spawns:** tools/test/monster-survey.js puts the hero on every record of a level in the wide
+build and reads the kinds of the enemies that come alive. Results are in lotrmod-work/survey/kinds-per-level.json, 44
+levels. Kinds 0 and 1 also catch objects that aren't enemies, so they're left out.
+- Most kinds come from one record (type, group r[16]) that always rolls that kind. For example 1a/1 is always 32,
+  22/1 always 49, 1d/2 always 2, 20/1 always 51.
+- Groups 19/1 roll 10-13 (Mordor orcs).
+- Not read: 97, 103, 84 (timed out); 69 (Minas Tirith's region traps when the test puts the hero on its records); the
+  shared slots 118-120 (no records found from the test's start).
+
+**Design: one champion per region.** A champion is a kind the region already has, made stronger, with a lore title
+and a sure reward. Each one stands once per save.
+- **Placement:** a new record of the (type, group) that always rolls the chosen kind, at a lore spot in the region
+  (pack.py option `champions`, records added like the arrivals). Nothing new is drawn: the kind's own sprite.
+- **Strength:** when its object first comes alive, the page sets its hit points (+0x5A) to 4x the kind's (at most
+  1000) and sets a champion mark in the object. The mark is a byte to be picked from the object's unused ones, checked
+  across all kinds. In 2 players the page writes both link games.
+- **Reward:** the drop hook sees the mark and uses a champion row instead of the kind's: always drops (45), always
+  equipment (byte 1 = 70) and always magic (byte 3 = 100). Then two plain rolls with the kind's own row (gold, gems,
+  potions). This goes in the engine (drop_stub), the same in every mode.
+- **Experience:** 3x the kind's, through the same kill path.
+- **Once per save:** beaten champions are kept as bits in the save doc ("champions", one bit per region). A beaten
+  champion's record isn't spawned again.
+- **Title:** shown like the region name banner when the champion first comes on screen, e.g. "Gorbag of Minas Morgul".
+
+**Per region** (kind: hit points from the stats table; the record that rolls it; the champion's hit points):
+| Region | Kind (HP) | Record | Champion | Title (lore) |
+|---|---|---|---|---|
+| Isengard | 49 (250) | 22/1 | 1000 | Warg-chief of Isengard (the wolf-riders) |
+| Fangorn | 30 (220) | 19/15 | 880 | Tree-feller of Isengard, at the forest's edge |
+| Helm's Deep | 34 (40) | 1a/3 | 160 | Uruk standard-bearer of the Deeping Wall |
+| Edoras | 33 (13) -> 32 (45) | 1a/1 | 180 | Orc raid-captain of the Westemnet |
+| Dunharrow | 4 (56) | 1d/4 | 224 | Hillman chieftain under the Dwimorberg |
+| Dimholt | 2 (72) | 1d/2 | 288 | The Dead Captain at the Door |
+| Anorien | 38 (95) | 1c/1 | 380 | Beacon-breaker of Amon Din |
+| Pelennor Camps | 51 (144) | 20/1 | 576 | Chieftain of the Black Serpent (the Haradrim lord Theoden slew) |
+| Pelennor | 50 (44) | 20/0 | 176 | Southron standard-bearer |
+| Minas Tirith | 39 (350) | 16/0 | 1000 | Troll of Grond, at the Gate |
+| Anduin | 46 (170) | 1e/1 | 680 | Corsair captain of Umbar |
+| Pelargir | 45 (45) | 1e/0 | 180 | Ship-master of the Corsair fleet |
+| Harlond | 72 (250) | 2f/7 | 1000 | Southron beast-master of the quays |
+| White Mountains | 40 (250) | 16/1 | 1000 | Hill-troll of the Ered Nimrais |
+| Morgul Vale | 32 (45) | 1a/1 | 180 | Orc-captain of the Morgul host |
+| Cirith Ungol | 2 (72) | 1d/2 | 288 | Gorbag of Minas Morgul |
+| Cirith Ungol Tower | 19 (200) | 19/4 | 800 | Shagrat, Captain of the Tower |
+| Gorgoroth | 19 (200) | 19/4 | 800 | Uruk overseer of the Orc Road |
+| Mount Doom | 27 (150) | 19/12 | 600 | Slave-driver of Orodruin |
+| Black Road | 40 (250) | 16/1 | 1000 | Troll of the Morannon |
+| Paths of the Dead | 49 (250) | 22/1 | 1000 | Grey hound of the Paths |
+| Mines of Moria | 42 (74) | 21/1 | 296 | Goblin chief of the Dwarrowdelf |
+| Orthanc | 32 (45) | 1a/1 | 180 | Captain of Orthanc's guard |
+| Westfold, Wold, Eastfold | 32 / 34 | 1a/1, 1a/3 | 180 / 160 | Dunland raider-chiefs (after a survey of these slots) |
+- Regions with a story boss (Amon Sul's wraiths, Shelob, the Witch-king, the Steward's Tomb) keep only their boss.
+- **Open, to check at build time:**
+  - each champion kind's sprite, with a picture of the champion alone (the survey's pictures show the whole screen);
+  - the unused object byte for the mark;
+  - that 4x hit points stay under the kind's 16-bit cap and the HUD's boss bar;
+  - online play: the mark and hit points written in both games before the first hit.
+- **Build order:** the engine hook and the save bits first; then one region at a time, starting with Cirith Ungol
+  (Gorbag and Shagrat: lore names, small regions to test). Each one is tested in 1P, 2P and online, with the reward
+  checked on the ground.
+
+### Champions built: v350 draft (2026-12-24, Stromme)
+**Changed design (coordinator, from Jordan's farming plan):**
+- Champions come back like the camps: their records are the region's own, so they refill when the region loads again.
+- The first kill is kept and gives the bigger reward; later kills give the normal champion reward.
+
+**Engine** (recomp/link/link_main.cpp, namespace champ; recomp/link/champpatch.py; regen-win.sh runs it after
+genpatch.py). The v350 engine is the v347 generated code with the two patched shards and link_main recompiled
+(toolchain/build350.sh, relink350.sh). The page loads it as ?v=350.
+- **Finding the champion:** each frame, every running game looks up the champion's record by type, group and
+  position in the level's record table (0x03003234). Link games run this after each frame; 1-player games run it
+  from the picture callback.
+- **Toughness:** when the record's object first shows fresh hit points (its kind's, or up to twice that in
+  2-player games), they become 4x, at least 300 and at most 1500. That happens once per object per visit. A visit
+  starts when the game is in play with no level change pending (0x41F0 bit 7).
+- **Drop:** the drop routine's entry calls rotk_champ_drop_enter(enemy). For a champion it writes the champion row
+  into the kind's drop row: always drops (45), always equipment (70), always magic (100). The row goes back on the
+  next drop or frame.
+  - The record lets go of its object frames before the drop, so the champion stays known until the region changes
+    or the record holds another object. The kind is checked too.
+- **First kill:** the bit isn't yet set in 0x0203FFB0, so it sets the bit, and the magic roll's rand(1,100) at
+  0x0803AC1E becomes 100, the higher table entry.
+- **For the page:** 0x0203FFB4 = id + 1, | 0x80 on a first kill. 0x0203FFB5 = the champion in view. 0x0203FFB6 =
+  the visit count, for tests.
+
+**Page** (048-championsjs.html):
+- The title banner shows when a champion comes in view, and "Champion defeated" ("First victory") when one falls.
+- First kills are kept in localStorage "rotk-champions" (this device) and ORed back into 0x0203FFB0 in both games.
+
+**Champions:**
+- Gorbag of Minas Morgul (kind 32, record 1a/1 at 710, 7645 on the Stairs) and Shagrat, Captain of the Tower
+  (kind 19, record 19/4 at 512, 566 in the Top Room).
+- Gorbag's record spawns only after the Stairs' groups wake. A real walk up the Stairs does that; the test sweeps
+  the nearby records first (PRESWEEP=1).
+- The Pass record first picked (19/5) never spawns, and region 7 has no 1d/2 records.
+
+**Tests** (tools/test/champion-test.js; MEMKILL=1 fells the foe through the game's dying path: hit points 0,
+state 6, +0x64 bit 1):
+- 1 player: both pass.
+  - Shagrat: 800 HP, his title shown, first kill 0x82, a magic drop (blue name). On the next visit: 800 HP again,
+    kill 0x02.
+  - Gorbag: 300 HP, a magic shield on his first kill.
+- 2 players: 4 of 4 kills pass (Gorbag 300, Shagrat 1200 from his 2-player 300).
+- Online (online-pair.js, LEVEL=7, PROBE champion-online-probe.js):
+  - Gorbag spawns with 300 HP and his title in both games, and both pages' hash checks match before and after.
+  - The kill couldn't be driven online: the memory kill stays in state 6 with no drop, and the test's swings don't
+    land (as in the 1-player key test). The drop code is the same engine path the 2-player link games pass.
+- In 2 players both games run the drop (the game's own rule), each in its own game with the rolls kept in step.
+
+**Added after the coordinator's v350 review (2026-12-24):**
+- **Experience x3:** champpatch.py also calls rotk_champ_xp(enemy r3, xp r0) before the two calls that give a kill's
+  experience (0x08011A58, 0x08011A7C). The line goes before the call's label, so a yield and resume can't apply it
+  twice. Test: Shagrat's 185 became 555, on every kill (engine counter 0x0203FFB7, last base 0x0203FFB8, for tests).
+- **First kills per hero in the account copy:** 045-campfirejs.html keeps champ[hero] = [bits, time] beside the
+  campfires and journeys, in localStorage "rotk-campfires" and the account doc campfires (field champ). Copies merge
+  by OR per hero. The page sets 0x0203FFB0 to player 1's hero's bits when the hero changes, and only adds bits
+  otherwise. Online the pages only add, so they meet at the union. A kill adds the bit for every hero on the page
+  (both in local 2 players). Tested in 1 player: champ {"p0s0": [3, ...]} after both kills.
+
+**v350 as an engine update (Stromme's emsdk; v347's engine was built in the cloud):**
+- Champions: 1P 4/4 and 2P 4/4; door-walk 12/12; camp-journey 17/17 (camp load, journey, save on exit, menu save,
+  account copy).
+- Campfire travel (tools/test/campfire-travel.js; online with campfire-online-probe.js): 1P 3/3, 2P 3/3 (both
+  heroes by the fire), and online both games at the Cirith camp with matching hashes.
+- update-tests.sh on this PC: walk-1p, cards, online sync and the 1P doors pass.
+  - Its 2-player walk (region-walk.js P2) doesn't start since the v345 hub, on v347's engine as well. 2-player
+    starts are covered by champion-test, campfire-travel and engine-speed, which go through the hub.
+  - Its save-load expects level 51 after the reload. Since v346 a load wakes in the camp (32), on v347's engine too.
+  - The tests now take ROM and SAVE from env and press the hub's Play offline.
+- hubtest.js: the same screens and page errors (Failed to fetch, WakeLock) on v347's and v350's builds.
+- **Frame time** (tools/test/engine-speed.js: the engine's own tick, 600 frames x 3, best):
+
+  | Mode | Levels | v347 engine (ms) | v350 engine (ms) |
+  |---|---|---|---|
+  | 1P | 51, 7, 5, 32, 71 | 6.10, 5.74, 3.56, 8.69, 7.16 | 6.12, 5.65, 3.49, 8.58, 7.10 |
+  | 2P | 51, 7, 32 | 5.45, 5.51, 7.91 | 5.48, 5.50, 8.03 |
+
+  The difference is within 1.5% everywhere (noise on this PC). No regression.
+
+**Not done yet:**
+- The 3D World mark for first kills.
+
+### Minas Tirith's citadel as three small regions: v351 draft (2026-12-24, Stromme)
+- **Regions:** tools/region/citadel_gen.py with citadel63/67/68.pack.json. Each level is alone in its own slot, at
+  the region's origin, so scripts, entries and doors keep the level's own coordinates.
+  - The added cells past the right and bottom edges are the map's own empty tile:
+    - the sky key tile (63: 24, 68: 20) round the Court and the Fall;
+    - the Tomb's dark stone (its corner front tile) round the Tomb.
+  - A first try redrew the outside from the edge tiles, as Orthanc's does. Here the edges are walls and roofs, and it
+    came out as a jumble of wall pieces.
+- **Sizes and places:**
+
+  | Region | Cells | Size | At |
+  |---|---|---|---|
+  | Court of Kings (63) | 38 x 20 | 71540 | 0x1E80000 |
+  | Steward's Tomb (67) | 30 x 29 | 56764 | 0x1C80000 |
+  | Denethor Fall (68) | 20 x 24 | 21672 | 0x1EC0000 |
+
+  - Minas Tirith (71's door) is in the first half, so the Court is in the second.
+  - The Fall's neighbours are the Court and the Tomb, so it shares no bytes with either.
+- **The packer:** tools/region/level_scripts.py now lets a record type with unknown references (the Tomb's and the
+  Fall's 0x27) pass unchanged when nothing is renumbered or moved: one level at the origin.
+- **Test** (tools/test/citadel-test.js; arrivals by the game's level change):
+  - In 1P and 2P, the Tomb (entry 0), the Fall (entry 0) and the Court (entry 0) load as the regions (map width 30, 20
+    and 38 cells), with both heroes at their entry spots.
+  - The Court's entry 1 (24, 271) lies by its story door to 60 (5, 295, group 1), and the game goes on to the Black
+    Road in both modes.
+  - The Court's door to the Tomb (975, 245) is in group 2, which the story spawns, so a plain visit can't walk it, as
+    in the game. The Tomb -> Fall and Fall -> Court moves are story level changes (op 19).
+  - Control on v350 (the plain levels): the Tomb and the Fall arrive at the same spots, with widths 22 and 10.

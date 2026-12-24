@@ -1,0 +1,157 @@
+{
+ "levels": [
+  6,
+  8,
+  9,
+  10,
+  12,
+  13
+ ],
+ "rock_pal": 3,
+ "ground_pal": 4,
+ "region_levels": [
+  103,
+  100,
+  105,
+  107,
+  102
+ ],
+ "band_out": 400,
+ "band_in": 2,
+ "edge_wobble": 10,
+ "border": 40,
+ "terrace": [
+  26,
+  10
+ ],
+ "shade": [
+  8,
+  40,
+  0.35
+ ],
+ "road_gap": 6,
+ "block_gap": 2,
+ "recolour": {
+  "1": [
+   24,
+   28,
+   36
+  ],
+  "2": [
+   40,
+   44,
+   52
+  ],
+  "3": [
+   56,
+   60,
+   68
+  ],
+  "4": [
+   72,
+   76,
+   84
+  ],
+  "5": [
+   90,
+   94,
+   100
+  ],
+  "6": [
+   108,
+   112,
+   118
+  ],
+  "7": [
+   126,
+   130,
+   136
+  ],
+  "8": [
+   156,
+   160,
+   164
+  ],
+  "9": [
+   188,
+   190,
+   194
+  ],
+  "10": [
+   8,
+   8,
+   12
+  ],
+  "11": [
+   24,
+   26,
+   30
+  ],
+  "12": [
+   40,
+   42,
+   46
+  ],
+  "13": [
+   70,
+   72,
+   74
+  ],
+  "14": [
+   94,
+   96,
+   98
+  ],
+  "15": [
+   8,
+   8,
+   12
+  ]
+ },
+ "seed": 7,
+ "key": [
+  7,
+  3
+ ],
+ "open_wobble": 14,
+ "min_piece": 400,
+ "under_tone": [
+  "earth",
+  "track"
+ ],
+ "border_wobble": 14,
+ "clear_tones": [
+  "track"
+ ],
+ "terrace_max": 1,
+ "bank_holes": 8,
+ "no_lone_rock": 0,
+ "edge_shift": 8,
+ "fill_holes": 600,
+ "void_rock": 1,
+ "open": [
+  [
+   -8,
+   818,
+   732,
+   1078
+  ],
+  [
+   7076,
+   2218,
+   7816,
+   2478
+  ]
+ ],
+ "rock_fill": [
+  14,
+  14,
+  20,
+  3
+ ],
+ "rock_pockets": 6000,
+ "why_min_piece": "the ridge stands alone in the land on purpose (no_lone_rock off), so crumbs of rock are dropped by size",
+ "why": "Mindolluin's grey stone round the road's country and in the forest ridge; key colour palette 7 index 3 (none of the five levels' tiles use row 7)",
+ "why_open": "the two ways out: west to Anorien's beacon hills, east down to the Pelennor (Mindolluin's north road)",
+ "why_rock_pockets": "ground cut off by the ridge or the hills turns to rock (no unreachable ground)"
+}

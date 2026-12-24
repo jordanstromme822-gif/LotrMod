@@ -37,6 +37,9 @@ BLANK = 0
 R = Rom(rom_path)
 reg = pickle.load(open(os.path.join(rdir, 'region.pkl'), 'rb'))
 GA, GB, GC, W, H = reg['GA'], reg['GB'], reg['GC'], reg['W'], reg['H']
+# v348: the game keeps a level's width in 32 px cells in one byte (0x03005878; the height at 0x03005864 is 16-bit), so a
+# region wider than 255 cells (8160 px) wraps: the v333 Westfold, 268 cells, drew no ground and froze the hero
+assert W <= 255, 'region is %d cells (%d px) wide: the game holds at most 255 cells (8160 px)' % (W, W * 32)
 blocks = {b['name']: b for b in reg['blocks']}
 # PACK.json 'unblock': [[x0, y0, x1, y1] px, ...] spots of real ground there that are blocked become walkable (a mountain
 # pass opened for a door into the next region; mountains and stamped pieces, the 'key' tile, stay blocked)
@@ -285,6 +288,12 @@ for x, y, n, mode in P.get('wolves', []):
 finds = []
 for x, y, kind in P.get('finds', []):
     bx, by = open_spot(x, y); finds.append(struct.pack('<4sHHBBBB', b'\x0a\0\0\0', bx, by, kind, 0, 0, 0))
+# scenery objects (PACK.json 'barrels': [[x, y, kind, "note"], ...] region px; the Firienfeld town camp, 2026-12-21):
+# the game's own barrel record (type 0x15, +8 kind 0-2, the three barrels; +10 a (group, script) that is 0 0 in all 468
+# of the game's, so these run nothing), each on the nearest open, walkable spot off the roads within 96 px
+for x, y, kind, *_ in P.get('barrels', []):
+    assert kind in (0, 1, 2), ('barrel kind 0-2', kind)
+    bx, by = open_spot(x, y); finds.append(struct.pack('<4sHHBBBB', b'\x15\0\0\0', bx, by, kind, 0, 0, 0))
 # region-to-region doors and their arrival spots (PACK.json 'doors', 'arrivals'; Isengard <-> Fangorn, 2026-12-04)
 from pack_objects import door_records, arrivals
 finds += door_records(P)
@@ -492,6 +501,12 @@ info = dict(slot=SLOT, base=BASE, size=len(out), cells=[W, H], zones=ZONES, slot
 # their doors (darkness closing in / the doorway's shade) instead of a black screen; any other door target is a
 # change of region (or the story screens, level 0)
 info['interiors'] = {str(k): v for k, v in P.get('interiors', {}).items()}
+# v336 slot sharing (PACK.json 'shared': true): the page picks this region for its slot by the hero's arrival entry, so it
+# lists the entries it owns (its arrivals' entry numbers, 'own_entries' adds more, e.g. a campfire's) and its own file name
+if P.get('shared'):
+    info['shared'] = True
+    info['own_entries'] = sorted({a[2] for a in P.get('arrivals', [])} | set(P.get('own_entries', [])))
+    info['file'] = P.get('file', 'R%d' % SLOT)
 for d in sorted({d[2] for d in info['doors']} - {0} - {int(k) for k in info['interiors']}): print('door to level', d, 'is not an interior: a change of region')
 json.dump(info, open(os.path.join(out_dir, 'region.json'), 'w'), indent=1)
 print(json.dumps({k: v for k, v in info.items() if k not in ('level_entry',)}))

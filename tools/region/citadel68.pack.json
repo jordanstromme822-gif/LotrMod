@@ -1,0 +1,46 @@
+{
+ "why": "Phase 4 item 2 (2026-12-24): Minas Tirith's citadel as three small regions, one per tile set (tools/region/citadel_gen.py): Denethor Fall (68) alone in its slot at the region's origin, with the tile set's own empty map past its right and bottom edges for the wide view.",
+ "slot": 68,
+ "tileset_level": 68,
+ "levels": [
+  {
+   "level": 68,
+   "block": "Denethor Fall"
+  }
+ ],
+ "why_levels": "the level is its own region's base: every door into it keeps the level's own entry ids and spots",
+ "walked": [],
+ "aliases": [],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [],
+ "zones": [
+  [
+   0,
+   24
+  ]
+ ],
+ "margin": 6,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1EC0000",
+ "why_base": "the second half after the Court of Kings (0x1E80000, under 256 KB): its neighbours are the Court (op19 back to 63) and the Tomb (first half), so it shares no bytes with either",
+ "table_room": 32,
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "scripts": true,
+ "why_scripts": "the level keeps its groups, scripts and paths (the story's scenes in the citadel)",
+ "why_zones": "one zone: the level's layer A tiles fit one set"
+}

@@ -1,0 +1,272 @@
+{
+ "why": "the vales as the Anduin levels show them: green grass and darker fields, the levels' tall trees round six farmsteads and in woods up towards the mountains, orange shrubs, a few pale boulders; nothing on the road, the fords or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   7372,
+   2248,
+   160
+  ],
+  [
+   202,
+   1148,
+   160
+  ],
+  [
+   5392,
+   2070,
+   160
+  ],
+  [
+   3575,
+   1807,
+   160
+  ],
+  [
+   1818,
+   1405,
+   160
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     7632,
+     2248
+    ],
+    [
+     6932,
+     2298
+    ],
+    [
+     6032,
+     2198
+    ],
+    [
+     5032,
+     1998
+    ],
+    [
+     4032,
+     1898
+    ],
+    [
+     3032,
+     1698
+    ],
+    [
+     2032,
+     1448
+    ],
+    [
+     1032,
+     1248
+    ],
+    [
+     32,
+     1148
+    ]
+   ],
+   "w": 108
+  }
+ ],
+ "groves": {
+  "tones": [
+   "grass",
+   "dark"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "the farmsteads' trees: the levels' tall trees close round six spots in the vales",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "grass",
+     "dark"
+    ],
+    "gap": [
+     9,
+     16
+    ],
+    "flat": 0.7,
+    "seed": 201,
+    "p": 1,
+    "open": 0.0,
+    "farms": {
+     "at": [
+      [
+       6232,
+       2748
+      ],
+      [
+       4832,
+       2548
+      ],
+      [
+       3032,
+       2448
+      ],
+      [
+       2632,
+       2948
+      ],
+      [
+       1532,
+       2048
+      ],
+      [
+       6632,
+       1948
+      ]
+     ],
+     "r": 230,
+     "boost": 0.05
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "woods up the hillsides towards the mountains",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "grass",
+     "dark"
+    ],
+    "gap": [
+     9,
+     20
+    ],
+    "flat": 0.7,
+    "seed": 202,
+    "p": 1,
+    "area": [
+     32,
+     -352,
+     7632,
+     948
+    ],
+    "open": 0.003,
+    "clumps": {
+     "n": 18,
+     "r": [
+      140,
+      300
+     ],
+     "boost": 0.06,
+     "seed": 92
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "orange shrubs along the fields",
+    "ids": [
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
+     88,
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
+    ],
+    "tones": [
+     "dark"
+    ],
+    "gap": [
+     7,
+     14
+    ],
+    "seed": 203
+   },
+   {
+    "kind": "grove",
+    "why": "a lone tall tree here and there",
+    "ids": [
+     29,
+     30,
+     87,
+     114,
+     121
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     45,
+     100
+    ],
+    "flat": 0.7,
+    "seed": 204
+   },
+   {
+    "kind": "grove",
+    "why": "a few lone shrubs on the open grass",
+    "ids": [
+     5,
+     14,
+     21,
+     24,
+     40,
+     54,
+     73,
+     82,
+     88,
+     102,
+     113,
+     118,
+     125,
+     126,
+     128,
+     134
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     45,
+     90
+    ],
+    "seed": 205
+   },
+   {
+    "kind": "grove",
+    "why": "the levels' pale boulders, few",
+    "ids": [
+     34,
+     39
+    ],
+    "tones": [
+     "grass"
+    ],
+    "gap": [
+     90,
+     170
+    ],
+    "seed": 206
+   }
+  ]
+ }
+}

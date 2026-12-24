@@ -1,0 +1,270 @@
+{
+ "why": "the levels' own rocks, pits and slag; nothing on the way or the arrivals",
+ "keep_heights": 1,
+ "deep": [],
+ "keep_clear": [
+  [
+   840,
+   260,
+   160
+  ],
+  [
+   7324,
+   2032,
+   160
+  ]
+ ],
+ "trails": [
+  {
+   "pts": [
+    [
+     840,
+     32
+    ],
+    [
+     940,
+     632
+    ],
+    [
+     1540,
+     1282
+    ],
+    [
+     2640,
+     1732
+    ],
+    [
+     4040,
+     1882
+    ],
+    [
+     5440,
+     2082
+    ],
+    [
+     6640,
+     2032
+    ],
+    [
+     7440,
+     2032
+    ]
+   ],
+   "w": 104
+  }
+ ],
+ "groves": {
+  "tones": [
+   "stone",
+   "track"
+  ],
+  "inset": 1,
+  "walkable_only": 1,
+  "passes": [
+   {
+    "kind": "grove",
+    "why": "orc camps: a fire ring and the levels' standards close together at three spots by the way",
+    "ids": [
+     1,
+     37,
+     47,
+     69,
+     77,
+     78,
+     85,
+     112,
+     119,
+     156,
+     159,
+     172
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     26,
+     40
+    ],
+    "seed": 321,
+    "p": 1,
+    "open": 0.0,
+    "farms": {
+     "at": [
+      [
+       1740,
+       932
+      ],
+      [
+       3440,
+       2382
+      ],
+      [
+       4840,
+       1132
+      ]
+     ],
+     "r": 170,
+     "boost": 0.1
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "orc pits and burrows round the camps, bones in them",
+    "ids": [
+     101,
+     103,
+     104,
+     113,
+     114,
+     43,
+     56,
+     87
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     22,
+     36
+    ],
+    "seed": 322,
+    "p": 1,
+    "open": 0.0,
+    "farms": {
+     "at": [
+      [
+       1740,
+       932
+      ],
+      [
+       3440,
+       2382
+      ],
+      [
+       4840,
+       1132
+      ]
+     ],
+     "r": 300,
+     "boost": 0.06
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "fume vents: the levels' cracked cones glowing with fire, clustered towards the Mountain (east)",
+    "ids": [
+     132,
+     133,
+     153,
+     158,
+     174
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     20,
+     34
+    ],
+    "seed": 323,
+    "p": 1,
+    "area": [
+     5640,
+     0,
+     7840,
+     3432
+    ],
+    "open": 0.0003,
+    "clumps": {
+     "n": 4,
+     "r": [
+      160,
+      280
+     ],
+     "boost": 0.08,
+     "seed": 92
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "slag heaps in a few clumps",
+    "ids": [
+     122,
+     125,
+     126,
+     147,
+     149,
+     154,
+     162,
+     168,
+     169
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     16,
+     30
+    ],
+    "seed": 324,
+    "p": 1,
+    "open": 0.0008,
+    "clumps": {
+     "n": 6,
+     "r": [
+      160,
+      320
+     ],
+     "boost": 0.06,
+     "seed": 93
+    }
+   },
+   {
+    "kind": "grove",
+    "why": "lone pits on the open ash",
+    "ids": [
+     46,
+     62,
+     80,
+     88
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     200,
+     420
+    ],
+    "seed": 325,
+    "p": 0.5
+   },
+   {
+    "kind": "grove",
+    "why": "rocks and rubble, few",
+    "ids": [
+     10,
+     13,
+     16,
+     20,
+     25,
+     28,
+     30,
+     36,
+     44,
+     50,
+     51,
+     55
+    ],
+    "tones": [
+     "stone"
+    ],
+    "gap": [
+     70,
+     160
+    ],
+    "seed": 326,
+    "p": 0.5
+   }
+  ]
+ }
+}

@@ -14,11 +14,14 @@ const mime = f => f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/
   p.on('response', r => { if (r.status() === 404) console.log('404', r.url().slice(0,120)); });
   p.on('pageerror', e => console.log('pageerror', e.message));
   p.on('console', m => { const t = m.text(); if (!/Download the React|GL Driver|GPU stall|Failed to load resource/.test(t)) console.log('console', t.slice(0, 200)); });
-  if (process.env.SAVE) { const sv = JSON.parse(fs.readFileSync(process.env.SAVE)); sv.at = Date.now(); const p2 = process.env.P2; await p.addInitScript(([sv, p2, lv]) => { if (location.hostname !== 'site.test') return; try { if (!sessionStorage.getItem('__init')) { localStorage.setItem('rotk-wide-sav', JSON.stringify(sv)); if (p2) { const [a, b] = p2.split(','); sessionStorage.setItem('rotk-p2', JSON.stringify({ p1: +a, p2: +b, level: +lv })); } sessionStorage.setItem('__init', '1'); } } catch (e) {} }, [sv, p2, LV]); }
+  if (process.env.SAVE) { const sv = JSON.parse(fs.readFileSync(process.env.SAVE)); sv.at = Date.now(); const p2 = process.env.P2; await p.addInitScript(([sv, p2, lv]) => { if (location.hostname !== 'site.test') return; try { if (!sessionStorage.getItem('__init')) { localStorage.setItem('rotk-wide-sav', JSON.stringify(sv)); if (p2) { const [a, b] = p2.split(','); sessionStorage.setItem('rotk-p2', JSON.stringify({ p1: +a, p2: +b, level: +lv })); } sessionStorage.setItem('__init', '1'); } } catch (e) {}
+    // v350: since the v345 hub a 2-player start goes through the signed-in hub (as champion-test.js): a stand-in account that keeps nothing
+    if (p2) { const db = { doc: () => ({ get: async () => ({ exists: false, data: () => null }), set: async () => {}, update: async () => {} }), collection: () => ({ get: async () => ({ docs: [] }) }) };
+      window.claude = { use: async (n) => n === 'db' ? db : n === 'user' ? { id: async () => 'u_test', name: async () => 'Test' } : null }; } }, [sv, p2, LV]); }
   await p.goto('https://site.test/');
-  await p.setInputFiles('#rom', '/tmp/rc/perf/orig.gba');
-  await p.waitForFunction(() => !document.getElementById('play').disabled, null, { timeout: 120000 });
-  await p.click('#play');
+  await p.setInputFiles('#rom', process.env.ROM || '/tmp/rc/perf/orig.gba');
+  await p.waitForFunction(() => !document.getElementById('play').disabled || (document.querySelector('#hub [data-h="off"]') && !document.querySelector('#hub [data-h="off"]').disabled), null, { timeout: 180000 });
+  if (await p.$('#hub:not([hidden])')) await p.click('#hub [data-h="off"]'); else await p.click('#play');   // v345 hub: Play offline
   await p.waitForFunction(() => window.__wideM && window.GbrHost && GbrHost.frames > 30, null, { timeout: 180000 });
   const t0 = Date.now(); let last = '';
   while (Date.now() - t0 < 420000) {

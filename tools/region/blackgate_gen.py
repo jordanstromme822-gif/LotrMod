@@ -10,7 +10,7 @@ L = lambda pts: [[x + OX, y + OY] for x, y in pts]
 BL = {59: ("Black Road", (47, 0), (800, 2080)), 60: ("North", (0, 81), (1600, 896))}
 BAND = [[59], [60]]
 LV = [60, 59]
-pk = 'scratchpad/blackgate/ground/region.pkl'
+pk = os.environ.get('RG_WORK', 'scratchpad/blackgate') + '/ground/region.pkl'
 OC = pickle.load(open(pk, 'rb'))['origin_cell'] if os.path.exists(pk) else [0, 0]
 SX, SY = -OC[0] * 32, -OC[1] * 32
 bx = lambda k: BL[k][1][0] * 32; by = lambda k: BL[k][1][1] * 32
@@ -22,12 +22,13 @@ YR = by(60) + 896 + 200
 roads = [
  dict(pts=[S60, (S60[0], YR), (S59[0] + 40, YR), (S59[0], S59[1] + 160), S59], note="out of Ithilien's south-east, round its east side and north onto the Black Road"),
 ]
+roads.append(dict(pts=[E[60], (-420, E[60][1])], note="(v339) the North's west way out to the region's edge: down to Osgiliath and South Ithilien"))
 for r in roads: print(r['note'][:30], [tuple(map(int, q)) for q in r['pts']])
 box = L([(-420, -60), (bx(59) + 800 + 420, -60), (bx(59) + 800 + 420, YR + 420), (-420, YR + 420)])
 CUT = [L([(-460, -100), (bx(59) - 200, -100), (bx(59) - 200, by(60) - 240), (-460, by(60) - 240)]),
        L([(S59[0] + 300, by(59) + 2080 + 160), (bx(59) + 1300, by(59) + 2080 + 160), (bx(59) + 1300, YR + 600), (S59[0] + 300, YR + 600)]),
        L([(-460, YR + 240), (bx(59) + 1300, YR + 240), (bx(59) + 1300, YR + 600), (-460, YR + 600)])]   # no empty fields: the land keeps to the levels and the road
-OPEN = {60: {'s': [(1416, 1592)]}, 59: {'s': [(232, 448)]}}
+OPEN = {60: {'s': [(1416, 1592)], 'w': [(300, 420)]}, 59: {'s': [(232, 448)]}}   # (v339) the North's west side opens for the way to Osgiliath
 STRIP, POCKET, PAD = 160, 224, 40
 GAP = 0
 voids, pockets, mouths = [], [], []
@@ -114,6 +115,7 @@ m['block_void'] = [BL[k][0] for k in LV]; m['under_tone'] = ['olive']; m['under_
 m['open'] = mouths; m['why_open'] = "the mouths of the levels' openings and the story doors' ways: no rock closes or bites them"
 DOORM = [(60, 360, 0, 520, 140), (60, 0, 318, 100, 402), (59, 360, 0, 540, 140)]   # North's top (the Waterfall), its west entry (from Minas Tirith), the Black Road's top (the Black Gate)
 mouths += [[bx(k) + x0 + SX, by(k) + y0 + SY, bx(k) + x1 + SX, by(k) + y1 + SY] for k, x0, y0, x1, y1 in DOORM]
+mouths.append([SX - 460, E[60][1] - 130 + SY, SX + 160, E[60][1] + 130 + SY])   # (v339) the North's way west to the edge (Osgiliath): no rock across it
 open(T + 'blackgate.mountains.json', 'w').write(json.dumps(m, indent=1))
 
 b = json.load(open(T + 'cirith.build.json'))
@@ -147,8 +149,9 @@ pack = {
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(ZN)], "margin": 6, "why_margin": "as Mount Doom: 192 px covers the wide view",
  "first_zone": zone_of[60],
- "doors": [],
- "arrivals": [],
+ "doors": [[SX - 420, E[60][1] - 160 + SY + 107 * i, 32, 107 if i < 2 else 106, 118, 7,
+            "(v339) the North's way west, west edge: down to Osgiliath and South Ithilien (slot 118, entry 7)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
+ "arrivals": [[SX - 420 + 260, E[60][1] + SY, 3, 1, "(v339) in from Osgiliath along the North's way west, at the west edge, facing east"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1C80000", "table_room": 32,
  "why_base": "the first half of the region window (no region borders it by a door)",
@@ -162,7 +165,8 @@ open(T + 'blackgate.pack.json', 'w').write(json.dumps(pack, indent=1))
 W = {}
 for nm, q, (ux, uy) in [("North entry", E[60], (0, 0)), ("North south-east", S60, (0, -1)), ("Black Road foot", S59, (0, -1)),
                         ("Road bend", (S60[0], YR), (0, 0)), ("Black Road entry", E[59], (0, 0)),
-                        ("Waterfall door", d(60, 432, 60), (0, 0)), ("Black Gate door", d(59, 444, 60), (0, 0))]:
+                        ("Waterfall door", d(60, 432, 60), (0, 0)), ("Black Gate door", d(59, 444, 60), (0, 0)),
+                        ("Osgiliath arrival", (-420 + 260, E[60][1]), (0, 0))]:
     W[nm] = [q[0] + 100 * ux + SX, q[1] + 100 * uy + SY]
 open(T + 'blackgate.walk.json', 'w').write(json.dumps(W, indent=1))
 print('origin cell', OC, 'H', HH, 'zones', pack['zones'])

@@ -121,16 +121,16 @@
    536,
    100,
    32,
-   90,
+   118,
    4,
-   "the Great West Road, north edge: up to Anorien (its east road end, entry 4)"
+   "the Great West Road, north edge: up to the Druadan Forest road (slot 118's entry 4)"
   ],
   [
    4496,
    536,
    100,
    32,
-   90,
+   118,
    4,
    "the same road, box 2 of 3"
   ],
@@ -139,7 +139,7 @@
    536,
    80,
    32,
-   90,
+   118,
    4,
    "the same road, box 3 of 3"
   ],

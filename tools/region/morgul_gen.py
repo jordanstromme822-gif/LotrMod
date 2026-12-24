@@ -17,7 +17,7 @@ BL = {77: ("Gate", (75, 0), (1248, 1600)), 79: ("Vale of Morgul", (0, 67), (1024
       75: ("Campsite", (179, 222), (480, 480))}
 BAND = [[77], [79, 74], [76], [78], [80, 75]]
 LV = [75, 79, 76, 78, 77, 74, 80]
-pk = 'scratchpad/morgul/ground/region.pkl'
+pk = os.environ.get('RG_WORK', 'scratchpad/morgul') + '/ground/region.pkl'
 OC = pickle.load(open(pk, 'rb'))['origin_cell'] if os.path.exists(pk) else [0, 0]
 SX, SY = -OC[0] * 32, -OC[1] * 32
 bx = lambda k: BL[k][1][0] * 32; by = lambda k: BL[k][1][1] * 32
@@ -138,6 +138,7 @@ HH = pickle.load(open(pk, "rb"))["H"] if os.path.exists(pk) else 400
 cy = lambda k: BL[k][1][1] - OC[1]; ch = lambda k: BL[k][2][1] // 32
 bt = [min(cy(k) for k in g) for g in BAND]; bb = [max(cy(k) + ch(k) for k in g) for g in BAND]
 cuts = [0] + [(bb[i] + bt[i + 1]) // 2 for i in range(len(BAND) - 1)] + [HH]
+VY = E[79][1] + 10   # (v339) the vale's way west (VALE), at the region's west edge
 zone_of = {k: i for i, g in enumerate(BAND) for k in g}
 pack = {
  "slot": 75, "tileset_level": 75,
@@ -149,7 +150,10 @@ pack = {
  "keep_types": [11, 22, 29, 34, 17, 8, 12],
  "drop_off_land": [3, 4, 5, 8, 11, 12, 14, 17, 18, 19, 22, 25, 26, 29, 34],
  "zones": [[cuts[i], cuts[i + 1]] for i in range(len(BAND))], "margin": 8, "first_zone": zone_of[75], "interiors": {},
- "doors": [], "arrivals": [o(75, 330, 254) + [3, 2, "(v321) down the Stairs of Cirith Ungol: in from the Campsite's east opening, facing west (the Stairs door's touch box stays clear)"]],
+ "doors": [[SX - 200, VY - 160 + SY + 107 * i, 32, 107 if i < 2 else 106, 118, 8,
+            "(v339) the vale's way west, west edge: out to Osgiliath and Ithilien (slot 118, entry 8)" if i == 0 else "the same way, box %d of 3" % (i + 1)] for i in range(3)],
+ "arrivals": [o(75, 330, 254) + [3, 2, "(v321) down the Stairs of Cirith Ungol: in from the Campsite's east opening, facing west (the Stairs door's touch box stays clear)"],
+              [300 + SX - 200, VY + SY, 4, 1, "(v339) in from Osgiliath and Ithilien up the vale's way, at the west edge, facing east"]],
  "orc_bands": [], "walk_mask": 7,
  "base": "0x1E80000", "table_room": 32,
  "why_base": "the second half of the region window: the Stairs of Cirith Ungol (the next region, first half) are its neighbour",
@@ -170,6 +174,7 @@ for nm, q, (ux, uy) in [("Vale east", X79, (-1, 0)), ("Crossroads west", N76, (1
                         ("Bridge west", N74, (1, 0)), ("Bridge east", X74, (-1, 0)),
                         ("Valley west", N80, (1, 0)), ("Valley east", X80, (-1, 0)), ("Campsite west", N75, (1, 0))]:
     W[nm] = [q[0] + 100 * ux + SX, q[1] + 100 * uy + SY]
+W["Osgiliath arrival"] = [300 + SX - 200, VY + SY]; W["Vale entry"] = [E[79][0] + 100 + SX, E[79][1] + SY]
 open(T + 'morgul.walk.json', 'w').write(json.dumps(W, indent=1))
 print('origin cell', OC, 'H', HH, 'zones', pack['zones'])
 keep = list(E.values())

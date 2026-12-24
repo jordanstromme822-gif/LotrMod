@@ -1,0 +1,38 @@
+{
+ "why": "Phase 4 item 1 (2026-12-23): Orthanc's inside as one region in Tower Levels' slot. Layout (b): Orthanc's hall (53) at the region's origin, Tower Levels (57) as one strip below it (tools/region/orthanc_in_gen.py). The rooms stay rooms joined by the game's own stairs and doors; nothing is walked between the two levels.",
+ "slot": 57,
+ "tileset_level": 57,
+ "levels": [{"level": 57, "block": "Tower Levels"}, {"level": 53, "block": "Orthanc"}],
+ "why_levels": "Tower Levels is the base: Isengard's tower door leads into slot 57 with its own entry ids (0 at the bottom of the stairs, 1 for the way in from the tunnel), so they stay as they are. The hall is merged with its groups, scripts and paths (Saruman's fight as in the game).",
+ "walked": [],
+ "aliases": [{"slot": 53, "base": 57, "start": [237, 264, 4], "first_zone": 0, "why": "Tower Levels' door up (2101, 306 -> level 53 entry 0) opens the region at the hall's own entry 0 (237, 264; the hall is at the region's origin, so its coordinates are unchanged)"}],
+ "borrow_base": [{"part": 2, "types": [15], "doors_to": [53], "why": "only Aragorn's part of Tower Levels had the stairs between the floors and the door up to the hall: every hero gets them (their marker scripts are left out)"}],
+ "script_patches": [{
+  "level": 53, "part": 1, "script": 13,
+  "was": "0f00000003 00ffff 0c00000001000003 00000000",
+  "commands": ["34000000 00 02 02 00 {ending} 00 {down} ff", "00000000"],
+  "new": {
+   "ending": ["0f000000 03 00 ff ff", "0c000000 01 00 00 03", "00000000"],
+   "down": ["13000000 37 01 ff ff", "00000000"]
+  },
+  "why": "Saruman's defeat (runtime script 13: story variant 3, then a frame later script 3: the story slides and Tower Base's north entry). Op 52 (counter 0 = the story variant, compare 2 = equal, value 2): only variant 2 (Aragorn's line, the one that reached the hall in the game) keeps both; every other hero just goes down to Tower Base's north entry (op 19, level 55 entry 1), with no variant change. The experience and the counter are the fight's own and stay."
+ }],
+ "keep_types": [11, 22, 29, 34, 17, 8, 12],
+ "drop_off_land": [],
+ "zones": [[0, 39]],
+ "margin": 6,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "why_base": "the second half of the region window: Isengard (its only neighbour, by the tower door and the hall's way out) is in the first",
+ "table_room": 32,
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths: Saruman's fight, the stones, the hall's way out after it"
+}

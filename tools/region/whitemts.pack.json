@@ -145,17 +145,17 @@
    7058,
    32,
    100,
-   97,
-   7,
-   "(v319) the east road: down to the Pelennor (the Edge's west road end, entry 7)"
+   120,
+   4,
+   "(v338) the east road: down into the southern foothills (slot 120's entry 4; the Pelennor's Edge west road end, entry 7, before v338)"
   ],
   [
    6796,
    7158,
    32,
    100,
-   97,
-   7,
+   120,
+   4,
    "the same road, box 2 of 3"
   ],
   [
@@ -163,8 +163,8 @@
    7258,
    32,
    100,
-   97,
-   7,
+   120,
+   4,
    "the same road, box 3 of 3"
   ]
  ],

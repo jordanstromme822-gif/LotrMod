@@ -1,0 +1,130 @@
+{
+ "slot": 120,
+ "tileset_level": 2,
+ "shared": true,
+ "file": "R120f",
+ "why_shared": "slot 120 also holds the Eastfold (arrivals 0-2); the page picks this region by the hero's arrival entry (3 from the Pelennor, 4 from the White Mountains) and writes its level and object records (043 'tab')",
+ "levels": [
+  {
+   "level": 120
+  }
+ ],
+ "why_levels": "slot 120 (empty in the game: two parts with one empty group each): its empty groups and scripts are the base, the region's doors fill group 0",
+ "walked": [],
+ "aliases": [],
+ "zones": [
+  [
+   0,
+   112
+  ]
+ ],
+ "margin": 8,
+ "first_zone": 0,
+ "interiors": {},
+ "doors": [
+  [
+   7728,
+   2088,
+   32,
+   100,
+   97,
+   7,
+   "the road, east edge: down to the Pelennor (its west road end by the Edge, entry 7)"
+  ],
+  [
+   7728,
+   2188,
+   32,
+   100,
+   97,
+   7,
+   "the same pass, box 2"
+  ],
+  [
+   7728,
+   2288,
+   32,
+   100,
+   97,
+   7,
+   "the same pass, box 3"
+  ],
+  [
+   7728,
+   2388,
+   32,
+   20,
+   97,
+   7,
+   "the same pass, box 4"
+  ],
+  [
+   16,
+   988,
+   32,
+   100,
+   123,
+   3,
+   "the road, west edge: up into the White Mountains (their east road, entry 3)"
+  ],
+  [
+   16,
+   1088,
+   32,
+   100,
+   123,
+   3,
+   "the same pass, box 2"
+  ],
+  [
+   16,
+   1188,
+   32,
+   100,
+   123,
+   3,
+   "the same pass, box 3"
+  ],
+  [
+   16,
+   1288,
+   32,
+   20,
+   123,
+   3,
+   "the same pass, box 4"
+  ]
+ ],
+ "arrivals": [
+  [
+   7516,
+   2238,
+   3,
+   2,
+   "in from the Pelennor along the road, at the east edge, facing west"
+  ],
+  [
+   170,
+   1138,
+   4,
+   1,
+   "down from the White Mountains along the road, at the west edge, facing east"
+  ]
+ ],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "entry_words": {
+  "15": "0x87fe504",
+  "16": "0x8289d90",
+  "17": "0x0",
+  "18": "0x4010000"
+ },
+ "why_entry_words": "the Anduin levels' own palette and the rest of their level entry (level 2's words 15-18)",
+ "base": "0x1D41000",
+ "table_room": 32,
+ "why_base": "tools/region/banks.py: clear of its neighbours the White Mountains (from 0) and the Pelennor (2.0-3.0 MB)",
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "split_far": 1,
+ "rim_swappable": 1
+}

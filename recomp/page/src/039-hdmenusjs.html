@@ -326,6 +326,8 @@
       '#hdMenu .card .nm{display:inline-block;margin-bottom:.2em;font-family:var(--display,Georgia,serif);font-weight:700;font-style:normal;font-size:var(--t1);white-space:nowrap}' +
       '#hdMenu .card .lv{display:inline-block;margin-top:.2em;font-weight:700;font-size:var(--t3);white-space:nowrap}' +
       '#hdMenu .card.empty{color:#7a6448;font-style:normal}' +
+      '#hdMenu .card .wp{display:inline-block;margin-top:.3em;font-weight:700;font-style:normal}' +
+      '#hdMenu .book.roster{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:calc(var(--fs)*0.45) calc(var(--fs)*0.6)}#hdMenu.tall .book.roster{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}' +
       '#hdMenu .card .tr{position:absolute;right:4%;bottom:6%;height:55%;width:auto;max-width:40%;color:rgba(120,85,40,0.2)}' +
       '#hdMenu .act{display:flex;align-items:center;gap:calc(var(--fs)*0.5);flex:0 0 auto;padding:calc(var(--fs)*0.25) calc(var(--fs)*1.2);border:1.5px solid #c99a46;border-radius:999px;background:linear-gradient(#1c1a1f,#0d0c10);color:#f3d27a;font:700 calc(var(--fs)*0.95)/1 var(--display,Georgia,serif);cursor:pointer}' +
       '#hdMenu .act i{display:grid;place-items:center;width:calc(var(--fs)*1.25);height:calc(var(--fs)*1.25);border-radius:50%;background:radial-gradient(#fff,#c9c3b6);color:#222;font:700 calc(var(--fs)*0.7)/1 var(--ui,system-ui,sans-serif);font-style:normal}' +
@@ -367,6 +369,8 @@
       const w = e.target.closest("[data-walk]");
       if (w) { if (!busy) { busy = 1; try { await walk(w.dataset); } finally { busy = 0; } } return; }
       if (e.target.closest(".back")) { if (!busy) { busy = 1; try { await tap(0); } finally { busy = 0; } } return; }
+      const ro = e.target.closest("[data-ro]");
+      if (ro) { if (!busy) { busy = 1; try { await rosterTap(+ro.dataset.ro); } finally { busy = 0; } } return; }
       const cd = e.target.closest(".card"), ac = e.target.closest(".act");
       if ((cd || ac) && !busy) { busy = 1; try { await slotTap(cd ? +cd.dataset.i : -1); } finally { busy = 0; } return; }
       const b = e.target.closest(".bar"); if (!b || busy) return;
@@ -419,6 +423,102 @@
     }
     await tap(8);
   }
+  // ---- v343 character select (plan "Diablo 2 style front end", piece 1): Load Game shows every saved hero at once ----
+  // The game's slot screen shows one page of 4 slots; the 8 heroes live on two pages (tools/orcslots: PAGE 0x0203F000,
+  // page 2's headers always in EWRAM PBUF 0x0203F010; the page shown is in IWRAM 0x03005630). The roster reads both
+  // pages (page 1 from IWRAM while it is shown, else from the save file, whose 8-byte blocks are stored reversed) and
+  // draws 8 cards; an empty one reads "New hero". Tapping a card on the other page presses the page's Page flip
+  // (FLIPREQ 0x0203F008, as the Page button does), waits for the game to read that page, then walks the cursor and
+  // presses A like slotTap, so the game itself loads the hero (or asks for a new one) in 1-player, P2 and online.
+  const PAGE = 0x0203F000, FLIPREQ = 0x0203F008, PREADY = 0x0203F001, PBUF = 0x0203F010;
+  const ewa = (v, a) => v.ew + (a & 0x3ffff);
+  const fileSlots = () => {   // page 1's 4 slots from the save file, in RAM order
+    try {
+      const M = window.__wideM, f = M && M.FS && M.FS.readFile("/data/saves/rotk-modded.sav");
+      if (!f || f.length < 0x40 + 4 * 0x70) return null;
+      const out = new Uint8Array(4 * 0x70);
+      for (let k = 0; k < 4 * 0x70; k++) out[k] = f[0x40 + (k & ~7) + 7 - (k & 7)];
+      return out;
+    } catch (e) { return null; }
+  };
+  const rosterData = (v) => {
+    const { H, iw } = v, pg = H[ewa(v, PAGE)] & 1;
+    const p1 = pg === 0 ? H.subarray(iw + 0x5630, iw + 0x5630 + 4 * 0x70) : fileSlots();
+    const p2 = pg === 1 ? H.subarray(iw + 0x5630, iw + 0x5630 + 4 * 0x70) : H[ewa(v, PREADY)] ? H.subarray(ewa(v, PBUF), ewa(v, PBUF) + 4 * 0x70) : null;
+    const out = [];
+    [p1, p2].forEach((b, p) => { for (let k = 0; k < 4; k++) {
+      if (!b) { out.push({ pg: p, k, used: false, unknown: true }); continue; }
+      const o = k * 0x70; let used = false; for (let i = 0; i < 0x68; i++) { const x = b[o + i]; if (x !== 0 && x !== 0xff) { used = true; break; } }
+      // v343 gear: the slot's first 8 words are the worn gear, hero + 0x3C on (body, weapon, off hand, helmet, cape,
+      // gloves, footwear, amulet; checked headless: a loaded hero's 0x03003C3C holds the slot's 8 words as they are)
+      const wpn = (b[o + 4] | b[o + 5] << 8 | b[o + 6] << 16 | b[o + 7] << 24) >>> 0;
+      out.push({ pg: p, k, used, hero: (b[o + 0x65] >> 4) & 7, lv: b[o + 0x5C] + 1, scr: b[o + 0x68], wpn });
+    } });
+    return { pg, slots: out };
+  };
+  const rosterHtml = (v, cur) => {
+    const { pg, slots } = rosterData(v);
+    let cards = "";
+    for (const sl of slots) {
+      const sel = sl.pg === pg && sl.k === cur;
+      let tx;
+      if (sl.used) {
+        const hero = HERO[sl.hero]; let place = ["", ""]; try { const jl = window.__journeyOf ? window.__journeyOf("p" + sl.pg + "s" + sl.k) : 0; place = window.__lvName ? window.__lvName(jl || sl.scr) : place; } catch (e) {}   // v346: the journey level when known
+        if (sl.hero >= 6) place = ["Bonus Maps", ""];   // Sam and Smeagol play the Bonus Maps only (see rosterTap)
+        let wn = ""; try { if ((sl.wpn & 15) !== 15 && window.__itemNameOf) wn = window.__itemNameOf(sl.wpn) || ""; } catch (e) {}
+        let wc = "#5a3d1e"; try { if (wn && window.__itemTierColor) wc = { "#ece6d8": "#5a3d1e", "#7f93ff": "#2f4fb8", "#f3e45a": "#8a6a00", "#d9b25e": "#8a5a10", "#4fd16a": "#1f7a32" }[window.__itemTierColor(sl.wpn)] || wc; } catch (e) {}
+        tx = '<span class="nm" style="color:' + hero[1] + '">' + esc(hero[0]) + '</span><br><span class="lv">Level ' + sl.lv + "</span><br>" + esc([place[0], place[1]].filter(Boolean).join(" \u00b7 ")) +
+          (wn ? '<br><span class="wp" style="color:' + wc + '">\u2694\ufe0e ' + esc(wn) + "</span>" : "");
+      } else tx = '<span class="nm" style="color:#8a6a3a;white-space:normal">' + (sl.unknown ? "\u2026" : "\uff0b New hero") + "</span>";
+      cards += '<div class="card' + (sel ? " sel" : "") + (sl.used ? "" : " empty") + '" data-ro="' + (4 * sl.pg + sl.k) + '">' + TREE + '<div class="tx">' + tx + "</div></div>";
+    }
+    return '<div class="orn"></div><div class="hd">Choose Your Hero</div><div class="book roster">' + cards + '</div><div class="act"><i>A</i>Play</div>';
+  };
+  async function rosterTap(n) {
+    const want = n >> 2, k = n & 3;
+    let v = view(); if (!v || v.H[v.iw + ST] !== 9) return;
+    // an empty card: Load Game's A does nothing on an empty slot, and the game makes a hero from the title's New Game
+    // (Select Hero, then the game saves into a slot from the pause menu), so back out to the title and take New Game
+    const sl = rosterData(v).slots[n];
+    if (!sl || sl.unknown) return;
+    // Sam (6) and Smeagol (7) are Bonus Maps heroes: the game's Load Game won't start them (no story path; tested
+    // 2026-12-22 with Jordan's slots, also with a story level written into a copy of Smeagol's), while Bonus Maps plays
+    // them. Their cards go there: back to the title, Bonus Maps (the slot screen in mode 4), the page, the slot; then
+    // Choose Your Path as usual.
+    if (sl.hero >= 6) {
+      for (let t = 0; t < 8; t++) { v = view(); if (!v) return; if (v.H[v.iw + ST] === 5) break; await tap(0); await new Promise((r) => setTimeout(r, 400)); }
+      skipHold = performance.now() + 4000;
+      await new Promise((r) => setTimeout(r, 700));
+      for (let t = 0; t < 10; t++) { v = view(); if (!v || v.H[v.iw + ST] !== 5) return; const c = v.H[v.iw + CUR]; if (c === 5) break; await tap(c < 5 ? 5 : 4); }
+      for (let t = 0; t < 3; t++) { await tap(8); for (let u = 0; u < 10; u++) { await new Promise((r) => setTimeout(r, 150)); v = view(); if (v && v.H[v.iw + ST] === 9) break; } if (v && v.H[v.iw + ST] === 9) break; }
+      v = view(); if (!v || v.H[v.iw + ST] !== 9 || v.H[v.iw + 0x41B4] !== 4) return;
+      if ((v.H[ewa(v, PAGE)] & 1) !== want) {
+        v.H[ewa(v, FLIPREQ)] = 1;
+        for (let t = 0; t < 40; t++) { await new Promise((r) => setTimeout(r, 50)); v = view(); if (!v || v.H[v.iw + ST] !== 9) return; if ((v.H[ewa(v, PAGE)] & 1) === want && !v.H[ewa(v, FLIPREQ)]) break; }
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      await slotTap(k);
+      return;
+    }
+    if (!sl.used) {
+      for (let t = 0; t < 8; t++) { v = view(); if (!v) return; if (v.H[v.iw + ST] === 5) break; await tap(0); await new Promise((r) => setTimeout(r, 400)); }
+      skipHold = performance.now() + 3000;   // the title's own cursor fix-ups wait
+      await new Promise((r) => setTimeout(r, 700));   // the title menu settles before it takes keys
+      for (let t = 0; t < 8; t++) { v = view(); if (!v || v.H[v.iw + ST] !== 5) return; const c = v.H[v.iw + CUR]; if (c === 0) break; await tap(4); }
+      await tap(8);
+      for (let t = 0; t < 10; t++) { await new Promise((r) => setTimeout(r, 150)); v = view(); if (!v || v.H[v.iw + ST] !== 5) return; }
+      await tap(8);   // the first A can land while the title is still drawing
+      return;
+    }
+    if ((v.H[ewa(v, PAGE)] & 1) !== want) {
+      v.H[ewa(v, FLIPREQ)] = 1;
+      for (let t = 0; t < 40; t++) { await new Promise((r) => setTimeout(r, 50)); v = view(); if (!v || v.H[v.iw + ST] !== 9) return; if ((v.H[ewa(v, PAGE)] & 1) === want && !v.H[ewa(v, FLIPREQ)]) break; }
+      if ((v.H[ewa(v, PAGE)] & 1) !== want) return;
+      await new Promise((r) => setTimeout(r, 120));   // the game reads the page's 4 headers again
+    }
+    await slotTap(k);
+  }
+  window.__roster = { data: () => { const v = view(); return v ? rosterData(v) : null; }, tap: rosterTap };
   const slotHtml = (H, iw, cur, saving, sub) => {
     const q = H[iw + CUR];
     let cards = "";
@@ -486,7 +586,7 @@
       if (!el) build();
       const cur = H[iw + CUR];
       const goal = m.goal ? goalText() : "";
-      const saving = st === 9 && (H[iw + 0x41B4] === 1 || H[iw + 0x41B4] === 3), slotKey = st === 9 ? Array.from(H.subarray(iw + 0x5630, iw + 0x5630 + 0x1C0)).join(",") + "|" + H[iw + 0x41BC] + "|" + saving : "";
+      const saving = st === 9 && (H[iw + 0x41B4] === 1 || H[iw + 0x41B4] === 3), slotKey = st === 9 ? Array.from(H.subarray(iw + 0x5630, iw + 0x5630 + 0x1C0)).join(",") + "|" + H[iw + 0x41BC] + "|" + saving + "|" + (v.ew ? H[v.ew + (PAGE & 0x3ffff)] + "," + H[v.ew + (PREADY & 0x3ffff)] + "," + Array.from(H.subarray(v.ew + (PBUF & 0x3ffff), v.ew + (PBUF & 0x3ffff) + 0x1C0)).join(",") : "") : "";
       // the stage's own buttons (P2 / Levels on the pause menu, Page 1 of 2 on the save slots) keep a strip at the top
       const top = (st === 16 || st === 9) ? 48 : 0, tall = r.height > r.width * 0.9;
       const fs = Math.max(9, Math.min((r.height - top) / (m.goal ? 17.5 : st === 6 ? 20.5 : st === 24 ? (tall ? 29 : 20.5) : 15.5), r.width / (st === 24 ? (tall ? 20 : 30) : st !== 6 ? 22 : tall ? 21 : 28)));
@@ -507,7 +607,8 @@
       mid.classList.toggle("slots", st === 9); mid.classList.toggle("path", st === 24);
       el.classList.toggle("sl", st === 9 || st === 6 || st === 24); el.classList.toggle("tall", tall);   // tall: phone held upright, the cards take the banners' room
       if (st === 9) {
-        mid.innerHTML = slotHtml(H, iw, H[iw + 0x41BC] & 3, saving, sub);
+        const roster = !saving && H[iw + 0x41B4] !== 4 && sub === 0 && !window.__rosterOff;
+        mid.innerHTML = roster ? rosterHtml(v, H[iw + 0x41BC] & 3) : slotHtml(H, iw, H[iw + 0x41BC] & 3, saving, sub);
         const c0 = mid.querySelector(".card"), cr = c0 && c0.getBoundingClientRect();   // card text follows the card's size
         if (cr && cr.height) {
           const ch = cr.height, cw = cr.width, bk = mid.querySelector(".book");

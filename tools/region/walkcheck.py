@@ -34,6 +34,7 @@ for k, v in ids.items():
     if not v: print('%-24s NOT WALKABLE here' % k); ok = False; continue
     same = [o for o, u in ids.items() if u == v and o != k]
     print('%-24s reaches %s' % (k, ', '.join(same) or 'nothing else'))
+    if len(ids) > 1 and not same: ok = False   # v348: a place cut off from all the others (the Westfold's west arrival was, and still read ALL OK)
 road = R.get('road')
 if road is not None:
     bad = np.argwhere(road & ~walk)
