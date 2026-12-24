@@ -1,0 +1,66 @@
+{
+ "why": "Phase 4 item 2 (2026-12-24): the Tower of Cirith Ungol's inside as one region in the Tower's slot, on Orthanc's pattern: the Top Room (4) at the origin, the Tower (5) below it (tools/region/cirith_in_gen.py). The rooms stay rooms joined by the game's own door; nothing is walked between the levels.",
+ "slot": 5,
+ "tileset_level": 5,
+ "levels": [
+  {
+   "level": 5,
+   "block": "Tower"
+  },
+  {
+   "level": 4,
+   "block": "Top Room"
+  }
+ ],
+ "why_levels": "The Tower is the base: the Parapet's door (9 -> 5 entry 0) leads into slot 5 with the Tower's own entry ids. The Top Room is merged with its groups, scripts and paths; its door out to the Cirith Campsite (7, the Cirith Ungol region) stays.",
+ "walked": [],
+ "aliases": [
+  {
+   "slot": 4,
+   "base": 5,
+   "start": [
+    330,
+    212,
+    3
+   ],
+   "first_zone": 0,
+   "why": "the Tower's door up (828, 63 -> level 4 entry 0) opens the region in the Top Room, at its entry 1 spot (330, 212): entry 0's own spot (317, 223) is on the stair edge, which the 8 px walk grid reads as blocked; the Top Room is at the region's origin, so its coordinates are unchanged"
+  }
+ ],
+ "keep_types": [
+  11,
+  22,
+  29,
+  34,
+  17,
+  8,
+  12
+ ],
+ "drop_off_land": [],
+ "zones": [
+  [
+   0,
+   25
+  ],
+  [
+   25,
+   55
+  ]
+ ],
+ "margin": 6,
+ "first_zone": 1,
+ "interiors": {},
+ "doors": [],
+ "arrivals": [],
+ "orc_bands": [],
+ "walk_mask": 7,
+ "base": "0x1E80000",
+ "why_base": "the second half of the region window: the Cirith Ungol region (the Top Room's way out to the Cirith Campsite) is in the first",
+ "table_room": 32,
+ "max_a": 1020,
+ "walk_shape": "blocked",
+ "slot_order": "search",
+ "scripts": true,
+ "why_scripts": "every level keeps its groups, scripts and paths: the orcs in the tower, Sam finding Frodo in the Top Room, the way out",
+ "why_zones": "the two rooms need 1076 layer A tiles together (more than the 1020 a set holds): one zone each, the Top Room's rows 0-24 and the Tower's 25-54; the region opens in the Tower's (the Parapet's door)"
+}

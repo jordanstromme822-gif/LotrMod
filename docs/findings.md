@@ -1829,3 +1829,24 @@ Saruman:
     link message is waiting. His update is the generic enemy routine 0x0801B9D0, which checks 0x03003BAC and so takes
     a 2-player branch. In 1 player the same write ends the level. A real-hit test can't be done yet: the hero's swings
     never reach him in either mode (the contact check 0x08014E08 is never called for him).
+
+### Phase 4 item 2: interiors (2026-12-24, Stromme)
+- Survey of the four interiors (tile set per level, from tools/join/cells.Level):
+  - **Hornburg:** the game has no inside level. 44 (Campsite) and 45 (Caverns) are empty maps in the Fortress tile set.
+  - **Minas Tirith's citadel:** 63 Court of Kings, 67 Steward's Tomb and 68 Denethor Fall each use a tile set of
+    their own (0x89A35F4, 0x89C5818, 0x89C9B18), so no two can share one region. Each could be a region alone.
+  - **Barad-dur's gate:** no level in the game (58 Black Gate, 59 Black Road, 60 North are outside).
+  - **Cirith Ungol's tower:** 5 Tower (1024 x 960) and 4 Top Room (800 x 800) share the tower tile set 0x880C99C.
+    Sam's way: 6 Ambush -> 9 Parapet -> 5 Tower -> 4 Top Room -> 7 Cirith Campsite. 8 Ledge and 9 Parapet use the
+    Cirith Ungol tile set, as does the region (7, 12, 10, 13).
+- **Cirith Ungol Tower region (v349 draft):** tools/region/cirith_in_gen.py and cirith_in.pack.json, on Orthanc's
+  pattern. The Top Room is at the origin and the Tower below it at (0, 800), 32 x 55 cells, slot 5 with alias slot 4.
+  - It needs 1076 layer A tiles, more than one set holds, so it has two zones: rows 0-24 and 25-54.
+  - The alias start is at the Top Room's entry 1 spot (330, 212). Entry 0's own spot is on the stair edge, which the
+    8 px walk grid reads as blocked.
+  - 130108 bytes at 0x1E80000. banks: 0 walked-door overlaps.
+  - Walked in the wide view: Parapet -> Tower and Tower -> Top Room in 1 player; Tower -> Top Room in 2 players.
+  - The Top Room's way out to the Campsite is in a group the story spawns, so it isn't there on a plain visit. The
+    original level behaves the same.
+  - The Parapet's door doesn't walk in 2 players from the test's start, on v348 too. The Parapet is a plain level
+    this build doesn't change.
