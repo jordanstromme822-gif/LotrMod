@@ -131,6 +131,10 @@ class Renumber:
         if g == 0 and i >= 0xFE: return         # the players
         b[o] = self.gmap[g]
 
+    def identity(self):
+        same = lambda m: all(k == v for k, v in (m.items() if hasattr(m, 'items') else enumerate(m)))
+        return self.dx == 0 and self.dy == 0 and same(self.gmap) and same(self.smap) and same(self.pmap)
+
     def xy(self, b, o):
         x, y = struct.unpack('<HH', b[o:o + 4])
         struct.pack_into('<HH', b, o, x + self.dx, y + self.dy)
@@ -139,7 +143,9 @@ class Renumber:
         it = bytearray(it)
         t = it[0]
         if t not in RECS:
-            assert t in SAFE_RECS, ('record type with unknown references: 0x%02X' % t)
+            # (citadel 2026-12-24) a record whose references aren't known passes unchanged when nothing is renumbered
+            # or moved: a level alone in its region at the origin (Denethor Fall's and the Steward's Tomb's 0x27)
+            assert t in SAFE_RECS or self.identity(), ('record type with unknown references: 0x%02X' % t)
             return it
         for kind, o in RECS[t]:
             if o >= len(it): continue

@@ -2013,3 +2013,32 @@ state 6, +0x64 bit 1):
 
 **Not done yet:**
 - The 3D World mark for first kills.
+
+### Minas Tirith's citadel as three small regions: v351 draft (2026-12-24, Stromme)
+- **Regions:** tools/region/citadel_gen.py with citadel63/67/68.pack.json. Each level is alone in its own slot, at
+  the region's origin, so scripts, entries and doors keep the level's own coordinates.
+  - The added cells past the right and bottom edges are the map's own empty tile:
+    - the sky key tile (63: 24, 68: 20) round the Court and the Fall;
+    - the Tomb's dark stone (its corner front tile) round the Tomb.
+  - A first try redrew the outside from the edge tiles, as Orthanc's does. Here the edges are walls and roofs, and it
+    came out as a jumble of wall pieces.
+- **Sizes and places:**
+
+  | Region | Cells | Size | At |
+  |---|---|---|---|
+  | Court of Kings (63) | 38 x 20 | 71540 | 0x1E80000 |
+  | Steward's Tomb (67) | 30 x 29 | 56764 | 0x1C80000 |
+  | Denethor Fall (68) | 20 x 24 | 21672 | 0x1EC0000 |
+
+  - Minas Tirith (71's door) is in the first half, so the Court is in the second.
+  - The Fall's neighbours are the Court and the Tomb, so it shares no bytes with either.
+- **The packer:** tools/region/level_scripts.py now lets a record type with unknown references (the Tomb's and the
+  Fall's 0x27) pass unchanged when nothing is renumbered or moved: one level at the origin.
+- **Test** (tools/test/citadel-test.js; arrivals by the game's level change):
+  - In 1P and 2P, the Tomb (entry 0), the Fall (entry 0) and the Court (entry 0) load as the regions (map width 30, 20
+    and 38 cells), with both heroes at their entry spots.
+  - The Court's entry 1 (24, 271) lies by its story door to 60 (5, 295, group 1), and the game goes on to the Black
+    Road in both modes.
+  - The Court's door to the Tomb (975, 245) is in group 2, which the story spawns, so a plain visit can't walk it, as
+    in the game. The Tomb -> Fall and Fall -> Court moves are story level changes (op 19).
+  - Control on v350 (the plain levels): the Tomb and the Fall arrive at the same spots, with widths 22 and 10.
