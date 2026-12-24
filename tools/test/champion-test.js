@@ -12,6 +12,7 @@
 // the drop and the first-kill bit. The save is a copy in the headless page's own storage; nothing leaves this PC.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [dir, rom, saveF, out] = process.argv.slice(2);
+const ROMB = fs.readFileSync(rom);
 fs.mkdirSync(out, { recursive: true });
 const mime = f => f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : f.endsWith('.wasm') ? 'application/wasm' : f.endsWith('.png') ? 'image/png' : f.endsWith('.json') ? 'application/json' : f.endsWith('.webp') ? 'image/webp' : f.endsWith('.css') ? 'text/css' : 'text/plain';
 const log = (...a) => { const t = a.join(' '); console.log(t); fs.appendFileSync(path.join(out, 'log.txt'), t + '\n'); };
@@ -45,7 +46,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let t0 = Date.now(); Date.now() - t0 < (P2 ? 480000 : 240000);) { const s = await S(); if (s.st === 1 && !s.load && (!P2 || s.link)) break; if (!P2 && s.st !== 1) await p.keyboard.press('Enter'); await sleep(2500); }
   log('booted', JSON.stringify(await S()));
   const R = `const M = window.__wideM, lk = window.__core != null && M._rotk_link_iwram, iw = lk ? M._rotk_link_iwram(window.__core) : M._rotk_iwram(), ew = lk ? M._rotk_link_ewram(window.__core) : M._rotk_ewram(), H = M.HEAPU8;
-    const r8 = a => a >= 0x03000000 ? H[iw + a - 0x03000000] : H[ew + a - 0x02000000]; const w8 = (a, v) => { if (a >= 0x03000000) H[iw + a - 0x03000000] = v; else H[ew + a - 0x02000000] = v; };
+    const at = a => a >= 0x03000000 ? iw + a - 0x03000000 : ew + a - 0x02000000; const r8 = a => a >= 0x03000000 ? H[iw + a - 0x03000000] : H[ew + a - 0x02000000]; const w8 = (a, v) => { if (a >= 0x03000000) H[iw + a - 0x03000000] = v; else H[ew + a - 0x02000000] = v; };
     const r16 = a => r8(a) | r8(a+1) << 8; const r32 = a => (r8(a) | r8(a+1) << 8 | r8(a+2) << 16 | r8(a+3) << 24) >>> 0;
     const me = r8(0x03003f59) & 1; const hero = (i) => { const o = r32(0x03003c00 + i * 0x1ac); return o >>> 24 === 2 ? o : 0; };
     const put = (o, x, y) => { for (const b of [0xac, 0xb4, 0xcc]) { w8(o+b+2, x & 255); w8(o+b+3, x >> 8); w8(o+b+6, y & 255); w8(o+b+7, y >> 8); } };
@@ -106,7 +107,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.screenshot({ path: path.join(out, 'ch' + c.id + '-k' + kill + '-alive.png') });
       // a real kill: its hit points down to 1, then the hero swings (A) at it from the right, facing left
       // MEMKILL=1: the game's own dying path (hit points 0, state 6, +0x64 bit 1, killed by player 0), as the Saruman test
-      const k = await p.evaluate(new Function('a', R + `const [c, rec, o] = a; w8(o + 0x5A, ${process.env.MEMKILL ? 0 : 1}); w8(o + 0x5B, 0);
+      const k = await p.evaluate(new Function('a', R + `const [c, rec, o] = a; { const h0 = hero(0); window.__xpS = { h: h0, b: Array.from(H.subarray(at(h0), at(h0) + 0x1AC)), i: Array.from(H.subarray(iw, iw + 0x8000)) }; } w8(o + 0x5A, ${process.env.MEMKILL ? 0 : 1}); w8(o + 0x5B, 0);
         if (${!!process.env.MEMKILL}) { w8(o + 0x62, 6); w8(o + 0x64, r8(o + 0x64) | 2); w8(o + 0x65, 0); }
         // 2 players: the other game gets the same writes (both games run the same world)
         if (${!!process.env.P2} && M._rotk_link_on && M._rotk_link_on()) { const e1 = M._rotk_link_ewram(1), o1 = e1 + (o & 0x3ffff);
@@ -116,6 +117,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           const ox = r16(o + 0xae), oy = r16(o + 0xb2); put(h, ox + 26, oy); w8(h + 0x17C, r8(h + 0xD0)); w8(h + 0x17D, r8(h + 0xD1));
           window.__toff += 16.743; M._rotk_bg_tick(); ev = r8(0x0203FFB4); if (ev) break;
         }
+        if (ev) for (let j = 0; j < 240; j++) { window.__toff += 16.743; M._rotk_bg_tick(); }
         return { f, ev, bits: r32(0x0203FFB0), recObj: r32(rec).toString(16), hp: r16(o + 0x5A) };`), [c, r.rec, r.o]);
       if (!k.ev) { await p.keyboard.down('ArrowLeft'); await sleep(200); await p.keyboard.up('ArrowLeft'); }
       let k2 = k;
@@ -128,8 +130,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
           return { f, ev, bits: r32(0x0203FFB0), hp: r16(o + 0x5A) };`), [c, r.rec, r.o]);
         await p.keyboard.up('x'); }
       await p.screenshot({ path: path.join(out, 'ch' + c.id + '-k' + kill + '-drop.png') });
+      // experience: the u16 fields of the hero and IWRAM that grew in the kill, against the kind's experience (x3 for a champion)
+      const xp = ROMB.readUInt16LE(0x57518 + r.kind * 20 + 8);
+      const grew = await p.evaluate(new Function(R + `const S = window.__xpS, out = [];
+        const B = H.subarray(at(S.h), at(S.h) + 0x1AC); for (let i = 0; i < 0x1AC; i += 2) { const a = S.b[i] | S.b[i + 1] << 8, b = B[i] | B[i + 1] << 8; if (b > a && b - a < 5000) out.push(['h+' + i.toString(16), b - a]); }
+        for (let i = 0; i < 0x8000; i += 2) { const a = S.i[i] | S.i[i + 1] << 8, b = H[iw + i] | H[iw + i + 1] << 8; if (b > a && b - a < 5000) out.push(['iw' + i.toString(16), b - a]); }
+        return out;`));
+      const xc = await p.evaluate(new Function(R + 'return [r8(0x0203FFB7), r8(0x0203FFB8)];'));
+      log('xp', c.id, 'tripled calls', JSON.stringify(xc), 'kind xp', xp, 'x3', xp * 3, 'grew', JSON.stringify(grew.filter((g) => [xp, xp * 3, xp >> 1, (xp >> 1) * 3].includes(g[1]))), 'all', grew.length);
       const ok = !!k2.ev && (k2.ev & 0x7f) === c.id + 1 && (kill > 0 || (k2.ev & 0x80));
-      log(ok ? 'PASS' : 'FAIL', 'champion', c.id, 'kill', kill, JSON.stringify(k2), 'kept', await p.evaluate(() => localStorage.getItem('rotk-champions')));
+      log(ok ? 'PASS' : 'FAIL', 'champion', c.id, 'kill', kill, JSON.stringify(k2), 'kept', await p.evaluate(() => window.__champions && window.__champions.kept()), await p.evaluate(() => JSON.stringify(window.__campfire && JSON.parse(localStorage.getItem('rotk-campfires') || 'null'))).catch(() => ''));
       results.push({ id: c.id, kill, ok, alive: r, killed: k2 });
       await sleep(1500);
     }

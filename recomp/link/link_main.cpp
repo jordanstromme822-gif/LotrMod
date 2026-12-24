@@ -679,6 +679,19 @@ static void frame() {
 }
 }  // namespace champ
 extern "C" int rotk_champ_tier() { return champ::first_now; }
+// the kill's experience (0x08011A28's two calls that give it): three times as much for a champion, whether its
+// drop (which lets go of it) came first or not
+extern "C" std::uint32_t rotk_champ_xp(std::uint32_t enemy, std::uint32_t xp) {
+    using namespace champ;
+    if ((enemy >> 24) != 2) return xp;
+    std::uint8_t* IW[2]; std::uint8_t* EW[2]; const unsigned ng = games(IW, EW);
+    for (unsigned g = 0; g < ng; ++g) for (unsigned i = 0; i < N; ++i)
+        if ((obj[g][i] && obj[g][i] == enemy) || (dead[g][i] == enemy && dead_at[g][i] == loads[g])) {
+            for (unsigned h = 0; h < ng; ++h) { EW[h][SEEN + 2] = static_cast<std::uint8_t>(EW[h][SEEN + 2] + 1); EW[h][SEEN + 3] = static_cast<std::uint8_t>(xp); }   // 0x0203FFB7/B8: tests
+            return xp * 3;
+        }
+    return xp;
+}
 void champ_frame_solo() { if (!g_link) champ::frame(); }   // 1-player games: from the picture callback (rotk_view::frame)
 extern "C" void rotk_champ_drop_enter(std::uint32_t enemy) {
     using namespace champ;

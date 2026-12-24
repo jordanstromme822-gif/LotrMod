@@ -2,7 +2,7 @@
 <!--@ feature: Campfire travel (plan Phase 2: "Campsites unlock when you enter their area after its quest, then act as fast-travel -->
 <!--@ from: v295 page lines 12443-12743 -->
 <!--@ iwram: 0x3C00 0x3C01 0x3C02 0x3C03 0x3F68 0x3F69 0x41F8 -->
-<!--@ sets: __campfire __journeyOf __wideLog -->
+<!--@ sets: __campfire __journeyOf __wideLog __champKills -->
 <!--@ reads: __mp __regionLevels __seam __smData __townOff -->
 <!--@ elements: cfCss -->
 <script id="campfireJs">
@@ -93,15 +93,18 @@
   // last[hero] = the campfire that hero last came to: where they wake after falling (plan Phase 2 QoL)
   // story[hero] = (v346) the hero's journey: [level, time set] (see "Load into town" below). v347: merged per hero by
   // time, so a device that hasn't read the account copy yet can't wipe a journey set elsewhere
-  let lit = {}, last = {}, story = {}, at = 0, cloud = null;
+  // champ[hero] = (v350) the champions that hero has beaten once: [bits, time]; bits only add, so copies merge by OR
+  let lit = {}, last = {}, story = {}, champ = {}, at = 0, cloud = null;
   const jLv = (v) => Array.isArray(v) ? v[0] | 0 : v | 0, jT = (v) => Array.isArray(v) ? +v[1] || 0 : 0;
   const mergeStory = (o) => { let ch = false; if (!o || typeof o !== "object") return false; for (const k in o) { const v = o[k]; if (!(jLv(v) > 0)) continue; if (!story[k] || jT(v) > jT(story[k])) { story[k] = [jLv(v), jT(v)]; ch = true; } } return ch; };
+  const mergeChamp = (o) => { let ch = false; if (!o || typeof o !== "object") return false; for (const k in o) { const v = o[k]; if (!Array.isArray(v)) continue;
+    const c = champ[k] || [0, 0], b = (c[0] | v[0]) >>> 0, t = Math.max(+c[1] || 0, +v[1] || 0); if (b !== c[0] || t !== c[1]) { champ[k] = [b, t]; ch = true; } } return ch; };
   const merge = (o) => { if (!o) return false; let ch = false; for (const k in o) for (const id of o[k] || []) { const a = lit[k] || (lit[k] = []); if (!a.includes(id)) { a.push(id); ch = true; } } return ch; };
-  try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && j.lit) { merge(j.lit); at = j.at || 0; if (j.last) last = j.last; if (j.story) mergeStory(j.story); } } catch (e) {}
+  try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && j.lit) { merge(j.lit); at = j.at || 0; if (j.last) last = j.last; if (j.story) mergeStory(j.story); if (j.champ) mergeChamp(j.champ); } } catch (e) {}
   const keep = () => {
     at = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify({ lit, last, story, at })); } catch (e) {}
-    try { if (cloud) cloud.set({ lit: JSON.stringify(lit), last: JSON.stringify(last), story: JSON.stringify(story), at }).catch(() => {}); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ lit, last, story, champ, at })); } catch (e) {}
+    try { if (cloud) cloud.set({ lit: JSON.stringify(lit), last: JSON.stringify(last), story: JSON.stringify(story), champ: JSON.stringify(champ), at }).catch(() => {}); } catch (e) {}
   };
   (async () => {
     try {
@@ -117,6 +120,9 @@
           if (d && d.last && (d.at || 0) > at) { try { last = Object.assign({}, last, JSON.parse(d.last)); ch = true; } catch (e) {} }   // the newer copy's
           let cs = null; try { cs = d && d.story ? JSON.parse(d.story) : null; } catch (e) {}
           if (mergeStory(cs)) ch = true;
+          let cc = null; try { cc = d && d.champ ? JSON.parse(d.champ) : null; } catch (e) {}
+          if (mergeChamp(cc)) ch = true;
+          if (d) for (const k in champ) if (!cc || !cc[k] || ((cc[k][0] | champ[k][0]) >>> 0) !== (cc[k][0] >>> 0)) { ch = true; break; }   // this device has kills the account copy lacks
           if (d) for (const k in story) if (!cs || !cs[k] || jT(cs[k]) < jT(story[k])) { ch = true; break; }   // this device has newer journeys: write them back
           if (ch) keep();
           return;
@@ -385,6 +391,13 @@
     } catch (e) {}
   }, 1000);
   window.__journeyOf = (k) => jLv(story[k]);
+  // champions (048-championsjs.html): the heroes playing on this page and their first kills
+  window.__champKills = {
+    heroes: () => { const m = mem(); if (!m) return []; const ks = [heroKey(m)]; if (m.linkOn && !m.online) ks.push(p2Key()); return ks.filter(Boolean); },
+    online: () => { const m = mem(); return !!(m && m.online); },
+    bits: (k) => (champ[k] ? champ[k][0] : 0) >>> 0,
+    add: (k, bits) => { if (!k) return; const c = champ[k] || [0, 0], b = (c[0] | bits) >>> 0; if (b !== c[0]) { champ[k] = [b, Date.now()]; keep(); } },
+  };
   window.__campfire = { lit: () => JSON.parse(JSON.stringify(lit)), camps: CAMPS, open: () => open(), go: (id) => { const c = campOf(id); if (c) go(c); },
     light: (id) => { const m = mem(), k = m && heroKey(m); if (k && light(k, id)) keep(); }, last: () => Object.assign({}, last), story: () => JSON.parse(JSON.stringify(story)) };   // tests: light a campfire for the hero being played
 })();
