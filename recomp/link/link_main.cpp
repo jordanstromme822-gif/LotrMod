@@ -31,6 +31,7 @@ namespace gba { extern "C" { int g_ppu_repeat_skip = 0; unsigned g_ppu_view_sig 
 #else
 namespace gba { extern "C" int g_ppu_repeat_skip; extern "C" unsigned g_ppu_view_sig; }
 #endif
+void champ_frame_solo();
 namespace rotk_view {
 
 struct Layer {
@@ -265,6 +266,7 @@ void install(std::uint32_t, std::uint32_t) {
 }
 
 void frame(const gbarecomp::ExtendedViewFrameInfo* f) {
+    ::champ_frame_solo();   // v350 champions, 1-player games (link games run it after each frame)
     if (!enabled || !f) return;
     prepare(f->io);
     held = false;
@@ -579,6 +581,129 @@ static void link_force_level() {
 }
 static gba::GbaBios g_link_bios;
 static std::vector<std::uint8_t> g_link_rom;
+// Champions (Phase 4 item 3, 2026-12-24): one stronger foe per region, from a kind the region already has, standing on
+// one of the region's own enemy records (docs/findings.md, "special monsters"). The engine finds the record each frame
+// in both games (same frame, same result on both online pages), raises the foe's hit points once when it comes alive,
+// and makes its drop a champion's: the drop routine 0x0803A6E8 calls rotk_champ_drop_enter() on entry (generated code,
+// recomp/link/champpatch.py), which puts the champion row in the kind's drop row (always drops, always equipment,
+// always magic) until the next drop; the first kill of each champion (bits kept by the page in the save) also takes
+// the higher table entry in the magic roll (0x0803AC1E, rotk_champ_tier). They come back like the camps: the record
+// is the game's own and refills when the region loads again.
+// Shared with the page (mod RAM, game 0 and 1 alike): EWRAM 0x0203FFB0 u32 first-kill bits (the page ORs the save's in),
+// 0x0203FFB4 last kill (id + 1, | 0x80 on a first kill; the page clears it), 0x0203FFB5 champion in view (id + 1).
+namespace champ {
+struct Def { std::uint8_t slot[2], type, group; std::uint16_t x, y, min_hp; };
+static const Def DEFS[] = {
+    {{7, 7}, 0x1a, 1, 710, 7645, 300},    // 0 Gorbag of Minas Morgul: the Stairs (his company came up from the Morgul Vale), kind 32
+    {{5, 4}, 0x19, 4, 512, 566, 300},     // 1 Shagrat, Captain of the Tower: the Top Room, kind 19
+};
+constexpr unsigned N = sizeof(DEFS) / sizeof(DEFS[0]);
+constexpr std::uint32_t BITS = 0x3FFB0, EVT = 0x3FFB4, SEEN = 0x3FFB5;   // EWRAM offsets
+static std::uint32_t obj[2][N];          // each game's champion object (0 = none)
+static unsigned lvl[2] = {0, 0};          // each game's level at the last frame
+static std::uint8_t okind[2][N];          // its kind (an object slot can be reused by another foe)
+static unsigned gone[2][N];               // frames since the record let go of it
+static std::uint32_t boosted[2][N], dead[2][N];   // the object given a champion's hit points / beaten, and in which visit
+static unsigned boosted_at[2][N], dead_at[2][N], loads[2] = {1, 1};
+static bool was_in[2] = {false, false};
+static int row_kind = -1;                // kind whose drop row holds the champion row
+static std::uint8_t row_saved[8];
+static int first_now = 0;
+static inline std::uint32_t r32(const std::uint8_t* m, std::uint32_t o) { return m[o] | m[o + 1] << 8 | m[o + 2] << 16 | std::uint32_t(m[o + 3]) << 24; }
+static inline std::uint16_t r16(const std::uint8_t* m, std::uint32_t o) { return std::uint16_t(m[o] | m[o + 1] << 8); }
+// the cartridge bytes the game reads: the link games share g_link_rom; a 1-player game reads its bus's own
+static std::uint8_t* rom() {
+    if (g_link) return g_link_rom.empty() ? nullptr : g_link_rom.data();
+    auto* b = gbarecomp::active_bus(); return b && b->rom_size() > 0x60000 ? const_cast<std::uint8_t*>(b->rom_ptr()) : nullptr;
+}
+// each running game's IWRAM and EWRAM: both link games, or the 1-player game
+static unsigned games(std::uint8_t* iw[2], std::uint8_t* ew[2]) {
+    if (g_link) { for (unsigned g = 0; g < 2; ++g) { iw[g] = g_link->machine(g).bus.iwram_ptr(); ew[g] = g_link->machine(g).bus.ewram_ptr(); } return 2; }
+    auto* b = gbarecomp::active_bus(); if (!b) return 0;
+    iw[0] = b->iwram_ptr(); ew[0] = b->ewram_ptr(); return iw[0] && ew[0] ? 1 : 0;
+}
+static void restore_row() {
+    if (row_kind >= 0) if (std::uint8_t* R = rom()) std::memcpy(R + 0x57F78 + row_kind * 8, row_saved, 8);
+    row_kind = -1; first_now = 0;
+}
+static void frame() {
+    restore_row();
+    std::uint8_t* IW[2]; std::uint8_t* EW[2]; const unsigned ng = games(IW, EW);
+    std::uint8_t* const R = rom();
+    for (unsigned g = 0; g < ng; ++g) {
+        std::uint8_t* iw = IW[g]; std::uint8_t* ew = EW[g];
+        const unsigned lv = iw[0x4174]; std::uint8_t seen = 0;
+        // a visit starts when the game heads for a level (pending level change, 0x41F0) or comes back into play
+        const bool in = r32(iw, 0x41B0) == 1 && !(iw[0x41F0] & 0x80); if (in && !was_in[g]) ++loads[g]; was_in[g] = in;
+        for (unsigned i = 0; i < N; ++i) {
+            const Def& d = DEFS[i]; std::uint32_t o = 0;
+            if (r32(iw, 0x41B0) == 1 && (lv == d.slot[0] || lv == d.slot[1])) {
+                const std::uint32_t p = r32(iw, 0x3234);
+                if ((p >> 24) == 2 && (p & 0x3ffff) < 0x3f000) {
+                    const std::uint32_t pb = p & 0x3ffff; const unsigned G = r16(ew, pb);
+                    for (unsigned k = 0; k < G && k < 64 && !o; ++k) {
+                        const std::uint32_t gb = pb + r16(ew, pb + 2 + 2 * k); if (gb >= 0x3f000) break;
+                        const unsigned m = r16(ew, gb);
+                        for (unsigned j = 0; j < m && j < 512; ++j) {
+                            const std::uint32_t a = gb + r16(ew, gb + 2 + 2 * j); if (a + 20 >= 0x3f000) break;
+                            if (ew[a + 8] == d.type && ew[a + 16] == d.group && r16(ew, a + 12) == d.x && r16(ew, a + 14) == d.y) {
+                                const std::uint32_t q = r32(ew, a);
+                                if ((q >> 24) == 2 && (q & 0x3ffff) + 0x180 < 0x40000) o = q;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            // came alive: a champion's hit points, once per object per visit (a visit = the level loaded once), and
+            // only while it still has its kind's own hit points (a fresh spawn)
+            if (o && !(o == boosted[g][i] && loads[g] == boosted_at[g][i]) && !(o == dead[g][i] && loads[g] == dead_at[g][i])) {
+                const std::uint8_t* e = ew + (o & 0x3ffff); const unsigned kind = e[0x61];
+                if (kind < 83 && R && r16(ew, (o & 0x3ffff) + 0x5A) == r16(R, 0x57518 + kind * 20 + 6)) {
+                    const unsigned base = r16(R, 0x57518 + kind * 20 + 6);
+                    unsigned hp = base * 4; if (hp < d.min_hp) hp = d.min_hp; if (hp > 1000) hp = 1000;
+                    ew[(o & 0x3ffff) + 0x5A] = hp & 255; ew[(o & 0x3ffff) + 0x5B] = hp >> 8;
+                    boosted[g][i] = o; boosted_at[g][i] = loads[g];
+                }
+            }
+            if (o && o == dead[g][i] && loads[g] == dead_at[g][i]) o = 0;   // beaten this visit: dying, not a champion any more
+            // the record lets go of its object as the foe starts dying, frames before the drop: the champion stays
+            // known until the region changes or the record holds another object
+            if (o) { obj[g][i] = o; okind[g][i] = ew[(o & 0x3ffff) + 0x61]; gone[g][i] = 0; }
+            else if (lvl[g] != lv || r32(iw, 0x41B0) != 1 || ++gone[g][i] > 600) obj[g][i] = 0;
+            if (o && r16(ew, (o & 0x3ffff) + 0x5A)) seen = static_cast<std::uint8_t>(i + 1);
+        }
+        ew[SEEN] = seen; ew[SEEN + 1] = static_cast<std::uint8_t>(loads[g]); lvl[g] = lv;   // 0x0203FFB6: visits (tests)
+    }
+}
+}  // namespace champ
+extern "C" int rotk_champ_tier() { return champ::first_now; }
+void champ_frame_solo() { if (!g_link) champ::frame(); }   // 1-player games: from the picture callback (rotk_view::frame)
+extern "C" void rotk_champ_drop_enter(std::uint32_t enemy) {
+    using namespace champ;
+    restore_row();
+    if ((enemy >> 24) != 2) return;
+    std::uint8_t* IW[2]; std::uint8_t* EW[2]; const unsigned ng = games(IW, EW);
+    std::uint8_t* const R = rom();
+    for (unsigned g = 0; g < ng; ++g) for (unsigned i = 0; i < N; ++i) if (obj[g][i] && obj[g][i] == enemy) {
+        std::uint8_t* ew = EW[g];
+        const unsigned kind = ew[(enemy & 0x3ffff) + 0x61]; if (kind > 0x52 || !R || kind != okind[g][i]) return;
+        std::uint8_t* row = R + 0x57F78 + kind * 8;
+        std::memcpy(row_saved, row, 8); row_kind = static_cast<int>(kind);
+        row[0] = 45; row[1] = 70; row[2] = 0; row[3] = 100;   // always drops, always equipment, always magic
+        const std::uint32_t bit = 1u << i;
+        for (unsigned h = 0; h < ng; ++h) {   // every game: same bits, same last kill
+            std::uint8_t* e2 = EW[h];
+            const std::uint32_t bits = r32(e2, BITS);
+            if (h == g) first_now = (bits & bit) ? 0 : 1;
+            const std::uint32_t nb = bits | bit;
+            e2[BITS] = nb & 255; e2[BITS + 1] = (nb >> 8) & 255; e2[BITS + 2] = (nb >> 16) & 255; e2[BITS + 3] = nb >> 24;
+            e2[EVT] = static_cast<std::uint8_t>((i + 1) | (first_now ? 0x80 : 0));
+        }
+        for (unsigned h = 0; h < ng; ++h) { dead[h][i] = obj[h][i]; dead_at[h][i] = loads[h]; obj[h][i] = 0; }
+        return;
+    }
+}
 
 static std::vector<std::uint8_t> read_all(const char* p) {
     std::ifstream f(p, std::ios::binary);
@@ -691,7 +816,7 @@ static int run_link(const gbarecomp::RunOptions& opts) {
                 if (g_net_head == g_net_q.size()) { g_net_q.clear(); g_net_ops.clear(); g_net_head = 0; }
             }
             else { vp_frame(S, keys[1], g_link_frames); if (g_link_one_req && vp_take_over()) g_link_one_req = 0; }
-            try { S.run_frame(keys); link_force_level(); } catch (const std::exception& e) {
+            try { S.run_frame(keys); link_force_level(); champ::frame(); } catch (const std::exception& e) {
                 std::fprintf(stderr, "[rotk:link] stopped: %s\n", e.what()); return false;
             }
             ++g_link_frames;
@@ -828,7 +953,7 @@ static int run_link(const gbarecomp::RunOptions& opts) {
             const std::uint8_t* iw0 = S.machine(0).bus.iwram_ptr(); const unsigned so = 0x5630 + iw0[0x41BC] * 0x70; nd = 0;
             for (int i = 0; i < 0x70; ++i) if (c[i] != iw0[so + i]) ++nd;
             std::fprintf(stderr, " %d differ\n[rec] a:", nd); for (int i = 0; i < 0x70; ++i) std::fprintf(stderr, "%02x", a[i]); std::fprintf(stderr, "\n"); } }
-        S.run_frame(keys); link_force_level();
+        S.run_frame(keys); link_force_level(); champ::frame();
 #if !defined(__EMSCRIPTEN__) && __has_include(<valgrind/callgrind.h>)
         if (auto_p[0] >= 0 && phase == 3) {   // profile only frames [ROTK_PROF_FROM, +ROTK_PROF_N) after the level start
             static const unsigned pf = std::atoi(env("ROTK_PROF_FROM", "600")), pn = std::atoi(env("ROTK_PROF_N", "120"));

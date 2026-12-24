@@ -32,6 +32,7 @@ python $REPO/tools/levelscripts/levelscripts.py --funcs game-link$T.toml
 fi
 rm -rf gen$T && node build-recompile/gba_recompile.js --rom link$T.gba --config game-link$T.toml --codegen-shards 8 --out gen$T > gen$T.log 2>&1
 python $REPO/recomp/orcslots/genpatch.py gen$T $REPO/tools/orcslots/orcslots.sym | tail -1
+python $REPO/recomp/link/champpatch.py gen$T
 rm -rf one$T && mkdir one$T && cd one$T
 G=$TC/gbr
 FL="-std=c++20 -mtail-call -include $TC/emcompat/compat.h -DGBARECOMP_NATIVE_RAM_CODE_VIEWS=1 -I$G/src/armv4t -I$G/src/gba -I$G/src/runtime -I$G/src/debug -I$G/external/arm-recomp-core/profiles/armv4t_gba"

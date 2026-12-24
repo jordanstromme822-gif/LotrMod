@@ -1,0 +1,70 @@
+<!--@ module: 048-championsjs.html -->
+<!--@ feature: Champions (Phase 4 item 3, v350): the page side of the engine's champions (recomp/link/link_main.cpp, namespace champ) -->
+<!--@ ewram: 0x0203FFB0 0x0203FFB4 0x0203FFB5 -->
+<!--@ sets: __champions -->
+<!--@ reads: __mp -->
+<!--@ elements: chCss chLit -->
+<script id="championsJs">
+// Champions (Phase 4 item 3, v350). The engine finds each region's champion (a stronger foe of a kind the region
+// already has, on one of its own enemy records), raises its hit points and makes its drop a champion's
+// (recomp/link/link_main.cpp, namespace champ). The page:
+//   - shows the champion's title like the campfire banner when one comes in view (EWRAM 0x0203FFB5 = id + 1);
+//   - keeps the first kills: 0x0203FFB4 = id + 1 (| 0x80 on a first kill) when one falls; the page shows "Champion
+//     defeated" (and "First victory"), keeps the bit in localStorage "rotk-champions" (this device) and clears the byte;
+//   - puts the kept bits back into 0x0203FFB0 (both games), so a champion's first kill counts once.
+// Champions come back as the camps do: their records are the region's own and refill when the region loads again.
+(() => {
+  const TITLES = ["Gorbag of Minas Morgul", "Shagrat, Captain of the Tower"];   // ids as in link_main.cpp's champ::DEFS
+  const KEY = "rotk-champions";
+  const CSS = "#chLit{position:fixed;left:0;right:0;top:18%;z-index:23;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s;font-family:Cinzel,'Trajan Pro',Georgia,serif;color:#ffb08a;text-shadow:0 2px 6px #000,0 0 18px rgba(200,60,40,.45)}" +
+    "#chLit .a{font:700 clamp(18px,5vw,30px)/1.1 Cinzel,Georgia,serif;letter-spacing:.12em}#chLit .b{margin-top:6px;font:600 clamp(11px,3vw,15px)/1.2 Cinzel,Georgia,serif;letter-spacing:.2em;color:#e6a27a}" +
+    "#chLit .r{margin:8px auto 0;width:min(46%,240px);height:2px;background:linear-gradient(90deg,transparent,#c9583a,transparent)}";
+  let toast = null, lastSeen = 0;
+  const kept = () => { try { return (+localStorage.getItem(KEY) || 0) >>> 0; } catch (e) { return 0; } };
+  const keep = (v) => { try { localStorage.setItem(KEY, String(v >>> 0)); } catch (e) {} };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const show = (a, b) => {
+    if (!toast) {
+      if (!document.getElementById("chCss")) { const st = document.createElement("style"); st.id = "chCss"; st.textContent = CSS; document.head.appendChild(st); }
+      toast = document.createElement("div"); toast.id = "chLit"; document.body.appendChild(toast);
+    }
+    const H = window.GbrHost, par = H && H.canvas && H.canvas.parentElement;
+    if (par) { const r = par.getBoundingClientRect(); if (r.width > 0) { toast.style.left = r.left.toFixed(0) + "px"; toast.style.right = "auto"; toast.style.width = r.width.toFixed(0) + "px"; toast.style.top = (r.top + r.height * 0.16).toFixed(0) + "px"; } }
+    toast.innerHTML = '<div class="a">' + esc(a) + '</div><div class="r"></div><div class="b">' + esc(b) + "</div>";
+    toast.style.opacity = "1"; clearTimeout(show.t); show.t = setTimeout(() => { toast.style.opacity = "0"; }, 3200);
+  };
+  // each game's EWRAM in the heap (two games when linked: 2 players, online, or the one-game partner)
+  const games = () => {
+    const mp = window.__mp, M = (mp && mp.M) || window.__wideM; if (!M || !M.HEAPU8) return null;
+    const out = [];
+    try {
+      if (M._rotk_link_on && M._rotk_link_on() && M._rotk_link_ewram) { for (const g of [0, 1]) { const e = M._rotk_link_ewram(g); if (e > 0) out.push(e); } }
+      else if (M._rotk_ewram) { const e = M._rotk_ewram(); if (e > 0) out.push(e); }
+      const iw = M._rotk_iwram ? M._rotk_iwram() : 0;
+      return out.length && iw > 0 ? { M, H: M.HEAPU8, ew: out, state: M.HEAPU8[iw + 0x41B0] } : null;
+    } catch (e) { return null; }
+  };
+  const tick = () => {
+    const g = games(); if (!g || g.state !== 1) return;
+    const H = g.H, e0 = g.ew[0], at = (e, o) => e + (o & 0x3ffff);
+    const r32 = (e, o) => (H[at(e, o)] | H[at(e, o) + 1] << 8 | H[at(e, o) + 2] << 16 | H[at(e, o) + 3] << 24) >>> 0;
+    // a champion fell
+    const ev = H[at(e0, 0x0203FFB4)];
+    if (ev) {
+      const id = (ev & 0x7f) - 1, first = !!(ev & 0x80);
+      for (const e of g.ew) H[at(e, 0x0203FFB4)] = 0;
+      if (TITLES[id]) { show(TITLES[id], first ? "CHAMPION DEFEATED \u00b7 FIRST VICTORY" : "CHAMPION DEFEATED"); keep(kept() | (1 << id)); }
+    }
+    // the kept first kills, in both games
+    const k = kept(), b = r32(e0, 0x0203FFB0);
+    if ((b & k) !== k) for (const e of g.ew) { const v = (r32(e, 0x0203FFB0) | k) >>> 0; for (let i = 0; i < 4; i++) H[at(e, 0x0203FFB0) + i] = (v >>> (8 * i)) & 255; }
+    if ((b | k) !== k) keep(b | k);
+    // a champion in view
+    const seen = H[at(e0, 0x0203FFB5)];
+    if (seen && seen !== lastSeen && TITLES[seen - 1]) show(TITLES[seen - 1], (k >> (seen - 1)) & 1 ? "CHAMPION" : "CHAMPION \u00b7 NOT YET BEATEN");
+    lastSeen = seen;
+  };
+  setInterval(() => { try { tick(); } catch (e) {} }, 250);
+  window.__champions = { TITLES, kept, tick };
+})();
+</script>

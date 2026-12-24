@@ -86,9 +86,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (const lv of LEVELS) {
     await travel(lv, 0); const s = await settle(lv, 90000);
     if (!s || s.lv !== lv) { log('level', lv, 'did not load', JSON.stringify(s)); continue; }
+    if (process.env.SHOTONLY) { await p.screenshot({ path: path.join(out, 'level-' + lv + '.png') }); log('level', lv, 'shot'); continue; }
     const recs = await p.evaluate(new Function(R + `const p = r32(0x03003234), G = r16(p), out = [];
       for (let g = 0; g < G; g++) { const gb = p + r16(p + 2 + 2 * g), m = r16(gb); for (let k = 0; k < m; k++) { const a = gb + r16(gb + 2 + 2 * k); out.push([a, r8(a + 8), r16(a + 12), r16(a + 14), r8(a + 16)]); } }
       return out;`));
+    if (process.env.DUMPREC) { const want = process.env.DUMPREC.split(','); for (const [a, t, x, y, g16] of recs) if (want.includes(t.toString(16) + '/' + g16)) log('rec', lv, t.toString(16) + '/' + g16, x, y, '0x' + a.toString(16)); continue; }
     const kinds = {}, live = {}; let n = 0;
     for (const [a, t, x, y, g16] of recs) {
       if (t === 3 || t === 0x11 || t === 0x12) continue;
@@ -104,6 +106,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const [k0, seen] = k; for (const [b, kd] of seen) { live[b + ':' + kd] = kd;
         // SHOTS=1: one picture per kind, the first time it is seen (to tell the kinds apart)
         if (process.env.SHOTS && !shot[kd]) { shot[kd] = 1; await p.screenshot({ path: path.join(out, 'kind-' + kd + '-L' + lv + '.png') }); } }
+      if (process.env.ALIVEXY && k0 >= 0 && (process.env.ALIVEXY === 'all' || process.env.ALIVEXY.split(',').includes(t.toString(16) + '/' + g16))) log('alive', lv, t.toString(16) + '/' + g16, x, y, 'kind', k0);
       n++; if (k0 >= 0) { const key = t.toString(16) + '/' + g16; (kinds[key] = kinds[key] || {}); kinds[key][k0] = (kinds[key][k0] || 0) + 1; }
     }
     const lk = {}; for (const kd of Object.values(live)) lk[kd] = (lk[kd] || 0) + 1;
