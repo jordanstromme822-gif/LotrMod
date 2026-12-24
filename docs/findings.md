@@ -1848,5 +1848,9 @@ Saruman:
   - Walked in the wide view: Parapet -> Tower and Tower -> Top Room in 1 player; Tower -> Top Room in 2 players.
   - The Top Room's way out to the Campsite is in a group the story spawns, so it isn't there on a plain visit. The
     original level behaves the same.
-  - The Parapet's door doesn't walk in 2 players from the test's start, on v348 too. The Parapet is a plain level
-    this build doesn't change.
+  - **Older issue:** the Parapet's door (9 -> 5) doesn't walk in 2 players from the test's start (266, 160), on
+    v348 too. The Parapet is a plain level this build doesn't change.
+- Plan order after the survey (coordinator, 2026-12-24): item 3 (special monsters design) next; then the citadel as
+  three small regions, one per tile set (Court of Kings 63, Steward's Tomb 67, Denethor Fall 68), each with its
+  doors; then item 4 (caves). The Hornburg's and Barad-dur gate's insides are new rooms from the game's own art at the
+  full art bar, as later items after the caves.
